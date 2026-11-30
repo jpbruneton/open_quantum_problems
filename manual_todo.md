@@ -15,6 +15,27 @@ Le mainteneur traitera lui-même l'issue #33. Les deux manuscrits sont sur Zenod
 | Jing-Hong Han, preuve des trois inégalités spectrales du modèle de Rabi, v1.1.0 (Zenodo, issue #33, première version v1.0.0 du 27 novembre 2026) | M18 | Lire en entier la preuve de l'inégalité (3) (identité différentielle spectrale, flot caractéristique) et son extension à tout le spectre ordonné ; demander la déclaration d'usage d'IA, absente de l'issue. |
 | Yifan Zhang, *Partial Spectral Bounds for the Quantum Rabi Model*, v1.6.0 (Zenodo, commentaire sur l'issue #33) | M18 | Lire en entier la preuve indépendante annoncée de M18.3 sur tout le domaine ; vérifier les dates et l'ordre d'apparition par rapport à Han. Si les deux preuves tiennent, M18 passe en Claimed solved avec deux claimed solutions. |
 
+## TODO mainteneur, 30 novembre 2026 : issues #41 et #42 (Jing-Hong Han), sources Zenodo
+
+Zenodo est bloqué depuis les sessions cloud ; les deux manuscrits n'ont pas été lus et rien n'en est cité.
+
+| Référence à obtenir | Fiche | Point à vérifier |
+| --- | --- | --- |
+| Jing-Hong Han, *Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states*, v1.0.0, doi:10.5281/zenodo.24677687 (issue #41) | PE5 | Comparer sa construction avec le protocole de Gu (issue #43) et l'ordre de dépôt (PR #11 de Gu à 08:05 UTC, issue #41 à 08:53 UTC le 30 novembre) ; lire les formules LOCC à un et deux sens et l'exemple tétraédrique irrégulier de séparation asymptotique. Déclaration IA : ChatGPT, usage extensif. |
+| Jing-Hong Han, *A ballistic limiting law for the leftmost up-spin in the XXZ chain at Δ = 1/2*, doi:10.5281/zenodo.24677289 (issue #42) | B23 | Lire la dérivation de la loi limite (centrage a(t) = 0, échelle b(t) = t, déterminant de Fredholm, support [√3, 2]) ; si elle tient, B23 passe en Claimed solved. Déclaration IA : ChatGPT. |
+
+## TODO mainteneur, 30 novembre 2026 : références bloquées pour les nouvelles entrées A55 et F20
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait ou ce qu'il faut vérifier | Déposée |
+|---|---|---|---|---|
+| A. Pelchat, thèse de master, University of Calgary (2013), hdl:11023/873 | page bloquée (403) | A55 | Vérifier qu'elle ne contient pas déjà une borne en nombre de messages meilleure que (1/ε)^{O(1/ε)} pour le pile-ou-face faible | |
+| C. A. Miller, survol du pile-ou-face quantique faible, Notices of the AMS (2022) | page bloquée (403) | A55 | Formulation de la question du nombre de rondes ; vérifier qu'aucune borne supérieure meilleure n'y est signalée | |
+| R. Jozsa, D. Robb, W. K. Wootters, « Lower bound for accessible information in quantum mechanics », Phys. Rev. A 49, 668 (1994) | APS payant | F20 | Origine de l'ensemble de Scrooge, identique à la mesure GAP | |
+
+## TODO mainteneur, 30 novembre 2026 : conjecture des optimiseurs gaussiens
+
+Décider s'il faut ouvrir une entrée dédiée à la conjecture des optimiseurs gaussiens (entropie minimale de sortie et entropies de Rényi des canaux gaussiens multimodes). Gao et Adesso, arXiv:2611.33955, la traitent pour tous les canaux multimodes ; cette prépublication est pour l'instant enregistrée comme progrès sur E21 et C10 (revue arXiv du lundi 30 novembre).
+
 ## Veille arXiv du 20 novembre 2026 : lectures complémentaires
 
 Les références ci-dessous ont été repérées dans les listings ou par les métadonnées des nouvelles versions. Leur lecture intégrale n'est **pas achevée** dans cette veille. Elles ne sont donc pas ajoutées aux références ou aux preuves des fiches et aucun changement de statut ne repose sur elles. Les PDF sont publics : cette liste ne signale pas un blocage d'accès et ne demande pas de téléchargement manuel. Pour les versions révisées, la version antérieure déjà évaluée reste celle citée.

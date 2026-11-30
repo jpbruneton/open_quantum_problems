@@ -2018,4 +2018,39 @@ Caveats:
       { label: "Watrous, 'PSPACE has 2-round quantum interactive proof systems' (1999 preprint; journal version 'PSPACE has constant-round quantum interactive proof systems', Theor. Comput. Sci. 292, 575–588 (2003))", url: "https://arxiv.org/abs/cs/9901015v1" },
       { label: "Molina & Watrous, 'Hedging bets with correlated quantum strategies', Proc. R. Soc. A 468, 2614–2629 (2012)", url: "https://arxiv.org/abs/1104.1140v2" },
     ] },
+  // Added 30 November 2026 (issue #46).
+  { id: "A55", cat: "complexity", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-11-30",
+    title: "Number of messages for quantum weak coin flipping",
+    statement: r`In two-party quantum weak coin flipping, Alice and Bob want opposite outcomes; an honest run outputs each outcome with probability $1/2$, and a protocol has bias $\varepsilon$ if neither party can force its preferred outcome with probability above $1/2+\varepsilon$ against an honest opponent. Let $R(\varepsilon)$ be the least number of messages of a protocol with bias at most $\varepsilon$, with finite but unrestricted quantum registers. Mochon's protocols and the construction of Aharonov, Chailloux, Ganz, Kerenidis and Magnin give $R(\varepsilon)\le(1/\varepsilon)^{O(1/\varepsilon)}$, and Miller proves $R(\varepsilon)\ge\exp(\Omega(\varepsilon^{-1/2}))$. Determine the order of $\log R(\varepsilon)$ as $\varepsilon\to0$.`,
+    definition: r`**Weak coin flipping** is the cryptographic task of agreeing on a random bit between distrustful parties who want opposite outcomes. Classically it is impossible without computational assumptions, and strong coin flipping has quantum bias at least $1/\sqrt2-1/2$ (Kitaev), but Mochon showed that quantum weak coin flipping can reach any bias $\varepsilon>0$. The analysis runs through Kitaev's point games, which turn protocols into sequences of moves on finitely supported functions on the plane.
+
+Aharonov, Chailloux, Ganz, Kerenidis and Magnin give an explicit derivation of Mochon's result with $O(\log 1/\varepsilon)$ qubits and $(1/\varepsilon)^{O(1/\varepsilon)}$ messages, and write that “it remains an open question to find a simpler construction that possibly also uses a smaller number of rounds” ([arXiv:1402.7166](https://arxiv.org/abs/1402.7166v1); SIAM J. Comput. 45 (2016)). Miller asks “How many rounds of quantum communication are needed to achieve a particular bias $\varepsilon$?” and answers with an exponential lower bound ([arXiv:1909.10103](https://arxiv.org/abs/1909.10103v2), Theorem 8.2; STOC 2020). Arora, Roland, Vlachou and Weis list the round complexity among the unanswered optimality questions ([arXiv:2402.15855](https://arxiv.org/abs/2402.15855v2); TheoretiCS 2025).`,
+    progress: r`- Aharonov, Chailloux, Ganz, Kerenidis and Magnin (2014) make Mochon's protocols explicit, with $(1/\varepsilon)^{O(1/\varepsilon)}$ messages, and prove that a valid point game with $O(\|h\|\Gamma^2/\varepsilon^2)$ transitions converts into a protocol ([arXiv:1402.7166](https://arxiv.org/abs/1402.7166v1)).
+- Miller (2019) proves that every protocol with bias $\varepsilon$ uses at least $\exp(\Omega(\varepsilon^{-1/2}))$ messages ([arXiv:1909.10103](https://arxiv.org/abs/1909.10103v2), Theorem 8.2).
+- Arora, Roland, Vlachou and Weis (2024) give explicit unitaries for Mochon's point games, without a new round bound ([arXiv:2402.15855](https://arxiv.org/abs/2402.15855v2)).`,
+    claim: r`**Jinfu Gu, [“Optimal Round Complexity of Quantum Weak Coin Flipping”](https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/research/domains/quantum-information/papers/QI-P13-weak-coin-flipping/manuscript/paper.pdf)** (v1.0.0, 30 November 2026, commit 5790fe5; submitted on 30 November 2026 in [issue #46](https://github.com/jpbruneton/open_quantum_problems/issues/46)), Theorem 1.1.
+
+What it claims:
+- $R(\varepsilon)\le\exp(O(\varepsilon^{-1/2}))$, which with Miller's bound gives $\log R(\varepsilon)=\Theta(\varepsilon^{-1/2})$.
+- The construction encodes a symmetric matrix through Cauchy transforms, which yields a symmetric time-independent point game after an axis completion. A Jackson-type Chebyshev profile concentrates the game with second moment $O(1/n^2)$, a differential operator and a finite-difference stencil with weights $e^{O(n)}$ reconstruct it on a logarithmic grid, and two boundary repairs give bias at most $1/2+45/n^2$ with norm at most $e^{102n}$. The transition count of Aharonov et al. then converts the game into a protocol with $e^{O(n)}$ messages, and $n\approx\sqrt{90/\varepsilon}$.
+- A Lean 4 development checks 43 component statements (encoding identities, axis completion, concentration bounds, stencil, repairs).
+
+Caveats:
+- The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”.
+- The main steps were rederived for this catalogue without finding a gap, and the norm bound is consistent with Miller's norm estimate. The total-variation and tail estimates and the exact hypotheses of the conversion theorems of Aharonov et al. were followed but not rederived. The analytic reconstruction, the assembly of the finite game, the conversion to a protocol and the main theorem are not formalized, so there is no Lean verified badge.`,
+    residual: r`If the claim holds, $\log R(\varepsilon)=\Theta(\varepsilon^{-1/2})$. What remains is an independent assessment, the optimal constants, the number of qubits needed together with $e^{O(\varepsilon^{-1/2})}$ messages, and an explicit description of the protocol's unitaries.`,
+    evidence: [
+      { kind: "preprint", role: "claimed-solution", summary: "Claimed upper bound R(ε) ≤ exp(O(ε^{−1/2})) matching Miller's lower bound: symmetric Cauchy encoding of a point game, Chebyshev concentration, finite-difference reconstruction with boundary repairs, and conversion by the transition count of Aharonov et al. Partial Lean formalization. GitHub manuscript v1.0.0; not peer reviewed.", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/research/domains/quantum-information/papers/QI-P13-weak-coin-flipping/manuscript/paper.pdf", date: "2026-11-30" },
+      { kind: "preprint", role: "progress", summary: "Every quantum weak coin-flipping protocol with bias ε uses exp(Ω(ε^{−1/2})) messages (Theorem 8.2). STOC 2020.", url: "https://arxiv.org/abs/1909.10103v2", date: "2020-01-02", version: "v2" },
+      { kind: "preprint", role: "progress", summary: "Explicit derivation of Mochon's weak coin flipping with O(log 1/ε) qubits and (1/ε)^{O(1/ε)} messages; asks for a construction with fewer rounds. SIAM J. Comput. 45 (2016).", url: "https://arxiv.org/abs/1402.7166v1", date: "2014-02-28", version: "v1" },
+    ],
+    provenance: [
+      { summary: "The repository's provenance record names Jinfu Gu as author and documents AI-assisted mathematical development, verification, Lean formalization and editing (ChatGPT and OpenAI Codex).", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/PROVENANCE.md" },
+    ],
+    relations: [],
+    refs: [
+      { label: "Aharonov, Chailloux, Ganz, Kerenidis & Magnin, 'A simpler proof of existence of quantum weak coin flipping with arbitrarily small bias', SIAM J. Comput. 45 (2016)", url: "https://arxiv.org/abs/1402.7166" },
+      { label: "Miller, 'The Impossibility of Efficient Quantum Weak Coin-Flipping', STOC 2020, pp. 916–929", url: "https://arxiv.org/abs/1909.10103" },
+      { label: "Arora, Roland, Vlachou & Weis, 'Protocols for Quantum Weak Coin Flipping', TheoretiCS 4 (2025)", url: "https://arxiv.org/abs/2402.15855" },
+    ] },
 ];

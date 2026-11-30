@@ -16,7 +16,7 @@ All new research starts in the private `oqmresearch` repository, which holds exp
 
 Open problems that are already posed in the literature, from long-standing conjectures to recent questions raised by the authors of new results.
 
-- **233 active entries** across fourteen areas: spectral theory, many-body physics, quantum field theory, undecidability, entanglement, nonlocality, channels and Shannon theory, complexity and algorithms, open systems, foundations, semiclassical gravity, holography, quantum gravity and renormalization. Ten further archive and background pages keep old links working.
+- **235 active entries** across fourteen areas: spectral theory, many-body physics, quantum field theory, undecidability, entanglement, nonlocality, channels and Shannon theory, complexity and algorithms, open systems, foundations, semiclassical gravity, holography, quantum gravity and renormalization. Ten further archive and background pages keep old links working.
 - **Entry pages** follow one structure:
   - statement;
   - Definition, with one well-known, pre-AI reference;
@@ -90,6 +90,7 @@ GitHub's contributor list counts only commit authors, so contributions sent as i
 - Yifan Zhang ([nylxiperia](https://github.com/nylxiperia)): spectral inequalities for the quantum Rabi model, M18 ([#27](https://github.com/jpbruneton/open_quantum_problems/issues/27)).
 - Zhaoting Ye ([LingyeNBird](https://github.com/LingyeNBird)): two-qubit case of E28 ([#26](https://github.com/jpbruneton/open_quantum_problems/issues/26)).
 - Daegeon Kang ([d3741141-arch](https://github.com/d3741141-arch)), coordinating ChatGPT and Codex: claimed proofs of shallow relative-error designs from i.i.d. brickwork, A42 ([#36](https://github.com/jpbruneton/open_quantum_problems/issues/36)), and of c(3) = 79 and linear growth of log₂ c(r) for graph-state equivalence levels, E24 ([#40](https://github.com/jpbruneton/open_quantum_problems/issues/40)).
+- Jinfu Gu ([gjf-web](https://github.com/gjf-web)): claimed proofs of two-way attainment for the tetrahedral states of PE5 ([#43](https://github.com/jpbruneton/open_quantum_problems/issues/43)), of the GAP uniqueness conjecture, new entry F20 ([#47](https://github.com/jpbruneton/open_quantum_problems/issues/47)), and of optimal round complexity for quantum weak coin flipping, new entry A55 ([#46](https://github.com/jpbruneton/open_quantum_problems/issues/46)); mixing-time bounds for a Gibbs sampler, O10 ([#44](https://github.com/jpbruneton/open_quantum_problems/issues/44)).
 
 ### Data layout
 
