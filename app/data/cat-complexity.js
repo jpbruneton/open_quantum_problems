@@ -1433,7 +1433,8 @@ Schuster, Haferkamp and Huang reached logarithmic depth by gluing small random u
 - Belkin, Allen and Clark compute the multiplicative 2-design error of brickwork circuits exactly up to about 50 qubits; the depth fits $\log((3/\pi^2)(n/\varepsilon))/\log(5/4)$, and they say one would like to prove this formula ([arXiv:2510.23726](https://arxiv.org/abs/2510.23726v2), numerical).
 - Laracuente (v3, 18 August 2026) proves that i.i.d. 1D brickwork gives *additive*-error $k$-designs in $O(5^{\log^\ast n}\log(nk/\varepsilon)\,k\log k)$ layers, by relative-entropy decay (Corollary 3.1) ([arXiv:2510.08537](https://arxiv.org/abs/2510.08537v3)).
 - Baer and Haah (v3, 1 November 2026) prove a spectral gap of the brickwork walk independent of $n$ and $t$, so i.i.d. brickwork reaches approximate $t$-designs in $O(nt)$ steps; relative error then follows in depth linear in $n$ ([arXiv:2607.20919](https://arxiv.org/abs/2607.20919v3)).
-- Liu and Helsen (August 2026) give structured 1D relative-error designs in depth $O(\log(n/\varepsilon)+k\log k)$, a $\log k$ factor from the lower bound ([arXiv:2608.18650](https://arxiv.org/abs/2608.18650v1)).`,
+- Liu and Helsen (August 2026) give structured 1D relative-error designs in depth $O(\log(n/\varepsilon)+k\log k)$, a $\log k$ factor from the lower bound ([arXiv:2608.18650](https://arxiv.org/abs/2608.18650v1)).
+- Jinfu Gu (30 November 2026, v1.0.0-rc.1) proves a logarithmic-depth relative-error unitary 2-design bound for the actual independent Haar brickwork circuit, with every finite ancilla and either starting matching, directly from an exact checkerboard Ising heat bath and without a Baer–Haah gap assumption. The physical two-copy theorem was rebuilt in Lean 4.19.0 for this catalogue; the full general-order statement of A42 is outside this formalization ([frozen manuscript](https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/manuscript/paper.pdf)).`,
     claim: r`**Daegeon Kang (coordinator), with ChatGPT and Codex, [“Relative-error unitary designs in logarithmic depth from independent Haar brickwork circuits”](https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf)** (manuscript v1.0, 29 November 2026, commit b461848; submitted on 29 November 2026 in [issue #36](https://github.com/jpbruneton/open_quantum_problems/issues/36)), Theorem 1.1.
 
 What it claims:
@@ -1443,14 +1444,27 @@ What it claims:
 
 Caveats:
 - The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. The result is conditional on Theorem 4.18 of Baer and Haah, itself an unrefereed preprint. Hence “Claimed solved” rather than “Solved”.
-- The manuscript was read in full for this catalogue. Theorem 4.18 was checked in the Baer–Haah v3 source, and the constraint propagation, the simultaneous contraction on disjoint intervals, the packing count, the pruning recursion and the conversion to completely positive order were rederived; no gap was found. The Lean development assumes the spectral gap, so the entry carries no Lean verified badge.`,
-    residual: r`If the claim holds, logarithmic depth suffices for i.i.d. brickwork at every fixed $k$, as for the glued construction of Schuster, Haferkamp and Huang. What remains is an independent assessment of the proof and of the Baer–Haah gap on which it rests, and the dependence of $C_k$ on $k$: the structured constructions reach $O(\log(n/\varepsilon)+k\log k)$, whereas the claimed constant comes from a $k$-dependent tree and packing argument and is far from explicit. A proof that does not route through the uniform gap in all representations, for instance $k=2$ directly from the Markov chain on $\{I,S\}^n$ with $S$ the swap, would also be of interest.`,
+- The manuscript was read in full for this catalogue. Theorem 4.18 was checked in the Baer–Haah v3 source, and the constraint propagation, the simultaneous contraction on disjoint intervals, the packing count, the pruning recursion and the conversion to completely positive order were rederived; no gap was found. The Lean development assumes the spectral gap, so the entry carries no Lean verified badge.
+
+**Additional two-copy result: Jinfu Gu, [“Logarithmic-Depth Relative-Error Unitary Designs from Independent Local Random Circuits”](https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/manuscript/paper.pdf)** (author-review candidate v1.0.0-rc.1, 30 November 2026, commit 8d462ef; revised submission in [issue #45](https://github.com/jpbruneton/open_quantum_problems/issues/45#issuecomment-7282106282)).
+
+- For every open chain of $n\ge2$ qubits, both starting matchings and $0<\varepsilon<1$, the actual product ensemble of independent Haar $U(4)$ gates obeys both completely positive inequalities against the global Haar second moment, including every finite ancilla, whenever
+$$D\ge1+\left\lceil\frac{\log(2(n+1)(1+\varepsilon)/\varepsilon)}{\log(9/8)}\right\rceil.$$
+Each matching counts as one layer. The proof identifies the exact checkerboard Ising heat bath and bounds every transition density by a conditioned-ancestry argument. It uses no external spectral-gap hypothesis.
+- The Lean declaration $\texttt{A42.Brickwork.physicalSecondDesign}$ proves this physical two-copy upper bound. A second declaration gives the necessary bound $(D-1)\log(1/\lambda_n)\ge\log(1/(2\varepsilon))$ for $n\ge4$ and $D\ge2$, with $\lambda_n=(4/5)\cos(\pi/n)$. The pinned Lean 4.19.0 build and the explicit axiom-report replay both passed here, with only standard Lean foundations. The exact rational sector and full-matrix checks were also replayed successfully; the [dated audit](https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-11-30-external-issues-audit.md) records their coverage.
+- The author authorized this frozen edition for review on the basis of its two-copy result. A separate personal scientific sign-off on the entire manuscript is not recorded. Its sharper size-dependent depth, small-error crossover near $D\asymp n^2$ and general-order $C[k^2\log(k+1)+\log(n/\varepsilon)]$ bound have analytic arguments beyond the complete formal theorem; the general-order argument uses Baer–Haah. They are not counted here as another full solution of A42. Kang's earlier fixed-order claim retains priority. The two-copy contribution is progress on the full problem, so it gives no Lean verified badge to A42.`,
+    residual: r`Kang claims logarithmic depth for every fixed $k$, conditional on the Baer–Haah gap. Gu supplies a direct, formally checked logarithmic-depth theorem at $k=2$ without that gap. Independent assessment of the general-order claim and its mixing input remains necessary. The optimal dependence on replica order remains open: structured constructions reach $O(\log(n/\varepsilon)+k\log k)$, while the general-order bounds for i.i.d. brickwork require further assessment. Gu's sharper two-copy depth and small-error crossover remain analytic results outside the full two-copy Lean theorem; the exact finite-depth optimizer and the full fixed-error cutoff profile remain open.`,
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
         summary: "Claimed proof that i.i.d. Haar brickwork on an open chain is an ε-relative-error k-design in completely positive order at depth C_k log(N/ε) for every fixed k, conditional on the Baer–Haah two-layer spectral gap (Theorem 4.18 of arXiv:2607.20919v3). Lean 4 development of the implication from the gap; no badge. GitHub manuscript v1.0; not peer reviewed.",
         url: "https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf",
         date: "2026-11-29" },
+      { kind: "preprint",
+        role: "progress",
+        summary: "Physical two-copy logarithmic-depth bound for independent Haar U(4) brickwork, all open lengths n≥2, both starts and every finite ancilla in two-sided CP order, without a Baer–Haah gap. Lean 4.19.0 build, standard-axiom reports and exact rational checks replayed here. General-order theorem and sharp asymptotics outside the full formalization; no badge for A42. Frozen author-review candidate v1.0.0-rc.1.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/manuscript/paper.pdf",
+        date: "2026-11-30" },
       { kind: "preprint",
         role: "progress",
         summary: "Glued two-layer random circuits form relative-error k-designs in 1D in depth O(log(n/ε)·k·polylog k); log n depth is necessary. The authors ask whether i.i.d. brickwork achieves the same depth.",
@@ -1494,12 +1508,16 @@ Caveats:
         version: "v3" },
       { summary: "Kang's contribution statement attributes the mathematics and the Lean development to ChatGPT (web) and Codex: ChatGPT explored reductions, ran finite checks and proposed the final identifications of Lemmas 3.1 and 3.2; Codex developed the partial-trace proof, implemented the Lean chain and drafted the manuscript. Kang, who reports a master's-level background in the humanities and social sciences, chose the problem by random draw from this catalogue and coordinated the work.",
         url: "https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/CONTRIBUTIONS.md" },
+      { summary: "Gu states that he supplied the question and a seven-round AI-assisted discussion. OpenAI Codex (GPT-6 family) reconstructed proofs, compared sources and prepared the manuscript, Lean code and replay programs; a separate agent scrutinized the two-copy arguments and reconstructed the spatial proof. For this revision Codex also compared Kang's frozen work, audited induction constants and implemented full-matrix checks. This is the manuscript's own disclosure; internal AI review is not external peer review.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/manuscript/main.tex" },
     ],
     relations: [
       { id: "A27", type: "related" },
       { id: "A13", type: "related" },
     ],
     refs: [
+      { label: "Jinfu Gu, 'Logarithmic-Depth Relative-Error Unitary Designs from Independent Local Random Circuits' (30 November 2026, v1.0.0-rc.1; two-copy contribution)",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/manuscript/paper.pdf" },
       { label: "Schuster, Haferkamp & Huang, 'Random unitaries in extremely low depth', Science 389 (2025)", url: "https://arxiv.org/abs/2407.07754" },
       { label: "Brandão, Harrow & Horodecki, 'Local random quantum circuits are approximate polynomial-designs', Comm. Math. Phys. 346 (2016)",
         url: "https://arxiv.org/abs/1208.0692" },

@@ -13,6 +13,10 @@ export const LEAN_FORMULATIONS = {
   A30: [
     { label: "mariyaholic · qubit Hamming bound from weight-enumerator identities and Rains’s length bound; physical-code reduction not formalized", url: "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/qhb-qubit-certify/QhbQubitCertify.lean" },
   ],
+  A42: [
+    { label: "Jinfu Gu · physical two-copy relative-error design bound for independent Haar brickwork, all finite ancillas and both starts; general replica order outside the full formalization", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/formalization/A42/SecondDesign.lean" },
+    { label: "Jinfu Gu · necessary two-copy depth logarithmic in inverse accuracy for chains of at least four qubits", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/formalization/A42/SecondLower.lean" },
+  ],
   M5: [
     { label: "CertifiedGaps · uniform gap on even spin-one Heisenberg rings, conditional on finite trace inputs", url: "https://github.com/LionSR/CertifiedGaps/blob/77b55881495a059ed22123e4e85eaaa8c3faa422/code/lean/CertifiedGaps/Heisenberg/Main.lean" },
   ],

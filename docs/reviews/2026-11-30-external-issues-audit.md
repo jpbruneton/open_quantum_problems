@@ -1,12 +1,12 @@
 # External contribution audit, 30 November 2026: issues #50, #51 and revised #45
 
-This audit covers all three open issues, with no open pull request. `origin/main` was fetched and remained at `313c4e3`. The submissions were frozen at the revisions below. Their manuscripts were read in full, including the appendices relevant to the submitted claims, and their executable checks were replayed. The conclusions are an AI-assisted technical review, not an independent human expert assessment or a decision to integrate the submissions. No GitHub comment, closure or catalogue integration is made by this audit.
+This audit covered all three issues then open, with no open pull request. `origin/main` was fetched and remained at `313c4e3`. The submissions were frozen at the revisions below. Their manuscripts were read in full, including the appendices relevant to the submitted claims, and their executable checks were replayed. The conclusions are an AI-assisted technical review, not an independent human expert assessment. The audit initially made no GitHub comment, closure or catalogue integration. The maintainer subsequently accepted the two-copy contribution from #45; that decision and its integration are recorded in the [30 November literature report](2026-11-30-literature-update.md#integration-following-the-external-issue-audit-a42-issue-45). Recommendations for #50 and #51 remain pending.
 
 | Submission | Frozen revision of `gjf-web/open-problems-and-solutions` | Recommendation |
 | --- | --- | --- |
 | [#50](https://github.com/jpbruneton/open_quantum_problems/issues/50), eight-copy CCZ concentration | `233b8a6a1e176d069c954ff8dcfbf14edcb4b006` | Suitable for a new sharp entry, Claimed solved, with Zhang credited for the earlier lower bound; no full-solution Lean badge. |
 | [#51](https://github.com/jpbruneton/open_quantum_problems/issues/51), Choi-spectrum inference | `540f1203160dff202b27e5e8a85a191da78d1c47` | Suitable for a precisely scoped single-site-error inverse question. Distinguish the rank-four obstruction from identifiable regimes and unresolved larger-rank qubit cases; no full-solution Lean badge. |
-| [#45](https://github.com/jpbruneton/open_quantum_problems/issues/45), A42 revision | `8d462ef2410515fd1a316ecb7a9ff5f5ec66f113` | Record the physical two-copy theorem as additional progress after a maintainer decision; preserve Kang's earlier claim and A42's status. No badge for the full A42 problem. |
+| [#45](https://github.com/jpbruneton/open_quantum_problems/issues/45), A42 revision | `8d462ef2410515fd1a316ecb7a9ff5f5ec66f113` | Accepted by the maintainer as additional two-copy progress on A42. Kang's earlier claim and A42's status are preserved. No badge for the full A42 problem. |
 
 ## #50: the new contribution is the upper bound
 
@@ -64,7 +64,7 @@ The written reduction to checkerboard Ising heat-bath dynamics, the conditioned-
 
 The manuscript's sharper two-copy asymptotics, diffusion crossover and general-order `O(k² log(k+1) + log(n/ε))` bound depend on analytic arguments beyond the full formal theorem. The spatial comparison and defect-counting argument were followed without identifying a gap, but were not independently reconstructed in every detail. The two-copy theorem uses no assumed Baer–Haah gap. General-order results must keep their own analytic inputs and review status.
 
-This warrants additional progress on A42, with the formal two-copy scope explicit. Kang's earlier fixed-order claimed solution from issue #36 remains credited first; this audit does not replace it, change A42's Claimed solved status or award a badge for the full general-order target.
+This warrants additional progress on A42, with the formal two-copy scope explicit. The maintainer subsequently authorized its integration and closure of #45. Kang's earlier fixed-order claimed solution from issue #36 remains credited first; A42 keeps its Claimed solved status and receives no badge for the full general-order target.
 
 ## Reproducibility, priority and publication scope
 
@@ -72,7 +72,7 @@ All three formal packages use Lean 4.19.0 and mathlib revision `c44e0c8ee63ca166
 
 The source identifiers, “CCZ”, “hidden spectra” and the relevant brickwork terms were searched in the issues and pull requests of the-omega-institute/trureturing and google-deepmind/formal-conjectures, with relevant repository searches under KitaKen1. No earlier solution of these specific submitted targets was located. Unrelated magic-capacity, dual-unitary and other hits do not establish priority here. Zhang's earlier CCZ construction is a substantive antecedent and is explicitly retained above. Searches are dated checks, not proofs that no antecedent exists.
 
-The submissions disclose AI assistance. The audit does not turn their AI reviews into human expert assessments, or infer personal scientific approval of the broader manuscripts from permission to submit their narrower results. Any later integration must record each contributor's own disclosure and the checked scope on the Contributors page, as well as the required co-author credit. This report prepares that decision without making it.
+The submissions disclose AI assistance. The audit does not turn their AI reviews into human expert assessments, or infer personal scientific approval of the broader manuscripts from permission to submit their narrower results. The subsequent integration of #45 records the contributor's own disclosure and the checked scope on the Contributors page, with the required co-author credit. The other submissions remain awaiting a maintainer decision.
 
 At the maintainer's explicit request, the previously prepared C18, A30 and optional-contributor-details changes and this report were committed and pushed as `6bcfa69`. GitHub catalogue checks passed and Vercel reported the deployment complete. The live C18, A30, C10, C17 and home pages were checked for the expected content, and the published sitemap matched the dry run: 342 URLs, of which 118 changed since 27 November. IndexNow then accepted those 118 URLs, C18 included, with HTTP 200. This explicitly requested submission overrides the normal weekly cadence. The dated delivery record is in `scripts/indexnow.sent.json`.
 

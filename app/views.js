@@ -209,7 +209,7 @@ function Home() {
             <ul>
               <li>“Claimed solved”: <a href="/p/M18">Rabi-model spectral inequalities</a>, <a href="/p/B23">the XXZ ballistic limiting law</a>, <a href="/p/E31">bound secrecy</a>, <a href="/p/F20">uniqueness of the GAP measure</a> and <a href="/p/A55">messages for weak coin flipping</a>.</li>
               <li>New Gaussian-channel questions: <a href="/p/C17">constrained minimum output entropy</a> (improved) and <a href="/p/C18">multimode p→q norms</a> (open).</li>
-              <li>Progress on <a href="/p/E19">absolutely PPT states</a>, <a href="/p/H5">Harlow–Hayden hardness</a>, <a href="/p/N8">MABK self-testing</a>, <a href="/p/A24">stabilizer rank</a> and <a href="/p/E8">SLOCC invariants</a>; a second claimed proof and a partial Lean formalization for <a href="/p/A30">the quantum Hamming bound</a>.</li>
+              <li>Progress on <a href="/p/E19">absolutely PPT states</a>, <a href="/p/H5">Harlow–Hayden hardness</a>, <a href="/p/N8">MABK self-testing</a>, <a href="/p/A24">stabilizer rank</a> and <a href="/p/E8">SLOCC invariants</a>; a second claimed proof and a partial Lean formalization for <a href="/p/A30">the quantum Hamming bound</a>; a gap-free two-copy theorem for <a href="/p/A42">Haar brickwork designs</a>, with its Lean build replayed.</li>
               <li><a href="/new-research">Research notes</a>: entropy bounds for complete MUBs in dimensions four and five. <a href="/np/PE5">PE5</a> now has a claimed solution.</li>
               <li><a href="/contributors">Contributors and checked results</a>. <a href={LITERATURE_UPDATE.reportUrl}>Read the 30 November report</a>.</li>
             </ul>

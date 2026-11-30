@@ -123,6 +123,16 @@ export const CONTRIBUTORS = [
     about: "Manuscripts developed with ChatGPT and OpenAI Codex, which the repository's provenance record credits with most of the proof development, the Lean work and the drafting.",
     items: [
       {
+        entry: "A42", issue: 45, date: "2026-11-30", role: "progress",
+        title: "A physical two-copy design bound for independent Haar brickwork",
+        summary: "For every open chain of n≥2 qubits and either starting matching, a logarithmic number of single matching layers gives a relative-error unitary 2-design in both completely positive orders, including every finite ancilla. The exact Ising heat-bath proof needs no Baer–Haah gap. Kang's earlier fixed-order claim retains priority.",
+        review: "Frozen v1.0.0-rc.1 read in full, appendices included. The Lean 4.19.0 build and explicit axiom-report replay passed with standard foundations only; exact sector kernels, all small-chain computational matrix units and depth-one negative controls were replayed, with byte-identical records. See the dated report and its linked external-issue audit.",
+        lean: "Full physical two-copy upper-depth theorem and a necessary accuracy-dependent depth bound rebuilt here. General replica order, sharp size-dependent depth and the crossover remain outside the complete formal theorem; no badge for the full A42 target.",
+        ai: "Gu supplied the question and a seven-round AI-assisted discussion. Codex (GPT-6 family) reconstructed proofs, compared sources and prepared the manuscript, Lean code and replay programs; a separate agent scrutinized the two-copy arguments and reconstructed the spatial proof. Internal AI review is disclosed separately from external peer review.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/8d462ef2410515fd1a316ecb7a9ff5f5ec66f113/research/domains/quantum-information/papers/QI-P14-brickwork-designs/manuscript/paper.pdf",
+        reportDate: "2026-11-30",
+      },
+      {
         entry: "F20", issue: 47, date: "2026-11-29", role: "claimed-solution",
         title: "Uniqueness of the GAP measure as a hereditary covariant family",
         summary: "Barycentre, unitary covariance and heredity for orthonormal environment bases determine the GAP (Scrooge) measure on every separable Hilbert space, without the continuity assumption under which Goldstein, Lebowitz, Tumulka and Zanghì proved it.",
