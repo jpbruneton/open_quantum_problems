@@ -624,6 +624,30 @@ test("draft trends page renders, is not linked from home, and its entry links re
   for (const t of TRENDS.gaps) assert.equal(t.entries.length, 0, `${t.label}: gap with entries`);
 });
 
+test("OQM Contributors page renders every contribution with valid entries and links", () => {
+  const { CONTRIBUTORS } = loadApp("app/data/contributions.js");
+  const html = render(views.ContributorsView);
+  const keys = new Set();
+  for (const c of CONTRIBUTORS) {
+    assert.ok(html.includes(`https://github.com/${c.login}`), c.login);
+    for (const it of c.items) {
+      const p = getProblem(it.entry);
+      assert.ok(p && !p.archive, `${it.entry} must be an active entry`);
+      assert.ok(["claimed-solution", "progress"].includes(it.role), `${it.entry}: role`);
+      assert.ok(it.issue || it.pullRequest, `${it.entry}: issue or pull request`);
+      assert.match(it.date, /^\d{4}-\d{2}-\d{2}$/);
+      validUrl(it.url, `${it.entry} manuscript`);
+      assert.ok(!/arxiv\.org/.test(it.url), `${it.entry}: this page lists results outside arXiv`);
+      assert.ok(fs.existsSync(path.join(root, `docs/reviews/${it.reportDate}-literature-update.md`)), `${it.entry}: report ${it.reportDate}`);
+      assert.ok(html.includes(`href="/p/${it.entry}"`), it.entry);
+      const key = `${it.entry}-${it.issue || it.pullRequest}`;
+      assert.ok(!keys.has(key), `duplicate contribution ${key}`);
+      keys.add(key);
+    }
+  }
+  assert.ok(render(views.Home).includes('href="/contributors"'));
+});
+
 test("robots, sitemap and llms.txt expose every public page and keep the draft trends page out", () => {
   const { ALL_PROBLEMS, CATEGORIES, LITERATURE_UPDATES } = loadApp("app/data/problems.js");
   const { PRIORITY_RECORDS } = loadApp("app/data/proposals.js");
@@ -638,7 +662,7 @@ test("robots, sitemap and llms.txt expose every public page and keep the draft t
   for (const p of ALL_PROBLEMS) assert.ok(urls.includes(`${site}/p/${p.id}`), p.id);
   for (const c of CATEGORIES) assert.ok(urls.includes(`${site}/c/${c.slug}`), c.slug);
   for (const it of PRIORITY_RECORDS) assert.ok(urls.includes(`${site}/np/${it.key}`), it.key);
-  for (const path of ["/", "/new-problems", "/new-research", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar"]) assert.ok(urls.includes(`${site}${path}`), path);
+  for (const path of ["/", "/new-problems", "/new-research", "/contributors", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar"]) assert.ok(urls.includes(`${site}${path}`), path);
   const pdfs = fs.readdirSync(path.join(root, "public/research")).filter((f) => f.endsWith(".pdf"));
   assert.equal(NEW_RESEARCH_NOTES.length, pdfs.length, "every published PDF has a New Research card");
   for (const n of NEW_RESEARCH_NOTES) {

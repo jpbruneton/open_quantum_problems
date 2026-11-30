@@ -42,6 +42,7 @@ export function llmsTxt() {
     `- [Lean verified](${url("/lean-verified")}): claimed solved entries whose full claimed solution is formalized in Lean.`,
     `- [New problems suggested by AI](${url("/new-problems")}): candidate questions, not catalogue entries.`,
     `- [New Research](${url("/new-research")}): research notes with manuscripts, exact certificates and reproducible checks.`,
+    `- [OQM Contributors](${url("/contributors")}): results sent by external contributors outside arXiv, with what was checked and their AI-use statements.`,
     `- [Similar projects](${url("/similar")}): other catalogues of open problems.`,
     `- [Full text for language models](${url("/llms-full.txt")}): every active entry with its statement, progress, claim and references.`,
     `- [Source repository](${REPO}): catalogue data, dated review reports and research bundles.`,

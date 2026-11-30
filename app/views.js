@@ -17,6 +17,7 @@ import {
 import { TRENDS } from "./data/trends-data";
 import { PROPOSALS, SECONDARY_PROPOSALS, PROPOSALS_META, PROPOSALS_META_NEW_AREAS, PROPOSALS_META_CARTE_V2, PROPOSALS_FORMULATION_REVIEW, PROPOSAL_COUNT, PRIORITY_RECORDS, WITHDRAWN_PROPOSALS, SELECTION_REPORT, PROPOSALS_EVIDENCE_REVIEW, proposalBatch } from "./data/proposals";
 import { NEW_RESEARCH_NOTES } from "./data/research-notes";
+import { CONTRIBUTORS, contributionIssueUrl, contributionReportUrl } from "./data/contributions";
 
 // Server components only: the catalogue is rendered to HTML and never shipped as JavaScript.
 // Rows with data-href are clickable through a delegated handler in components/ClientEffects.js.
@@ -124,6 +125,7 @@ function Header({ crumbs }) {
           <span>GitHub</span>
         </a>
         <a className="gh-link about-link" href="/similar">Similar projects</a>
+        <a className="gh-link about-link" href="/contributors">OQM Contributors</a>
         {TRENDS_PUBLISHED && <a className="gh-link about-link" href="/trends">Quantum trends</a>}
         <span className="monitoring-since">Monitoring since July 2026</span>
         <span className="powered-by">Powered by Astra &amp; Opus 5.5</span>
@@ -1023,6 +1025,78 @@ function NewResearchView() {
   );
 }
 
+// ---------- contributed results ----------
+const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+function ContributorsView() {
+  // Newest first, as on New Research; ties keep the contributor order of the data file.
+  const items = CONTRIBUTORS.flatMap((c) => c.items.map((it) => ({ ...it, contributor: c })))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const nClaimed = items.filter((it) => it.role === "claimed-solution").length;
+  const firstDate = (c) => c.items.map((it) => it.date).sort()[0];
+  const roster = [...CONTRIBUTORS].sort((a, b) => firstDate(a).localeCompare(firstDate(b)));
+  return (
+    <>
+      <Header crumbs={[{ label: "OQM Contributors" }]} />
+      <section className="body">
+        <div className="container detail new-science-page contributors-page">
+          <h2>OQM Contributors</h2>
+          <p className="contributors-lede">
+            Results that contributors sent through GitHub issues and pull requests, with manuscripts posted on GitHub or Zenodo rather than arXiv: {items.length} contributions by {CONTRIBUTORS.length} contributors, {nClaimed} of them claimed full solutions. Each one now appears in the catalogue entry it concerns.
+          </p>
+          <div className="science-caution">
+            <b>How these results are listed.</b> Every manuscript was read in full, and its proofs, certificates or computations were checked independently before the catalogue changed; each card summarizes those checks and links to the dated report. None of these works is peer reviewed. A claimed full resolution makes the entry “Claimed solved”, never “Solved”, and the “Lean verified” badge requires a full formalization rebuilt here. Most contributors used AI systems, and each card quotes their own statement of that use; a missing statement is not evidence that no AI was used.
+          </div>
+          <p className="contributors-how">
+            To propose a result, use the <a href="https://github.com/jpbruneton/open_quantum_problems/issues/new?template=contribution.yml" target="_blank" rel="noreferrer">contribution form</a> (see <a href="https://github.com/jpbruneton/open_quantum_problems/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a>). Contributors are also credited as co-authors of the commit that integrates their work.
+          </p>
+          <section className="contributor-roster">
+            <h3>Contributors, by first contribution</h3>
+            <ul>
+              {roster.map((c) => (
+                <li key={c.login}>
+                  <b>{c.name}</b> <a className="contributor-login" href={`https://github.com/${c.login}`} target="_blank" rel="noreferrer">@{c.login}</a>
+                  {" · "}{c.items.map((it) => it.entry).join(", ")}
+                  {c.about && <span className="contributor-about"> · {c.about}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <div className="research-list">
+            {items.map((it) => {
+              const p = getProblem(it.entry);
+              const c = it.contributor;
+              return (
+                <article className="research-note contribution" key={`${it.entry}-${it.issue || it.pullRequest}`}>
+                  <div className="science-meta">
+                    {it.role === "claimed-solution" ? "Claimed solution" : "Partial progress"} · entry {it.entry} · {longDate(it.date)}
+                  </div>
+                  <h4 className="contribution-title">{it.title}</h4>
+                  <div className="contribution-badges">
+                    <span className="contribution-by">By {c.name} <a className="contributor-login" href={`https://github.com/${c.login}`} target="_blank" rel="noreferrer">@{c.login}</a></span>
+                    <a href={`/p/${it.entry}`} className="contribution-entry">Catalogue entry {it.entry} <span aria-hidden="true">→</span></a>
+                    <StatusBadge s={p.status} />
+                    <LeanBadge lean={p.lean} status={p.status} />
+                  </div>
+                  <p className="research-summary">{it.summary}</p>
+                  <p className="research-result"><b>What we checked.</b> {it.review}{it.lean && <> <b>Lean.</b> {it.lean}</>}</p>
+                  {it.ai && <p className="contribution-ai"><b>AI use, as stated by the contributor.</b> {it.ai}</p>}
+                  <div className="research-actions">
+                    <a className="research-pdf" href={it.url} target="_blank" rel="noreferrer">{it.linkLabel || "Read the manuscript"} <span aria-hidden="true">↗</span></a>
+                    <a className="research-files" href={contributionIssueUrl(it)} target="_blank" rel="noreferrer">{it.issue ? `Issue #${it.issue}` : `Pull request #${it.pullRequest}`} <span aria-hidden="true">↗</span></a>
+                    <a className="research-files" href={contributionReportUrl(it)} target="_blank" rel="noreferrer">Review report <span aria-hidden="true">↗</span></a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <Footer />
+    </>
+  );
+}
+
 function Footer() {
   return (
     <footer className="site-footer">
@@ -1054,4 +1128,4 @@ function truncate(s, n) {
   return cut + "…";
 }
 
-export { Home, CategoryView, SharpView, ImprovedView, ClaimedSolvedView, FilteredProblemsView, ProblemView, NewProblemsView, ProposalView, TrendsView, NotFound, SimilarProjectsView, NewResearchView, truncate, ALL_PROPOSALS };
+export { Home, CategoryView, SharpView, ImprovedView, ClaimedSolvedView, FilteredProblemsView, ProblemView, NewProblemsView, ProposalView, TrendsView, NotFound, SimilarProjectsView, NewResearchView, ContributorsView, truncate, ALL_PROPOSALS };
