@@ -1067,7 +1067,7 @@ function ContributorsView() {
               const p = getProblem(it.entry);
               const c = it.contributor;
               return (
-                <article className="research-note contribution" key={`${it.entry}-${it.issue || it.pullRequest}`}>
+                <article className="research-note contribution" key={`${it.contributor.login}-${it.entry}-${it.issue || it.pullRequest}`}>
                   <div className="science-meta">
                     {it.role === "claimed-solution" ? "Claimed solution" : "Partial progress"} · entry {it.entry} · {longDate(it.date)}
                   </div>

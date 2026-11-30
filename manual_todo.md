@@ -6,23 +6,14 @@
 | --- | --- | --- |
 | Ye Li, *An Improvement on the Lieb–Oxford Bound*, manuscrit daté du 19 octobre 2026, annoncé comme soumis à Physical Review A | M19 | Le dépôt public `pkupkupku123/improvement-lieb-oxford-bound`, commit `60d71d55c10e2f66ea6387923f6887f47a6355fc`, contient les données et le code mais pas le manuscrit. README et les trois documents de méthode/validation lus intégralement. Obtenir le texte complet, notamment l'extension analytique à plusieurs canaux de covariance et l'annexe C, avant d'ajouter la borne annoncée 1.5342 aux preuves de la fiche. Seul le README public est actuellement cité comme annonce de contexte. |
 
-## TODO mainteneur, 30 novembre 2026 : M18 (issue #33)
+## TODO mainteneur, 30 novembre 2026 : B23 (issue #42), références non lues en entier
 
-Le mainteneur traitera lui-même l'issue #33. Les deux manuscrits sont sur Zenodo, bloqué depuis les sessions cloud, et n'ont donc pas été lus. La fiche M18 n'est pas modifiée.
+Le manuscrit de Han (Zenodo, doi:10.5281/zenodo.24677289) a été lu en entier en session locale le 30 novembre ; B23 est passée en Claimed solved. Deux travaux utiles au contexte n'ont été lus qu'en partie et ne sont pas cités.
 
-| Référence à obtenir | Fiche | Point à vérifier |
-| --- | --- | --- |
-| Jing-Hong Han, preuve des trois inégalités spectrales du modèle de Rabi, v1.1.0 (Zenodo, issue #33, première version v1.0.0 du 27 novembre 2026) | M18 | Lire en entier la preuve de l'inégalité (3) (identité différentielle spectrale, flot caractéristique) et son extension à tout le spectre ordonné ; demander la déclaration d'usage d'IA, absente de l'issue. |
-| Yifan Zhang, *Partial Spectral Bounds for the Quantum Rabi Model*, v1.6.0 (Zenodo, commentaire sur l'issue #33) | M18 | Lire en entier la preuve indépendante annoncée de M18.3 sur tout le domaine ; vérifier les dates et l'ordre d'apparition par rapport à Han. Si les deux preuves tiennent, M18 passe en Claimed solved avec deux claimed solutions. |
-
-## TODO mainteneur, 30 novembre 2026 : issues #41 et #42 (Jing-Hong Han), sources Zenodo
-
-Zenodo est bloqué depuis les sessions cloud ; les deux manuscrits n'ont pas été lus et rien n'en est cité.
-
-| Référence à obtenir | Fiche | Point à vérifier |
-| --- | --- | --- |
-| Jing-Hong Han, *Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states*, v1.0.0, doi:10.5281/zenodo.24677687 (issue #41) | PE5 | Comparer sa construction avec le protocole de Gu (issue #43) et l'ordre de dépôt (PR #11 de Gu à 08:05 UTC, issue #41 à 08:53 UTC le 30 novembre) ; lire les formules LOCC à un et deux sens et l'exemple tétraédrique irrégulier de séparation asymptotique. Déclaration IA : ChatGPT, usage extensif. |
-| Jing-Hong Han, *A ballistic limiting law for the leftmost up-spin in the XXZ chain at Δ = 1/2*, doi:10.5281/zenodo.24677289 (issue #42) | B23 | Lire la dérivation de la loi limite (centrage a(t) = 0, échelle b(t) = t, déterminant de Fredholm, support [√3, 2]) ; si elle tient, B23 passe en Claimed solved. Déclaration IA : ChatGPT. |
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+|---|---|---|---|---|
+| V. B. Bulchandani, C. Karrasch, « Subdiffusive front scaling in interacting integrable models », arXiv:1810.08227v3, PRB 99, 121410 (2019) | résumé et section XXZ seulement | B23 | DMRG à Δ = 0,5 : fronts en t^{1/3} au cône de lumière libre et statistique de Tracy–Widom avancée pour la quasi-particule la plus rapide, à confronter à la loi balistique de Han | |
+| M. Collura, A. De Luca, J. Viti, « Analytic solution of the domain-wall nonequilibrium stationary state », arXiv:1707.06218, PRB 97, 081111 (2018) | résumé seulement | B23 | source primaire du front hydrodynamique x/t = sin γ et argument contre une loi de Tracy–Widom au front | |
 
 ## TODO mainteneur, 30 novembre 2026 : références bloquées pour les nouvelles entrées A55 et F20
 

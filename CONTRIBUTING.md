@@ -32,6 +32,10 @@ npm run build
 
 The catalogue covers open problems in quantum physics and quantum information, from mathematical physics to quantum field theory and quantum gravity. Problems whose central subject is string theory, string compactifications or the swampland are out of scope.
 
+Every entry is anchored in the published literature, most often on arXiv: either a paper states the question as open, or the question is a precise formulation that grows directly out of published work, whose sources the entry cites. A question formulated and answered within the same work, or posed only in a personal repository or a working paper, is outside the scope of the catalogue, whatever the quality of the mathematics; arXiv or a journal is the natural place to share such results. Results that answer a question from the literature are welcome from any source, including a repository or a Zenodo record.
+
+To propose a new entry, open an issue with the type “New problem”, quote the passage of the paper (or papers) where the question is posed or from which it arises, and give its exact location. After review, the problem can become a new entry.
+
 ## License of contributions
 
 By submitting a contribution, as an issue or a pull request, you agree that it is published under the licenses of this repository: [CC BY 4.0](LICENSE-CONTENT) for content and the [MIT License](LICENSE) for code. You also confirm that you have the right to submit it. Material by others must be cited, and must not be copied beyond short quotations unless its license allows it. A preprint, paper or Lean repository that you link keeps its own license; only the text and files you submit here fall under these terms.

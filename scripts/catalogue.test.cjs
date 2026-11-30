@@ -144,7 +144,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
     assert.ok(getProblem(id).evidence.some((e) => e.kind === "preprint" && e.url.includes(source)), id);
   }
-  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A30", "A31", "A34", "A37", "A4", "A42", "A46", "A47", "A54", "A55", "A7", "B1", "B14", "B16", "B17", "B18", "C12", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E31", "F17", "F18", "F20", "M1", "M12", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "O12", "O13"]);
+  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A30", "A31", "A34", "A37", "A4", "A42", "A46", "A47", "A54", "A55", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E31", "F17", "F18", "F20", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "O12", "O13"]);
   assert.equal(getProblem("C10").status, "improved", "a solved subcase must not close the broader programme");
   assert.equal(PROBLEMS.filter((p) => p.status === "solved").length, 0, "pending claims must not count as established solutions");
   const earlierE10 = getProblem("E10").evidence.find((e) => e.url.includes("2609.29539v1"));
@@ -257,8 +257,14 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.ok(fs.existsSync(path.join(root, "docs/reviews/2026-11-25-literature-update.md")), "missing 25 November report");
   assert.equal(getProblem("F18").status, "claimed-solved", "F18: an unrefereed GitHub manuscript");
   // 27 November 2026 (issue #27): M18 improved by Zhang's Zenodo working paper; partial progress, so no Lean badge.
-  assert.equal(getProblem("M18").status, "improved", "M18: the third inequality remains open for n >= 4");
-  assert.ok(!getProblem("M18").lean, "M18: partial progress carries no Lean verified badge");
+  // 30 November 2026 (issue #33, local session): Han's analytic proof and Zhang's computer-assisted proof of the third inequality.
+  assert.equal(getProblem("M18").status, "claimed-solved", "M18: two unrefereed Zenodo working papers");
+  assert.ok(!getProblem("M18").lean, "M18: Zhang's Lean covers only a finite statement, so no Lean verified badge");
+  assert.equal(getProblem("M18").evidence.filter((e) => e.role === "claimed-solution").length, 2, "M18: Han and Zhang");
+  assert.match(getProblem("M18").claim, /closed to further proofs/, "M18: closed to further proofs except a Lean formalization");
+  // 30 November 2026 (issue #42, local session): Han's ballistic limit law for the leftmost up-spin.
+  assert.equal(getProblem("B23").status, "claimed-solved", "B23: an unrefereed Zenodo preprint");
+  assert.ok(getProblem("B23").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("zenodo.24677289")), "B23: claimed solution");
   assert.ok(getProblem("M18").evidence.some((e) => e.role === "progress" && e.url.includes("zenodo.24591166")), "M18: Zhang v1.4.1");
   assert.ok(getProblem("M18").provenance.some((item) => item.url.includes("/issues/27")), "M18: AI-use disclosure");
   // 27 November 2026 (issue #28): Wang's proof formalized for every spin and rebuilt locally at commit ac94e79.
@@ -386,8 +392,8 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 99 improved problems"'));
-  assert.ok(home.includes('aria-label="See all 44 claimed solved problems"'));
+  assert.ok(home.includes('aria-label="See all 98 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 46 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
   assert.ok(!home.includes("IDs M1–"), "category count must not fabricate contiguous IDs");
@@ -643,7 +649,7 @@ test("OQM Contributors page renders every contribution with valid entries and li
       assert.ok(!/arxiv\.org/.test(it.url), `${it.entry}: this page lists results outside arXiv`);
       assert.ok(fs.existsSync(path.join(root, `docs/reviews/${it.reportDate}-literature-update.md`)), `${it.entry}: report ${it.reportDate}`);
       assert.ok(html.includes(`href="/p/${it.entry}"`), it.entry);
-      const key = `${it.entry}-${it.issue || it.pullRequest}`;
+      const key = `${c.login}-${it.entry}-${it.issue || it.pullRequest}`;
       assert.ok(!keys.has(key), `duplicate contribution ${key}`);
       keys.add(key);
     }

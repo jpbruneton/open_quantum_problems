@@ -730,7 +730,7 @@ Huang states the conjecture in Section 5 of [arXiv:2309.05641](https://arxiv.org
         url: "https://arxiv.org/abs/1509.05386" },
       { label: "Yu & Wei, 'The robustness condition for general disordered discrete time crystals…', PRB 111, 174311 (2025)", url: "https://arxiv.org/abs/2409.02848" },
     ] },
-  { id: "B23", cat: "many-body", horizon: "sharp", status: "open", reviewedAt: "2026-11-20",
+  { id: "B23", cat: "many-body", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-11-30",
     title: "Fluctuations of the leftmost up-spin in the XXZ chain",
     statement: r`In the infinite spin-$1/2$ XXZ chain at anisotropy $\Delta=1/2$, start with all spins down to the left of a sharp domain wall and all spins up to its right. What is the long-time probability law of the leftmost up-spin, and on what spatial scale does it fluctuate?`,
     definition: r`Put the wall between sites $0$ and $1$ of $\mathbb Z$. In units with $\hbar=1$, take $H=\tfrac12\sum_j[X_jX_{j+1}+Y_jY_{j+1}+\Delta(Z_jZ_{j+1}-I)]$, with $X,Y,Z$ the Pauli matrices. After evolution for time $t$, measure all spins along $z$. If $X_1(t)$ is the smallest site found up, then $\Pr[X_1(t)\geq x]$ is the probability that every site below $x$ is down. Equivalently, start with up-spins at sites $1,\ldots,N$ and take $N\to\infty$ at fixed $t$ before the long-time limit. [Saenz, Tracy and Widom](https://arxiv.org/abs/2202.07695).`,
@@ -738,11 +738,31 @@ Huang states the conjecture in Section 5 of [arXiv:2309.05641](https://arxiv.org
 
 At $\Delta=1/2$, Stéphan's simulations of the reflected wall resolve a peak near the hydrodynamic front and a tail extending to the faster edge. This makes the distinction between a typical position and the far tail important for a limiting law. [Section 3.3, Figure 8](https://arxiv.org/abs/1901.02770v3).
 
-Fujimoto and Sasamoto proved a Tracy–Widom law for the folded XXZ Hamiltonian with an alternating initial wall. Both the Hamiltonian and the occupied sites differ from those fixed here. [PRL 136, 087102 (2026)](https://arxiv.org/abs/2412.20147).`,
-    residual: r`Determine a centering $a(t)$ and scale $b(t)>0$ for which $(X_1(t)-a(t))/b(t)$ has a nondegenerate limiting distribution, and identify that distribution. A formula for the average magnetization or for the far tail alone leaves the probability law undetermined.`,
-    evidence: [{ kind: "preprint", role: "progress", summary: "Exact finite-time distribution and free-point limit. Conjecture 8.1 gives a proposed asymptotic expansion in the interacting chain.", url: "https://arxiv.org/abs/2202.07695v2", date: "2022-03-10", version: "v2" }],
+Fujimoto and Sasamoto proved a Tracy–Widom law for the folded XXZ Hamiltonian with an alternating initial wall. Both the Hamiltonian and the occupied sites differ from those fixed here. [PRL 136, 087102 (2026)](https://arxiv.org/abs/2412.20147).
+
+Stéphan also observed that the number of particles beyond the hydrodynamic front grows with time, consistent with a logarithmic divergence, and anticipated that the law of the extremal particle should eventually be supported on an interval of velocities below the free edge, with a variance growing possibly as fast as $t^2$; he concluded that numerics alone were unlikely to settle the question. [Section 3.4](https://arxiv.org/abs/1901.02770v3).
+
+On 30 November 2026 Han deposited a proof that the law is ballistic, with an explicit Fredholm-determinant limit; see the claimed solution below.`,
+    claim: r`**Jing-Hong Han, “A ballistic limiting law for the leftmost up-spin in the XXZ chain at Δ = 1/2”** (Zenodo preprint v1.0.0, [doi:10.5281/zenodo.24677289](https://doi.org/10.5281/zenodo.24677289), 30 November 2026, with LaTeX source and verification scripts; submitted in [issue #42](https://github.com/jpbruneton/open_quantum_problems/issues/42); not peer reviewed).
+
+What it claims:
+- With $a(t)=0$ and $b(t)=t$, $-X_1(t)/t$ converges in distribution to a random velocity $Y$ supported on $[\sqrt3,2]$, between the hydrodynamic front $2\sqrt{1-\Delta^2}=\sqrt3$ and the one-magnon speed $2$. Its distribution function is the Fredholm determinant $F_*(v)=\det(I-K)$ on $L^2[0,\ell(v)]$ with kernel $k(s-s')$, $k(s)=\sqrt3/\big(\pi(3+4\sinh^2 s)\big)$ and $\ell(v)=\operatorname{artanh}\big(\sqrt{3(4-v^2)}/v\big)$.
+- At the edges, $F_*(v)\sim C\,(v-\sqrt3)^{5/48}$ and $1-F_*(v)\sim\sqrt{2-v}/\pi$. The fluctuations are therefore on the ballistic scale $t$, and the $t^{1/3}$ edge scaling of the free point does not survive for the leftmost particle.
+- The proof first turns the Saenz–Tracy–Widom formula at $\Delta=1/2$ into an exact finite-time Fredholm determinant, then takes the limit $t\to\infty$ with a uniform column bound on an explicit contour and a reduction of the limiting block kernel to the scalar kernel $k$.
+
+Caveats:
+- The manuscript is a Zenodo preprint, neither on arXiv nor peer reviewed. Hence “Claimed solved” rather than “Solved”.
+- For this catalogue the asymptotic part was rederived (contour geometry and column bound, strong convergence to the indicator of the arc, the kernel sums, the scalar reduction, positivity and the squeeze at the endpoints), and the edge constants were checked numerically. Two algebraic steps of the exact finite-time part, the Pfaffian coefficient formula (Lemma 3) and the paired block determinant (Lemma 5), are written as compressed sketches and were not rederived line by line; the resulting identity was instead confirmed against an independent exact evolution of the chain at $t=2,\dots,6$ to about $10^{-14}$. The use made of Saenz, Tracy and Widom's formulas was checked against their paper.
+- An independent evaluation of the finite-time determinant reproduces the manuscript's values to ten digits up to $t=640$, and at $t=1280$ approaches the limit law with a gap decreasing roughly like $1/t$.`,
+    residual: r`Determine a centering $a(t)$ and scale $b(t)>0$ for which $(X_1(t)-a(t))/b(t)$ has a nondegenerate limiting distribution, and identify that distribution. A formula for the average magnetization or for the far tail alone leaves the probability law undetermined.
+
+If Han's claim holds, $a(t)=0$, $b(t)=t$ and the limit law is $F_*$; what remains is independent expert assessment, a complete written proof of the two compressed algebraic lemmas, and the extension to other anisotropies $|\Delta|<1$, where no exact reduction of this kind is available.`,
+    evidence: [{ kind: "preprint", role: "claimed-solution", summary: "Ballistic limit law: −X₁(t)/t converges to a velocity supported on [√3, 2] with an explicit Fredholm-determinant distribution function, edge exponents 5/48 and 1/2. Zenodo preprint v1.0.0; not peer reviewed.", url: "https://doi.org/10.5281/zenodo.24677289", date: "2026-11-30" },
+      { kind: "preprint", role: "progress", summary: "Exact finite-time distribution and free-point limit. Conjecture 8.1 gives a proposed asymptotic expansion in the interacting chain.", url: "https://arxiv.org/abs/2202.07695v2", date: "2022-03-10", version: "v2" }],
+    provenance: [{ summary: "Han states, in the issue and the manuscript, that ChatGPT assisted with the derivations, the code and the preparation of the manuscript; a Lean formalization is described as in progress.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/42" }],
     relations: [{ id: "B6", type: "related" }],
     refs: [
+      { label: "Han, 'A ballistic limiting law for the leftmost up-spin in the XXZ chain at Δ = 1/2' (Zenodo preprint v1.0.0, 30 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24677289" },
       { label: "Saenz, Tracy & Widom, 'Domain Walls in the Heisenberg-Ising Spin-1/2 Chain' (2022 preprint, v2)", url: "https://arxiv.org/abs/2202.07695v2" },
       { label: "Stéphan, 'Free fermions at the edge of interacting systems', SciPost Physics 6, 057 (2019)", url: "https://arxiv.org/abs/1901.02770v3" },
       { label: "Fujimoto & Sasamoto, 'Quantum Transport in Interacting Spin Chains: Exact Derivation of the GUE Tracy-Widom Distribution' (2024 preprint, published in 2026)", url: "https://arxiv.org/abs/2412.20147" },

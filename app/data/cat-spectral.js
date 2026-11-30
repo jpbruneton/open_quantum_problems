@@ -517,8 +517,8 @@ In dimension $d\ge2$ no general theorem on non-Hermitian multilevel Toeplitz eig
   { id: "M18",
     cat: "spectral",
     horizon: "sharp",
-    status: "improved",
-    reviewedAt: "2026-11-27",
+    status: "claimed-solved",
+    reviewedAt: "2026-11-30",
     title: "Spectral inequalities for the quantum Rabi model",
     statement: r`(Lanuza 2025–2026, reformulating a conjecture of Braak 2011.) Let $H_R=\omega a^\dagger a+g\,\sigma_x(a+a^\dagger)+\Delta\,\sigma_z$ on $\ell^2(\mathbb N)\otimes\mathbb C^2$, with $\omega>0$, $g\neq0$ and $\Delta\in\mathbb R$. The parity $\Pi=-\sigma_z(-1)^{a^\dagger a}$ splits $H_R=H_+\oplus H_-$, and each block has simple discrete spectrum $E^\pm_0<E^\pm_1<\cdots$. Prove or refute that, for all $(g,\Delta)$ and all $n\ge0$,
 $$-\omega\le E^+_n-E^-_n\le\omega,\qquad E^\pm_{n+1}-E^\pm_n\le2\omega,\qquad E^\pm_n\le\left(n+\tfrac12\right)\omega-\frac{g^2}{\omega},$$
@@ -531,9 +531,36 @@ Lanuza reports violations at large $\Delta$, all in the odd sector $H_-$ (units 
 - Lanuza (v1 March 2025, v3 6 August 2026) proves a Weyl-type bound $|E^\pm_n-n\omega+g^2/\omega|\le|\Delta|$ after displacing the mode. It implies the three inequalities, and Braak's conjecture, for $|\Delta|\le\omega/2$. A variational argument (Appendix B) gives the $n=0$ case of the third inequality, with no restriction on $\Delta$ in the appendix. Gershgorin bounds give upper bounds on all levels that are useful only for $g\gg\omega$. For $\omega\ll|g|,|\Delta|$ a harmonic-oscillator approximation describes the low spectrum, without error bounds ([arXiv:2503.15572](https://arxiv.org/abs/2503.15572v3)).
 - Malagutti and Parmeggiani (v1 January 2026, v4 21 August 2026) prove, in a perturbative model of the Rabi system, that Braak's conjecture holds for finite families of eigenvalues, using Rellich's analytic perturbation theory. They do not address the reformulated inequalities ([arXiv:2601.17924](https://arxiv.org/abs/2601.17924v4)).
 - Zhang, "Partial Spectral Bounds for the Quantum Rabi Model" (Zenodo working paper v1.4.1, 27 November 2026, [doi:10.5281/zenodo.24591166](https://doi.org/10.5281/zenodo.24591166); submitted in [issue #27](https://github.com/jpbruneton/open_quantum_problems/issues/27); not peer reviewed) treats both parity blocks as $N+g(a+a^\dagger)-t(-1)^N$ with $t=\pm\Delta$, in units $\omega=1$. The gap inequality $E^\pm_{n+1}-E^\pm_n<2$ is proved for every $n$, every $g\neq0$ and every $\Delta$ by a commutator sum rule with trial vectors $(a^\dagger)^2\psi_k$ and $a^2\psi_k$. The parity-splitting inequality $|E^+_n-E^-_n|<1$ is proved for every $n$ by a Schur-complement comparison of finite truncations. The third inequality is proved analytically for $n=1$, by computer-assisted proofs for $n=2$ and $n=3$ (exact rational and Arb interval certificates, with the finite-dimensional variational statements formalized in Lean 4), and for every $n$ below an explicit coupling threshold that is extremely small, about $10^{-63}$ for $n=2$. The passage from finite certificates to the full operator is a written min–max argument.
-- For this catalogue, the proof of the gap inequality was rederived without finding a gap. The parity-splitting proof was rederived in full, including the three technical lemmas (the positivity of two Gram differences, the finite-interval recurrence and the last odd interval) that v1.4.1 expanded in response to the review; their intermediate claims were also tested numerically without failure. The certificate scripts and the Lean files were rerun successfully. Independent diagonalizations with $g\le15$ and $|\Delta|\le200$, including Lanuza's three counterexample points, found no violation of any of the three inequalities.`,
-    residual: r`If Zhang's proofs hold, as they appear to on a full rereading here, the first two inequalities are settled; an independent expert assessment is still lacking. The third remains open for $n\ge4$ outside the weak-coupling and large-detuning regimes; the margin vanishes like $g^5$ at small-coupling resonances for $n=2$, so certificates become delicate near $g=0$. A counterexample to the third inequality would most likely come from moderate $n$ and coupling with $|\Delta|\gg g^2/\omega$, where the counterexamples to Braak's original rule were found.`,
+- For this catalogue, the proof of the gap inequality was rederived without finding a gap. The parity-splitting proof was rederived in full, including the three technical lemmas (the positivity of two Gram differences, the finite-interval recurrence and the last odd interval) that v1.4.1 expanded in response to the review; their intermediate claims were also tested numerically without failure. The certificate scripts and the Lean files were rerun successfully. Independent diagonalizations with $g\le15$ and $|\Delta|\le200$, including Lanuza's three counterexample points, found no violation of any of the three inequalities.
+- On 27 and 28 November 2026 Han and then Zhang deposited complete proofs of the third inequality, Han's analytic and Zhang's computer-assisted; both are recorded as claimed solutions below.`,
+    claim: r`**Jing-Hong Han, “Analytic Spectral Bounds for the Quantum Rabi Model”** (Zenodo working paper [v1.1.0](https://doi.org/10.5281/zenodo.24622129), 28 November 2026; the complete proofs of the three inequalities are already in [v1.0.0](https://doi.org/10.5281/zenodo.24600572), deposited on 27 November 2026 at 18:55 UTC; submitted in [issue #33](https://github.com/jpbruneton/open_quantum_problems/issues/33); not peer reviewed).
+
+What it claims:
+- Analytic proofs of all three inequalities, for every $n$, every $g\neq0$ and every $\Delta$. The first rests on half-line interlacing and position and momentum sum rules, and in fact bounds every gap of the merged spectrum by $\omega$; the second on sum rules for $x^2$ and the dilation operator, the virial identity and Ky Fan concavity.
+- For the third, an auxiliary parameter $\beta$ is added to each parity block so that the eigenvalues obey a first-order partial differential equation. Along its characteristics a stationary point keeps a vanishing gradient, the flow exists for all times, and the comparison with the strong-coupling and large-detuning limits excludes any level reaching $(n+\frac12)\omega-g^2/\omega$.
+- Version 1.1.0 adds a bound on the merged spectrum, $E_k\le k\omega/2-g^2/\omega$, and cites Zhang's proof.
+
+**Second proof: Yifan Zhang, “Spectral Bounds for the Quantum Rabi Model”** (Zenodo working paper [v1.6.1](https://doi.org/10.5281/zenodo.24618866), 28 November 2026; the full-range proof of the third inequality first appears in [v1.5.0](https://doi.org/10.5281/zenodo.24618201), deposited on 28 November 2026 at 04:06 UTC; comment on issue #33; not peer reviewed). It extends the working paper recorded on 27 November, whose proofs of the first two inequalities were rederived then, to the third inequality: strong coupling by a Dirichlet comparison, the levels $n\le16$ by exact Fock-pencil certificates, and the levels $n\ge17$ by a first-contact argument excluded through a Bargmann–Laurent identity and exact interval certificates. Zhang states that he developed it independently and that Han's paper appeared first.
+
+Caveats:
+- Both papers are Zenodo working papers, neither on arXiv nor peer reviewed. Hence “Claimed solved” rather than “Solved”.
+- For this catalogue, Han's proofs of the three inequalities were rederived step by step, including the commutator identities behind the differential equation (also checked to 40 digits) and the transport equations along the characteristics; no gap was found. Kato's analytic perturbation theory is cited rather than reproved for the joint analyticity in three parameters.
+- In Zhang's proof the contact identities, the Schur-complement bounds and the certificate logic were rederived; the proof of the Laurent identity and the polynomial inequalities of the analytic regions were checked numerically only, without failure. Both certificate scripts were rerun with identical output. The Lean file compiles with the standard axioms only, but formalizes only the finite weak-coupling statement, so no Lean verified badge applies.
+- Independent diagonalizations ($0.1\le g\le8$, about 1,600 detunings per coupling, $n\le23$, both parities) found no violation. The third inequality is extremely tight at intermediate coupling, with margins near $2\times10^{-13}$ at $n=21$, $g=0.5$, so numerics alone cannot settle it.
+
+This entry is closed to further proofs of the same statement; later submissions on it are not added, except a Lean formalization of a full proof.`,
+    residual: r`If the claims hold, the three inequalities are settled for every level, coupling and detuning; what remains is independent expert assessment of the two working papers. A complete Lean formalization of either proof would also be new. Braak's original counting rule is false at large detuning, and no corrected form of it beyond the three inequalities has been proposed.`,
     evidence: [
+      { kind: "preprint",
+        role: "claimed-solution",
+        summary: "Analytic proofs of the three inequalities for every n, every g ≠ 0 and every Δ (third inequality by a characteristic flow of a first-order equation for the eigenvalues), and a bound on the merged spectrum. Zenodo working paper v1.1.0 (proofs complete in v1.0.0, 27 November 2026); not peer reviewed.",
+        url: "https://doi.org/10.5281/zenodo.24622129",
+        date: "2026-11-28" },
+      { kind: "preprint",
+        role: "claimed-solution",
+        summary: "Computer-assisted proof of the third inequality on the full parameter range (Dirichlet comparison, exact Fock-pencil certificates for n ≤ 16, Bargmann–Laurent first-contact argument for n ≥ 17), completing the proofs of the first two; Lean formalization of the finite weak-coupling statement. Zenodo working paper v1.6.1 (full range first in v1.5.0); not peer reviewed.",
+        url: "https://doi.org/10.5281/zenodo.24618866",
+        date: "2026-11-28" },
       { kind: "preprint",
         role: "progress",
         summary: "Gap inequality for every level and parity-splitting inequality for every level, both for all g ≠ 0 and all Δ; third inequality for n = 1 (analytic), n = 2 and 3 (computer-assisted, Arb certificates and Lean-formalized finite statements) and below an explicit, extremely small coupling threshold for every n. Zenodo working paper v1.4.1; not peer reviewed.",
@@ -561,10 +588,14 @@ Lanuza reports violations at large $\Delta$, all in the odd sector $H_-$ (units 
     ],
     provenance: [
       { summary: "Issue #27 states that AI tools assisted with the mathematical derivations, the formalization, the software and the manuscript of Zhang's working paper.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/27" },
+      { summary: "Han's working paper states that AI tools assisted in exploring proof strategies, deriving and checking identities, and preparing the manuscript.", url: "https://doi.org/10.5281/zenodo.24622129" },
+      { summary: "Zhang's v1.6.1 states that AI tools assisted with derivations, formalization, software and editing.", url: "https://doi.org/10.5281/zenodo.24618866" },
     ],
     relations: [],
     refs: [
       { label: "Braak, 'Integrability of the Rabi Model', PRL 107, 100401 (2011)", url: "https://arxiv.org/abs/1103.2461" },
+      { label: "Han, 'Analytic Spectral Bounds for the Quantum Rabi Model' (Zenodo working paper v1.1.0, 28 November 2026; v1.0.0, 27 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24622129" },
+      { label: "Zhang, 'Spectral Bounds for the Quantum Rabi Model' (Zenodo working paper v1.6.1, 28 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24618866" },
       { label: "Zhang, 'Partial Spectral Bounds for the Quantum Rabi Model' (Zenodo working paper v1.4.1, 27 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24591166" },
       { label: "Lanuza, 'Universal spectral bounds for the quantum Rabi model: Reformulating Braak's conjecture' (2025 preprint, v3 2026)",
         url: "https://arxiv.org/abs/2503.15572" },
