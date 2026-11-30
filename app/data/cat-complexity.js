@@ -684,7 +684,7 @@ Caveats:
     ] },
 
   { id: "A24", cat: "complexity", horizon: "incremental",
-    reviewedAt: "2026-11-20",
+    reviewedAt: "2026-11-30",
     title: "Stabilizer rank of magic-state tensor powers",
     statement: r`For $|T\rangle=(|0\rangle+e^{i\pi/4}|1\rangle)/\sqrt2$, determine the growth of the exact stabilizer rank $\chi(|T\rangle^{\otimes n})$, the least number of stabilizer states whose linear span contains $|T\rangle^{\otimes n}$. Prove a super-polynomial lower bound, or a sub-exponential upper bound; separately, decide whether the $\delta$-approximate rank is $2^{\Omega(n)}$ for fixed $\delta$.`,
     definition: r`**The stabilizer rank** of a state is the least number of stabilizer states whose linear span contains it. Stabilizer-rank simulators run in time roughly linear in the rank, so exponential growth for magic-state tensor powers is expected if universal quantum computation is not classically simulable. That conditional argument is not an unconditional bound.
@@ -693,12 +693,17 @@ Standard reference: Bravyi, Smith and Smolin, “Trading classical and quantum c
     progress: r`- The best upper bound is $O(2^{\alpha n})$ with $\alpha\approx0.396$ (Qassim, Pashayan and Gosset, [arXiv:2106.07740](https://arxiv.org/abs/2106.07740)), improving the exponent $\log_2(7)/6\approx0.468$ of Bravyi, Smith and Smolin and later numerical bounds; Bravyi et al. give small-block decompositions and simulators whose cost is linear in the number of stabilizer terms ([arXiv:1808.00128](https://arxiv.org/abs/1808.00128)).
 - For seven copies, the partial decomposition of Kissinger, van de Wetering and Vilmart reduces five copies to three terms with one magic state each. Applying it to five of the seven copies and using the three-term decomposition for the three remaining magic states gives $\chi(|T\rangle^{\otimes7})\leq 9$ ([Section 4.2](https://arxiv.org/abs/2202.09202)). Ganesan gives a separate, explicit ten-term identity whose coefficients reproduce all 128 amplitudes in exact arithmetic ([Appendix A.5](https://arxiv.org/pdf/2610.35579v1#page=32), [certificate](https://doi.org/10.5281/zenodo.23525753)). The exact seven-copy rank remains open.
 - Earlier unconditional exact-rank lower bounds reached $\Omega(n)$ (Peleg, Shpilka and Volk, [arXiv:2106.03214](https://arxiv.org/abs/2106.03214); also Labib, and Lovitz–Steffan).
-- For approximate rank, Mehraban and Tahmasbi prove a quadratic lower bound up to polylogarithmic factors in their stated approximation regimes ([arXiv:2305.10277](https://arxiv.org/abs/2305.10277)). This also lower-bounds the exact rank, since every exact decomposition is an admissible approximate one.`,
+- For approximate rank, Mehraban and Tahmasbi prove $\chi_\delta(|T\rangle^{\otimes m})=\Omega\big((1-\delta^2)^2m^2/\log^4 m\big)$ for every fixed Euclidean error $0<\delta<1$, for $|T\rangle$ and its Clifford equivalents ([arXiv:2305.10277](https://arxiv.org/abs/2305.10277v4), Theorem 3.1 and Section 3.4). This also lower-bounds the exact rank, since every exact decomposition is an admissible approximate one.
+- Sinha and Lovitz (5 October 2026, v1) bound the stabilizer extent of every vector of stabilizer rank $k$ by $2^{O(\sqrt{k\log(k+1)})}$ times its squared norm, and deduce $\chi_\delta(|\phi\rangle^{\otimes n})=\Omega_{\phi,\delta}(n^2/\log n)$ for every fixed non-stabilizer one-qubit state $|\phi\rangle$ and every fixed Euclidean error $0\le\delta<1$, the exact rank included at $\delta=0$ ([arXiv:2610.06819](https://arxiv.org/abs/2610.06819v1), Corollary 6.4). For $|T\rangle$ this reduces the logarithmic loss of Mehraban and Tahmasbi from $\log^4$ to $\log$, and the approximate bound now covers every non-stabilizer qubit state rather than only $|T\rangle$ and its Clifford equivalents. The bound remains polynomial; the authors note that an extent bound polynomial in the rank would give exponential lower bounds.`,
     residual: r`Any super-polynomial unconditional bound would be a major advance in circuit-complexity terms.`,
     evidence: [
+      { kind: "preprint", role: "progress", summary: "Stabilizer extent at most 2^{O(√(k log k))} for rank-k states; hence Ω(n²/log n) approximate and exact stabilizer rank for tensor powers of any non-stabilizer qubit state, at every fixed Euclidean error δ < 1, improving the log⁴ loss of Mehraban–Tahmasbi for |T⟩. Polynomial, so the question stays open.", url: "https://arxiv.org/abs/2610.06819v1", date: "2026-10-05", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Quadratic lower bound, up to polylogarithmic factors, on approximate stabilizer rank of magic-state tensor powers (STOC 2024).", url: "https://arxiv.org/abs/2305.10277v4", date: "2024-03-29", version: "v4" },
     ],
-    provenance: [{ summary: "Ganesan reports that Infinity Machine found the ten-term decomposition and that the author checked the amplitude identity in exact arithmetic.", url: "https://doi.org/10.5281/zenodo.23525753" }],
+    provenance: [
+      { summary: "Ganesan reports that Infinity Machine found the ten-term decomposition and that the author checked the amplitude identity in exact arithmetic.", url: "https://doi.org/10.5281/zenodo.23525753" },
+      { summary: "Sinha and Lovitz state that GPT-6 Astra and GPT 5.6-Sol were used extensively, including to generate mathematical arguments and to draft and revise the manuscript, and that the authors verified all generated claims.", url: "https://arxiv.org/abs/2610.06819v1", version: "v1" },
+    ],
     relations: [{ id: "A1", type: "related" }],
     refs: [
       { label: "Bravyi, Smith & Smolin, 'Trading classical and quantum computational resources', PRX 6 (2016)", url: "https://arxiv.org/abs/1506.01396" },
@@ -708,6 +713,7 @@ Standard reference: Bravyi, Smith and Smolin, “Trading classical and quantum c
       { label: "Qassim, Pashayan & Gosset, 'Improved upper bounds on the stabilizer rank of magic states', Quantum 5 (2021)", url: "https://arxiv.org/abs/2106.07740" },
       { label: "Peleg, Shpilka & Volk, 'Lower Bounds on Stabilizer Rank', Quantum 6 (2022)", url: "https://arxiv.org/abs/2106.03214" },
       { label: "Mehraban & Tahmasbi, 'Quadratic Lower bounds on the Approximate Stabilizer Rank: A Probabilistic Approach', STOC 2024", url: "https://arxiv.org/abs/2305.10277" },
+      { label: "Sinha & Lovitz, 'Improved bounds on stabilizer extent and Clifford rank' (2026 preprint, v1)", url: "https://arxiv.org/abs/2610.06819v1" },
     ] },
 
   { id: "A25", cat: "complexity", horizon: "incremental",
@@ -865,7 +871,7 @@ Standard reference: Aaronson and Christiano, “Quantum money from hidden subspa
     ] },
 
   { id: "A30", cat: "complexity", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-11-08",
+    reviewedAt: "2026-11-30",
     title: "Degenerate quantum codes and the quantum Hamming bound",
     statement: r`Can an exact qubit quantum code $((n,K,d))$ with $K>1$ violate the quantum Hamming bound $K\sum_{j=0}^{t}\binom{n}{j}3^j\le 2^n$, $t=\lfloor(d-1)/2\rfloor$? The bound is proved for nondegenerate codes; the question is whether degeneracy can beat it.`,
     definition: r`**The quantum Hamming bound** (sphere-packing bound) follows from a counting argument when distinct correctable errors map the code to orthogonal subspaces. Degenerate codes, where different errors act identically on the code space, escape the argument.
@@ -873,7 +879,8 @@ Standard reference: Aaronson and Christiano, “Quantum money from hidden subspa
 Whether degenerate codes can beat the bound has been open since Gottesman's thesis, “Stabilizer codes and quantum error correction” (1997), [arXiv:quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052).`,
     progress: r`- CSS codes over large alphabets obey the bound (Sarvepalli and Klappenecker, [arXiv:0812.2674](https://arxiv.org/abs/0812.2674)).
 - No code with $d<127$ violates it (Dallas, Andreadakis and Lidar, [arXiv:2208.11800](https://arxiv.org/abs/2208.11800)), assuming their numerically checked conjecture on the Li–Xing threshold length $N(d)$.
-- Some subsystem codes (Bacon–Shor) do violate the subsystem analogue, which is a different question.`,
+- Some subsystem codes (Bacon–Shor) do violate the subsystem analogue, which is a different question.
+- Zhang and Chen extend their claim to every local dimension $q\ge3$ ([arXiv:2606.22538](https://arxiv.org/abs/2606.22538v2), v2, October 2026): with the squared Lloyd polynomial in the Li–Xing linear program, a uniform margin covers $q\ge4$, and qutrits need a quadratically filtered Lloyd square on an intermediate window of lengths. The finite steps are exact computer certificates printed in the Supplemental Material. Not peer reviewed and not independently assessed.`,
     claim: r`**Zhang and Chen, [“Degeneracy Cannot Violate the Quantum Hamming Bound”](https://arxiv.org/abs/2606.15558v1)** (arXiv:2606.15558, v1, June 2026).
 
 What it claims:
@@ -881,10 +888,23 @@ What it claims:
 - The proof turns the Li–Xing linear-programming polynomial into an exact intersection count for quaternary Hamming balls.
 
 Caveats:
-- A single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”, for the qubit statement above.`,
-    residual: r`Qudit codes are outside the scope of the claimed proof.`,
+- A single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”, for the qubit statement above.
+
+**Grishin and Zabokritskiy, [“The strengthened quantum Hamming bound of Yu, Lai, and Oh”](https://arxiv.org/abs/2610.30088v2)** (arXiv:2610.30088, v2, October 2026) give a second proof that does not use the Zhang–Chen results.
+
+What it claims:
+- Every exact code of dimension $K>1$, in every integer local dimension $p\ge2$ and for both distance parities, obeys the strengthened Hamming-type bounds conjectured by Yu, Lai and Oh. The member of the family with interpolation parameter $e=0$ is at least as strong as the quantum Hamming bound, so the qubit statement above follows.
+- More generally, $Kf(0)\le p^n\,\mathbb E f(X)$ with $X\sim\mathrm{Bin}(n,1-p^{-2})$ for every real polynomial $f$ of degree below the distance that is nonnegative on $\{0,\dots,n\}$ and positive at zero.
+- For qubits the proof uses Rains's shadow length bound; for $p\ge3$ it bounds the remaining lengths by direct dimension estimates.
+
+Caveats:
+- Computer-assisted (180 pages): exact rational and outward-rounded interval certificates are archived on [Zenodo](https://doi.org/10.5281/zenodo.23552688); no formalization. Not peer reviewed and not independently assessed, so the entry stays “Claimed solved”.
+- For this catalogue the paper was read in full; the interval-arithmetic run on the 16,699 rectangles and the regeneration of the 35,476 coefficient arrays were replayed with the authors' code and passed, and several other finite certificates were regenerated independently from the paper's specifications. The package for Appendices A–I was not replayed.`,
+    residual: r`The qubit statement has two independent claimed proofs, and the qudit analogue $K\sum_{j=0}^{t}\binom{n}{j}(q^2-1)^j\le q^n$ has two as well: Zhang and Chen for $q\ge3$, Grishin and Zabokritskiy for every integer $q\ge2$. None has been independently assessed.`,
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claimed proof that every exact binary subspace code with K>1 obeys the quantum Hamming bound, including degenerate codes; pending assessment.", url: "https://arxiv.org/abs/2606.15558v1", date: "2026-06-14", version: "v1" },
+      { kind: "preprint", role: "claimed-solution", summary: "Second, independent claimed proof: every exact code with K>1 in every integer local dimension p≥2 obeys the rounded Yu–Lai–Oh bounds, which contain the quantum Hamming bound. Computer-assisted, certificates on Zenodo; pending assessment.", url: "https://arxiv.org/abs/2610.30088v2", date: "2026-10-22", version: "v2" },
+      { kind: "preprint", role: "progress", summary: "Claimed extension of the quantum Hamming bound to every local dimension q≥3, degenerate and nonadditive codes included; exact certificates in the Supplemental Material. Pending assessment.", url: "https://arxiv.org/abs/2606.22538v2", date: "2026-10-05", version: "v2" },
       { kind: "preprint", role: "progress", summary: "No ((n,K,d)) code with d<127 can violate the quantum Hamming bound, assuming a numerically checked conjecture on the Li–Xing threshold length N(d).", url: "https://arxiv.org/abs/2208.11800v2", date: "2022-12-13", version: "v2" },
     ],
     relations: [{ id: "A7", type: "related" }],
@@ -893,6 +913,8 @@ Caveats:
       { label: "Sarvepalli & Klappenecker, 'Degenerate quantum codes and the quantum Hamming bound', PRA 81 (2010)", url: "https://arxiv.org/abs/0812.2674" },
       { label: "Dallas, Andreadakis & Lidar, 'No ((n,K,d<127)) code can violate the quantum Hamming bound', IEEE BITS 2, 33–38 (2022)", url: "https://arxiv.org/abs/2208.11800" },
       { label: "Zhang & Chen, 'Degeneracy Cannot Violate the Quantum Hamming Bound' (2026 preprint, v1)", url: "https://arxiv.org/abs/2606.15558v1" },
+      { label: "Zhang & Chen, 'The Quantum Hamming Bound in Arbitrary Local Dimension' (2026 preprint, v2)", url: "https://arxiv.org/abs/2606.22538v2" },
+      { label: "Grishin & Zabokritskiy, 'The strengthened quantum Hamming bound of Yu, Lai, and Oh' (2026 preprint, v2)", url: "https://arxiv.org/abs/2610.30088v2" },
     ] },
 
   { id: "A31", cat: "complexity", horizon: "sharp", status: "claimed-solved",

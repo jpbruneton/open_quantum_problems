@@ -117,7 +117,7 @@ export const HOLOGRAPHY = [
     ] },
 
   { id: "H5", cat: "holography", horizon: "programme",
-    reviewedAt: "2026-11-09",
+    reviewedAt: "2026-11-30",
     relations: [{ id: "H4", type: "related" }, { id: "G1", type: "related" }],
     title: "Harlow–Hayden decoding hardness without cryptographic assumptions",
     statement: r`Seek exponential circuit lower bounds for distilling from the early radiation $R$ a qubit entangled with a late Hawking mode $B$, for an old black hole formed and evaporated from a simple initial state by polynomial-size dynamics $U$. Specify a family of dynamics and a radiation partition, the decoder's knowledge and access to $U$, recovery error and success probability. Distinguish an unconditional lower bound from a reduction to a stated cryptographic assumption, and assess separately the implications for the firewall argument. Efficient preparation or a qualitative scrambling property alone is not the requested hardness theorem.`,
@@ -126,10 +126,15 @@ export const HOLOGRAPHY = [
 - Harlow–Hayden (§3.4, added in the revised arXiv version) prove by a counting argument that decoding is exponentially hard for generic initial states; this does not cover simple initial states, such as those prepared by polynomial-size circuits.
 - Yoshida–Kitaev (2017): Hayden–Preskill decoding is efficient when the dynamics is known, once the old black hole is given in a form maximally entangled with an accessible partner; they explicitly assume this state, whose preparation is the Harlow–Hayden task.
 - Bouland, Fefferman and Vazirani (2019): if suitable CFT states are computationally pseudorandom, either the AdS/CFT dictionary is exponentially hard to compute or quantum gravity violates the quantum extended Church–Turing thesis.
-- Corbeel, Tu, van den Heuvel, van der Heijden and Verlinde (September 2026) generalize Yoshida–Kitaev recovery to von Neumann algebras and measure algebraic complexity by the Jones–Kosaki index.`,
+- Corbeel, Tu, van den Heuvel, van der Heijden and Verlinde (September 2026) generalize Yoshida–Kitaev recovery to von Neumann algebras and measure algebraic complexity by the Jones–Kosaki index.
+- Cochran and Mantri (5 October 2026, v1) prove an unconditional query lower bound in the Haar random oracle model ([arXiv:2610.07124](https://arxiv.org/abs/2610.07124v1)). A reference qubit is entangled with one input qubit, the other inputs start in $|0\rangle$, and a Haar-random $U$ splits the output into radiation $R$ and a remaining black hole $H$ with $|R|\ge|H|$. A decoder that sees only $R$, whose circuit and auxiliary state are chosen independently of $U$, and that may query $U,U^\dagger,U^*,U^{\mathsf T}$ (controlled or coherently selected) with arbitrary computation in between, needs $\Omega(\min\{2^{|H|},2^{n/16}\})$ queries to beat the trivial Bell fidelity $1/4$ by any constant on Haar average, and $\Omega(2^{|H|})$ with forward queries only (Theorem 3.1, Corollaries 3.2–3.6). A decoder with $O(2^{|H|})$ forward and inverse queries matches this when $|H|\le n/16$. The dynamics is a Haar oracle rather than an explicit polynomial-size circuit, the bound counts queries rather than gates, and the firewall argument is not assessed.`,
     residual: r`The current entry is a decoding-hardness programme, since the dynamics ensemble or explicit family, recovery promise, circuit model and access assumptions remain to be chosen. A sharp child must also specify worst-case or average-case quantifiers and, for an exponential bound, the quantitative strength of any cryptographic assumption. A conditional reduction and an unconditional theorem are different outcomes. Back-reaction and the interpretation of the firewall argument are separate questions. Related: H4, G1.`,
     evidence: [
       { kind: "preprint", role: "progress", summary: "Generalizes the Yoshida–Kitaev recovery protocol to von Neumann algebras of arbitrary type; algebraic complexity measured by the Jones–Kosaki index. A framework, not an unconditional hardness proof.", url: "https://arxiv.org/abs/2609.19267v1", date: "2026-09-16", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Unconditional query lower bound, tight for |H| ≤ n/16, for decoding one radiation qubit in the Haar random oracle model with forward, inverse, conjugate and transpose queries; a relativized result, not a circuit lower bound for explicit polynomial-size dynamics.", url: "https://arxiv.org/abs/2610.07124v1", date: "2026-10-05", version: "v1" },
+    ],
+    provenance: [
+      { summary: "Cochran and Mantri state that they devised the initial idea and approach for the forward-access result, that Claude Opus 5 helped turn their proof sketch into a complete proof and with the inverse-access calculations, that ChatGPT Sol 6.1 helped draft more rigorous proofs from their sketches for the other two access models and some applications, which they replaced by simpler proofs, and that Claude Opus 5.5 and ChatGPT Sol 6.1 were used for revising and editing, including finding and fixing errors; they checked all proofs and take full responsibility.", url: "https://arxiv.org/abs/2610.07124v1", version: "v1" },
     ],
     refs: [
       { label: "Almheiri, Marolf, Polchinski, Sully (2012)", url: "https://arxiv.org/abs/1207.3123" },
@@ -137,6 +142,7 @@ export const HOLOGRAPHY = [
       { label: "Aaronson (2016)", url: "https://arxiv.org/abs/1607.05256" },
       { label: "Yoshida, Kitaev (2017)", url: "https://arxiv.org/abs/1710.03363" },
       { label: "Bouland, Fefferman, Vazirani (2019)", url: "https://arxiv.org/abs/1910.14646" },
+      { label: "Cochran & Mantri, 'Black Hole Radiation Decoding in the Haar Random Oracle Model' (2026 preprint, v1)", url: "https://arxiv.org/abs/2610.07124v1" },
       { label: "Corbeel, Tu, van den Heuvel, van der Heijden, Verlinde, 'Algebraic complexity and black hole complementarity' (2026)", url: "https://arxiv.org/abs/2609.19267" },
     ] },
 
