@@ -1122,7 +1122,8 @@ The cycle conjecture is recalled as open by Cao and Zhu ([arXiv:2607.04207](http
   { id: "A37",
     cat: "complexity",
     horizon: "sharp",
-    reviewedAt: "2026-11-16",
+    status: "claimed-solved",
+    reviewedAt: "2026-11-30",
     title: "Carleman convergence for nonresonant spectra in the Siegel domain",
     statement: r`(Jennings, Korzekwa, Lostaglio, Sornborger, Subasi and Wang, 2025–2026, §1.3.1, §5 and §8.) Let $\dot x=F_1x+F_2x^{\otimes2}$ on $\mathbb C^N$, with $F_1=Q\,\mathrm{diag}(\lambda_1,\dots,\lambda_N)Q^{-1}$ and $\mathrm{Re}\,\lambda_i\le0$. Assume the spectrum is nonresonant, $\lambda_i\neq\sum_j\alpha_j\lambda_j$ for all $\alpha\in\mathbb N_0^N$ with $|\alpha|\ge2$, and lies in the Siegel domain: $0$ belongs to the convex hull of $\{\lambda_i\}$. Assume moreover that it is of Diophantine type $(\Delta,\nu)$ with $\nu>0$: $|\lambda_i-\sum_j\alpha_j\lambda_j|\ge\Delta\,(|\alpha|-1)^{-\nu}$. Let $y^{[1]}_k(t)$ be the first block of the order-$k$ truncated Carleman embedding. Is there a smallness condition on $s\,\|Q^{-1}F_2Q^{\otimes2}\|\,\sup_t\|Q^{-1}x(t)\|/\Delta$, depending only on $\nu$ ($s$ the column sparsity of $Q^{-1}F_2Q^{\otimes2}$), under which $\sup_{t\le T}\|x(t)-y^{[1]}_k(t)\|\to0$ as $k\to\infty$, ideally with $k=\mathrm{polylog}(T/\varepsilon)$ sufficing? Or is there a Diophantine Siegel-domain system for which the truncation error does not converge at arbitrarily small nonlinearity?`,
     definition: r`**Carleman linearization** embeds a polynomial ODE into an infinite linear system for the monomials $x,x^{\otimes2},x^{\otimes3},\dots$, truncated at order $k$. It underlies the quantum algorithms for nonlinear ODEs of Liu et al., “Efficient quantum algorithm for dissipative nonlinear differential equations”, PNAS 118, e2026805118 (2021), [arXiv:2011.03185](https://arxiv.org/abs/2011.03185). Explicit finite-time truncation bounds are due to Forets and Pouly ([arXiv:1711.02552](https://arxiv.org/abs/1711.02552)).
@@ -1134,8 +1135,24 @@ The question is posed by Jennings et al. ([arXiv:2509.07155](https://arxiv.org/a
 - Liu et al. (PNAS 2021) proved arbitrary-time convergence for dissipative systems with $R<1$ ([arXiv:2011.03185](https://arxiv.org/abs/2011.03185)). Jennings et al. later showed that the proof implicitly assumes $F_1$ normal, and corrected it.
 - Jennings et al. (Quantum 10, 2233, 2026) explicitly diagonalize the Carleman matrix of nonresonant systems. In the Poincaré domain they prove convergence when $F_0=0$ and $R_\Delta<1$, with $R_\Delta$ built from the sparsity, $\|Q^{-1}F_2Q^{\otimes2}\|$, the norm bound on $Q^{-1}x(t)$ and the normalized no-resonance gap (Theorem 5.9). In the Siegel domain, under the type-$(\Delta,\nu)$ assumption, their error bound (Theorem I.5) contains a factor $k!\,\Xi_\nu(k-1)$ that grows faster than $C^k$. It therefore does not imply convergence, even for arbitrarily small nonlinearity. They prove convergence in two special cases: $F_2$ does not couple two invariant sub-blocks that each lie in the Poincaré domain (Assumption 5.10, Theorem 5.12), and $F_2$ oscillates in time (Theorem 5.13). They state that this “does not show that Carleman convergence necessarily fails in the Siegel domain” (§5.4.2) ([arXiv:2509.07155](https://arxiv.org/abs/2509.07155v3)).
 - Boreale and Collodi (23 June 2026) give degree-aware Carleman error bounds with geometric convergence over certified finite horizons. They do not address the Siegel domain ([arXiv:2606.24473](https://arxiv.org/abs/2606.24473v1)).`,
-    residual: r`The general Siegel case is open in both directions: there is neither a convergence theorem nor a counterexample. Minimal targets: (i) a purely imaginary, nonresonant spectrum satisfying the stated Diophantine condition, without the decoupling assumption of Theorem 5.12; (ii) an explicit Diophantine example whose truncation error stays bounded away from zero as $k\to\infty$ at arbitrarily small $\|F_2\|$. The pair $-\gamma\pm i\omega$ is not a nonresonant Siegel example: for $\gamma>0$ it is in the Poincaré domain, and at $\gamma=0$ it has the cubic resonance $\lambda_1=2\lambda_1+\lambda_2$. A positive answer would extend the authors' efficient quantum algorithms, which also require $\kappa(Q)=O(1)$. Whether that dependence on $\kappa(Q)$ is intrinsic is a separate question the authors leave open (§1.3.2).`,
+    claim: r`**Ximing Wang, [“Geometric Convergence of Carleman Linearization for Nonresonant Quadratic Systems in the Siegel Domain”](https://github.com/vexpaer/justsomepaper/blob/8ba6316f46dc00a92e4a6b011fe9222d6916df47/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.pdf)** (manuscript of 28 November 2026, revised 29 November 2026 as GitHub release a37-carleman-siegel-convergence-v2.0.0, commit 8ba6316; submitted on 29 November 2026 in [issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35)), Theorem 1.1.
+
+What it claims:
+- Under the hypotheses of the statement, with $M=\sup_{t\le T}\|Q^{-1}x(t)\|$ and $R_{\rm Siegel}=3\cdot2^{3\nu+4}\,s\,\|Q^{-1}F_2Q^{\otimes2}\|\,M/\Delta$, the truncation error obeys $\|x(t)-y^{[1]}_k(t)\|\le2kt\,\|Q\|\,\|Q^{-1}F_2Q^{\otimes2}\|\,M^2R_{\rm Siegel}^{k-1}$ for every $k$ and $t\le T$. Hence $R_{\rm Siegel}<1$ gives uniform geometric convergence, and $k=O(\log(T/\varepsilon))$ suffices at fixed parameters. The convex-hull condition is not used, so the Siegel case is covered with general coupling.
+- The proof has three steps. A Siegel–Pöschel counting lemma on labelled binary trees bounds the product of the small denominators of a tree with $m$ leaves by $(2^{3\nu+1}/\Delta)^{m-1}$. Splitting $Q^{-1}F_2Q^{\otimes2}$ into $s$ matrices with one nonzero entry per column, whose norms are their largest row norms, turns the tree expansion of the Sylvester coefficients $\Psi_m$ of the Carleman diagonalization into $\|\Psi_m\|\le R^{m-1}$ with $R=2^{3\nu+3}s\|Q^{-1}F_2Q^{\otimes2}\|/\Delta$. A scalar majorant series bounds the blocks of the inverse transformation by $(3/2)^a(6R)^{b-a}$, without the factorial factor of Jennings et al., and variation of constants gives the error bound.
+- A Lean 4 formalization (Lean 4.33.1, Mathlib 0df444a) of v2.0.0 connects the actual nonlinear and truncated equations, in the original coordinates, to the error bound, uniform convergence and logarithmic order. The author's CI reports standard axioms only.
+
+Caveats:
+- The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”.
+- Every estimate was rederived for this catalogue (the counting lemma case by case, the tree expansion, the majorant bound $S_M\le1/(4R)$, the propagator bound $\|(e^{\tilde C_k\tau})_{1,k}\|\le2(6R)^{k-1}$ and the final error integral), and no gap was found. The argument adapts Siegel's classical small-divisor estimate. The Lean build has not yet been reproduced here, so the entry carries no Lean verified badge.`,
+    residual: r`If the claim holds, the convergence question is settled affirmatively, with an explicit constant depending only on $\nu$ and logarithmic truncation order. What remains is an independent assessment of the proof, and quantitative questions: the size of the constant $3\cdot2^{3\nu+4}$, which comes from crude dyadic counting, and whether convergence persists for some $R_{\rm Siegel}\ge1$. The pair $-\gamma\pm i\omega$ is not a nonresonant Siegel example: for $\gamma>0$ it is in the Poincaré domain, and at $\gamma=0$ it has the cubic resonance $\lambda_1=2\lambda_1+\lambda_2$. A positive answer would extend the authors' efficient quantum algorithms, which also require $\kappa(Q)=O(1)$. Whether that dependence on $\kappa(Q)$ is intrinsic is a separate question the authors leave open (§1.3.2).`,
     evidence: [
+      { kind: "preprint",
+        role: "claimed-solution",
+        summary: "Claimed proof of uniform geometric Carleman convergence in the general coupled Siegel case when R_Siegel = 3·2^{3ν+4} s‖Q⁻¹F₂Q^{⊗2}‖M/Δ < 1, with error 2kT‖Q‖‖F̃₂‖M²R_Siegel^{k−1} and truncation order O(log(T/ε)); Siegel–Pöschel tree counting and a factorial-free majorant inversion. Lean 4 formalization in original coordinates (build not reproduced here). GitHub manuscript v2.0.0; not peer reviewed.",
+        url: "https://github.com/vexpaer/justsomepaper/blob/8ba6316f46dc00a92e4a6b011fe9222d6916df47/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.pdf",
+        date: "2026-11-29",
+        lean: true },
       { kind: "published",
         role: "progress",
         summary: "Carleman convergence for nonresonant systems in the Poincaré domain when R_Δ < 1. In the Siegel domain, under a Diophantine type-(Δ, ν) assumption, an error bound with a k!·Ξ_ν(k−1) factor that does not imply convergence; convergence only for F₂ decoupling two Poincaré-domain blocks, or for oscillating F₂ (Quantum 10, 2233, 2026).",
@@ -1148,7 +1165,9 @@ The question is posed by Jennings et al. ([arXiv:2509.07155](https://arxiv.org/a
         date: "2026-06-23",
         version: "v1" },
     ],
-    provenance: [],
+    provenance: [
+      { summary: "Wang reports that Gemini assisted with the proof discovery, the LaTeX drafting, the first partial Lean formalization and the Python checks, and that ChatGPT developed the end-to-end Lean extension of v2.0.0 (issue #35 and Section 6 of the manuscript).", url: "https://github.com/jpbruneton/open_quantum_problems/issues/35" },
+    ],
     relations: [],
     refs: [
       { label: "Jennings, Korzekwa, Lostaglio, Sornborger, Subasi & Wang, 'Quantum algorithms for general nonlinear dynamics based on the Carleman embedding', Quantum 10, 2233 (2026)",
@@ -1373,8 +1392,8 @@ Bond et al. state the conjecture from numerical searches, [arXiv:2603.10981](htt
   { id: "A42",
     cat: "complexity",
     horizon: "sharp",
-    status: "improved",
-    reviewedAt: "2026-11-16",
+    status: "claimed-solved",
+    reviewedAt: "2026-11-30",
     title: "Shallow relative-error designs from i.i.d. brickwork circuits",
     statement: r`(Schuster, Haferkamp and Huang 2024, Discussion.) Let $\nu_d$ be the depth-$d$ one-dimensional brickwork circuit on $n$ qubits with open boundaries, every two-qubit gate drawn independently from the Haar measure on $U(4)$. Write $\Phi^{(k)}_\nu(X)=\mathbb E_{U\sim\nu}U^{\otimes k}XU^{\dagger\otimes k}$. Is there, for each fixed $k$, a constant $C_k$ such that $\nu_d$ is an $\varepsilon$-relative-error $k$-design, $(1-\varepsilon)\Phi^{(k)}_{\rm Haar}\preceq\Phi^{(k)}_{\nu_d}\preceq(1+\varepsilon)\Phi^{(k)}_{\rm Haar}$ in the completely positive order, as soon as $d\ge C_k\log(n/\varepsilon)$? Or does i.i.d. brickwork need depth $\omega(\log n)$, although specially assembled circuits reach depth $O(\log(n/\varepsilon)\,k\,\mathrm{polylog}\,k)$?`,
     definition: r`**Approximate unitary designs.** An ensemble is an $\varepsilon$-approximate $k$-design if its $k$-th moment channel is close to that of the Haar measure. Relative (multiplicative) error, as above, is the strongest common notion; additive error in diamond norm is weaker. Brandão, Harrow and Horodecki proved that local random circuits form approximate $k$-designs in depth polynomial in $k$ and linear in $n$, Commun. Math. Phys. 346, 397 (2016), [arXiv:1208.0692](https://arxiv.org/abs/1208.0692).
@@ -1387,8 +1406,23 @@ Schuster, Haferkamp and Huang reached logarithmic depth by gluing small random u
 - Laracuente (v3, 18 August 2026) proves that i.i.d. 1D brickwork gives *additive*-error $k$-designs in $O(5^{\log^\ast n}\log(nk/\varepsilon)\,k\log k)$ layers, by relative-entropy decay (Corollary 3.1) ([arXiv:2510.08537](https://arxiv.org/abs/2510.08537v3)).
 - Baer and Haah (v3, 1 November 2026) prove a spectral gap of the brickwork walk independent of $n$ and $t$, so i.i.d. brickwork reaches approximate $t$-designs in $O(nt)$ steps; relative error then follows in depth linear in $n$ ([arXiv:2607.20919](https://arxiv.org/abs/2607.20919v3)).
 - Liu and Helsen (August 2026) give structured 1D relative-error designs in depth $O(\log(n/\varepsilon)+k\log k)$, a $\log k$ factor from the lower bound ([arXiv:2608.18650](https://arxiv.org/abs/2608.18650v1)).`,
-    residual: r`For i.i.d. brickwork, logarithmic depth is known for anticoncentration, relative-error state 2-designs and (up to a $5^{\log^\ast n}$ factor) additive-error designs, but relative-error unitary designs are known only in linear depth. Minimal target: $k=2$ unitary designs in depth $O(\log(n/\varepsilon))$, a question about an explicit Markov chain on $\{I,S\}^n$ with $S$ the swap. Next: relative error for fixed $k$ in depth $O(\log n\,\mathrm{polyloglog}\,n)$, by converting the additive result.`,
+    claim: r`**Daegeon Kang (coordinator), with ChatGPT and Codex, [“Relative-error unitary designs in logarithmic depth from independent Haar brickwork circuits”](https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf)** (manuscript v1.0, 29 November 2026, commit b461848; submitted on 29 November 2026 in [issue #36](https://github.com/jpbruneton/open_quantum_problems/issues/36)), Theorem 1.1.
+
+What it claims:
+- For every fixed $k$ there is a finite $C_k$ such that, for every $N\ge2$, either first matching and every finite ancilla, the alternating open-chain brickwork circuit with independent Haar $U(4)$ gates is an $\varepsilon$-relative-error $k$-design in completely positive order at every depth $d\ge C_k\log(N/\varepsilon)$. This answers the question of the statement affirmatively.
+- The mixing input is the two-layer spectral gap of Baer and Haah ([arXiv:2607.20919](https://arxiv.org/abs/2607.20919v3), Theorem 4.18): the gap of the brickwork walk exceeds $2^{-53}$ in every representation, hence uniformly in $k$. From it, the manuscript bounds the physical partial trace of the squared moment defect after $O_k(\log N)$ sweeps by a constant times $2^{-Nk}I$. A binary tree of interval Haar projections separates the sectors by the intervals on which they are orthogonal to the local invariants, and packing disjoint intervals at successive times supplies the contraction. A Hermitian Parseval frame then converts this estimate into both completely positive order inequalities.
+- A Lean 4 development (Lean 4.19.0) checks the implication from the spectral-gap hypothesis to the theorem, including arbitrary finite ancillas.
+
+Caveats:
+- The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. The result is conditional on Theorem 4.18 of Baer and Haah, itself an unrefereed preprint. Hence “Claimed solved” rather than “Solved”.
+- The manuscript was read in full for this catalogue. Theorem 4.18 was checked in the Baer–Haah v3 source, and the constraint propagation, the simultaneous contraction on disjoint intervals, the packing count, the pruning recursion and the conversion to completely positive order were rederived; no gap was found. The Lean development assumes the spectral gap, so the entry carries no Lean verified badge.`,
+    residual: r`If the claim holds, logarithmic depth suffices for i.i.d. brickwork at every fixed $k$, as for the glued construction of Schuster, Haferkamp and Huang. What remains is an independent assessment of the proof and of the Baer–Haah gap on which it rests, and the dependence of $C_k$ on $k$: the structured constructions reach $O(\log(n/\varepsilon)+k\log k)$, whereas the claimed constant comes from a $k$-dependent tree and packing argument and is far from explicit. A proof that does not route through the uniform gap in all representations, for instance $k=2$ directly from the Markov chain on $\{I,S\}^n$ with $S$ the swap, would also be of interest.`,
     evidence: [
+      { kind: "preprint",
+        role: "claimed-solution",
+        summary: "Claimed proof that i.i.d. Haar brickwork on an open chain is an ε-relative-error k-design in completely positive order at depth C_k log(N/ε) for every fixed k, conditional on the Baer–Haah two-layer spectral gap (Theorem 4.18 of arXiv:2607.20919v3). Lean 4 development of the implication from the gap; no badge. GitHub manuscript v1.0; not peer reviewed.",
+        url: "https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf",
+        date: "2026-11-29" },
       { kind: "preprint",
         role: "progress",
         summary: "Glued two-layer random circuits form relative-error k-designs in 1D in depth O(log(n/ε)·k·polylog k); log n depth is necessary. The authors ask whether i.i.d. brickwork achieves the same depth.",
@@ -1408,8 +1442,8 @@ Schuster, Haferkamp and Huang reached logarithmic depth by gluing small random u
         date: "2026-08-18",
         version: "v3" },
       { kind: "preprint",
-        role: "progress",
-        summary: "Constant spectral gap for brickwork random circuits in all representations; approximate t-designs in O(nt) steps, linear in n.",
+        role: "claim-input",
+        summary: "Constant spectral gap for brickwork random circuits in all representations; approximate t-designs in O(nt) steps, linear in n. Its Theorem 4.18 is the mixing input of the claimed solution above.",
         url: "https://arxiv.org/abs/2607.20919v3",
         date: "2026-11-01",
         version: "v3" },
@@ -1430,6 +1464,8 @@ Schuster, Haferkamp and Huang reached logarithmic depth by gluing small random u
       { summary: "Baer and Haah state that they used Claude for the implementation of a computer verification (Remark 2.35), with the authors revising the code, and Claude Chat to transcribe the hand-drawn Figure 1 into TikZ.",
         url: "https://arxiv.org/abs/2607.20919v3",
         version: "v3" },
+      { summary: "Kang's contribution statement attributes the mathematics and the Lean development to ChatGPT (web) and Codex: ChatGPT explored reductions, ran finite checks and proposed the final identifications of Lemmas 3.1 and 3.2; Codex developed the partial-trace proof, implemented the Lean chain and drafted the manuscript. Kang, who reports a master's-level background in the humanities and social sciences, chose the problem by random draw from this catalogue and coordinated the work.",
+        url: "https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/CONTRIBUTIONS.md" },
     ],
     relations: [
       { id: "A27", type: "related" },
@@ -1507,7 +1543,7 @@ In constant-depth 2D circuits the global state is far from a design, yet measure
   { id: "A44",
     cat: "complexity",
     horizon: "sharp",
-    reviewedAt: "2026-11-16",
+    reviewedAt: "2026-11-30",
     title: "Classical algorithms versus decoded quantum interferometry on Optimal Polynomial Intersection",
     statement: r`(Jordan et al. 2024, §5 and Remark 5.2.) *Optimal Polynomial Intersection* (OPI): for a prime $p$, $m=p-1$ and sets $F_y\subseteq\mathbb F_p$ with $|F_y|=\lfloor p/2\rfloor$ for each $y\in\mathbb F_p^{*}$, find a polynomial $Q\in\mathbb F_p[x]$ with $\deg Q<n$ that maximizes $s(Q)=\frac1m\,\#\{y\in\mathbb F_p^{*}:Q(y)\in F_y\}$. Decoded quantum interferometry (DQI) with Berlekamp–Massey decoding runs in quantum polynomial time and, on every instance, reaches the asymptotic expected fraction $\frac12+\sqrt{\frac{n}{2p}\big(1-\frac{n}{2p}\big)}$, about $0.7179$ at $n/p=1/10$. The best known classical polynomial-time algorithm (Prange-type: interpolate through $n$ chosen constraints) reaches $\frac12+\frac{n}{2p}$, that is $0.55$. At $n/p=1/10$, give a classical randomized polynomial-time algorithm reaching $s(Q)\ge0.55+\varepsilon$ for a fixed $\varepsilon>0$ with constant probability, on worst-case instances or on instances with independent uniformly random $F_y$; or prove that none exists under a standard cryptographic or complexity assumption.`,
     definition: r`**Optimal Polynomial Intersection** is a max-LINSAT problem over the Reed–Solomon code: each evaluation point $y$ contributes one constraint $Q(y)\in F_y$. **Decoded quantum interferometry** prepares a superposition weighted by a polynomial in the constraint indicators, uses the quantum Fourier transform, and turns approximate optimization into syndrome decoding of the dual code, here a Reed–Solomon code decodable by Berlekamp–Massey. The resulting guarantee is the “semicircle law” above (Jordan, Shutty, Wootters, Zalcman, Schmidhuber, King, Isakov, Khattar and Babbush, [arXiv:2408.08292](https://arxiv.org/abs/2408.08292), Nature 646, 831 (2025)).
@@ -1516,7 +1552,7 @@ OPI-type problems appeared earlier as candidates for verifiable quantum advantag
     progress: r`- Yamakawa and Zhandry (2022) prove a verifiable superpolynomial quantum advantage in the random-oracle model for exact search on folded Reed–Solomon instances ([arXiv:2204.02063](https://arxiv.org/abs/2204.02063)).
 - Jordan et al. (August 2024; Nature 2025) introduce DQI, prove the semicircle law, and compare $0.7179$ with Prange's $0.55$ at $n/p=1/10$. They explain why lattice attacks on cryptographic OPI variants do not apply in this regime ([arXiv:2408.08292](https://arxiv.org/abs/2408.08292v5), v5).
 - Khattar et al. (October 2025) optimize DQI circuits for OPI ([arXiv:2510.10967](https://arxiv.org/abs/2510.10967v1)); Rosmanis (January 2026) gives a nearly linear-time DQI algorithm for OPI ([arXiv:2601.15171](https://arxiv.org/abs/2601.15171v1)).
-- Sun and Wootters (April 2026) show that, on worst case instances with $|F_y|\approx p/2$, solutions beating the semicircle law exist when $n/m\ge0.6225$, and asymptotically perfect ones when $n/m\ge0.7496$. The result is existential; it does not reach $n/m=1/10$ and gives no classical algorithm ([arXiv:2604.09533](https://arxiv.org/abs/2604.09533v1)).
+- Sun and Wootters (April 2026; v2 of 27 November 2026 reviewed) show that, on worst case instances with $|F_y|\approx p/2$, solutions beating the semicircle law exist when $0.6225\le n/m<1$, and asymptotically perfect ones when $n/m\ge0.7496$. The result is existential; it does not reach $n/m=1/10$ and gives no classical algorithm. v2 leaves the theorems unchanged and adds a section on later quantum algorithms that attain some of these existential bounds ([arXiv:2604.09533](https://arxiv.org/abs/2604.09533v2)).
 - Horinaga and Yamakawa (July 2026, revised October 2026) give a worst-case quantum algorithm beyond DQI, which finds a solution satisfying all constraints when the rate exceeds $0.75$ and $|F_y|\approx p/2$, and improve the existence threshold to $0.7158$ ([arXiv:2607.14650](https://arxiv.org/abs/2607.14650v2)).
 - Wu and Yang (October 2026) prove an unconditional quantum memory advantage in a streaming model, for a Hermite-interpolation generalization of OPI: DQI satisfies $93\%$ of constraints in polylogarithmic space, while any classical algorithm reaching $76\%$ needs polynomial space. For scalar OPI at rate about $1/2$ they obtain a polynomial space separation: one pass and $\tilde O(\sqrt N)$ quantum space suffice for $93.301\%$, while no $N^c$-pass classical algorithm with $N^{1/2+c}$ space reaches $75.001\%$ on random instances ([arXiv:2610.01902](https://arxiv.org/abs/2610.01902v2), Theorem 1.1). This bounds space, not time.
 - Kramer, Gil-Fuster, Jones, Eisert and Schreiber (October 2026) prove an unconditional separation in a query (oracle) model, for *folded* OPI with random acceptance sets accessed through membership oracles. At rate $R$, DQI reaches $\frac12\big(1+\sqrt{R(2-R)}\big)$, while any classical algorithm making at most $\exp(\theta M/\log M)$ queries exceeds $\frac{1+R}{2}+\eta$ only with probability $\exp(-cM)$. They leave hardness of scalar OPI open and name instantiating the oracle under computational assumptions as the next step ([arXiv:2610.02145](https://arxiv.org/abs/2610.02145v2)).
@@ -1543,10 +1579,10 @@ OPI-type problems appeared earlier as candidates for verifiable quantum advantag
         version: "v2" },
       { kind: "preprint",
         role: "progress",
-        summary: "Worst-case OPI solutions beating the semicircle law exist for rate n/m ≥ 0.6225; existential only, not in the n/p = 1/10 regime.",
-        url: "https://arxiv.org/abs/2604.09533v1",
-        date: "2026-04-10",
-        version: "v1" },
+        summary: "Worst-case OPI solutions beating the semicircle law exist for rate 0.6225 ≤ n/m < 1; existential only, not in the n/p = 1/10 regime.",
+        url: "https://arxiv.org/abs/2604.09533v2",
+        date: "2026-11-27",
+        version: "v2" },
       { kind: "preprint",
         role: "progress",
         summary: "Worst-case quantum algorithm beyond DQI: perfect OPI solutions for rate above 0.75 with half-size acceptance sets; existence threshold improved to 0.7158.",
@@ -1571,7 +1607,7 @@ OPI-type problems appeared earlier as candidates for verifiable quantum advantag
       { label: "Yamakawa & Zhandry, 'Verifiable Quantum Advantage without Structure', J. ACM 71(3), 20 (2024)", url: "https://arxiv.org/abs/2204.02063" },
       { label: "Kramer, Gil-Fuster, Jones, Eisert & Schreiber, 'A provable quantum advantage for approximate optimization via decoded quantum interferometry' (2026 preprint)",
         url: "https://arxiv.org/abs/2610.02145" },
-      { label: "Sun & Wootters, 'On Worst-Case Optimal Polynomial Intersection' (2026 preprint)", url: "https://arxiv.org/abs/2604.09533" },
+      { label: "Sun & Wootters, 'On Worst-Case Optimal Polynomial Intersection' (2026 preprint, v2)", url: "https://arxiv.org/abs/2604.09533v2" },
       { label: "Horinaga & Yamakawa, 'Worst-Case Quantum Algorithm for Optimal Polynomial Intersection Beyond Decoded Quantum Interferometry' (2026 preprint)",
         url: "https://arxiv.org/abs/2607.14650" },
       { label: "Wu & Yang, 'Exponential quantum advantages for decoded quantum interferometry in the streaming setting' (2026 preprint)", url: "https://arxiv.org/abs/2610.01902" },

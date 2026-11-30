@@ -6,6 +6,15 @@
 | --- | --- | --- |
 | Ye Li, *An Improvement on the Lieb–Oxford Bound*, manuscrit daté du 19 octobre 2026, annoncé comme soumis à Physical Review A | M19 | Le dépôt public `pkupkupku123/improvement-lieb-oxford-bound`, commit `60d71d55c10e2f66ea6387923f6887f47a6355fc`, contient les données et le code mais pas le manuscrit. README et les trois documents de méthode/validation lus intégralement. Obtenir le texte complet, notamment l'extension analytique à plusieurs canaux de covariance et l'annexe C, avant d'ajouter la borne annoncée 1.5342 aux preuves de la fiche. Seul le README public est actuellement cité comme annonce de contexte. |
 
+## TODO mainteneur, 30 novembre 2026 : M18 (issue #33)
+
+Le mainteneur traitera lui-même l'issue #33. Les deux manuscrits sont sur Zenodo, bloqué depuis les sessions cloud, et n'ont donc pas été lus. La fiche M18 n'est pas modifiée.
+
+| Référence à obtenir | Fiche | Point à vérifier |
+| --- | --- | --- |
+| Jing-Hong Han, preuve des trois inégalités spectrales du modèle de Rabi, v1.1.0 (Zenodo, issue #33, première version v1.0.0 du 27 novembre 2026) | M18 | Lire en entier la preuve de l'inégalité (3) (identité différentielle spectrale, flot caractéristique) et son extension à tout le spectre ordonné ; demander la déclaration d'usage d'IA, absente de l'issue. |
+| Yifan Zhang, *Partial Spectral Bounds for the Quantum Rabi Model*, v1.6.0 (Zenodo, commentaire sur l'issue #33) | M18 | Lire en entier la preuve indépendante annoncée de M18.3 sur tout le domaine ; vérifier les dates et l'ordre d'apparition par rapport à Han. Si les deux preuves tiennent, M18 passe en Claimed solved avec deux claimed solutions. |
+
 ## Veille arXiv du 20 novembre 2026 : lectures complémentaires
 
 Les références ci-dessous ont été repérées dans les listings ou par les métadonnées des nouvelles versions. Leur lecture intégrale n'est **pas achevée** dans cette veille. Elles ne sont donc pas ajoutées aux références ou aux preuves des fiches et aucun changement de statut ne repose sur elles. Les PDF sont publics : cette liste ne signale pas un blocage d'accès et ne demande pas de téléchargement manuel. Pour les versions révisées, la version antérieure déjà évaluée reste celle citée.

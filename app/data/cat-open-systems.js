@@ -391,8 +391,8 @@ Caveats:
   { id: "O13",
     cat: "open-systems",
     horizon: "sharp",
-    status: "improved",
-    reviewedAt: "2026-11-16",
+    status: "claimed-solved",
+    reviewedAt: "2026-11-30",
     title: "Entanglement depth forced by fast complete battery charging",
     statement: r`(Shi, Gan, Zhang, Wang and Yang 2025, Eq. (6).) An $N$-qubit battery with $H_b=\sum_j\sigma^z_j$ starts in $|\downarrow\rangle^{\otimes N}$ and is fully charged to $|\uparrow\rangle^{\otimes N}$ (up to a phase) at time $T$ by a time-independent charging Hamiltonian, $|\psi(t)\rangle=e^{-iH_ct}|\psi(0)\rangle$. Fix $E_0=\min\operatorname{spec}(H_c)$ and the initial energy above it, $E_c=\langle\psi(0)|(H_c-E_0I)|\psi(0)\rangle$. Let $\eta=\tau_{\rm QSL}/T\le1$ be the rate normalized by the quantum speed limit $\tau_{\rm QSL}=\max\{\pi/(2\Delta H_c),\pi/(2E_c)\}$, and $\operatorname{Ent}[U]=\max_{0\le t\le T}\operatorname{Ent}(|\psi(t)\rangle)$ the largest entanglement depth along the trajectory. Conjecture: $\operatorname{Ent}[U]\ge\lceil N\eta^2\rceil$ for every such fully charging evolution.`,
     definition: r`**Entanglement depth.** A pure $N$-partite state has entanglement depth at most $k$ if it is a product across some partition into blocks of at most $k$ parties; the depth is the smallest such $k$ (Sørensen and Mølmer, PRL 86, 4431 (2001), [arXiv:quant-ph/0011035](https://arxiv.org/abs/quant-ph/0011035)). **Charging advantage.** Collective charging of $N$ cells can be faster than parallel charging, and the role of entanglement has been debated since Alicki and Fannes showed that entangling operations can extract more work from ensembles of batteries ([arXiv:1211.1209](https://arxiv.org/abs/1211.1209)); charging speed-ups were analysed by Binder et al. (NJP 17, 075015 (2015), [arXiv:1503.07005](https://arxiv.org/abs/1503.07005)) and Campaioli et al. (PRL 118, 150601 (2017), [arXiv:1612.04991](https://arxiv.org/abs/1612.04991)).
@@ -400,15 +400,37 @@ Caveats:
 Shi, Gan, Zhang, Wang and Yang state the conjecture in “Quantum Charging Advantage from Multipartite Entanglement” ([arXiv:2503.02667](https://arxiv.org/abs/2503.02667v1), March 2025, Eq. (6) and Conclusion), “based on numerical and analytical evidence”. It would make the normalized rate a witness of multipartite entanglement: $\eta>1/\sqrt N$ excludes fully separable trajectories, and $\eta=1$ forces depth $N$.`,
     progress: r`- In the same paper, Shi et al. prove the conjecture in three cases: charging that saturates the speed limit ($\eta=1$ forces depth $N$), fully parallel charging, and SU(2) charging schemes. In the SU(2) case the bound $\lceil N/d\rceil$ at $\eta=1/\sqrt d$ is tight (Theorem 2). They also give a new lower bound on entanglement depth from “locally orthonormal pairs” (Theorem 1), used for numerical checks.
 - Sun, Lu and Jin ([arXiv:2605.16935](https://arxiv.org/abs/2605.16935v1), v1, 16 May 2026) announce the exact frontier $\eta_{\mathcal K,\max}(k)=\lceil N/k\rceil^{-1/2}$ for pure-state complete charging under a time-independent Hamiltonian. Their Eq. (3) subtracts the minimum energy on the cyclic subspace $\mathcal K=\operatorname{span}\{e^{-iH_ct}|\psi(0)\rangle:t\in\mathbb R\}$ before evaluating the Margolus–Levitin energy. This gives a rate $\eta_{\mathcal K}\ge\eta$; the rates coincide when the cyclic subspace contains a ground state of $H_c$. Their claim is $\operatorname{Ent}[U]\ge\lceil N/\lfloor\eta_{\mathcal K}^{-2}\rfloor\rceil\ge\lceil N\eta_{\mathcal K}^2\rceil$, which would imply the conjecture above. Balanced “cluster-flip” evolutions attain their frontier. The upper bound uses a Baire-category and analyticity argument to reduce a trajectory to a single product partition, then Minkowski's inequality on Fubini–Study speeds.
-- The main text of that preprint gives only a “proof sketch”. The fixed-partition lemma and the Margolus–Levitin branch bound $\tau_{\rm ML}/T\le1/m$ are said to be proved in a Supplemental Material that is not part of the arXiv posting: the five-page v1 and its source contain only the main text and one figure. The resolution is therefore not recorded as a claimed solution here.`,
-    residual: r`The conjecture remains open as a publicly checkable result. Its resolution needs the two steps that Sun, Lu and Jin defer to their unpublished Supplemental Material: the reduction to a fixed partition and the Margolus–Levitin branch bound. Outside the stated setting (closed, pure, exact complete charging under a time-independent Hamiltonian), the authors list approximate charging, mixed states, open dynamics, time-dependent controls and work extraction. Analogous speed–depth frontiers there are open, as is a version for partial charging (stored work below $2N$).`,
+- The main text of that preprint gives only a “proof sketch”. The fixed-partition lemma and the Margolus–Levitin branch bound $\tau_{\rm ML}/T\le1/m$ are said to be proved in a Supplemental Material that is not part of the arXiv posting: the five-page v1 and its source contain only the main text and one figure. Their announcement is therefore recorded as the input of the claimed solution below, not as a solution.
+- Chain.Ren (GitHub release proof-v1.0.1, 27 November 2026, [Asakitan/partial-quantum-battery-depth-frontiers](https://github.com/Asakitan/partial-quantum-battery-depth-frontiers/tree/proof-v1.0.1); not peer reviewed) proves the fixed-partition reduction publicly, by closed factorization sets, a Baire argument and the identity theorem, and the variance branch: $T\Delta H_c\ge\frac\pi2\sqrt{\lceil N/k\rceil}$ for complete charging at depth at most $k$. The release treats partial charging at a fixed variance budget and leaves the Margolus–Levitin branch aside explicitly.`,
+    claim: r`**Ximing Wang, [“Complete Proof and Lean 4 Formalization of the Entanglement-Depth Speed Frontier for Complete Quantum Battery Charging”](https://github.com/vexpaer/justsomepaper/blob/67fd424680670ba120544f5f64c52af037d75abb/papers/o13-battery-entanglement-depth/O13_Battery_Entanglement_Depth.pdf)** (manuscript dated 28 November 2026, GitHub release o13-battery-entanglement-depth-v1.0.0, commit 67fd424; submitted on 29 November 2026 in [issue #34](https://github.com/jpbruneton/open_quantum_problems/issues/34)), Theorems 5–8.
+
+What it claims:
+- If $\operatorname{Ent}(|\psi(t)\rangle)\le k$ for all $t\in[0,T]$, then $\eta\le\eta_{\mathcal K}\le\lceil N/k\rceil^{-1/2}$, hence $\operatorname{Ent}[U]\ge\lceil N/\lfloor\eta^{-2}\rfloor\rceil\ge\lceil N\eta^2\rceil$: the conjecture and the frontier announced by Sun, Lu and Jin, with their cluster-flip construction showing that the frontier is attained for every $1\le k\le N$.
+- The proof is algebraic. Product structure across a partition is characterized by $2\times2$ block-swap minors; since there are finitely many partitions, one of them holds at infinitely many times, and the identity theorem for exponential sums extends it to all times and to the lowest populated eigencomponent $v_{\lambda_{\min}}$. Contracting the orbit against the factors of $v_{\lambda_{\min}}$ gives block functions $f_\alpha(t)$ whose tensor product is proportional to $e^{i\lambda_{\min}t}\psi(t)$; a frequency-extremum lemma then makes the block components of different eigenvalues orthogonal. The survival amplitude becomes a product of $m\ge\lceil N/k\rceil$ characteristic functions, so the energy above $\lambda_{\min}$ and the variance are both additive over blocks, and discrete Margolus–Levitin and Mandelstam–Tamm bounds on each block give $E_{\mathcal K}\ge m\pi/(2T)$ and $(\Delta H_c)^2\ge m(\pi/2T)^2$.
+- A Lean 4 formalization (Lean 4.33.1, Mathlib 0df444a) states the conjecture as o13_global_conjecture, with $\eta$ defined from the global ground energy as above, and the sharpness construction as o13_sharpness_cluster_flip. The author's CI reports standard axioms only.
+
+Caveats:
+- The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”. Wang does not claim priority for the frontier or the construction, which Sun, Lu and Jin announced first.
+- Every step was rederived for this catalogue, and no gap was found. The Lean statement of o13_global_conjecture and its definitions were read and match the conjecture. The Lean build has not yet been reproduced here, so the entry carries no Lean verified badge.`,
+    residual: r`If the claim holds, the conjecture and the exact frontier are settled for closed, pure, exact complete charging under a time-independent Hamiltonian. What remains is an independent assessment of the proof. Outside the stated setting (closed, pure, exact complete charging under a time-independent Hamiltonian), the authors list approximate charging, mixed states, open dynamics, time-dependent controls and work extraction. Analogous speed–depth frontiers there are open, as is a version for partial charging (stored work below $2N$).`,
     evidence: [
       { kind: "preprint",
-        role: "progress",
-        summary: "Announces the exact frontier η_max(k) = ⌈N/k⌉^{-1/2} for pure-state complete charging under time-independent Hamiltonians, which would give Ent[U] ≥ ⌈Nη²⌉. The main text gives a proof sketch; two steps rely on a Supplemental Material that is not on arXiv, so the claim is not recorded as a full resolution.",
+        role: "claimed-solution",
+        summary: "Complete public proof of Ent[U] ≥ ⌈Nη²⌉ and of the frontier η ≤ ⌈N/k⌉^{-1/2}: fixed partition by block-swap minors and analyticity, orthogonal block eigencomponents, additivity of the energy and the variance, block-wise Margolus–Levitin and Mandelstam–Tamm bounds; cluster-flip sharpness. Lean 4 formalization of the full statement (build not reproduced here). GitHub manuscript; not peer reviewed.",
+        url: "https://github.com/vexpaer/justsomepaper/blob/67fd424680670ba120544f5f64c52af037d75abb/papers/o13-battery-entanglement-depth/O13_Battery_Entanglement_Depth.pdf",
+        date: "2026-11-28",
+        lean: true },
+      { kind: "preprint",
+        role: "claim-input",
+        summary: "Announces the exact frontier η_max(k) = ⌈N/k⌉^{-1/2} for pure-state complete charging under time-independent Hamiltonians, which gives Ent[U] ≥ ⌈Nη²⌉, and the cluster-flip construction. The main text gives a proof sketch; two steps rely on a Supplemental Material that is not on arXiv.",
         url: "https://arxiv.org/abs/2605.16935v1",
         date: "2026-05-16",
         version: "v1" },
+      { kind: "preprint",
+        role: "progress",
+        summary: "Public proof of the fixed-partition reduction and of the variance branch T·ΔH ≥ (π/2)√⌈N/k⌉ at depth at most k, within exact variance-budget frontiers for partial charging; the Margolus–Levitin branch is not treated. GitHub release; not peer reviewed.",
+        url: "https://github.com/Asakitan/partial-quantum-battery-depth-frontiers/tree/proof-v1.0.1",
+        date: "2026-11-27" },
       { kind: "conjecture",
         role: "progress",
         summary: "Poses the conjecture Ent[U] ≥ ⌈Nη²⌉ for fully charging N-qubit batteries; proves it for QSL-saturating, fully parallel and SU(2) charging schemes, with a tight SU(2) construction.",
@@ -416,7 +438,10 @@ Shi, Gan, Zhang, Wang and Yang state the conjecture in “Quantum Charging Advan
         date: "2025-03-04",
         version: "v1" },
     ],
-    provenance: [],
+    provenance: [
+      { summary: "Wang reports that a Gemini research agent found the fixed-partition and spectral-factorization proofs, wrote the Lean formalization, the Python checks and the manuscript, and checked the literature; ChatGPT helped review the scope and prepare the submission (issue #34 and Section 5 of the manuscript).", url: "https://github.com/jpbruneton/open_quantum_problems/issues/34" },
+      { summary: "Chain.Ren reports that OpenAI Codex contributed to the proof, writing and checks of the partial-charging release.", url: "https://github.com/Asakitan/partial-quantum-battery-depth-frontiers/blob/proof-v1.0.1/PROOF.md" },
+    ],
     relations: [
       { id: "O7", type: "related" },
     ],
