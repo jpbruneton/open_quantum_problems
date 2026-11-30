@@ -16,7 +16,7 @@ All new research starts in the private `oqmresearch` repository, which holds exp
 
 Open problems that are already posed in the literature, from long-standing conjectures to recent questions raised by the authors of new results.
 
-- **236 active entries** across fourteen areas: spectral theory, many-body physics, quantum field theory, undecidability, entanglement, nonlocality, channels and Shannon theory, complexity and algorithms, open systems, foundations, semiclassical gravity, holography, quantum gravity and renormalization. Ten further archive and background pages keep old links working.
+- **237 active entries** across fourteen areas: spectral theory, many-body physics, quantum field theory, undecidability, entanglement, nonlocality, channels and Shannon theory, complexity and algorithms, open systems, foundations, semiclassical gravity, holography, quantum gravity and renormalization. Ten further archive and background pages keep old links working.
 - **Entry pages** follow one structure:
   - statement;
   - Definition, with one well-known, pre-AI reference;
@@ -38,7 +38,7 @@ Open problems that are already posed in the literature, from long-standing conje
   - *improved*: significant partial progress is recorded, as decided case by case by the maintainer;
   - *claimed solved*: a full resolution has been announced but not independently assessed.
 
-  At present 91 entries are open, 99 improved and 46 claimed solved. No entry is marked *solved*: the catalogue retains these resolutions as claims pending independent assessment of their proofs.
+  At present 92 entries are open, 99 improved and 46 claimed solved. No entry is marked *solved*: the catalogue retains these resolutions as claims pending independent assessment of their proofs.
 - **Lean verified** (gold badge): reserved for `claimed-solved` entries whose full claimed solution is formalized in Lean according to its authors. The Lean builds are not rerun by the maintainer, and a formal proof does not replace refereeing of the definitions it formalizes. Formalizations of partial progress or conditional results are described in the evidence without this badge.
 - **Cross-references.** Links under each title point to the same question or related subproblems in the [QIQCOP Zoo](https://qiqc-op.com/) and the [IQOQI Vienna list of open quantum problems](https://oqp.iqoqi.oeaw.ac.at/); scope notes distinguish related tasks where needed. Where Google DeepMind's [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) has a Lean statement of the problem, it is linked too.
 - **Sources of problems.** Besides the literature itself, the catalogue has been checked against:
@@ -85,6 +85,8 @@ Proposals for new entries are welcome. Open an issue with the type “New proble
 ### Contributors
 
 GitHub's contributor list counts only commit authors, so contributions sent as issues do not appear there. The commit that integrates an accepted issue carries its author as co-author, and the list below records them.
+
+Contributors may request that their full name, official affiliation(s) and links of their choice be displayed on the [Contributors page](https://openquantumproblems.com/contributors). These details are optional; include your preferred wording and links in your contribution or a follow-up issue.
 
 - [anshM123](https://github.com/anshM123): pointed out the IQOQI Vienna problem with no counterpart here, now entry N14 ([#2](https://github.com/jpbruneton/open_quantum_problems/issues/2)).
 - Harish Santhanalakshmi Ganesan ([harishsg993010](https://github.com/harishsg993010)): certified positive coherent information for C11 ([pull request #1](https://github.com/jpbruneton/open_quantum_problems/pull/1)).

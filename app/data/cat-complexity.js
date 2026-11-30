@@ -889,6 +889,7 @@ What it claims:
 
 Caveats:
 - A single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”, for the qubit statement above.
+- A partial Lean formalization by mariyaholic proves the all-radius combinatorial overlap inequality and derives the qubit Hamming bound from weight-enumerator identities and Rains's length bound, both supplied as hypotheses ([pinned source](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/qhb-qubit-certify/QhbQubitCertify.lean)). The package builds with warnings treated as errors under Lean 4.36.0; the three public theorem axiom reports contain only standard Lean foundations. The reduction from a physical quantum code to those hypotheses is outside the formalization, so there is no Lean verified badge.
 
 **Grishin and Zabokritskiy, [“The strengthened quantum Hamming bound of Yu, Lai, and Oh”](https://arxiv.org/abs/2610.30088v2)** (arXiv:2610.30088, v2, October 2026) give a second proof that does not use the Zhang–Chen results.
 
@@ -902,13 +903,18 @@ Caveats:
 - For this catalogue the paper was read in full; the interval-arithmetic run on the 16,699 rectangles and the regeneration of the 35,476 coefficient arrays were replayed with the authors' code and passed, and several other finite certificates were regenerated independently from the paper's specifications. The package for Appendices A–I was not replayed.`,
     residual: r`The qubit statement has two independent claimed proofs, and the qudit analogue $K\sum_{j=0}^{t}\binom{n}{j}(q^2-1)^j\le q^n$ has two as well: Zhang and Chen for $q\ge3$, Grishin and Zabokritskiy for every integer $q\ge2$. None has been independently assessed.`,
     evidence: [
+      { kind: "preprint", role: "progress", summary: "Partial Lean formalization: all-radius overlap inequality and the qubit Hamming bound conditional on WeightEnumerators and RainsLengthBound. Build replayed under Lean 4.36.0; physical-code reduction is outside scope; no badge.", url: "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/qhb-qubit-certify/QhbQubitCertify.lean", date: "2026-11-30" },
       { kind: "preprint", role: "claimed-solution", summary: "Claimed proof that every exact binary subspace code with K>1 obeys the quantum Hamming bound, including degenerate codes; pending assessment.", url: "https://arxiv.org/abs/2606.15558v1", date: "2026-06-14", version: "v1" },
       { kind: "preprint", role: "claimed-solution", summary: "Second, independent claimed proof: every exact code with K>1 in every integer local dimension p≥2 obeys the rounded Yu–Lai–Oh bounds, which contain the quantum Hamming bound. Computer-assisted, certificates on Zenodo; pending assessment.", url: "https://arxiv.org/abs/2610.30088v2", date: "2026-10-22", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Claimed extension of the quantum Hamming bound to every local dimension q≥3, degenerate and nonadditive codes included; exact certificates in the Supplemental Material. Pending assessment.", url: "https://arxiv.org/abs/2606.22538v2", date: "2026-10-05", version: "v2" },
       { kind: "preprint", role: "progress", summary: "No ((n,K,d)) code with d<127 can violate the quantum Hamming bound, assuming a numerically checked conjecture on the Li–Xing threshold length N(d).", url: "https://arxiv.org/abs/2208.11800v2", date: "2022-12-13", version: "v2" },
     ],
+    provenance: [
+      { summary: "In Formal Conjectures pull request #8751, mariyaholic states that AI assistance was used in drafting the formalization and that all statements and linked proofs were reviewed and kernel-verified locally. This is the contributor’s own account.", url: "https://github.com/google-deepmind/formal-conjectures/pull/8751" },
+    ],
     relations: [{ id: "A7", type: "related" }],
     refs: [
+      { label: "mariyaholic, partial Lean certification of the qubit Hamming bound, conditional on code-enumerator and Rains hypotheses (30 November 2026)", url: "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/qhb-qubit-certify/QhbQubitCertify.lean" },
       { label: "Gottesman, 'Stabilizer Codes and Quantum Error Correction' (PhD thesis, 1997)", url: "https://arxiv.org/abs/quant-ph/9705052" },
       { label: "Sarvepalli & Klappenecker, 'Degenerate quantum codes and the quantum Hamming bound', PRA 81 (2010)", url: "https://arxiv.org/abs/0812.2674" },
       { label: "Dallas, Andreadakis & Lidar, 'No ((n,K,d<127)) code can violate the quantum Hamming bound', IEEE BITS 2, 33–38 (2022)", url: "https://arxiv.org/abs/2208.11800" },

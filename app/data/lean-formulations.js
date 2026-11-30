@@ -10,6 +10,9 @@ const threeCopyWerner = [
 // Each label states what the linked source actually formalizes. A paper link
 // is identified as an author's report when no public Lean source was located.
 export const LEAN_FORMULATIONS = {
+  A30: [
+    { label: "mariyaholic · qubit Hamming bound from weight-enumerator identities and Rains’s length bound; physical-code reduction not formalized", url: "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/qhb-qubit-certify/QhbQubitCertify.lean" },
+  ],
   M5: [
     { label: "CertifiedGaps · uniform gap on even spin-one Heisenberg rings, conditional on finite trace inputs", url: "https://github.com/LionSR/CertifiedGaps/blob/77b55881495a059ed22123e4e85eaaa8c3faa422/code/lean/CertifiedGaps/Heisenberg/Main.lean" },
   ],
