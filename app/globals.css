@@ -369,6 +369,23 @@ a.back { text-decoration: none; }
 .research-actions .research-pdf:hover { background: #315f42; }
 .research-actions .research-files { color: #315f42; }
 .research-refs { margin-top: 18px; }
+
+/* OQM Contributors ------------------------------------------------- */
+.contributors-lede { margin: 10px 0 0; font-size: 16px; }
+.contributors-how { margin: -12px 0 22px; font-size: 14.5px; color: var(--muted); }
+.contributor-roster { margin: 0 0 26px; }
+.detail .contributor-roster h3 { margin: 0 0 8px; font-size: 18px; }
+.contributor-roster ul { margin: 0; padding-left: 18px; }
+.contributor-roster li { margin: 4px 0; font-size: 14.5px; }
+.contributor-login { margin-left: 4px; font-family: var(--mono); font-size: 12.5px; font-weight: 500; }
+.contributor-about { color: var(--muted); }
+.contribution { padding: 22px 2px 24px; }
+.detail .contribution-title { margin: 4px 0 8px; padding: 0; border: none; font-family: var(--serif); font-size: 21px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text); }
+.contribution-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-size: 14px; }
+.contribution-by { color: var(--text); }
+.contribution-ai { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+.contribution-ai b { color: var(--text); }
+
 .research-refs-label { margin: 0 0 5px; color: #111; font-size: 11px; font-weight: 700; }
 .detail .research-refs ul { list-style: none; margin: 0; padding: 0; }
 .detail .research-refs li { margin: 0; padding: 3px 0; color: var(--muted); font-size: 12px; line-height: 1.45; }

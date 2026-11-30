@@ -1,6 +1,7 @@
 import { ALL_PROBLEMS, CATEGORIES, CORRECTION_LOGS, LITERATURE_UPDATE, LITERATURE_UPDATES } from "./data/problems";
 import { PRIORITY_RECORDS, PROPOSALS_EVIDENCE_REVIEW } from "./data/proposals";
 import { NEW_RESEARCH_NOTES } from "./data/research-notes";
+import { CONTRIBUTIONS_UPDATED } from "./data/contributions";
 import { SITE_URL } from "./seo";
 
 const latest = (dates) => dates.filter(Boolean).sort().at(-1);
@@ -20,6 +21,7 @@ export default function sitemap() {
   const entries = [
     ...["/", "/new-problems", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar"].map((path) => [path, site]),
     ["/new-research", latest(NEW_RESEARCH_NOTES.map((n) => n.updated))],
+    ["/contributors", CONTRIBUTIONS_UPDATED],
     ...CATEGORIES.map((c) => [`/c/${c.slug}`, latest(ALL_PROBLEMS.filter((p) => p.cat === c.slug).map(entryLastModified))]),
     ...ALL_PROBLEMS.map((p) => [`/p/${p.id}`, entryLastModified(p)]),
     ...PRIORITY_RECORDS.map((it) => [`/np/${it.key}`, PROPOSALS_EVIDENCE_REVIEW.date]),
