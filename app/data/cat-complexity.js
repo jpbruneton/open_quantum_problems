@@ -63,9 +63,17 @@ Aaronson and Kuperberg gave a quantum-oracle separation of the two classes, Theo
     ] },
 
   { id: "A4", cat: "complexity", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-09-28",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Two claimed full solutions of $\\mathsf{QMA}=\\mathsf{QMA}_1$ with finite registers and exact gates. Grewal and Rudolph (arXiv:2609.13032, v1, 11 September 2026) state the Clifford+$T$ corollary. Liu and Vidick (arXiv:2609.15926, v3 of 9 October 2026; v1 posted one day after Grewal–Rudolph) independently prove it over the exact gate set $\\{H,X,\\text{Toffoli},S\\}$ by a different mechanism; the transfer to Clifford+$T$ is a standard step that their paper does not state."],
+      ["Publication", "Two arXiv preprints (Grewal–Rudolph at v1, Liu–Vidick at v3); neither is peer reviewed."],
+      ["Our reading", "Grewal–Rudolph's main theorem and Clifford+$T$ corollary matched against the question on 8 November 2026. Liu–Vidick v3 read in full on 30 November 2026: Theorem 1.3 gives completeness exactly one and constant soundness over $\\{H,X,\\text{Toffoli},S\\}$. Each of these gates is an exact Clifford+$T$ circuit and bounded-error QMA does not depend on the universal gate set, which gives the statement's model. Neither proof was checked line by line here."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found. The two proofs are concurrent and use different mechanisms; each is a separate route, not an assessment of the other."],
+    ],
     provenance: [
       { summary: "The authors credit generative AI with the core proof idea and extensive proof and drafting assistance; no model is named. They report subsequent verification, simplification and responsibility.", url: "https://arxiv.org/html/2609.13032v1", version: "v1" },
+      { summary: "Liu and Vidick state that large language model tools were used interactively at all stages, from the earliest exploratory research to the final exposition and writing, and that the manuscript was substantially revised by the authors, who remain solely responsible for all claims, proofs and references. Their acknowledgments also record access to OpenAI models through the ChatGPT for Academic Researchers program; no model is named.", url: "https://arxiv.org/abs/2609.15926v3", version: "v3" },
     ],
     title: "Perfect completeness for finite-register QMA",
     statement: r`In the finite-register circuit model with Hadamard, $T$ and CNOT gates and computational-basis initialization/measurement, determine whether $\mathsf{QMA}_1=\mathsf{QMA}$. Here $\mathsf{QMA}_1$ requires acceptance probability exactly one for some witness on every yes-instance.`,
@@ -81,15 +89,25 @@ What it claims:
 - Quantum 3-SAT consequently becomes QMA-complete.
 - The construction relativizes to classical oracles, not arbitrary quantum oracles, so it does not contradict Aaronson's quantum-oracle obstruction.
 
+**Liu and Vidick, [“Achieving perfect completeness for one- and two-message quantum proof systems”](https://arxiv.org/abs/2609.15926v3)** (arXiv:2609.15926, v1 of 14 September 2026, v3 of 9 October 2026), an independent second proof.
+
+What it claims:
+- $\mathsf{QMA}=\mathsf{QMA}_1$ for verifiers over the exact gate set $\{H,X,\text{Toffoli},S\}$, with $S=\operatorname{diag}(1,i)$ (Theorem 1.3), together with $\mathsf{QIP}(2)=\mathsf{QIP}(2)_1$ and the corresponding results for two-message Arthur–Merlin systems.
+- The v3 proof for QMA uses no clock register. The prover sends a classical label, an exact integer and a quantum state; the verifier builds an exact block encoding of a matrix whose kernel contains the honest witness on yes-instances and whose smallest singular value is at least $1/16$ on no-instances, so soundness is at most $1-1/256$.
+- The authors describe the work as concurrent with Grewal–Rudolph, which appeared on arXiv one day earlier: both start from the same unnormalized history vector, but the mechanisms that produce perfect completeness differ.
+
 Caveats:
-- A single preprint, not peer reviewed, and no independent assessment was found. Hence “Claimed solved” rather than “Solved”.
-- The authors credit generative AI with the core proof idea and extensive proof and drafting assistance, without naming a model; they report subsequent verification and simplification.`,
+- Neither preprint is peer reviewed, and no independent assessment of either was found. Hence “Claimed solved” rather than “Solved”.
+- Liu and Vidick never mention Clifford+$T$. Their result reaches the statement's model through two standard facts they do not spell out: $H$, $X=HT^4H$, $S=T^2$ and Toffoli are exact Clifford+$T$ circuits, and bounded-error QMA is the same class for every universal gate set.
+- Grewal and Rudolph credit generative AI with the core proof idea and extensive proof and drafting assistance, without naming a model; they report subsequent verification and simplification. Liu and Vidick report interactive use of language-model tools at all stages and a substantial revision by the authors.`,
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claimed finite-register QMA perfect completeness with exact gates, including Clifford+T; addresses A4 directly, pending assessment.", url: "https://arxiv.org/abs/2609.13032v1", date: "2026-09-11", version: "v1" },
+      { kind: "preprint", role: "claimed-solution", summary: "Independent second claim, concurrent with Grewal–Rudolph and by a different mechanism: QMA = QMA_1 over the exact gate set {H, X, Toffoli, S} (Theorem 1.3), which gives the Clifford+T model through standard exact synthesis and gate-set independence of bounded-error QMA, a step the paper does not state. Read in full (v3); not peer reviewed.", url: "https://arxiv.org/abs/2609.15926v3", date: "2026-10-09", version: "v3" },
       { kind: "preprint", role: "progress", summary: "Perfect completeness is achievable with a specified infinite counter; this does not settle the ordinary finite-register problem.", url: "https://arxiv.org/abs/2506.15551", date: "2025-06-18", version: "v1" }],
     relations: [{ id: "A3", type: "related" }, { id: "A8", type: "related" }],
     refs: [
       { label: "Grewal & Rudolph, 'QMA has perfect completeness' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.13032v1" },
+      { label: "Liu & Vidick, 'Achieving perfect completeness for one- and two-message quantum proof systems' (2026 preprint, v3)", url: "https://arxiv.org/abs/2609.15926v3" },
       { label: "Aaronson, 'On perfect completeness for QMA', Quantum Inf. Comput. 9 (2009)", url: "https://arxiv.org/abs/0806.0450" },
       { label: "Jeffery & Witteveen, 'QMA = QMA1 with an infinite counter' (2025 preprint)", url: "https://arxiv.org/abs/2506.15551" },
     ] },
@@ -161,18 +179,27 @@ The ordinary local-Hamiltonian promise problem is QMA-complete at inverse-polyno
     ] },
 
   { id: "A7", cat: "complexity", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-11-08",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Two independent claimed full solutions: explicit, unconditional good binary CSS qLTCs with all parameters constant. Gay and Jeronimo (arXiv:2609.20780, v1, 17 September 2026, Theorem 2.4.3); Chen, Huang, Liu and Tang (arXiv:2609.28028, v1, 23 September 2026, Theorems 1.2 and 6.2), by a Reed–Solomon product-expansion theorem on norm-one evaluation sets."],
+      ["Publication", "Two arXiv preprints, both still at v1; neither is peer reviewed."],
+      ["Our reading", "Gay–Jeronimo's Theorem 2.4.3 matched against the question on 8 November 2026. Chen–Huang–Liu–Tang v1 read in full on 30 November 2026: Theorem 1.2 gives bounded row and column weights, constant rate, linear distance and constant soundness on both sides, which implies the statement's soundness condition up to a constant factor; no conjecture is assumed. Neither proof was checked line by line here."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found. The two constructions are separate routes, not verifications of each other; the conditional constructions of Bafna–Li–Nguyen and Cohen et al. are further routes."],
+    ],
     evidence: [
       { kind: "preprint", role: "progress", summary: "Almost-good qLDPC and quantum locally testable codes with transversal multi-controlled-Z gates; polylogarithmic losses in distance and soundness.", url: "https://arxiv.org/abs/2604.01874v2", date: "2026-07-02", version: "v2" },
 
       { kind: "preprint", role: "progress", summary: "Good qLTCs conditional on the required lossless cubical complexes; their existence is not established in this manuscript.", url: "https://arxiv.org/abs/2610.00525v2", date: "2026-10-05", version: "v2" },
       { kind: "preprint", role: "claimed-solution", summary: "Claimed explicit good binary CSS qLTCs with all required parameters constant; full resolution claim awaiting assessment.", url: "https://arxiv.org/abs/2609.20780v1", date: "2026-09-17", version: "v1" },
-      { kind: "preprint", role: "progress", summary: "Separate good-qLTC construction conditional on a Reed–Solomon product-expansion conjecture.", url: "https://arxiv.org/abs/2609.26735v1", date: "2026-09-22", version: "v1" },
+      { kind: "preprint", role: "claimed-solution", summary: "Independent second claim: explicit polynomial-time good binary CSS qLTCs (constant rate, linear distance, bounded check weight and qubit degree, constant soundness on both sides) from cubical sheaf complexes on arithmetic quotients of products of Bruhat–Tits trees, via a length-uniform Reed–Solomon product-expansion theorem on norm-one sets. Read in full; proofs not checked line by line; not peer reviewed.", url: "https://arxiv.org/abs/2609.28028v1", date: "2026-09-23", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Separate good-qLTC construction conditional on a Reed–Solomon product-expansion conjecture; Chen, Huang, Liu and Tang claim to prove the required expansion for its parameter family.", url: "https://arxiv.org/abs/2609.26735v1", date: "2026-09-22", version: "v1" },
     ],
     provenance: [
       { summary: "The authors report ChatGPT and Codex assistance with exposition and calculations, including a preliminary Lemma 4.3 developed in a guided GPT-5.5 conversation. They attribute the main ideas to humans and report reviewing the assisted material.", url: "https://arxiv.org/html/2610.00525v1", version: "v1" },
       { summary: "Gay and Jeronimo report that the general direction was human; ChatGPT Pro versions 5 to 6 were used, with only 5.6 and 6 Pro materially helping to orchestrate some expander–code interactions, and ChatGPT 6 Pro serving as an editorial assistant. They take responsibility for the results. They also state that they released the paper at an earlier point in light of rumours that OpenAI had solved several major TCS problems, a reason for additional caution before assessment.", url: "https://arxiv.org/html/2609.20780v1", version: "v1" },
       { summary: "Bafna, Li and Nguyen state that they prompted GPT 6 to construct quantum LTCs in the Dinur–Lin–Vidick framework assuming the Reed–Solomon product-expansion conjecture; the model's construction uses a variant of that conjecture, which they then studied and traced to the literature. GPT 6 also offered a proof of the conjecture, which the authors did not verify and did not include.", url: "https://arxiv.org/abs/2609.26735v1", version: "v1" },
+      { summary: "Chen, Huang, Liu and Tang state that the main construction and technical ideas were generated with GPT-6 Astra on 7 September 2026 and that earlier models (GPT-5.6 Pro and Opus 5) helped rule out edge cases. They link the original AI-generated write-up, and report spending substantial time internalizing, checking and rewriting the proofs.", url: "https://arxiv.org/abs/2609.28028v1", version: "v1" },
     ],
     title: "Good quantum locally testable codes",
     statement: r`Construct stabilizer quantum locally testable codes with constant rate, linear distance, constant check weight and degree, and constant soundness $s>0$. For $m$ checks on $n$ qubits, require $|\operatorname{syn}(E)|/m\ge s\,\min_{F:\operatorname{syn}(F)=0}\operatorname{wt}(EF)/n$ for every Pauli error $E$.`,
@@ -182,7 +209,7 @@ Panteleev and Kalachev constructed asymptotically good quantum LDPC codes, with 
     progress: r`- Later quantum Tanner constructions provide another route to good qLDPC codes. Earlier fibre-bundle and balanced-product breakthroughs had different parameters and should not all be credited with the full good-code theorem.
 - Dinur, Lin and Vidick construct almost-good qLTCs with constant rate, bounded-size checks and inverse-polylogarithmic relative distance and soundness ([arXiv:2402.07476](https://arxiv.org/abs/2402.07476)). This does not reach the simultaneous constant-parameter target.
 - Li, Li and Liu (v1 of April 2026; v2 of 2 July 2026) constructed qLDPC and quantum locally testable codes with parameters $[[N,\Theta(N),\tilde\Theta(N)]]$ and soundness $\tilde\Theta(1)$, supporting transversal logical multi-controlled-$Z$ gates ([arXiv:2604.01874](https://arxiv.org/abs/2604.01874v2)). The v2 replaces a cap-product argument the authors found invalid in v1. These are almost good: distance and soundness are polylogarithmically below optimal.
-- On 22 September 2026, Bafna, Li and Nguyen obtained good qLTCs conditional on a variant of the Reed–Solomon product-expansion conjecture ([arXiv:2609.26735](https://arxiv.org/abs/2609.26735v1)). This conditional construction is distinct from Gay–Jeronimo's unconditional claim.
+- On 22 September 2026, Bafna, Li and Nguyen obtained good qLTCs conditional on a variant of the Reed–Solomon product-expansion conjecture ([arXiv:2609.26735](https://arxiv.org/abs/2609.26735v1)). This conditional construction is distinct from Gay–Jeronimo's unconditional claim. Chen, Huang, Liu and Tang (below) claim to prove the required product expansion for the norm-one parameter family used in this construction, which would make it unconditional; they describe this as a partial resolution of the general conjecture.
 - On 30 September 2026 (v2 of 5 October 2026), Cohen, Leigh, Reiner, Ta-Shma and Tzalik derived good qLTCs from sufficiently imbalanced, two-sided lossless four-dimensional cubical complexes ([arXiv:2610.00525](https://arxiv.org/abs/2610.00525v2)). They explicitly do not construct the required complexes. Their local-to-global expansion theorem supplies another conditional route; it is not an independent verification of Gay–Jeronimo's claim or a proof of quantum PCP.`,
     claim: r`**Gay and Jeronimo, [“Asymptotically Good Quantum Locally Testable Codes”](https://arxiv.org/abs/2609.20780v1)** (arXiv:2609.20780, v1, 17 September 2026).
 
@@ -190,9 +217,18 @@ What it claims:
 - Explicit binary CSS families with constant rate, linear distance, bounded check weight and qubit incidence, and constant soundness (Theorem 2.4.3).
 - The product-expansion argument is supplied within the manuscript, so the construction is unconditional.
 
+**Chen, Huang, Liu and Tang, [“Cubical Sheaf Complexes with Constant Expansion with Applications to Asymptotically Good qLTCs”](https://arxiv.org/abs/2609.28028v1)** (arXiv:2609.28028, v1, 23 September 2026), an independent second construction.
+
+What it claims:
+- Explicit, polynomial-time binary CSS families with constant rate, linear distance, check matrices of bounded row and column weight, and constant soundness for each check matrix (Theorem 1.2, the case $r=4$, $k=2$ of Theorem 6.2, which covers every dimension $r\ge4$ and degree $2\le k\le r-2$). The block lengths form a sparse infinite sequence.
+- The main new ingredient is a product-expansion theorem for Reed–Solomon codes evaluated on norm-one subsets of finite fields of characteristic two, with a constant independent of the code lengths (Theorem 5.4, proved in Appendix B). These codes are placed on arithmetic quotients of products of Bruhat–Tits trees, within the local-to-global framework of Dinur, Lin and Vidick, which removes that framework's polylogarithmic losses.
+- The theorem covers the parameter family of the Bafna–Li–Nguyen construction, which it would make unconditional. The authors describe their work as concurrent with and independent of Gay and Jeronimo's.
+
 Caveats:
-- Not peer reviewed, and no independent assessment was found. Hence “Claimed solved” rather than “Solved”.
-- The later conditional constructions of Bafna–Li–Nguyen and Cohen et al. are separate routes, not verifications.
+- Neither construction is peer reviewed, and no independent assessment of either was found. Hence “Claimed solved” rather than “Solved”.
+- Several proofs of Chen, Huang, Liu and Tang are compressed adaptations of Dinur–Lin–Vidick, and the argument uses as a theorem the sheaf-duality result of another preprint. Their paper was read in full here; its proofs were not checked line by line.
+- Chen, Huang, Liu and Tang state that the main construction and technical ideas were generated with GPT-6 Astra, with edge cases from GPT-5.6 Pro and Opus 5, and that they checked and rewrote the proofs.
+- The conditional constructions of Bafna–Li–Nguyen and Cohen et al. are separate routes, not verifications.
 - The authors report that the general direction was human; ChatGPT Pro versions 5 to 6 were used, with 5.6 and 6 Pro materially helping to orchestrate some expander–code interactions. They also state that they released the paper earlier in light of rumours that OpenAI had solved several major TCS problems, a reason for additional caution before assessment.
 - Neither this nor any other code construction alone supplies the constant-gap QMA-hardness reduction required by A6.`,
     relations: [{ id: "A6", type: "related" }, { id: "A18", type: "related" }],
@@ -200,6 +236,7 @@ Caveats:
       { label: "Li, Li & Liu, 'Transversal non-Clifford gates on almost-good quantum LDPC and quantum locally testable codes' (2026 preprint, v2)", url: "https://arxiv.org/abs/2604.01874v2" },
       { label: "Itay Cohen, Itai Leigh, Assaf Reiner, Amnon Ta-Shma, Elad Tzalik, 'Good Quantum Locally Testable Codes from Lossless Cubical Complexes' (2026 preprint, v2)", url: "https://arxiv.org/abs/2610.00525v2" },
       { label: "Gay & Jeronimo, 'Asymptotically Good Quantum Locally Testable Codes' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.20780v1" },
+      { label: "Chen, Huang, Liu & Tang, 'Cubical Sheaf Complexes with Constant Expansion with Applications to Asymptotically Good qLTCs' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.28028v1" },
       { label: "Bafna, Li & Nguyen, 'Good Quantum Locally Testable Codes from Product Expansion' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.26735v1" },
       { label: "Panteleev & Kalachev, 'Asymptotically good quantum and locally testable classical LDPC codes', STOC 2022", url: "https://doi.org/10.1145/3519935.3520017" },
       { label: "Dinur, Lin & Vidick, 'Expansion of higher-dimensional cubical complexes with application to quantum locally testable codes', FOCS 2024 (almost-good qLTCs)", url: "https://arxiv.org/abs/2402.07476" },
@@ -268,6 +305,13 @@ Standard reference: Irani, Natarajan, Nirkhe, Rao and Yuen, “Quantum search-to
   { id: "A11", cat: "complexity", horizon: "sharp", status: "claimed-solved",
     lean: { url: "https://github.com/physical-superintelligence/aaronson-ambainis", note: "The full conjecture, in Aaronson and Ambainis's normalisation, is formalized in Lean 4 according to PSI; the build was not rerun here." },
     reviewedAt: "2026-11-12",
+    claimStanding: [
+      ["Claim", "Full solution, with influence at least $\\tfrac{8\\sqrt{15}}{125\\pi^4}\\,\\varepsilon^{5/2}/d^6$ in Aaronson and Ambainis's normalization (Turturean, PSI, announced 6 November 2026)."],
+      ["Publication", "GitHub paper with code, then arXiv:2611.09773, still at v1; not peer reviewed."],
+      ["Our reading", "Theorem 1.1 and Corollary 1.2 matched against the question on 8 November 2026, including the factor-four change of normalization; the proof was not checked here."],
+      ["Lean", "Full claimed solution formalized by PSI, according to the authors; build not rerun here."],
+      ["Independent assessment", "No refereed assessment. Blanc, Docter, Strassle and Tan publish an exposition of the proof (arXiv:2611.11626), and Huffstutler, Miloschewsky and Podder a short proof that reproves the ingredient it uses (arXiv:2611.12795); both are unrefereed preprints."],
+    ],
     title: "Aaronson–Ambainis influential-variable conjecture",
     statement: r`Do universal constants $c,C>0$ exist such that every multilinear $p:\{-1,1\}^{n}\to[0,1]$ of degree $d\ge1$ and positive variance has some variable $i$ with $\operatorname{Inf}_i(p)\ge c(\operatorname{Var}(p)/d)^C$? Use the uniform measure and $\operatorname{Inf}_i(p)=\mathbb E[(p(x)-p(x^{\oplus i}))^2]/4$.`,
     definition: r`**The Aaronson–Ambainis conjecture** states that every bounded low-degree polynomial on the Boolean cube has a variable whose influence is polynomially related to its variance. Here $x^{\oplus i}$ flips the $i$th sign. The conjecture is an exact analytic statement, independent of implementation costs.
@@ -550,6 +594,13 @@ Mahadev's classical-verification protocol is a landmark positive result with com
   { id: "A20", cat: "complexity", horizon: "sharp", status: "claimed-solved",
     lean: { url: "https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/docs/274.md", note: "OpenAI reports a Lean formalization of the main bounded-error parity lower bound with zero-initialized ancillary qubits. The build was not rerun here." },
     reviewedAt: "2026-11-26",
+    claimStanding: [
+      ["Claim", "Full solution, in a stronger bounded-error form: no $\\mathsf{QAC}^0$ circuit beats random guessing on parity by a fixed margin (OpenAI Math Release manuscript, dated 24 September 2026). Gao, Ji and Liu, and Kintali, give self-contained simplified proofs of the same theorem."],
+      ["Publication", "OpenAI's GitHub release (unchanged since 6 October 2026), ECCC TR26-258 (18 October 2026) and Kintali's web page (version of 20 October 2026); none is on arXiv or peer reviewed."],
+      ["Our reading", "Kintali's simplification read in full and checked step by step on 26 November 2026, with no gap found. The OpenAI and Gao–Ji–Liu proofs were not checked here."],
+      ["Lean", "Main bounded-error lower bound, with zero-initialized ancillas, formalized by OpenAI, according to OpenAI; build not rerun here."],
+      ["Independent assessment", "No refereed assessment. The two simplifications by authors outside OpenAI reprove the theorem; Sun and Wang (arXiv:2611.34803) use its localization theorem as a black box."],
+    ],
     title: "Parity is not in QAC0",
     statement: r`Prove that no family of polynomial-size, constant-depth $\mathsf{QAC}^0$ circuits (arbitrary single-qubit gates and generalized Toffoli gates, with polynomially many ancillas initialized to $|0\rangle$) outputs $\mathrm{PARITY}_n(x)=x_1\oplus\cdots\oplus x_n$ with certainty on every input $x\in\{0,1\}^n$.`,
     definition: r`**The class** $\mathsf{QAC}^0$ is the class of polynomial-size, constant-depth quantum circuits built from arbitrary single-qubit gates and generalized Toffoli gates, the quantum analogue of $\mathsf{AC}^0$. Classically, parity is famously outside $\mathsf{AC}^0$.
@@ -647,6 +698,13 @@ Standard reference: Regev, “On lattices, learning with errors, random linear c
 
   { id: "A23", cat: "complexity", horizon: "incremental", status: "claimed-solved",
     reviewedAt: "2026-11-16",
+    claimStanding: [
+      ["Claim", "Meets the question's second target: triangle finding needs $\\Omega(n^{13/12})$ bounded-error queries (Cornelissen, Gilani and Zhou, arXiv:2611.06751, v1, 4 November 2026, Theorem 1.1). The exact exponent stays open."],
+      ["Publication", "arXiv preprint, still at v1; not peer reviewed."],
+      ["Our reading", "Theorem 1.1 matched against the question on 16 November 2026; the proof was not checked here."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found."],
+    ],
     title: "Quantum query complexity of triangle finding",
     statement: r`Determine the bounded-error quantum query complexity $Q_\triangle(n)$ of deciding whether an $n$-vertex graph, given by its adjacency-matrix oracle, contains a triangle (and finding one). The known bounds are $\Omega(n)\le Q_\triangle(n)\le O(n^{5/4})$; give an $O(n^{5/4-\varepsilon})$ algorithm or an $\Omega(n^{1+\varepsilon})$ lower bound.`,
     definition: r`**Triangle finding** asks whether a graph given by its adjacency-matrix oracle contains a triangle. It is a benchmark for quantum-walk and learning-graph methods.
@@ -816,8 +874,16 @@ A proof would make the simplest physical model of chaos a cryptographic object; 
       { label: "Raza, Eisert & Fefferman, 'Distinctness threshold for pseudorandom unitaries' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.03065v1" },
     ] },
 
-  { id: "A28", cat: "complexity", horizon: "sharp", status: "improved",
-    reviewedAt: "2026-11-16",
+  { id: "A28", cat: "complexity", horizon: "sharp", status: "claimed-solved",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Two independent claimed full solutions. Matthew Liston (Zenodo preprint v1.0, 22 October 2026, Theorem 1.1): total coefficient error at most $\\varepsilon$ and support inside the true support, for every fixed locality, degree and inverse temperature. Jinfu Gu (GitHub manuscript QC-P17 v1.1.0, commit dffc18a, submitted in issue #53 on 30 November 2026, Theorem 2.1): maximum coefficient error at most $\\varepsilon$ by a different algorithm, on the larger class with bounded total absolute coupling at each site."],
+      ["Publication", "Liston: Zenodo preprint (doi:10.5281/zenodo.23579855), not on arXiv. Gu: GitHub manuscript, not on arXiv. Neither is peer reviewed."],
+      ["Our reading", "Both manuscripts read in full on 30 November 2026; both theorems match the statement's quantifiers. In Gu's proof, the thermal conditioning, near-commutation, polynomial KMS and radial estimates, the stochastic-gradient recursion and the order of parameter choices were checked by hand with no gap found; the bit-complexity analysis was not checked in detail. Liston's proof was read but not checked step by step."],
+      ["Computation", "Gu's three finite-identity and reduced-budget scripts were rerun here and reproduce the archived outputs; they test individual identities, not the theorem."],
+      ["Lean", "Partial for both. Gu formalizes 15 algebraic and scalar lemmas; Liston formalizes one refinement certificate conditionally on analytic inputs. Neither formalizes the learner, so there is no Lean verified badge. Builds not rerun here."],
+      ["Independent assessment", "None found. Both proofs are disclosed as AI-generated, with no human proof verification recorded; they use different algorithms and are separate routes, not verifications of each other."],
+    ],
     title: "Learning Hamiltonian structure from Gibbs states at any temperature",
     statement: r`Fix locality $k$, degree $g$ and inverse temperature $\beta>0$. For an $n$-qubit Hamiltonian $H=\sum_{P\ne I}a_PP$ with real coefficients $|a_P|\le1$, nonidentity Pauli terms of weight at most $k$, each qubit in at most $g$ terms, and unknown support, can the coefficients be learned to accuracy $\varepsilon$ from $\mathrm{poly}(n,1/\varepsilon)$ copies of $e^{-\beta H}/\mathrm{Tr}\,e^{-\beta H}$ in polynomial classical time, for every fixed $\beta$? The identity coefficient is excluded because a constant energy shift leaves the Gibbs state unchanged.`,
     definition: r`**Hamiltonian learning from Gibbs states** asks to recover the coefficients of a local Hamiltonian from copies of its thermal state; in structure learning the set of interaction terms is unknown. This is the basic inverse problem of quantum many-body physics and a benchmark for quantum learning theory.
@@ -826,9 +892,31 @@ Anshu, Arunachalam, Kuwahara and Soleimanifar gave sample-efficient learning, Na
     progress: r`- Haah, Kothari and Tang gave optimal high-temperature algorithms ([arXiv:2108.04842](https://arxiv.org/abs/2108.04842)).
 - Bakshi, Liu, Moitra and Tang learn the coefficients at any constant temperature in polynomial time, when the interaction structure is known ([arXiv:2310.02243](https://arxiv.org/abs/2310.02243)).
 - For general bounded-degree interaction graphs, structure learning is solved only at high temperature: Lewis, Tang and Wright (June 2026; v2 of 2 October 2026) give an efficient algorithm below an explicit inverse-temperature threshold, and explicitly leave the all-temperature case open ([arXiv:2606.30358](https://arxiv.org/abs/2606.30358v2)).
-- For lattice-like Hamiltonians, Bergamaschi (1 October 2026, v1) gives the first structure-learning algorithm at every fixed $\beta$ ([arXiv:2610.01074](https://arxiv.org/abs/2610.01074v1)). The unknown interaction graph must have bounded degree and polynomial volume growth, but no embedding is given to the learner. The algorithm uses $e^{\mathrm{poly}(\beta)}\log n$ copies, up to accuracy factors, and $n^{\mathrm{poly}(\beta)}$ time. Its "stationarity test" measures the rate of change of local observables under the detailed-balanced Gibbs-sampler Lindbladian of a guessed Hamiltonian.`,
-    residual: r`Supplying all candidate Pauli terms to the known-structure algorithms breaks their bounded-degree assumption. The lattice case is now covered at every fixed $\beta$; what remains is bounded-degree interaction graphs without polynomial volume growth, such as expanders. A positive answer for every fixed $\beta$ in that generality, or a hardness result at low temperature, would settle the question.`,
+- For lattice-like Hamiltonians, Bergamaschi (1 October 2026, v1) gives the first structure-learning algorithm at every fixed $\beta$ ([arXiv:2610.01074](https://arxiv.org/abs/2610.01074v1)). The unknown interaction graph must have bounded degree and polynomial volume growth, but no embedding is given to the learner. The algorithm uses $e^{\mathrm{poly}(\beta)}\log n$ copies, up to accuracy factors, and $n^{\mathrm{poly}(\beta)}$ time. Its "stationarity test" measures the rate of change of local observables under the detailed-balanced Gibbs-sampler Lindbladian of a guessed Hamiltonian.
+- Supplying all candidate Pauli terms to the known-structure algorithms breaks their bounded-degree assumption, which is why general bounded-degree graphs without polynomial volume growth, such as expanders, remained open after these works. Two AI-generated claimed solutions now cover them (below).`,
+    claim: r`**Matthew Liston, [“Learning an unknown bounded-degree quantum Hamiltonian from one thermal state”](https://doi.org/10.5281/zenodo.23579855)** (Zenodo preprint, v1.0, 22 October 2026), Theorem 1.1.
+
+What it claims:
+- For fixed locality, interaction degree and positive rational inverse temperature and coefficient bound, with unknown support and no assumption on geometry, gap, correlation decay or minimum coupling, an algorithm using only product single-qubit Pauli measurements on independent Gibbs copies outputs rational coefficients with total error at most $\varepsilon$ and support inside the true support, with polynomial copies, time and bit complexity. This answers the statement, since the maximum error is at most the total error.
+- The method combines a thermal Gram floor for fixed-weight operators, a measured stationarity certificate, local selectors of the interaction stars, and a coarse sum-of-squares stage followed by refinement stages built on the flat-polynomial certificate of Bakshi, Liu, Moitra and Tang.
+- The claim was reported to the QIQCOP catalogue on 23 October 2026 ([issue #148](https://github.com/Naixu-Guo/quantum-open-problems/issues/148), open, no response as of 30 November 2026).
+
+**Jinfu Gu, [“Learning an unknown local Hamiltonian from Gibbs states at every fixed temperature”](https://github.com/gjf-web/open-problems-and-solutions/blob/dffc18ab093c863867d1c033780a64ad95739b52/research/domains/quantum-computing/papers/QC-P17-gibbs-structure/manuscript/paper.pdf)** (QC-P17 v1.1.0, commit dffc18a; submitted on 30 November 2026 in [issue #53](https://github.com/jpbruneton/open_quantum_problems/issues/53)), Theorem 2.1, an independent second proof.
+
+What it claims:
+- For fixed locality $k$, a bound $g$ on the total absolute coupling $\max_i\sum_{P\ni i}|a_P|$ at each site and a known $\beta>0$, a randomized learner using random single-qubit Pauli measurements on independent Gibbs copies estimates every nonidentity coefficient to maximum error $\varepsilon$ with probability at least $1-\delta$, with copies, bit complexity and measurements polynomial in $n$, $1/\varepsilon$ and $\log(1/\delta)$. The statement's class is the special case where at most $g$ terms of modulus at most one meet each qubit; the larger class allows arbitrarily many weak terms per site.
+- The algorithm is projected stochastic descent over a convex set of candidates. Linear stationarity constraints force each candidate to nearly commute with the true Hamiltonian, a polynomial KMS identity built on the same flat polynomials yields an error direction, and random signed commutator paths evaluate that direction without enumerating high-weight Pauli strings.
+- The manuscript credits Liston's earlier claim and states that the change is in the source class and the algorithm.
+
+Caveats:
+- Neither manuscript is on arXiv or peer reviewed, and both are disclosed as AI-generated without human proof verification. Hence “Claimed solved” rather than “Solved”.
+- Both results are asymptotic. The polynomial degrees depend on $k$, the coupling bound and $\beta$ through astronomically large constants: Liston's exponents involve doubly exponential constants, and Gu's budget gives a polynomial degree above $2^{288}$ already for $k=2$ and unit coupling. These are existence results for polynomial resources, not practical algorithms.
+- Gu's proof was checked here at the level of its key lemmas without finding a gap; this is not an expert certification. Liston's proof was read but not checked step by step.
+- Lean coverage is partial for both (component lemmas for Gu; one refinement certificate, conditional on analytic inputs, for Liston), so there is no Lean verified badge.`,
+    residual: r`If the claims hold, coefficients of bounded-degree Hamiltonians with unknown structure can be learned from Gibbs states at every fixed $\beta$ with polynomial resources. What remains is an independent verification of either proof, copy counts closer to the near-logarithmic dependence on $n$ known for lattice-like graphs, now with polynomial time on bounded-degree expanders, and resource exponents that do not depend on the temperature; the present exponents are astronomically large.`,
     evidence: [
+      { kind: "preprint", role: "claimed-solution", summary: "First claimed full solution: polynomial-resource learner with product Pauli measurements for unknown bounded-degree Hamiltonians at every fixed inverse temperature, with total coefficient error at most ε and no false positives. AI-generated, with astronomically large exponents; partial conditional Lean; read in full, not peer reviewed.", url: "https://doi.org/10.5281/zenodo.23579855", date: "2026-10-22", version: "v1" },
+      { kind: "preprint", role: "claimed-solution", summary: "Independent second claimed solution by a different algorithm (projected stochastic descent on a polynomial KMS residual with random commutator paths), extending the class to bounded total absolute coupling per site; maximum coefficient error at most ε. AI-generated, astronomically large exponents, Lean for component lemmas only; key lemmas checked here, not peer reviewed.", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/dffc18ab093c863867d1c033780a64ad95739b52/research/domains/quantum-computing/papers/QC-P17-gibbs-structure/manuscript/paper.pdf", date: "2026-11-30" },
       { kind: "preprint", role: "progress", summary: "Structure learning at every fixed inverse temperature for k-local Hamiltonians whose unknown interaction graph has bounded degree and polynomial volume growth, with e^{poly(β)} log n samples and n^{poly(β)} time; general bounded-degree interaction graphs remain open.", url: "https://arxiv.org/abs/2610.01074v1", date: "2026-10-01", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Efficient structure learning from high-temperature Gibbs states; the all-temperature case is explicitly left open.", url: "https://arxiv.org/abs/2606.30358v2", date: "2026-10-02", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Polynomial-time learning of Hamiltonian coefficients from Gibbs states at any constant temperature, with known interaction structure (STOC 2024).", url: "https://arxiv.org/abs/2310.02243v2", date: "2026-05-08", version: "v2" },
@@ -836,6 +924,8 @@ Anshu, Arunachalam, Kuwahara and Soleimanifar gave sample-efficient learning, Na
     provenance: [
       { summary: "Lewis, Tang and Wright state that the main technical proofs, except the lower bound, were written without AI, checked with ChatGPT 5.6 Sol (which found issues they repaired), and that the lower-bound proof was generated with ChatGPT 6 Astra; the final proofs were written and verified by the authors.", url: "https://arxiv.org/abs/2606.30358v2", version: "v2" },
       { summary: "Bergamaschi thanks ChatGPT 5.5–6 and Gemini Argon for help with writing proofs, checking them and producing figures, and reports that ChatGPT 5.6 helped remove a log n factor in a shadow-tomography argument and simplify Lipschitz-estimate proofs.", url: "https://arxiv.org/abs/2610.01074v1", version: "v1" },
+      { summary: "Liston describes the work as AI-generated research that he directed and curated: the mathematics, proofs, formalization and manuscript substantially involve AI systems (the paper names OpenAI Astra for the internal audit and manuscript, OpenAI Sol for the conditional Lean certificate and Claude Opus for editorial revision). No independent human proof verification, external endorsement or peer review is claimed.", url: "https://doi.org/10.5281/zenodo.23579855", version: "v1" },
+      { summary: "Gu's issue states that he supplied the question and research transcript and directed the project; the final proof stage was gpt-6-2-thinking, OpenAI Codex assisted with proof reconstruction, literature comparison, manuscript, computation and Lean, a GPT-6.2 Astra review is recorded for v1.0.0, and Codex GPT-6 agents audited v1.1.0. Human mathematical sign-off and external peer review are unrecorded.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/53" },
     ],
     relations: [{ id: "O9", type: "related" }, { id: "A17", type: "related" }],
     refs: [
@@ -845,6 +935,8 @@ Anshu, Arunachalam, Kuwahara and Soleimanifar gave sample-efficient learning, Na
       { label: "Narayanan, 'Improved algorithms for learning quantum Hamiltonians, via flat polynomials', COLT 2025", url: "https://arxiv.org/abs/2407.04540" },
       { label: "Lewis, Tang & Wright, 'Learning the structure of open quantum systems' (2026 preprint, v2)", url: "https://arxiv.org/abs/2606.30358v2" },
       { label: "Bergamaschi, 'The stationarity test: a framework for learning quantum many-body systems from their thermal states' (2026 preprint, v1)", url: "https://arxiv.org/abs/2610.01074v1" },
+      { label: "Liston, 'Learning an unknown bounded-degree quantum Hamiltonian from one thermal state' (Zenodo preprint, v1.0, 2026)", url: "https://doi.org/10.5281/zenodo.23579855" },
+      { label: "Gu, 'Learning an unknown local Hamiltonian from Gibbs states at every fixed temperature' (QC-P17 v1.1.0, GitHub manuscript, 2026)", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/dffc18ab093c863867d1c033780a64ad95739b52/research/domains/quantum-computing/papers/QC-P17-gibbs-structure/manuscript/paper.pdf" },
     ] },
 
   { id: "A29", cat: "complexity", horizon: "sharp",
@@ -872,6 +964,14 @@ Standard reference: Aaronson and Christiano, “Quantum money from hidden subspa
 
   { id: "A30", cat: "complexity", horizon: "sharp", status: "claimed-solved",
     reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Two full solutions: Zhang and Chen for every exact qubit code with $K>1$ (arXiv:2606.15558, v1, June 2026); Grishin and Zabokritskiy, by a different route, for every integer local dimension $p\\ge2$ through the stronger Yu–Lai–Oh bounds (arXiv:2610.30088, v2, October 2026)."],
+      ["Publication", "Both arXiv preprints (v1 and v2 respectively); not peer reviewed. Grishin and Zabokritskiy's certificates are archived on Zenodo."],
+      ["Our reading", "Grishin and Zabokritskiy's 180-page paper read in full on 30 November 2026, with no error found. Zhang and Chen's qubit proof was matched against the question on 8 November 2026 but not checked here."],
+      ["Computation", "For Grishin and Zabokritskiy, the interval-arithmetic run on 16,699 rectangles and the regeneration of 35,476 coefficient arrays were replayed here with the authors' code and passed; the package for Appendices A–I was not replayed."],
+      ["Lean", "Partial: mariyaholic formalizes the overlap inequality and the qubit bound from weight-enumerator identities and Rains's length bound taken as hypotheses (build replayed here under Lean 4.36.0); the reduction from a physical code is not formalized."],
+      ["Independent assessment", "None found. The two proofs are independent of each other, which is not a verification of either."],
+    ],
     title: "Degenerate quantum codes and the quantum Hamming bound",
     statement: r`Can an exact qubit quantum code $((n,K,d))$ with $K>1$ violate the quantum Hamming bound $K\sum_{j=0}^{t}\binom{n}{j}3^j\le 2^n$, $t=\lfloor(d-1)/2\rfloor$? The bound is proved for nondegenerate codes; the question is whether degeneracy can beat it.`,
     definition: r`**The quantum Hamming bound** (sphere-packing bound) follows from a counting argument when distinct correctable errors map the code to orthogonal subspaces. Degenerate codes, where different errors act identically on the code space, escape the argument.
@@ -925,6 +1025,13 @@ Caveats:
 
   { id: "A31", cat: "complexity", horizon: "sharp", status: "claimed-solved",
     reviewedAt: "2026-11-08",
+    claimStanding: [
+      ["Claim", "Full positive answer at diamond-norm error at most $1/2$, with a nonconstructive Boolean oracle (OpenAI Math Release manuscript, dated 5 October 2026, Theorem 1.1)."],
+      ["Publication", "GitHub release, unchanged since 6 October 2026, not on arXiv; not peer reviewed."],
+      ["Our reading", "Theorem 1.1 matched against the question on 8 November 2026, quantifiers and resources included; the proof was not checked here."],
+      ["Lean", "Not formalized; none is listed for this family."],
+      ["Independent assessment", "No refereed assessment. He, Ou and Zhao (arXiv:2611.02819) re-expose the construction in their Appendix B and use it to prove unitaryQIP = unitaryPSPACE."],
+    ],
     title: "The unitary synthesis problem",
     statement: r`(Aaronson–Kuperberg.) Is there a polynomial-size quantum oracle circuit family $\{A_n\}$, depending only on $n$, such that for every $n$-qubit unitary $U$ some Boolean oracle $f$ makes $A_n^f$ implement $U$ to constant error in diamond norm?`,
     definition: r`**The unitary synthesis problem** asks whether every unitary can be implemented efficiently given a suitable classical oracle, the unitary analogue of the fact that any Boolean function is computable with an oracle for it. A positive answer means classical oracles suffice for quantum transformations; a negative one would separate quantum from classical advice in a strong sense.
@@ -1019,6 +1126,13 @@ The question of how the complexity of $|\psi\rangle^{\otimes n}$ depends on $n$ 
 
   { id: "A34", cat: "complexity", horizon: "sharp", status: "claimed-solved",
     reviewedAt: "2026-11-14",
+    claimStanding: [
+      ["Claim", "Full positive answer: an explicit symmetric function on $2m$ bits needs $m+1$ queries, and a family needs $n/2+\\Omega(n^{1/3})$ (Deng, Hao, Lin, Liu, Mirrokni, Shao and Woodruff, arXiv:2611.09809, v1, Theorems 1.2–1.3)."],
+      ["Publication", "arXiv preprint, still at v1; not peer reviewed."],
+      ["Our reading", "Paper read on 14 November 2026, with the Lean package's README and headline file; the statements match the question, but the proof was not checked here."],
+      ["Lean", "Full claimed answer formalized (all the lower bounds) by the authors, according to the authors; the upper bound of Theorem 1.1 is outside the package; build not rerun here."],
+      ["Independent assessment", "None found."],
+    ],
     title: "Quantum query complexity beyond n/2",
     statement: r`(Kimmel; Aaronson 2014, question 5.) Is there a Boolean function $f:\{0,1\}^n\to\{0,1\}$ whose bounded-error quantum query complexity $Q_\varepsilon(f)$ is strictly greater than $n/2$?`,
     definition: r`**The $n/2$ threshold.** Parity needs exactly $\lceil n/2\rceil$ quantum queries, even with bounded error (Beals, Buhrman, Cleve, Mosca and de Wolf, [arXiv:quant-ph/9802049](https://arxiv.org/abs/quant-ph/9802049)). Van Dam's oracle interrogation recovers the whole input with $n/2+O(\sqrt n)$ queries, so every Boolean function costs at most that ([arXiv:quant-ph/9805006](https://arxiv.org/abs/quant-ph/9805006)). The polynomial method cannot prove more than $n/2$, since the degree of any Boolean function is at most $n$.
@@ -1060,24 +1174,44 @@ Caveats:
   { id: "A35",
     cat: "complexity",
     horizon: "sharp",
-    status: "improved",
-    reviewedAt: "2026-11-16",
+    status: "claimed-solved",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Full solution of Open Problem 2.2: for every $L=4^k$, a connected bipartite simple unweighted graph with $O(L^3)$ vertices, $O(L^4)$ edges and maximum degree $O(L)$ has adjacency PST at time $\\pi/128$ between two vertices at distance $L$ equal to its diameter (Jinfu Gu, manuscript v1.0.1, commit ec2716f, submitted in issue #54 on 30 November 2026)."],
+      ["Publication", "GitHub manuscript v1.0.1, not on arXiv; not peer reviewed."],
+      ["Our reading", "Manuscript read in full on 30 November 2026; the carry schedule, the factorization of the interface blocks, the lifting to cyclic unit edges and the distance argument were checked by hand with no gap found."],
+      ["Computation", "Independent check here, using only the contributor's integer blocks: the block identities hold in exact arithmetic for $L=4,16,64,256$, and the full graph for $L=16$ (155,650 vertices, 7,460,864 edges), rebuilt from the paper's rules, transfers with probability 1 to within $3\\times10^{-14}$ and phase $+1$ across its diameter."],
+      ["Lean", "Partial: 32 component lemmas are formalized by the author; the graph family and the PST theorem are not. No Lean verified badge; build not rerun here."],
+      ["Independent assessment", "None found beyond the checks made here. The proof is AI-generated, with no human sign-off recorded."],
+    ],
     title: "Perfect state transfer at long distance in polynomial-size unweighted graphs",
-    statement: r`For a simple unweighted graph $G$ with adjacency matrix $A$, perfect state transfer (PST) from $u$ to $v$ occurs if $|(e^{itA})_{vu}|=1$ for some $t>0$. (Coutinho–Guo 2024, Open Problem 2.2.) Is there an infinite family of connected simple graphs with PST between vertices at distance $d\to\infty$ whose number of vertices is bounded by a polynomial in $d$? Quantitative form (Open Problem 2.1): if PST occurs in a graph with $m$ edges and diameter $D$, the best bound is $D^3\le80m$; show $m=\Omega(D^k)$ for some $k>3$.`,
+    statement: r`For a simple unweighted graph $G$ with adjacency matrix $A$, perfect state transfer (PST) from $u$ to $v$ occurs if $|(e^{itA})_{vu}|=1$ for some $t>0$. (Coutinho–Guo 2024, Open Problem 2.2.) Is there an infinite family of connected simple graphs with PST between vertices at distance $d\to\infty$ whose number of vertices is bounded by a polynomial in $d$? The related quantitative Open Problem 2.1, which asks for a better lower bound on the number of edges, is recorded in the residual.`,
     definition: r`**Perfect state transfer** moves a qubit excitation exactly from $u$ to $v$ under the continuous-time quantum walk $e^{itA}$, as in a spin network with uniform couplings. With engineered couplings the problem is easy: Christandl, Datta, Ekert and Landahl's weighted paths transfer perfectly over any distance with $D+1$ vertices, “Perfect state transfer in quantum spin networks”, PRL 92, 187902 (2004), [arXiv:quant-ph/0309131](https://arxiv.org/abs/quant-ph/0309131). With unit weights, the standard examples, such as hypercubes and Cartesian powers of the path on three vertices, have exponentially many vertices in the transfer distance. Godsil's survey “State transfer on graphs”, [arXiv:1102.4898](https://arxiv.org/abs/1102.4898) (Discrete Math., 2012), develops the spectral theory of PST on graphs, including Cartesian products, cubelike graphs and the fact that among paths only $P_2$ and $P_3$ admit PST.
 
 Coutinho and Guo restate the question as Open Problems 2.1 and 2.2 of “Selected open problems in continuous-time quantum walks”, Special Matrices 12 (2024), [arXiv:2404.02236](https://arxiv.org/abs/2404.02236): the earlier compression procedure “did not lead to an infinite family” of size polynomial in the diameter.`,
     progress: r`- Godsil (2012) surveyed state transfer on graphs: periodicity, Cartesian products such as hypercubes and powers of $P_3$, cubelike graphs, and PST on paths only for $P_2$ and $P_3$ ([arXiv:1102.4898](https://arxiv.org/abs/1102.4898)).
-- Coutinho (Discrete Math., 2018) proved that the number of edges is bounded below by a cubic function of the eccentricity of a periodic vertex, which constrains PST graphs ([arXiv:1802.08734](https://arxiv.org/abs/1802.08734)).
+- Coutinho (Discrete Math., 2019) proved that the number of edges is bounded below by a cubic function of the eccentricity of a periodic vertex, which constrains PST graphs ([arXiv:1802.08734](https://arxiv.org/abs/1802.08734)).
 - Kay (2018) built uniformly coupled graphs with PST using fewer vertices than earlier constructions for a given distance. The scaling remains exponential; Coutinho, Guo and Schmeits describe the gain as being “only […] in the base of the exponent” ([arXiv:1808.00696](https://arxiv.org/abs/1808.00696v2)).
 - Coutinho, Juliano and Spier (2023) proved that $P_2$ and $P_3$ are the only trees with adjacency PST, which rules out trees as a route ([arXiv:2305.10199](https://arxiv.org/abs/2305.10199v1)).
 - Coutinho and Guo (2024) combined earlier arguments with an eigenvalue-separation result to obtain $D^3\le80m$, and posed Open Problems 2.1 and 2.2 ([arXiv:2404.02236](https://arxiv.org/abs/2404.02236v1)).
 - Coutinho, Guo and Schmeits (2025; v4 September 2026) introduced the weaker notion of peak state transfer, realised over arbitrary distances by weighted paths with transfer probability tending to $\pi/4$. They ask for the analogous edge lower bound (Open Problem 7.2) ([arXiv:2505.11986](https://arxiv.org/abs/2505.11986v4)).`,
-    residual: r`No unweighted family of size $2^{o(d)}$ is known, and no lower bound beyond cubic. Intermediate targets: a family with a subexponential number of vertices in the transfer distance; $m=\Omega(D^{3+\delta})$ for PST between strongly cospectral vertices; the analogous bound for peak state transfer. Related open problems from the same survey are a polynomial-time test for pretty good state transfer (Open Problem 2.4) and a combinatorial characterisation of strong cospectrality (Open Problem 2.3).`,
+    claim: r`**Jinfu Gu, [“Perfect state transfer at long distance in polynomial-size graphs”](https://github.com/gjf-web/open-problems-and-solutions/blob/ec2716f506352e939f2efebf2b950eb1aa76a125/docs/papers/polynomial-pst/paper.pdf)** (v1.0.1, dated 1 December 2026, commit ec2716f; submitted on 30 November 2026 in [issue #54](https://github.com/jpbruneton/open_quantum_problems/issues/54)).
+
+What it claims:
+- For every $L=4^k$, a connected bipartite simple graph with $O(L^3)$ vertices, $O(L^4)$ edges and maximum degree $O(L)$ has two vertices $u,v$ with $d(u,v)=\operatorname{diam}(G)=L$ and $e^{i\pi A/128}e_u=e_v$: perfect state transfer with phase $+1$ across the diameter. This answers Open Problem 2.2 for both its edge-count and vertex-count readings.
+- The construction realizes the Krawtchouk weighted path of Christandl et al. as the restriction of the adjacency matrix to an invariant subspace, the pseudo-equitable compression of hypercubes that Coutinho and Guo suggested. Each layer carries a positive vector with power-of-two entries whose squared norm is the binomial coefficient $\binom{L}{i}$; a carry schedule keeps every interface block integral after scaling by 64, so each block is realized by cyclic shifts with unit edges, and stars at the two ends keep $u$ and $v$ individual vertices.
+
+Caveats:
+- The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. It is AI-generated, and no human mathematical sign-off is recorded. Hence “Claimed solved” rather than “Solved”.
+- The proof was read in full here without finding a gap, and the $L=16$ graph (155,650 vertices) was rebuilt independently and transfers perfectly across its diameter.
+- Only distances that are powers of four are covered, which suffices for an infinite family. The constants are large (about $3.9\times10^{12}$ vertices at $L=1024$); our check shows that a common scale of 8 already suffices at $L=16$ and 16 at $L=64$ and $256$.
+- A Lean 4 development checks 32 component lemmas; the graph family and the transfer theorem are not formalized, so there is no Lean verified badge.`,
+    residual: r`If the claim holds, unweighted PST graphs of size polynomial in the transfer distance exist, with $O(D^3)$ vertices and $O(D^4)$ edges. What remains is an independent assessment; Open Problem 2.1, which asks to improve the bound $D^3\le80m$ for a PST graph with $m$ edges and diameter $D$ to $m=\Omega(D^k)$ for some $k>3$; the optimal exponents for vertices and edges; and polynomial families for every distance rather than powers of four. Further targets are $m=\Omega(D^{3+\delta})$ for PST between strongly cospectral vertices and the analogous bound for peak state transfer. Related open problems from the same survey are a polynomial-time test for pretty good state transfer (Open Problem 2.4) and a combinatorial characterisation of strong cospectrality (Open Problem 2.3).`,
     evidence: [
+      { kind: "preprint", role: "claimed-solution", summary: "Claimed solution of Open Problem 2.2: for every L = 4^k, a connected bipartite simple graph with O(L^3) vertices, O(L^4) edges and maximum degree O(L) has adjacency PST between two vertices at distance L equal to its diameter, via a pseudo-equitable compression of the hypercube realizing the Krawtchouk chain. AI-generated GitHub manuscript v1.0.1; proof read here and the L = 16 graph rebuilt independently; Lean for component lemmas only; not peer reviewed.", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/ec2716f506352e939f2efebf2b950eb1aa76a125/docs/papers/polynomial-pst/paper.pdf", date: "2026-11-30" },
       { kind: "published",
         role: "progress",
-        summary: "The number of edges is at least cubic in the eccentricity of a periodic vertex, which constrains the size of PST graphs (Discrete Math., 2018).",
+        summary: "The number of edges is at least cubic in the eccentricity of a periodic vertex, which constrains the size of PST graphs (Discrete Math. 342 (2019)).",
         url: "https://arxiv.org/abs/1802.08734v1",
         date: "2018-02-23",
         version: "v1" },
@@ -1090,14 +1224,17 @@ Coutinho and Guo restate the question as Open Problems 2.1 and 2.2 of “Selecte
         date: "2024-04-02",
         version: "v1" },
     ],
-    provenance: [],
+    provenance: [
+      { summary: "Gu's issue states that he commissioned the investigation and supplied a two-stage ChatGPT research record identifying the model as gpt-6-2-thinking; OpenAI Codex developed the exposition and a finite-integer proof estimate, implemented the exact-arithmetic and Lean checks and checked primary sources; a GPT-6.2 Astra editor examined the initial construction; for v1.0.1 Codex rederived the proof and wrote an independent certificate verifier, and a separate AI referee ran a carry-schedule stress test. Human mathematical sign-off and external peer review are unrecorded.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/54" },
+    ],
     relations: [
       { id: "A36", type: "related" },
     ],
     refs: [
+      { label: "Gu, 'Perfect state transfer at long distance in polynomial-size graphs' (GitHub manuscript, v1.0.1, 2026)", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/ec2716f506352e939f2efebf2b950eb1aa76a125/docs/papers/polynomial-pst/paper.pdf" },
       { label: "Coutinho & Guo, 'Selected open problems in continuous-time quantum walks', Special Matrices 12 (2024), §2", url: "https://arxiv.org/abs/2404.02236" },
       { label: "Godsil, 'State transfer on graphs', Discrete Math. (2012)", url: "https://arxiv.org/abs/1102.4898" },
-      { label: "Coutinho, 'Quantum walks and the size of the graph', Discrete Math. (2018)", url: "https://arxiv.org/abs/1802.08734" },
+      { label: "Coutinho, 'Quantum walks and the size of the graph', Discrete Math. 342 (2019) 2765–2769", url: "https://arxiv.org/abs/1802.08734" },
       { label: "Kay, 'The Perfect State Transfer Graph Limbo' (2018 preprint)", url: "https://arxiv.org/abs/1808.00696" },
       { label: "Christandl, Datta, Ekert & Landahl, 'Perfect state transfer in quantum spin networks', PRL 92, 187902 (2004)", url: "https://arxiv.org/abs/quant-ph/0309131" },
       { label: "Coutinho, Juliano & Spier, 'No perfect state transfer in trees with more than 3 vertices' (2023)", url: "https://arxiv.org/abs/2305.10199" },
@@ -1152,6 +1289,13 @@ The cycle conjecture is recalled as open by Cao and Zhu ([arXiv:2607.04207](http
     horizon: "sharp",
     status: "claimed-solved",
     reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Full positive answer: uniform geometric convergence when $R_{\\rm Siegel}=3\\cdot2^{3\\nu+4}\\,s\\,\\|Q^{-1}F_2Q^{\\otimes2}\\|\\,M/\\Delta<1$, with truncation order $O(\\log(T/\\varepsilon))$ (Ximing Wang, manuscript v2.0.0, 29 November 2026, Theorem 1.1)."],
+      ["Publication", "GitHub release v2.0.0, deposited identically on Zenodo on 29 November 2026 (preprint record v2.0.0, doi:10.5281/zenodo.24648731, with the PDF, LaTeX source, Lean project and axiom list); not on arXiv; not peer reviewed."],
+      ["Our reading", "Manuscript read in full on 30 November 2026; every estimate was rederived, with no gap found."],
+      ["Lean", "Full claimed theorem formalized by the author, in the original coordinates, according to the author; build not reproduced here, so no Lean verified badge."],
+      ["Independent assessment", "None found."],
+    ],
     title: "Carleman convergence for nonresonant spectra in the Siegel domain",
     statement: r`(Jennings, Korzekwa, Lostaglio, Sornborger, Subasi and Wang, 2025–2026, §1.3.1, §5 and §8.) Let $\dot x=F_1x+F_2x^{\otimes2}$ on $\mathbb C^N$, with $F_1=Q\,\mathrm{diag}(\lambda_1,\dots,\lambda_N)Q^{-1}$ and $\mathrm{Re}\,\lambda_i\le0$. Assume the spectrum is nonresonant, $\lambda_i\neq\sum_j\alpha_j\lambda_j$ for all $\alpha\in\mathbb N_0^N$ with $|\alpha|\ge2$, and lies in the Siegel domain: $0$ belongs to the convex hull of $\{\lambda_i\}$. Assume moreover that it is of Diophantine type $(\Delta,\nu)$ with $\nu>0$: $|\lambda_i-\sum_j\alpha_j\lambda_j|\ge\Delta\,(|\alpha|-1)^{-\nu}$. Let $y^{[1]}_k(t)$ be the first block of the order-$k$ truncated Carleman embedding. Is there a smallness condition on $s\,\|Q^{-1}F_2Q^{\otimes2}\|\,\sup_t\|Q^{-1}x(t)\|/\Delta$, depending only on $\nu$ ($s$ the column sparsity of $Q^{-1}F_2Q^{\otimes2}$), under which $\sup_{t\le T}\|x(t)-y^{[1]}_k(t)\|\to0$ as $k\to\infty$, ideally with $k=\mathrm{polylog}(T/\varepsilon)$ sufficing? Or is there a Diophantine Siegel-domain system for which the truncation error does not converge at arbitrarily small nonlinearity?`,
     definition: r`**Carleman linearization** embeds a polynomial ODE into an infinite linear system for the monomials $x,x^{\otimes2},x^{\otimes3},\dots$, truncated at order $k$. It underlies the quantum algorithms for nonlinear ODEs of Liu et al., “Efficient quantum algorithm for dissipative nonlinear differential equations”, PNAS 118, e2026805118 (2021), [arXiv:2011.03185](https://arxiv.org/abs/2011.03185). Explicit finite-time truncation bounds are due to Forets and Pouly ([arXiv:1711.02552](https://arxiv.org/abs/1711.02552)).
@@ -1163,7 +1307,7 @@ The question is posed by Jennings et al. ([arXiv:2509.07155](https://arxiv.org/a
 - Liu et al. (PNAS 2021) proved arbitrary-time convergence for dissipative systems with $R<1$ ([arXiv:2011.03185](https://arxiv.org/abs/2011.03185)). Jennings et al. later showed that the proof implicitly assumes $F_1$ normal, and corrected it.
 - Jennings et al. (Quantum 10, 2233, 2026) explicitly diagonalize the Carleman matrix of nonresonant systems. In the Poincaré domain they prove convergence when $F_0=0$ and $R_\Delta<1$, with $R_\Delta$ built from the sparsity, $\|Q^{-1}F_2Q^{\otimes2}\|$, the norm bound on $Q^{-1}x(t)$ and the normalized no-resonance gap (Theorem 5.9). In the Siegel domain, under the type-$(\Delta,\nu)$ assumption, their error bound (Theorem I.5) contains a factor $k!\,\Xi_\nu(k-1)$ that grows faster than $C^k$. It therefore does not imply convergence, even for arbitrarily small nonlinearity. They prove convergence in two special cases: $F_2$ does not couple two invariant sub-blocks that each lie in the Poincaré domain (Assumption 5.10, Theorem 5.12), and $F_2$ oscillates in time (Theorem 5.13). They state that this “does not show that Carleman convergence necessarily fails in the Siegel domain” (§5.4.2) ([arXiv:2509.07155](https://arxiv.org/abs/2509.07155v3)).
 - Boreale and Collodi (23 June 2026) give degree-aware Carleman error bounds with geometric convergence over certified finite horizons. They do not address the Siegel domain ([arXiv:2606.24473](https://arxiv.org/abs/2606.24473v1)).`,
-    claim: r`**Ximing Wang, [“Geometric Convergence of Carleman Linearization for Nonresonant Quadratic Systems in the Siegel Domain”](https://github.com/vexpaer/justsomepaper/blob/8ba6316f46dc00a92e4a6b011fe9222d6916df47/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.pdf)** (manuscript of 28 November 2026, revised 29 November 2026 as GitHub release a37-carleman-siegel-convergence-v2.0.0, commit 8ba6316; submitted on 29 November 2026 in [issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35)), Theorem 1.1.
+    claim: r`**Ximing Wang, [“Geometric Convergence of Carleman Linearization for Nonresonant Quadratic Systems in the Siegel Domain”](https://github.com/vexpaer/justsomepaper/blob/8ba6316f46dc00a92e4a6b011fe9222d6916df47/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.pdf)** (manuscript of 28 November 2026, revised 29 November 2026 as GitHub release a37-carleman-siegel-convergence-v2.0.0, commit 8ba6316, deposited the same day on Zenodo, [doi:10.5281/zenodo.24648731](https://doi.org/10.5281/zenodo.24648731); submitted on 29 November 2026 in [issue #35](https://github.com/jpbruneton/open_quantum_problems/issues/35)), Theorem 1.1.
 
 What it claims:
 - Under the hypotheses of the statement, with $M=\sup_{t\le T}\|Q^{-1}x(t)\|$ and $R_{\rm Siegel}=3\cdot2^{3\nu+4}\,s\,\|Q^{-1}F_2Q^{\otimes2}\|\,M/\Delta$, the truncation error obeys $\|x(t)-y^{[1]}_k(t)\|\le2kt\,\|Q\|\,\|Q^{-1}F_2Q^{\otimes2}\|\,M^2R_{\rm Siegel}^{k-1}$ for every $k$ and $t\le T$. Hence $R_{\rm Siegel}<1$ gives uniform geometric convergence, and $k=O(\log(T/\varepsilon))$ suffices at fixed parameters. The convex-hull condition is not used, so the Siegel case is covered with general coupling.
@@ -1171,13 +1315,13 @@ What it claims:
 - A Lean 4 formalization (Lean 4.33.1, Mathlib 0df444a) of v2.0.0 connects the actual nonlinear and truncated equations, in the original coordinates, to the error bound, uniform convergence and logarithmic order. The author's CI reports standard axioms only.
 
 Caveats:
-- The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”.
+- The manuscript is published as a GitHub release and an identical Zenodo preprint record; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”.
 - Every estimate was rederived for this catalogue (the counting lemma case by case, the tree expansion, the majorant bound $S_M\le1/(4R)$, the propagator bound $\|(e^{\tilde C_k\tau})_{1,k}\|\le2(6R)^{k-1}$ and the final error integral), and no gap was found. The argument adapts Siegel's classical small-divisor estimate. The Lean build has not yet been reproduced here, so the entry carries no Lean verified badge.`,
     residual: r`If the claim holds, the convergence question is settled affirmatively, with an explicit constant depending only on $\nu$ and logarithmic truncation order. What remains is an independent assessment of the proof, and quantitative questions: the size of the constant $3\cdot2^{3\nu+4}$, which comes from crude dyadic counting, and whether convergence persists for some $R_{\rm Siegel}\ge1$. The pair $-\gamma\pm i\omega$ is not a nonresonant Siegel example: for $\gamma>0$ it is in the Poincaré domain, and at $\gamma=0$ it has the cubic resonance $\lambda_1=2\lambda_1+\lambda_2$. A positive answer would extend the authors' efficient quantum algorithms, which also require $\kappa(Q)=O(1)$. Whether that dependence on $\kappa(Q)$ is intrinsic is a separate question the authors leave open (§1.3.2).`,
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
-        summary: "Claimed proof of uniform geometric Carleman convergence in the general coupled Siegel case when R_Siegel = 3·2^{3ν+4} s‖Q⁻¹F₂Q^{⊗2}‖M/Δ < 1, with error 2kT‖Q‖‖F̃₂‖M²R_Siegel^{k−1} and truncation order O(log(T/ε)); Siegel–Pöschel tree counting and a factorial-free majorant inversion. Lean 4 formalization in original coordinates (build not reproduced here). GitHub manuscript v2.0.0; not peer reviewed.",
+        summary: "Claimed proof of uniform geometric Carleman convergence in the general coupled Siegel case when R_Siegel = 3·2^{3ν+4} s‖Q⁻¹F₂Q^{⊗2}‖M/Δ < 1, with error 2kT‖Q‖‖F̃₂‖M²R_Siegel^{k−1} and truncation order O(log(T/ε)); Siegel–Pöschel tree counting and a factorial-free majorant inversion. Lean 4 formalization in original coordinates (build not reproduced here). GitHub manuscript v2.0.0, also on Zenodo (doi:10.5281/zenodo.24648731); not peer reviewed.",
         url: "https://github.com/vexpaer/justsomepaper/blob/8ba6316f46dc00a92e4a6b011fe9222d6916df47/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.pdf",
         date: "2026-11-29",
         lean: true },
@@ -1422,6 +1566,14 @@ Bond et al. state the conjecture from numerical searches, [arXiv:2603.10981](htt
     horizon: "sharp",
     status: "claimed-solved",
     reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Full positive answer for every fixed $k$, conditional on the Baer–Haah spectral gap (Daegeon Kang, with ChatGPT and Codex, manuscript v1.0, 29 November 2026, Theorem 1.1). Jinfu Gu separately proves the case $k=2$ without that gap; this is recorded as progress."],
+      ["Publication", "Kang: GitHub manuscript v1.0; Gu: GitHub author-review candidate v1.0.0-rc.1. Neither is on arXiv or peer reviewed, and the Baer–Haah input (arXiv:2607.20919v3) is itself an unrefereed preprint."],
+      ["Our reading", "Both manuscripts read in full on 30 November 2026. Kang's key lemmas and the conversion to completely positive order were rederived, and Theorem 4.18 of Baer–Haah was checked in its source, with no gap found; the Baer–Haah gap proof itself was not checked here."],
+      ["Computation", "Gu's exact rational sector checks (two to five qubits) and full-matrix checks (two and three qubits) were replayed here and passed."],
+      ["Lean", "Partial: Kang's development proves the implication from the assumed spectral gap; Gu's physical two-copy theorem was rebuilt here under Lean 4.19.0 with standard axioms only. Neither covers the full general-order statement."],
+      ["Independent assessment", "None found for Kang's general-order claim. Gu's gap-free two-copy theorem is a separate result, not an assessment of Kang's proof."],
+    ],
     title: "Shallow relative-error designs from i.i.d. brickwork circuits",
     statement: r`(Schuster, Haferkamp and Huang 2024, Discussion.) Let $\nu_d$ be the depth-$d$ one-dimensional brickwork circuit on $n$ qubits with open boundaries, every two-qubit gate drawn independently from the Haar measure on $U(4)$. Write $\Phi^{(k)}_\nu(X)=\mathbb E_{U\sim\nu}U^{\otimes k}XU^{\dagger\otimes k}$. Is there, for each fixed $k$, a constant $C_k$ such that $\nu_d$ is an $\varepsilon$-relative-error $k$-design, $(1-\varepsilon)\Phi^{(k)}_{\rm Haar}\preceq\Phi^{(k)}_{\nu_d}\preceq(1+\varepsilon)\Phi^{(k)}_{\rm Haar}$ in the completely positive order, as soon as $d\ge C_k\log(n/\varepsilon)$? Or does i.i.d. brickwork need depth $\omega(\log n)$, although specially assembled circuits reach depth $O(\log(n/\varepsilon)\,k\,\mathrm{polylog}\,k)$?`,
     definition: r`**Approximate unitary designs.** An ensemble is an $\varepsilon$-approximate $k$-design if its $k$-th moment channel is close to that of the Haar measure. Relative (multiplicative) error, as above, is the strongest common notion; additive error in diamond norm is weaker. Brandão, Harrow and Horodecki proved that local random circuits form approximate $k$-designs in depth polynomial in $k$ and linear in $n$, Commun. Math. Phys. 346, 397 (2016), [arXiv:1208.0692](https://arxiv.org/abs/1208.0692).
@@ -1724,6 +1876,13 @@ A separate conjecture of Basso, Farhi, Marwaha, Villalonga and Zhou says that QA
     horizon: "sharp",
     status: "claimed-solved",
     reviewedAt: "2026-11-16",
+    claimStanding: [
+      ["Claim", "Full negative answer: $\\Omega(\\sqrt{N\\log N})$ local steps are necessary, so Tulsi's walk is optimal (Weikang Li, arXiv:2610.23560, v1, 16 October 2026)."],
+      ["Publication", "arXiv preprint, still at v1; not peer reviewed."],
+      ["Our reading", "The claimed bound and its model were matched against the question on 16 November 2026; the proof was not checked here."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found."],
+    ],
     title: "Quantum spatial search on the two-dimensional grid",
     statement: r`(Aaronson and Ambainis 2003, Section 8.) A quantum robot moves on the $\sqrt n\times\sqrt n$ grid: each time step is a unitary that is local with respect to the grid, and the oracle is queried only at the vertex where amplitude sits. What is the time complexity of finding a unique marked vertex with bounded error? The known bounds were $\Omega(\sqrt n)$ and $O(\sqrt{n\log n})$. Either give an $O(\sqrt n)$ algorithm, or prove that the remaining $\sqrt{\log n}$ factor is necessary.`,
     definition: r`**Spatial search.** Aaronson and Ambainis define quantum query algorithms on a graph: the robot's state is a superposition over vertices, and moving amplitude between neighbouring vertices costs one step. They introduce C-local, Z-local and H-local unitaries as candidate meanings of “local”. They search the $d$-dimensional hypercube in time $O(\sqrt n)$ for $d\ge3$ and $O(\sqrt n\log^{3/2}n)$ for $d=2$ (“Quantum search of spatial regions”, Theory of Computing 1 (2005), [arXiv:quant-ph/0303041](https://arxiv.org/abs/quant-ph/0303041)). Section 8 of the first version (March 2003) asks: “can the $O(\sqrt n\operatorname{polylog}n)$ bound for search on a 2-D grid be improved, perhaps even to $O(\sqrt n)$?”. The published version asks “what is the complexity of finding a unique marked vertex on a 2-D square grid?” and, citing the $O(\sqrt n\log n)$ walk of Ambainis, Kempe and Rivosh, whether the remaining logarithmic factor can be removed. The Grover lower bound $\Omega(\sqrt n)$ applies on every graph.
@@ -1781,7 +1940,14 @@ Caveats:
     cat: "complexity",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-11-16",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Three full solutions, posted within ten days and apparently independent: Kitchen (arXiv:2609.31312, 25 September 2026), Trivedi, Yu and Malz (arXiv:2609.36203, 28 September 2026), and Shen, Wu, Yuan and Zhang (arXiv:2610.05362, 4 October 2026), each with $O(Nt\\,\\mathrm{polylog})$ gates under its own input model."],
+      ["Publication", "Three arXiv preprints, not peer reviewed. Kitchen and Shen et al. posted a v2 on 16 November 2026; both were read on 30 November 2026 and leave the claimed results unchanged (Kitchen adds a conflict-of-interest declaration; Shen et al. reorganize and expand the exposition). Trivedi, Yu and Malz is cited at v1."],
+      ["Our reading", "The main theorems were matched against the question on 16 November 2026, and the v2 of Kitchen and of Shen et al. were read in full on 30 November 2026; none of the three proofs was checked here."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found. Shen et al. mention that Trivedi, Yu and Malz reach the same leading scaling; agreement among independent constructions is not a verification."],
+    ],
     title: "Near-linear gate count for lattice Lindbladian simulation",
     statement: r`(Mizuta 2026, Sections I, II.2 and VI.0.2.) Let $\mathcal L=\sum_e\mathcal L_e$ be a Lindbladian on $N$ sites of a lattice of fixed dimension, with finite-range Hamiltonian and jump terms of bounded norm; the jump operators need not commute or be Hermitian. Is there a circuit of $O(Nt\,\operatorname{polylog}(Nt/\varepsilon))$ one- and two-qubit gates that approximates $e^{t\mathcal L}$ within $\varepsilon$ in diamond norm? This would match the $\tilde\Omega(Nt)$ lower bound inherited from lattice Hamiltonians, as the Haah–Hastings–Kothari–Low (HHKL) algorithm does for Hamiltonians.`,
     definition: r`**Lattice Lindbladian simulation.** For finite-range lattice Hamiltonians, HHKL decompose $e^{-iHt}$ into local blocks using Lieb–Robinson bounds. This gives $O(Nt\,\operatorname{polylog}(Nt/\varepsilon))$ gates, and they prove a matching $\Omega(Nt)$ lower bound for piecewise-constant one-dimensional Hamiltonians, which they state extends to other fixed dimensions ([arXiv:1801.03922](https://arxiv.org/abs/1801.03922), FOCS 2018). The decomposition uses backward evolutions, which are not completely positive for dissipative dynamics. General Lindbladian algorithms based on linear combinations of unitaries (Cleve and Wang, [arXiv:1612.09512](https://arxiv.org/abs/1612.09512); Li and Wang, [arXiv:2212.02051](https://arxiv.org/abs/2212.02051)) have near-optimal query complexity but cost about $N^2t$ gates on a lattice.
@@ -1792,17 +1958,17 @@ Mizuta poses the question in “Lattice Lindbladian simulation by patching and m
 - On 22 September 2026 (v1), Mizuta proved $\tilde O(Nt)$ gates for sparsely dissipative systems, whose dissipative domains are small and far apart, including boundary-driven chains. For generic one-dimensional Lindbladians he gets $\tilde O((Nt)^{4/3})$ gates per sample for time-evolved observables, and $\tilde O((Nt)^{3/2-1/(4d+2)})$ in dimension $d$ ([arXiv:2609.26372](https://arxiv.org/abs/2609.26372v1)).`,
     claim: r`Three preprints, posted within ten days and apparently independently, claim the general case.
 
-**Jacob Kitchen, [“Causal Query Compression for Lindblad Dynamics: Optimal Queries and Nearly Linear Local Simulation”](https://arxiv.org/abs/2609.31312v1)** (arXiv:2609.31312, v1, 25 September 2026; single author).
+**Jacob Kitchen, [“Causal Query Compression for Lindblad Dynamics: Optimal Queries and Nearly Linear Local Simulation”](https://arxiv.org/abs/2609.31312v2)** (arXiv:2609.31312, v1 25 September 2026, v2 16 November 2026; single author).
 - Theorem 6.1: for finite-range, possibly time-dependent Lindbladians on $n$ sites in any fixed spatial dimension, with fixed local parameters, piecewise Hölder time dependence (variation bound $K_t$, at most $B$ breakpoints per term) and efficient coherent evaluation of the local matrices, the channel is approximated within $\varepsilon$ in diamond norm with $O(n(T+1)\operatorname{polylog}X)$ one- and two-qubit gates, where $X=\max\{e,n(T+1)(1+K_t+B)/\varepsilon\}$. The jumps need not commute. The depth is $(T+1)\operatorname{polylog}X$, with $n\operatorname{polylog}X$ working qubits.
 - The gate count includes evaluation, arithmetic, selection, routing and bath storage. Section 1.2 states: “No matching local gate lower bound is claimed.”
 
 **Rahul Trivedi, Xiehang Yu and Daniel Malz, [“Near-optimal quantum simulation of lattice Lindbladian dynamics”](https://arxiv.org/abs/2609.36203v1)** (arXiv:2609.36203, v1, 28 September 2026).
 - Theorem 2.1: $O(Nt\,\operatorname{polylog}(Nt/\varepsilon))$ geometrically local gates and $O(\operatorname{polylog}(Nt/\varepsilon))$ ancillas per site, with diamond-norm error $\varepsilon$, using a dilation in which the environmental excitations are stored in compressed form. Section 3.7 extends this to any fixed dimension, and to piecewise differentiable time dependence, with depth $O(t\,\operatorname{polylog}(Nt/\varepsilon))$.
 
-**Zheyu Shen, Yusen Wu, Xiao Yuan and Yukun Zhang, [“Shallow Quantum Circuits for Geometrically Local Lindblad Dynamics”](https://arxiv.org/abs/2610.05362v1)** (arXiv:2610.05362, v1, 4 October 2026).
-- For time-independent finite-range Lindbladians with bounded local strength and noncommuting jumps on a constant-dimensional lattice: gate count $O(nT\operatorname{polylog}(nT/\varepsilon))$ and depth $O(T\operatorname{polylog}(nT/\varepsilon))$, for $T\ge1$.
+**Zheyu Shen, Yusen Wu, Xiao Yuan and Yukun Zhang, [“Shallow Quantum Circuits for Geometrically Local Lindblad Dynamics”](https://arxiv.org/abs/2610.05362v2)** (arXiv:2610.05362, v1 4 October 2026, v2 16 November 2026).
+- For time-independent finite-range Lindbladians with bounded local strength and noncommuting jumps on a constant-dimensional lattice: gate count $O(nT\operatorname{polylog}(nT/\varepsilon))$ and depth $O(T\operatorname{polylog}(nT/\varepsilon))$, for $T\ge1$ (Theorem 2.1 of v2, Theorem 1.1 of v1).
 - They also claim lower bounds of $\Omega(nT)$ expected gates and $\Omega(T)$ depth from purely dissipative transport processes, and a depth lower bound of $\Omega(\log n/\log\log n)$ at fixed time and small fixed error.
-- Their note added says the work was independent of Mizuta's and of Trivedi, Yu and Malz's, and that the latter obtain the same leading scaling. This is a mention, not an assessment. None of the three papers cites Kitchen.
+- Their introduction (Section 1.1 of v2; a separate note added in v1) says the work was independent of Mizuta's and of Trivedi, Yu and Malz's, and that the latter achieve the same leading gate and depth scaling. This is a mention, not an assessment. None of the three papers cites Kitchen.
 
 Caveats:
 - All three are preprints, not peer reviewed and not independently assessed. Hence “Claimed solved” rather than “Solved”. Agreement among independent constructions is not a verification.
@@ -1811,10 +1977,10 @@ Caveats:
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
-        summary: "O(n(T+1) polylog) one- and two-qubit gates for finite-range, piecewise Hölder time-dependent Lindbladians with noncommuting jumps on lattices of fixed dimension, diamond-norm error, given efficient coherent evaluation of local matrices; also optimal additive query complexity in the block-encoding model. Single-author preprint, pending assessment.",
-        url: "https://arxiv.org/abs/2609.31312v1",
-        date: "2026-09-25",
-        version: "v1" },
+        summary: "O(n(T+1) polylog) one- and two-qubit gates for finite-range, piecewise Hölder time-dependent Lindbladians with noncommuting jumps on lattices of fixed dimension, diamond-norm error, given efficient coherent evaluation of local matrices; also optimal additive query complexity in the block-encoding model. The v2 differs from v1 only by an added conflict-of-interest declaration. Single-author preprint, pending assessment.",
+        url: "https://arxiv.org/abs/2609.31312v2",
+        date: "2026-11-16",
+        version: "v2" },
       { kind: "preprint",
         role: "claimed-solution",
         summary: "O(Nt polylog(Nt/ε)) geometrically local gates and polylogarithmic ancillas per site for geometrically local lattice Lindbladians, diamond-norm error; extended to fixed dimension and piecewise-differentiable time dependence. Pending assessment.",
@@ -1823,10 +1989,10 @@ Caveats:
         version: "v1" },
       { kind: "preprint",
         role: "claimed-solution",
-        summary: "Gate count O(nT polylog(nT/ε)) and depth O(T polylog) for time-independent finite-range Lindbladians with noncommuting jumps on constant-dimensional lattices, with claimed Ω(nT) gate and Ω(T) depth lower bounds from purely dissipative dynamics. Pending assessment.",
-        url: "https://arxiv.org/abs/2610.05362v1",
-        date: "2026-10-04",
-        version: "v1" },
+        summary: "Gate count O(nT polylog(nT/ε)) and depth O(T polylog) for time-independent finite-range Lindbladians with noncommuting jumps on constant-dimensional lattices, with claimed Ω(nT) expected-gate and Ω(T) depth lower bounds from purely dissipative transport and an Ω(log n/log log n) fixed-time depth bound. The v2 expands the exposition without changing the results. Pending assessment.",
+        url: "https://arxiv.org/abs/2610.05362v2",
+        date: "2026-11-16",
+        version: "v2" },
       { kind: "preprint",
         role: "progress",
         summary: "Poses the question; near-optimal Õ(Nt) gates for sparsely dissipative lattice Lindbladians and Õ((Nt)^{4/3}) per sample for time-evolved observables under generic one-dimensional Lindbladians.",
@@ -1841,15 +2007,15 @@ Caveats:
         version: "v2" },
     ],
     provenance: [
-      { summary: "Kitchen's acknowledgment states that AI-assisted tools were used for limited editorial support in refining the prose, and that the mathematical arguments, results and conclusions are the author's.",
-        url: "https://arxiv.org/abs/2609.31312v1",
-        version: "v1" },
+      { summary: "Kitchen's acknowledgment states that AI-assisted tools were used for limited editorial support in refining the prose, and that the mathematical arguments, results and conclusions are the author's (unchanged in v2).",
+        url: "https://arxiv.org/abs/2609.31312v2",
+        version: "v2" },
       { summary: "Trivedi, Yu and Malz acknowledge OpenAI's GPT-5 (Sol) for the proofs in Section 3.5.2: it generated a possible compression scheme, which the authors checked, simplified and rewrote. LLMs otherwise assisted only with editing; the authors take responsibility for correctness.",
         url: "https://arxiv.org/abs/2609.36203v1",
         version: "v1" },
-      { summary: "Shen, Wu, Yuan and Zhang state that the core ideas were theirs, and that proofs and manuscript were developed through multiple rounds of interaction with GPT-5.6 and GPT-6, which assisted with calculations, proof development and writing.",
-        url: "https://arxiv.org/abs/2610.05362v1",
-        version: "v1" },
+      { summary: "Shen, Wu, Yuan and Zhang state that the core ideas were theirs, and that proofs and manuscript were developed through multiple rounds of interaction with GPT-5.6 and GPT-6, which assisted with calculations, proof development and writing; they take full responsibility for the proofs. The v2 adds that the assistance concerned the development and presentation of proofs throughout Sections 2–6 and Appendices A–C, and the exposition in Section 1.",
+        url: "https://arxiv.org/abs/2610.05362v2",
+        version: "v2" },
       { summary: "Mizuta states that AI tools assisted with proofreading, checking references and identifying potential issues in definitions and proofs; ideas, proofs and the initial manuscript are the author's.",
         url: "https://arxiv.org/abs/2609.26372v1",
         version: "v1" },
@@ -1863,9 +2029,9 @@ Caveats:
         url: "https://arxiv.org/abs/1801.03922" },
       { label: "Cleve & Wang, 'Efficient Quantum Algorithms for Simulating Lindblad Evolution' (2016 preprint)", url: "https://arxiv.org/abs/1612.09512" },
       { label: "Li & Wang, 'Simulating Markovian open quantum systems using higher-order series expansion' (2022 preprint)", url: "https://arxiv.org/abs/2212.02051" },
-      { label: "Kitchen, 'Causal Query Compression for Lindblad Dynamics' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.31312v1" },
+      { label: "Kitchen, 'Causal Query Compression for Lindblad Dynamics' (2026 preprint, v2)", url: "https://arxiv.org/abs/2609.31312v2" },
       { label: "Trivedi, Yu & Malz, 'Near-optimal quantum simulation of lattice Lindbladian dynamics' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.36203v1" },
-      { label: "Shen, Wu, Yuan & Zhang, 'Shallow Quantum Circuits for Geometrically Local Lindblad Dynamics' (2026 preprint, v1)", url: "https://arxiv.org/abs/2610.05362v1" },
+      { label: "Shen, Wu, Yuan & Zhang, 'Shallow Quantum Circuits for Geometrically Local Lindblad Dynamics' (2026 preprint, v2)", url: "https://arxiv.org/abs/2610.05362v2" },
     ] },
 
   { id: "A48",
@@ -2022,6 +2188,13 @@ Magniez and Zur prove $Q=\Omega(N^{1/3})$ and $Q^2S=\Omega(N\log N)$ for random 
     ] },
 
   { id: "A54", cat: "complexity", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-11-26",
+    claimStanding: [
+      ["Claim", "Full solution: $\\mathsf{qq\\text{-}StoqAM}_1=\\mathsf{qq\\text{-}QAM}=\\mathsf{QIP}(2)=\\mathsf{QIP}=\\mathsf{PSPACE}$ (Yupan Liu, arXiv:2611.31236, v1, 23 November 2026, Theorem 1.1)."],
+      ["Publication", "Single-author arXiv preprint, still at v1; not peer reviewed."],
+      ["Our reading", "Preprint read in full and its proof checked line by line on 26 November 2026 (Lemmas 3.6–3.8, Theorem 4.4, Appendix A, and the Molina–Watrous product rule it uses), with no gap found."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found."],
+    ],
     title: "Two-message quantum interactive proofs: QIP(2) versus PSPACE",
     statement: r`Does every problem in $\mathsf{PSPACE}$ have a two-message quantum interactive proof system, that is, does $\mathsf{QIP}(2)=\mathsf{PSPACE}$? Since $\mathsf{QIP}=\mathsf{PSPACE}$, this asks whether every quantum interactive proof can be parallelized to two messages.`,
     definition: r`**Two-message quantum interactive proofs.** On input $x$, a polynomial-time quantum verifier prepares a state on a message register and a private register, sends the message register to a computationally unbounded prover, receives the prover's quantum reply, and measures the reply together with its private register. $\mathsf{QIP}(2)$ is the class of promise problems with such a protocol of completeness $2/3$ and soundness $1/3$ ([Jain, Upadhyay and Watrous, Section 3.1](https://arxiv.org/abs/0905.1300v1)). More generally, $\mathsf{QIP}(m)$ allows $m$ messages, the prover sending the last, so $\mathsf{QIP}(1)=\mathsf{QMA}$.
@@ -2066,6 +2239,13 @@ Caveats:
     ] },
   // Added 30 November 2026 (issue #46).
   { id: "A55", cat: "complexity", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Full solution: $R(\\varepsilon)\\le\\exp(O(\\varepsilon^{-1/2}))$, which with Miller's lower bound gives $\\log R(\\varepsilon)=\\Theta(\\varepsilon^{-1/2})$ (Jinfu Gu, manuscript v1.0.0, 30 November 2026, Theorem 1.1)."],
+      ["Publication", "GitHub manuscript v1.0.0, not on arXiv; not peer reviewed."],
+      ["Our reading", "Manuscript read in full on 30 November 2026; the main steps were rederived with no gap found. The review edition (commit 433c24c, issue #57) derives the total-variation bound $1600n^3$ and the two-sided tail bound $256n\\,e^{-L}$, both checked here by hand (the normalization bound they use was not rechecked). The exact hypotheses of the conversion theorems of Aharonov et al. were followed but not rederived."],
+      ["Lean", "Upper bound formalized by the author without external hypotheses (review edition, commit 433c24c): for $0<\\varepsilon\\le1/4$, an explicit circuit of local two-outcome gates with a fair honest outcome, cheating probabilities at most $1/2+\\varepsilon$ against arbitrary finite-memory strategies, and at most $\\exp(11845/\\sqrt\\varepsilon)$ messages. The two-sided order is derived with Miller's Theorem 8.2 as an explicit hypothesis, and the inclusion of the circuit model in the standard protocol model is informal. No Lean verified badge; build not rerun here."],
+      ["Independent assessment", "None found."],
+    ],
     title: "Number of messages for quantum weak coin flipping",
     statement: r`In two-party quantum weak coin flipping, Alice and Bob want opposite outcomes; an honest run outputs each outcome with probability $1/2$, and a protocol has bias $\varepsilon$ if neither party can force its preferred outcome with probability above $1/2+\varepsilon$ against an honest opponent. Let $R(\varepsilon)$ be the least number of messages of a protocol with bias at most $\varepsilon$, with finite but unrestricted quantum registers. Mochon's protocols and the construction of Aharonov, Chailloux, Ganz, Kerenidis and Magnin give $R(\varepsilon)\le(1/\varepsilon)^{O(1/\varepsilon)}$, and Miller proves $R(\varepsilon)\ge\exp(\Omega(\varepsilon^{-1/2}))$. Determine the order of $\log R(\varepsilon)$ as $\varepsilon\to0$.`,
     definition: r`**Weak coin flipping** is the cryptographic task of agreeing on a random bit between distrustful parties who want opposite outcomes. Classically it is impossible without computational assumptions, and strong coin flipping has quantum bias at least $1/\sqrt2-1/2$ (Kitaev), but Mochon showed that quantum weak coin flipping can reach any bias $\varepsilon>0$. The analysis runs through Kitaev's point games, which turn protocols into sequences of moves on finitely supported functions on the plane.
@@ -2079,19 +2259,22 @@ Aharonov, Chailloux, Ganz, Kerenidis and Magnin give an explicit derivation of M
 What it claims:
 - $R(\varepsilon)\le\exp(O(\varepsilon^{-1/2}))$, which with Miller's bound gives $\log R(\varepsilon)=\Theta(\varepsilon^{-1/2})$.
 - The construction encodes a symmetric matrix through Cauchy transforms, which yields a symmetric time-independent point game after an axis completion. A Jackson-type Chebyshev profile concentrates the game with second moment $O(1/n^2)$, a differential operator and a finite-difference stencil with weights $e^{O(n)}$ reconstruct it on a logarithmic grid, and two boundary repairs give bias at most $1/2+45/n^2$ with norm at most $e^{102n}$. The transition count of Aharonov et al. then converts the game into a protocol with $e^{O(n)}$ messages, and $n\approx\sqrt{90/\varepsilon}$.
-- A Lean 4 development checks 43 component statements (encoding identities, axis completion, concentration bounds, stencil, repairs).
+- A Lean 4 development, extended in the review edition (commit 433c24c, [issue #57](https://github.com/jpbruneton/open_quantum_problems/issues/57)), proves the upper bound without external hypotheses for an explicit model: circuits of local two-outcome gates with unitary realizations, a fair honest outcome on which the parties always agree, both cheating probabilities at most $1/2+\varepsilon$ against arbitrary finite-memory completely positive strategies, and at most $\exp(11845/\sqrt\varepsilon)$ messages, for every $0<\varepsilon\le1/4$.
 
 Caveats:
 - The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”.
-- The main steps were rederived for this catalogue without finding a gap, and the norm bound is consistent with Miller's norm estimate. The total-variation and tail estimates and the exact hypotheses of the conversion theorems of Aharonov et al. were followed but not rederived. The analytic reconstruction, the assembly of the finite game, the conversion to a protocol and the main theorem are not formalized, so there is no Lean verified badge.`,
+- The main steps were rederived for this catalogue without finding a gap, and the norm bound is consistent with Miller's norm estimate. The review edition derives the total-variation bound $1600n^3$ and the two-sided tail bound $256n\,e^{-L}$, which were checked here by hand. The exact hypotheses of the conversion theorems of Aharonov et al. were followed but not rederived.
+- In Lean, the two-sided statement $\log R(\varepsilon)=\Theta(\varepsilon^{-1/2})$ takes Miller's lower bound (Theorem 8.2) as an explicit hypothesis, and applying it to the circuit model relies on an informal inclusion of these circuits in Miller's protocol model. The claimed solution is therefore not fully formalized and there is no Lean verified badge; the build was not rerun here.`,
     residual: r`If the claim holds, $\log R(\varepsilon)=\Theta(\varepsilon^{-1/2})$. What remains is an independent assessment, the optimal constants, the number of qubits needed together with $e^{O(\varepsilon^{-1/2})}$ messages, and an explicit description of the protocol's unitaries.`,
     evidence: [
-      { kind: "preprint", role: "claimed-solution", summary: "Claimed upper bound R(ε) ≤ exp(O(ε^{−1/2})) matching Miller's lower bound: symmetric Cauchy encoding of a point game, Chebyshev concentration, finite-difference reconstruction with boundary repairs, and conversion by the transition count of Aharonov et al. Partial Lean formalization. GitHub manuscript v1.0.0; not peer reviewed.", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/research/domains/quantum-information/papers/QI-P13-weak-coin-flipping/manuscript/paper.pdf", date: "2026-11-30" },
+      { kind: "preprint", role: "claimed-solution", summary: "Claimed upper bound R(ε) ≤ exp(O(ε^{−1/2})) matching Miller's lower bound: symmetric Cauchy encoding of a point game, Chebyshev concentration, finite-difference reconstruction with boundary repairs, and conversion by the transition count of Aharonov et al. The review edition (commit 433c24c) formalizes the upper bound in Lean for an explicit circuit model; the matching order uses Miller's lower bound as a hypothesis. GitHub manuscript v1.0.0; not peer reviewed.", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/research/domains/quantum-information/papers/QI-P13-weak-coin-flipping/manuscript/paper.pdf", date: "2026-11-30" },
+      { kind: "preprint", role: "progress", summary: "Review edition of the same claim (issue #57): Lean proof of the upper bound without external hypotheses for explicit finite circuits of local two-outcome gates (at most exp(11845/√ε) messages, 0 < ε ≤ 1/4), the two-sided order with Miller's Theorem 8.2 as a hypothesis, and written derivations of the total-variation and tail bounds, checked here by hand. Build not rerun here.", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/433c24ca6aabf6b674c33e3916f6bfe08fd1abd4/docs/oqp/a55/review-en.pdf", date: "2026-11-30" },
       { kind: "preprint", role: "progress", summary: "Every quantum weak coin-flipping protocol with bias ε uses exp(Ω(ε^{−1/2})) messages (Theorem 8.2). STOC 2020.", url: "https://arxiv.org/abs/1909.10103v2", date: "2020-01-02", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Explicit derivation of Mochon's weak coin flipping with O(log 1/ε) qubits and (1/ε)^{O(1/ε)} messages; asks for a construction with fewer rounds. SIAM J. Comput. 45 (2016).", url: "https://arxiv.org/abs/1402.7166v1", date: "2014-02-28", version: "v1" },
     ],
     provenance: [
       { summary: "The repository's provenance record names Jinfu Gu as author and documents AI-assisted mathematical development, verification, Lean formalization and editing (ChatGPT and OpenAI Codex).", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/PROVENANCE.md" },
+      { summary: "For the review edition, Gu's issue #57 states that he directed the work, ChatGPT developed and internally checked the construction, and OpenAI Codex (GPT-6) wrote the English exposition and the Lean formalization, checked the correspondence with the literature, and ran the computations and builds.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/57" },
     ],
     relations: [],
     refs: [

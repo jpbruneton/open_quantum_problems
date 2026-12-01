@@ -19,7 +19,7 @@ export function entryLastModified(p) {
 export default function sitemap() {
   const site = LITERATURE_UPDATE.date;
   const entries = [
-    ...["/", "/new-problems", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar"].map((path) => [path, site]),
+    ...["/", "/new-problems", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar", "/about"].map((path) => [path, site]),
     ["/new-research", latest(NEW_RESEARCH_NOTES.map((n) => n.updated))],
     ["/contributors", CONTRIBUTIONS_UPDATED],
     ...CATEGORIES.map((c) => [`/c/${c.slug}`, latest(ALL_PROBLEMS.filter((p) => p.cat === c.slug).map(entryLastModified))]),

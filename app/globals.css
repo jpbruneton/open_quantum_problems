@@ -84,10 +84,6 @@ h1.title {
   margin-left: 14px; color: var(--muted);
   font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
 }
-.powered-by {
-  margin: 0 0 0 auto; color: var(--text);
-  font-size: 14px; font-weight: 600;
-}
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 button, input { font: inherit; }
 .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: var(--muted-2); margin-bottom: 10px; font-family: var(--mono); }
@@ -432,7 +428,6 @@ a.back { text-decoration: none; }
   .header-links { gap: 8px; margin-top: 14px; }
   .gh-link { padding: 7px 11px; font-size: 11.5px; }
   .review-link, .about-link { margin-left: 0; }
-  .powered-by { margin: 4px 0 0 0; width: 100%; font-size: 14px; }
   .last-updated { font-size: 15px; }
   .crumbs { margin-top: 14px; }
 
@@ -489,6 +484,14 @@ a.back { text-decoration: none; }
 .detail .xref-block { margin-bottom: 4px; }
 .status-note { margin: 4px 0 18px; padding: 12px 16px; border: 1px solid var(--border); border-left: 3px solid var(--claimed-solved); background: var(--panel); font-size: 14.5px; }
 .status-note b { color: var(--claimed-solved); }
+.claim-standing { margin: 4px 0 18px; padding: 12px 16px; border: 1px solid var(--border); border-left: 3px solid var(--claimed-solved); background: var(--panel); font-size: 14.5px; }
+.claim-standing h4 { margin: 0 0 8px; color: var(--claimed-solved); }
+.claim-standing dl { margin: 0; display: grid; gap: 6px; }
+.claim-standing dl > div { display: grid; grid-template-columns: 11em 1fr; gap: 12px; }
+.claim-standing dt { font-weight: 600; }
+.claim-standing dd { margin: 0; }
+@media (max-width: 600px) { .claim-standing dl > div { grid-template-columns: 1fr; gap: 0; } }
+.subtitle-note { font-size: 0.9em; opacity: 0.85; }
 .detail .context-list { color: var(--text); margin: 0 0 12px; }
 .detail .context-list li { margin-bottom: 6px; }
 .detail .claim-block { border-left: 3px solid var(--claimed-solved); padding-left: 16px; }

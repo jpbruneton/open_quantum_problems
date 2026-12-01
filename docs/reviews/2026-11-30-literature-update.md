@@ -228,3 +228,47 @@ The accepted contribution appears in A42's progress, scoped claim discussion, ev
 ## Validation
 
 `npm test` and `npm run build` pass. Three entries were added (E31, F20, A55); the entry counts, the claimed-solved list and the home-page counts in the tests were updated accordingly. After the local session (M18 and B23 Claimed solved, PE5 assessment updated) they pass again, with the claimed-solved list, the home-page counts and the README counts updated. After the predictor leads and C17 there were 236 active entries. With C18 the catalogue has 237 active entries: 92 open, 99 improved and 46 claimed solved. The home-page update box is refreshed in five short bullets, including C17, C18 and the qualified A30 formalization.
+
+## External issues #52–#60, follow-ups and claim panels (evening of 30 November and 1 December)
+
+`origin/main` was fetched first; no pull request was open. Issues #52–#57 (Jinfu Gu, `gjf-web`) and #58–#60 (Jing-Hong Han, `youn34756-ship-it`) were audited in a local session, with Zenodo reachable. Each manuscript was read in full, its key steps rederived and its scripts replayed or reimplemented. Following the maintainer's decision, Lean builds were not rerun: Lean projects were inspected statically (statements against the claim; no `sorry`, added axiom or `native_decide`), and the Lean verified badge rests on the authors' formalization. The audits are AI-assisted technical reviews, not independent expert assessments. The maintainer accepted every recommendation below.
+
+### A28 · issue #53 (Gu): Claimed solved
+
+Gu's manuscript v1.1.0 (commit `dffc18a`) learns every coefficient of a geometrically local Hamiltonian with bounded total coupling per site from Gibbs copies measured in random Pauli bases, in time and copies polynomial in n and 1/ε at every fixed temperature. The audit found no gap and reproduced the three scripts. It also found an earlier full claim that A28 had missed: Matthew Liston, Zenodo 10.5281/zenodo.23579855 (v1.0, 22 October 2026), read in full. A28 now lists Liston first and Gu as an independent second claimed solution; both are AI-assisted and unrefereed, with partial Lean only (no badge). The exponents are astronomically large.
+
+### A35 · issue #54 (Gu): Claimed solved for Open Problem 2.2
+
+For every L = 4^k, a connected simple unweighted graph with O(L³) vertices and O(L⁴) edges has perfect state transfer at time π/128 across its diameter L. The proof was read in full; the exact algebra was checked for L = 4, 16, 64 and 256, and the L = 16 graph (155,650 vertices) was rebuilt independently, with transfer probability 1 to within 3×10⁻¹⁴. Lean covers component lemmas only. Coutinho and Guo's Open Problem 2.1 and the best exponents moved to the residual. The date of Coutinho's "Quantum walks and the size of the graph" was corrected to Discrete Math. 342(10), 2765–2769 (2019), checked on Crossref.
+
+### B24 · issue #52 (Gu): new entry, Improved
+
+The new entry asks what leakage from the forward-scattering subspace does to the Néel revivals of the open PXP chain at large length, following Pandey and Bar Lev (arXiv:2611.36263v1, pp. 4–5) and Turner et al. (PRB 98, 155134). Gu's marked hard-rod recursion gives every residual norm exactly at finite even length in O(L³) operations; it evaluates Turner et al.'s identity (Appendix B) in the rod gas, and was reimplemented here. The large-length behaviour remains open.
+
+### F20 · issue #55, PE5 · issue #56, A55 · issue #57 (Gu): Lean formalizations
+
+F20: the English review edition v1.4.0 (commit `433c24c`) states the variance bound of the concentration step with coefficient one, rederived and checked numerically here; the earlier remark that the constant looked closer to 3 was an error of this catalogue and was removed. The Lean development states the full claim (ray and sphere laws), so F20 receives the Lean verified badge on the author's responsibility. PE5: the Lean development formalizes Gu's full solution (general finite-round protocols, attainment, one-message gap), with measurable feedback and normal instruments assumed in the protocol model; PE5 receives the badge (see below). A55: the upper bound is formalized without hypotheses; the matching order assumes Miller's lower bound, so A55 keeps no badge.
+
+### PU1 · issue #58, PA8 · issue #59 (Han): Claimed solved; PB5 · issue #60: paused
+
+PU1: a common rational onsite penalty makes every instance of the open-boundary Cubitt–Pérez-García–Wolf family gapped above a common size, so "always gapped" decides; the scope (open boundaries, auxiliary systems of non-negative energy, the normalisation of Prop. 53 / Cor. 54) is stated. The preliminary concern about fast-halting inputs rested on a reversed premise. PA8: a quantum algorithm with poly(T, log n, 1/ε) queries at R = 1 under PA8's exact promises; the rate 3/2−√2 was checked numerically and is attained, but the polynomial is very large, so the optimal complexity stays open. PB5 (#60) is left aside at the maintainer's request.
+
+New problems now carry the same status and badges as catalogue entries when solved (maintainer, 30 November): PE5 (Lean verified), PU1 and PA8 are marked Claimed solved and stay among the new problems, since they were found here rather than on arXiv. A proposal moves to the catalogue only if an earlier arXiv source turns up.
+
+### "Where this claim stands" panels
+
+All 48 Claimed solved entries and the three solved proposals now open with a panel giving the claim, its publication status, what this catalogue checked, Lean coverage and any independent assessment. Publication status was checked on arXiv, Crossref, OpenAlex and Zenodo: no claimed solution is published in a journal, withdrawn or refuted. Follow-ups found during this pass:
+
+- E26: Formal Conjectures merged pull request #6627 on 30 November, marking the statement solved; the caveat was updated.
+- E1: Pullagurla's Zenodo note (28 November), read in full, rechecks the one-copy certificate; it is now cited. E16: Gao's Zenodo example (29 November) was read and added. C12: Pullagurla's note on OpenAI's dimension-ten pair was added as progress.
+- A4: Liu–Vidick (arXiv:2609.15926v3) added as a second, independent claimed solution (the Clifford+T transfer is standard but unstated). A7: Chen–Huang–Liu–Tang (arXiv:2609.28028v1) added as a second claimed solution. A47: Kitchen and Shen et al. updated to v2. A37: the Zenodo deposit of v2.0.0 is recorded.
+- B23: Han's v1.1.0 (Zenodo 10.5281/zenodo.24695837) formalizes the main theorem in Lean (endpoint exponents outside the formal statement); B23 receives the badge on the author's responsibility. F18: Wang's v1.1.0 is cited; Yang's Lean archive was inspected and recorded without a badge, pending a statement from the author.
+- M18: the caveat now lists the four appendices of Zhang's proof checked numerically only. M12: a conditional Zenodo extension to other potential laws was added as progress. M1: Wu (arXiv:2611.30418v1) added as progress in the molecular TFDW model. N19: arXiv:2609.35975 (NP-hardness of exact criteria) added as a qualification. O13: Wang's revision crediting Chain.Ren is now linked. F17: the pull request is recorded as merged, not closed.
+
+### About and method
+
+A new page, [About and method](https://openquantumproblems.com/about), states who maintains the catalogue, how it is built with frontier AI models (Opus 5.5, Fable, Astra), how external contributions are checked, what the statuses mean and how to cite results. The "Powered by" line was removed from the header.
+
+### Validation
+
+`npm test` passes after updating the entry counts (248 entries, 238 active: 92 open, 98 improved, 48 claimed solved), the claimed-solved list and the pinned sources of A47 and B23.

@@ -53,8 +53,8 @@ function validUrl(value, label) {
 }
 
 test("all 111 original IDs remain addressable; 12 additions and 10 archives are counted correctly", () => {
-  assert.equal(ALL_PROBLEMS.length, 247);
-  assert.equal(PROBLEMS.length, 237);
+  assert.equal(ALL_PROBLEMS.length, 248);
+  assert.equal(PROBLEMS.length, 238);
   assert.equal(ARCHIVED_PROBLEMS.length, 10);
   assert.equal(new Set(ALL_PROBLEMS.map((p) => p.id)).size, ALL_PROBLEMS.length);
   for (const [prefix, n] of Object.entries(originalSeries)) {
@@ -144,7 +144,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
     assert.ok(getProblem(id).evidence.some((e) => e.kind === "preprint" && e.url.includes(source)), id);
   }
-  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A30", "A31", "A34", "A37", "A4", "A42", "A46", "A47", "A54", "A55", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E31", "F17", "F18", "F20", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "O12", "O13"]);
+  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A28", "A30", "A31", "A34", "A35", "A37", "A4", "A42", "A46", "A47", "A54", "A55", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E31", "F17", "F18", "F20", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "O12", "O13"]);
   assert.equal(getProblem("C10").status, "improved", "a solved subcase must not close the broader programme");
   assert.equal(PROBLEMS.filter((p) => p.status === "solved").length, 0, "pending claims must not count as established solutions");
   const earlierE10 = getProblem("E10").evidence.find((e) => e.url.includes("2609.29539v1"));
@@ -209,7 +209,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.ok(!getProblem(id).lean, `${id}: no formalization of the claimed solution`);
     assert.ok(getProblem(id).evidence.some((e) => e.role === "claimed-solution" && e.url.includes(source)), id);
   }
-  for (const id of ["A26", "A28", "B3", "M6", "M7", "N5", "O2"]) assert.equal(getProblem(id).status, "improved", id);
+  for (const id of ["A26", "B3", "M6", "M7", "N5", "O2"]) assert.equal(getProblem(id).status, "improved", id);
   assert.equal(getProblem("O3").status, "open", "O3: a Gaussian, factorized-state scheme is outside the stated scope");
   // 16 November 2026, carte v2 batch: 36 new entries from nine uncovered themes of the quant-ph corpus.
   const carteV2 = ["E23", "E24", "E25", "A35", "A36", "E26", "F16", "F17", "N20", "F18", "A37", "A38", "E27", "E28", "E29", "A39", "A40", "A41", "M17", "B20", "B21", "A42", "A43", "N21", "N22", "C14", "A44", "A45", "M18", "B22", "O11", "O12", "A46", "A47", "O13", "A48"];
@@ -235,7 +235,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   const november20 = LITERATURE_UPDATES.find((update) => update.date === "2026-11-20");
   assert.deepEqual([...november20.ids].sort(), ["A24", "A49", "A50", "A51", "A52", "A53", "B12", "B15", "B16", "B23", "C10", "C11", "E21", "E30", "F14", "F8", "G1", "G3", "H1", "H4", "M19", "M20", "N2", "N3", "O2", "QF11", "QF5", "QF7", "QG3", "QG4", "QG6", "QG7", "QG8", "R3"]);
   assert.ok(fs.existsSync(path.join(root, "docs/reviews/2026-11-16-new-problems-carte-v2.md")), "missing carte v2 report");
-  for (const [id, source] of [["E23", "2610.00527v2"], ["A46", "2610.23560v1"], ["A47", "2609.31312v1"]]) {
+  for (const [id, source] of [["E23", "2610.00527v2"], ["A46", "2610.23560v1"], ["A47", "2609.31312v2"]]) {
     assert.equal(getProblem(id).status, "claimed-solved", `${id}: unassessed preprint claim`);
     assert.ok(!getProblem(id).lean, `${id}: no formalization`);
     assert.ok(getProblem(id).evidence.some((e) => e.role === "claimed-solution" && e.url.includes(source)), id);
@@ -264,7 +264,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.match(getProblem("M18").claim, /closed to further proofs/, "M18: closed to further proofs except a Lean formalization");
   // 30 November 2026 (issue #42, local session): Han's ballistic limit law for the leftmost up-spin.
   assert.equal(getProblem("B23").status, "claimed-solved", "B23: an unrefereed Zenodo preprint");
-  assert.ok(getProblem("B23").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("zenodo.24677289")), "B23: claimed solution");
+  assert.ok(getProblem("B23").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("zenodo.24695837")), "B23: claimed solution");
   assert.ok(getProblem("M18").evidence.some((e) => e.role === "progress" && e.url.includes("zenodo.24591166")), "M18: Zhang v1.4.1");
   assert.ok(getProblem("M18").provenance.some((item) => item.url.includes("/issues/27")), "M18: AI-use disclosure");
   // 27 November 2026 (issue #28): Wang's proof formalized for every spin and rebuilt locally at commit ac94e79.
@@ -356,7 +356,7 @@ test("all mathematical expressions parse with KaTeX and have balanced delimiters
 test("every active and archived detail view renders with valid links and Astra & Opus 5.5 credit", () => {
   for (const p of ALL_PROBLEMS) {
     const html = render(views.ProblemView, { id: p.id });
-    assert.ok(html.includes("Powered by Astra &amp; Opus 5.5"), p.id);
+    assert.ok(!html.includes("Powered by"), p.id);
     const leanHeading = "<h4>Lean formulation</h4>";
     const leanStart = html.indexOf(leanHeading);
     assert.equal(leanStart >= 0, p.leanFormulations.length > 0, p.id);
@@ -386,14 +386,14 @@ test("every active and archived detail view renders with valid links and Astra &
 
 test("home, all categories, filtered lists and missing-page views render", () => {
   const home = render(views.Home);
-  assert.ok(home.includes("237") && home.includes("Active entries"));
-  assert.ok(!home.includes("#review") && home.includes("Powered by Astra &amp; Opus 5.5"));
+  assert.ok(home.includes("238") && home.includes("Active entries"));
+  assert.ok(!home.includes("#review") && !home.includes("Powered by"));
   assert.ok(home.includes('href="/improved"'));
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 99 improved problems"'));
-  assert.ok(home.includes('aria-label="See all 46 claimed solved problems"'));
+  assert.ok(home.includes('aria-label="See all 98 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 48 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
   assert.ok(!home.includes("IDs M1–"), "category count must not fabricate contiguous IDs");
@@ -655,6 +655,8 @@ test("OQM Contributors page renders every contribution with valid entries and li
     }
   }
   assert.ok(render(views.Home).includes('href="/contributors"'));
+  assert.ok(render(views.Home).includes('href="/about"'));
+  assert.ok(render(views.AboutView).includes('Using and citing the catalogue'));
 });
 
 test("robots, sitemap and llms.txt expose every public page and keep the draft trends page out", () => {
@@ -671,7 +673,7 @@ test("robots, sitemap and llms.txt expose every public page and keep the draft t
   for (const p of ALL_PROBLEMS) assert.ok(urls.includes(`${site}/p/${p.id}`), p.id);
   for (const c of CATEGORIES) assert.ok(urls.includes(`${site}/c/${c.slug}`), c.slug);
   for (const it of PRIORITY_RECORDS) assert.ok(urls.includes(`${site}/np/${it.key}`), it.key);
-  for (const path of ["/", "/new-problems", "/new-research", "/contributors", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar"]) assert.ok(urls.includes(`${site}${path}`), path);
+  for (const path of ["/", "/new-problems", "/new-research", "/contributors", "/sharp", "/improved", "/claimed-solved", "/lean-verified", "/similar", "/about"]) assert.ok(urls.includes(`${site}${path}`), path);
   const pdfs = fs.readdirSync(path.join(root, "public/research")).filter((f) => f.endsWith(".pdf"));
   assert.equal(NEW_RESEARCH_NOTES.length, pdfs.length, "every published PDF has a New Research card");
   for (const n of NEW_RESEARCH_NOTES) {

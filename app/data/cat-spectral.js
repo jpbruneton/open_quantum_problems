@@ -4,9 +4,17 @@ const OAI = "https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a
 
 export const SPECTRAL = [
   { id: "M1", cat: "spectral", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-11-08",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Full solution: a universal bound $N_c\\le Z+CM$ for every molecule, hence $N_c(Z)\\le Z+C$ for atoms, with $C$ not computed (OpenAI Math Release manuscript, dated 24 September 2026)."],
+      ["Publication", "GitHub release, not on arXiv; not peer reviewed."],
+      ["Our reading", "Theorem 1.1 matched against the question on 17 October and 8 November 2026; the proof was not checked here."],
+      ["Lean", "Main theorem not formalized; OpenAI's formalization covers only ionization-energy and outer-radius asymptotics."],
+      ["Independent assessment", "None found."],
+    ],
     provenance: [
       { summary: "OpenAI lists itself as author and states that an unreleased internal model produced the manuscript collection. The linked Lean formalization covers generalized ionization-energy and outer-radius asymptotics, not the excess-charge bound $Z+CM$. This is OpenAI's account; the formalization was not rebuilt here.", url: `${OAI}lean/docs/263.md` },
+      { summary: "Wu states that AI tools were used as auxiliary aids for exploratory discussions, preliminary proof drafting and language editing, and that he takes full responsibility for the mathematical validation and the final text.", url: "https://arxiv.org/abs/2611.30418v1", version: "v1" },
     ],
     title: "Ionization conjecture for atoms and molecules",
     statement: r`For the nonrelativistic Coulomb Hamiltonian of fermionic spin-1/2 electrons and $M\ge1$ fixed point nuclei with positive integer charges $z_1,\dots,z_M$ at arbitrary distinct positions, prove that the maximal number of bound electrons satisfies $N_c\le Z+CM$, where $Z=\sum_mz_m$ and $C$ is independent of $M$, the charges and the positions. For an atom ($M=1$) this reads $N_c(Z)\le Z+C$.`,
@@ -19,6 +27,7 @@ Physically atoms bind at most one or two extra electrons, so one expects a small
 - Nam improved the explicit bound to roughly $N_c(Z)\le 1.22\,Z + 3Z^{1/3}$ ([arXiv:1009.2367](https://arxiv.org/abs/1009.2367)).
 - For molecules, Lieb's bound $N_c<2Z+M$ remains the best known for the full Schrödinger operator (Lewin 2025, §2.1.2); the improved explicit bounds of Nam and of Hundertmark–Pattakos–Schulz are atomic.
 - On 7 October 2026 (v1; v2 on 9 October 2026), Chen and Wu proved $N\le Z+CZ^{153/154}(1+\log Z)^{3/8}$ for two nuclei in Thomas–Fermi–Dirac–von Weizsäcker theory, uniformly in charges and positions ([arXiv:2610.09997](https://arxiv.org/abs/2610.09997v2)). This is asymptotic neutrality in a mean-field model, not the many-body statement.
+- On 23 November 2026 (v1), Wu proved in the same Thomas–Fermi–Dirac–von Weizsäcker model that, for each fixed number $K$ of nuclei, every minimizer of mass $N$ satisfies $N\le Z+C_K$, with $C_K$ independent of the charges and positions. By the paper's account this extends to molecules the atomic bound previously known in this model, and it comes with uniform screened-potential, radius and ionization-energy estimates. The dependence of $C_K$ on $K$ is not made explicit, so even within this model the linear form $Z+CK$ of the statement is not obtained ([arXiv:2611.30418](https://arxiv.org/abs/2611.30418v1)).
 - The sharp form $N_c(Z)\le Z+C$ has been proved in mean-field surrogates: Solovej established it for Hartree–Fock theory ([arXiv:math-ph/0012026](https://arxiv.org/abs/math-ph/0012026)), and analogous statements hold in Thomas–Fermi-type and reduced density-matrix models.
 - In 2025, Hundertmark, Pattakos and Schulz reported $N_c(Z)<1.1185Z+O(Z^{1/3})$ ([arXiv:2504.18487](https://arxiv.org/abs/2504.18487)). This improves an explicit non-asymptotic estimate, not the already known asymptotic bound $Z+O(Z^{5/7})$ and not the uniform excess-charge conjecture.`,
     claim: r`**OpenAI, [“Uniform excess charge for Coulomb molecules and the outer radius of neutral atoms”](${OAI}preprints/Uniform-excess-charge-for-Coulomb-molecules-and-the-outer-radius-of-neutral-atoms-September-24-2026/paper.pdf)** (OpenAI Math Release on GitHub, not on arXiv; public 6 October 2026).
@@ -39,6 +48,7 @@ Caveats:
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claimed universal excess-charge bound $N\\le Z+CM$ for the full Coulomb molecule, hence $N_c(Z)\\le Z+C$ for atoms; OpenAI GitHub manuscript, pending assessment.", url: `${OAI}preprints/Uniform-excess-charge-for-Coulomb-molecules-and-the-outer-radius-of-neutral-atoms-September-24-2026/paper.pdf`, date: "2026-10-06", version: "v1" },
       { kind: "preprint", role: "progress", summary: "An improved explicit ionization bound, not a proof of uniformly bounded excess charge.", url: "https://arxiv.org/abs/2504.18487" },
+      { kind: "preprint", role: "progress", summary: "Mean-field surrogate: in molecular Thomas–Fermi–Dirac–von Weizsäcker theory, N ≤ Z + C_K for each fixed number K of nuclei, uniformly in charges and positions; not the many-body statement, and the K-dependence of C_K is not explicit.", url: "https://arxiv.org/abs/2611.30418v1", date: "2026-11-23", version: "v1" },
     ],
     relations: [{ id: "M15", type: "related" }],
     refs: [
@@ -50,10 +60,17 @@ Caveats:
     { label: "Lewin, 'Some open mathematical problems concerning charged quantum particles', C. R. Physique 26, 369–380 (2025), Open Problem 1", url: "https://doi.org/10.5802/crphys.249" },
     { label: "Simon, 'Schrödinger operators in the twenty-first century' (2000), Problem 9", url: "https://math.caltech.edu/SimonPapers/R40.pdf" },
     { label: "Chen & Wu, 'Asymptotic Neutrality for the Ionization Conjecture in the Two-Center Thomas-Fermi-Dirac-von Weizsäcker Theory' (2026 preprint, v2)", url: "https://arxiv.org/abs/2610.09997v2" },
-    ] },
+    { label: "Wu, 'Uniform Ionization Bounds in Molecular Thomas–Fermi–Dirac–von Weizsäcker Theory' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.30418v1" },    ] },
 
   { id: "M2", cat: "spectral", horizon: "sharp", status: "claimed-solved",
     reviewedAt: "2026-10-17",
+    claimStanding: [
+      ["Claim", "Full solution, for every $d\\ge3$ (OpenAI Math Release manuscript, dated 23 September 2026)."],
+      ["Publication", "GitHub release, not on arXiv; not peer reviewed."],
+      ["Our reading", "Statement matched against the question on 17 October 2026; the proof was not checked here."],
+      ["Lean", "Main theorem not formalized; the family's formalization covers only the companion two-dimensional paper."],
+      ["Independent assessment", "None found. Jakšić and Last give an alternative route for the final step only."],
+    ],
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claimed almost-surely purely absolutely continuous spectrum, with nonzero weight, on a fixed open interval for every $d\\ge3$ and every sufficiently small positive uniform disorder; OpenAI GitHub manuscript, pending assessment.", url: `${OAI}preprints/Absolutely-Continuous-Spectrum-for-Weak-Disorder-Anderson-Models-in-Dimensions-at-Least-Three-September-23-2026/paper.pdf`, date: "2026-10-06", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Short Bethe-lattice proof; an appendix gives an alternative route for the OpenAI manuscript's final step from boundary positivity to purity. This is not a verification of the full cubic-lattice argument.", url: "https://arxiv.org/abs/2610.11611v1", date: "2026-10-08", version: "v1" },
@@ -132,6 +149,14 @@ The question is whether such a phase exists in the thermodynamic limit for a spe
 
   { id: "M5", cat: "spectral", horizon: "sharp", status: "claimed-solved",
     reviewedAt: "2026-11-12",
+    claimStanding: [
+      ["Claim", "Full solution: a uniform positive gap, with explicit bounds, on even periodic rings (OpenAI Math Release manuscript, dated 24 September 2026)."],
+      ["Publication", "GitHub release, not on arXiv; not peer reviewed."],
+      ["Our reading", "Theorem 1.1 matched against the even-length question on 17 October and 8 November 2026; the proof was not checked here."],
+      ["Computation", "The finite numerical checks were not rerun here; Lu reproduced them independently in exact arithmetic (arXiv:2611.11049v1)."],
+      ["Lean", "Partial: Lu's Lean 4 formalization proves the ring gap with the short-ring trace totals ($5\\le n\\le12$) as hypotheses; build not rerun here."],
+      ["Independent assessment", "Tasaki's expository notes (October 2026) find that the analytic argument proves the periodic statement, without checking the computations; Lu's reproduction covers the certificates. Neither is a refereed assessment."],
+    ],
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claimed uniform positive gap for the pure spin-1 Heisenberg chain on even periodic rings; OpenAI GitHub manuscript with a finite numerical verifier, pending assessment.", url: `${OAI}preprints/The-periodic-spin-one-Haldane-gap-September-24-2026/paper.pdf`, date: "2026-10-06", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Companion gap for odd open chains with endpoint field $h=3/5$; a boundary-selected variant, not the periodic benchmark.", url: `${OAI}preprints/A-boundary-field-gap-for-the-spin-one-Heisenberg-chain-September-24-2026/paper.pdf`, date: "2026-10-06", version: "v1" },
@@ -321,13 +346,22 @@ Meaningful residuals are exceptional zero-density sequences, sharp quantitative 
     ] },
 
   { id: "M12", cat: "spectral", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-10-17",
+    reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Full solution of Simon's Problem 2: almost-sure pure-point spectrum throughout the spectrum at every fixed positive disorder, without exponential eigenfunction decay (OpenAI Math Release manuscript, dated 23 September 2026)."],
+      ["Publication", "GitHub release, not on arXiv; not peer reviewed."],
+      ["Our reading", "Claimed scope compared with the question on 17 October 2026 and again when Simon's target was restored on 10 November 2026; the proof was not checked here."],
+      ["Lean", "Main theorem not formalized; OpenAI's formalization proves only the almost-sure spectrum as a set, not its pure-point type."],
+      ["Independent assessment", "None found."],
+    ],
     claim: r`OpenAI claims pure-point spectral type throughout the spectrum for every fixed positive uniform disorder ([manuscript](${OAI}preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026/paper.pdf), dated 23 September 2026; public 6 October 2026). This matches Simon\'s original spectral-type question. It does not assert exponential eigenfunction decay, dynamical localization, or one probability-one event covering all disorder values. The Lean artifact formalizes the almost-sure spectrum only. Independent assessment is pending.`,
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claimed almost-sure pure-point spectral type throughout the spectrum at every positive uniform disorder; exponential eigenfunction decay is explicitly not asserted. OpenAI GitHub manuscript, pending assessment.", url: `${OAI}preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026/paper.pdf`, date: "2026-10-06", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Conditional on the unchanged parts of the OpenAI manuscript: almost-sure pure-point spectrum at every fixed disorder for a class of regular single-site densities (Gaussian, Cauchy, beta, triangular, heavy-tailed). Extends the claimed argument beyond the uniform law; no independent check of the uniform case. Zenodo preprint, AI-written, no human review.", url: "https://doi.org/10.5281/zenodo.24404912", date: "2026-11-20" },
     ],
     provenance: [
       { summary: "OpenAI lists itself as author and states that an unreleased internal model produced the manuscript collection. Its Lean formalization proves only the almost-sure spectrum $[-4-\\lambda,4+\\lambda]$ (the manuscript writes $h$ for $\\lambda$), not the pure-point spectral type. This is OpenAI's account; the formalization was not rebuilt here.", url: `${OAI}lean/docs/261.md` },
+      { summary: "The extension to regular densities (Zenodo, 20 November 2026) states that GPT-6.2 Astra wrote the replacement arguments, that Claude Opus 5.5 and Claude Fable 5.2 audited the dependence on the uniform law, reviewed the work and helped draft it, and that Claude Fable 5.2 alone rederived the two checked segments of the OpenAI manuscript. The author directed the work and takes responsibility for the claims.", url: "https://doi.org/10.5281/zenodo.24404912" },
     ],
     statusNote: "The standard problem restored here is Simon (2000), Problem 2: pure-point spectrum at every disorder. OpenAI claims this full spectral-type statement; exponential eigenfunction decay and dynamical localization are stronger residual questions. Independent assessment is pending.",
     title: "Two-dimensional Anderson localization at arbitrary disorder",
@@ -337,7 +371,8 @@ Meaningful residuals are exceptional zero-density sequences, sharp quantitative 
 This is the full-spectrum two-dimensional localization question, not the three-dimensional delocalization problem M2. The fixed scalar, real i.i.d. model excludes magnetic, correlated and multi-orbital variants with different physics. Simon's 2000 list (Problem 2) asks only for dense pure point spectrum at every disorder ([Schrödinger operators in the twenty-first century](https://math.caltech.edu/SimonPapers/R40.pdf)); this is the reference target of the statement here. Exponential eigenfunction decay is recorded separately in the residual.`,
     progress: r`- Localization is proved in one dimension (for example Bucaj et al., [arXiv:1706.06135](https://arxiv.org/abs/1706.06135)) and at strong disorder or suitable spectral edges in higher dimensions. These results do not settle all energies at arbitrarily weak disorder on the square lattice.
 - Hurtado's 2026 extension of the Ding–Smart method to non-identically distributed potentials yields localization at the bottom of the spectrum, not this universal energy range ([doi:10.1007/s00220-026-05559-8](https://doi.org/10.1007/s00220-026-05559-8)).
-- OpenAI's Math Release (public 6 October 2026; a GitHub release, not an arXiv preprint) claims that for each fixed disorder width the square-lattice uniform-potential operator has almost-surely pure-point spectral type on all of $[-4-\lambda,4+\lambda]$ (the manuscript writes $h$ for $\lambda$ and takes the nearest-neighbour hopping operator as kinetic term), via fractional Green-function moments, resonant-cell estimates and a Simon–Wolff readout ([manuscript](${OAI}preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026/paper.pdf)). The manuscript explicitly does not assert exponential eigenfunction decay, dynamical localization or one probability-one event for all disorders. Its Lean formalization proves only the almost-sure spectrum, not the pure-point type. The stated pure-point target is therefore claimed, pending assessment. This is Simon's Problem 2 as he formulated it, which the manuscript cites as its target; the stronger exponential-decay question is not claimed.`,
+- OpenAI's Math Release (public 6 October 2026; a GitHub release, not an arXiv preprint) claims that for each fixed disorder width the square-lattice uniform-potential operator has almost-surely pure-point spectral type on all of $[-4-\lambda,4+\lambda]$ (the manuscript writes $h$ for $\lambda$ and takes the nearest-neighbour hopping operator as kinetic term), via fractional Green-function moments, resonant-cell estimates and a Simon–Wolff readout ([manuscript](${OAI}preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026/paper.pdf)). The manuscript explicitly does not assert exponential eigenfunction decay, dynamical localization or one probability-one event for all disorders. Its Lean formalization proves only the almost-sure spectrum, not the pure-point type. The stated pure-point target is therefore claimed, pending assessment. This is Simon's Problem 2 as he formulated it, which the manuscript cites as its target; the stronger exponential-decay question is not claimed.
+- A Zenodo preprint by an author writing as Neko2333OWO (20 November 2026) extends the OpenAI argument from the uniform law to a class of single-site densities: bounded, positive on finitely many intervals, with controlled logarithmic derivatives. The class includes the Gaussian, Cauchy, beta and triangular laws and laws without any finite moment. For each such law and each fixed $\lambda>0$ it claims an almost surely complete basis of eigenvectors, the spectrum being the support of $\lambda V_x$ plus $[-4,4]$, unbounded potentials included. The result is conditional on the parts of the OpenAI manuscript that it uses unchanged and lists in an appendix; only two of them were rederived, by an AI model, and no human expert has checked the argument. It adds nothing for the uniform law of the statement beyond the OpenAI claim, and it is no independent assessment of that claim ([doi:10.5281/zenodo.24404912](https://doi.org/10.5281/zenodo.24404912)).`,
     residual: r`Exponential localization of the eigenfunctions remains open, even granting the pure-point claim.
 
 The stated target is spectral localization. A stronger, separate target is dynamical localization at every disorder:
@@ -352,6 +387,7 @@ The OpenAI manuscript states that it asserts neither a bound uniform in energy n
       { label: "Bucaj et al., 'Localization for the one-dimensional Anderson model via positivity and large deviations for the Lyapunov exponent', Trans. Amer. Math. Soc. 372 (2019) — one-dimensional baseline", url: "https://arxiv.org/abs/1706.06135" },
       { label: "Simon, 'Schrödinger operators in the twenty-first century' (2000), Problem 2", url: "https://math.caltech.edu/SimonPapers/R40.pdf" },
       { label: "Hurtado, 'Localization and Unique Continuation for Non-stationary Schrödinger Operators on the 2D Lattice', Comm. Math. Phys. 407, 64 (2026)", url: "https://doi.org/10.1007/s00220-026-05559-8" },
+      { label: "Neko2333OWO, 'Pure-point spectrum of the two-dimensional Anderson model for regular single-site densities at every disorder strength', conditional extension of the OpenAI argument (Zenodo preprint, 20 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24404912" },
     ] },
 
   { id: "M13", cat: "spectral", horizon: "sharp",
@@ -519,6 +555,14 @@ In dimension $d\ge2$ no general theorem on non-Hermitian multilevel Toeplitz eig
     horizon: "sharp",
     status: "claimed-solved",
     reviewedAt: "2026-11-30",
+    claimStanding: [
+      ["Claim", "Two claimed full solutions: Han, analytic proofs of all three inequalities (Zenodo v1.1.0, 28 November 2026; proofs complete in v1.0.0, 27 November); Zhang, a computer-assisted proof of the third inequality completing his proofs of the first two (Zenodo v1.6.1, 28 November 2026; full range from v1.5.0)."],
+      ["Publication", "Zenodo working papers, not on arXiv; not peer reviewed."],
+      ["Our reading", "Both read in full on 30 November 2026. Han's three proofs were rederived step by step and no gap was found; in Zhang's, the contact identities, Schur bounds and certificate logic were rederived, and Appendices B–E (sign induction, Laurent identity, polynomial inequalities of the analytic regions, weak-coupling estimates) were checked numerically only."],
+      ["Computation", "Zhang's certificate scripts were rerun here with identical output; independent diagonalizations found no violation of the inequalities."],
+      ["Lean", "Partial: Zhang's Lean file formalizes only the finite weak-coupling statement; it compiles here with the standard axioms. Han's proof is not formalized."],
+      ["Independent assessment", "None found beyond this catalogue's reading."],
+    ],
     title: "Spectral inequalities for the quantum Rabi model",
     statement: r`(Lanuza 2025–2026, reformulating a conjecture of Braak 2011.) Let $H_R=\omega a^\dagger a+g\,\sigma_x(a+a^\dagger)+\Delta\,\sigma_z$ on $\ell^2(\mathbb N)\otimes\mathbb C^2$, with $\omega>0$, $g\neq0$ and $\Delta\in\mathbb R$. The parity $\Pi=-\sigma_z(-1)^{a^\dagger a}$ splits $H_R=H_+\oplus H_-$, and each block has simple discrete spectrum $E^\pm_0<E^\pm_1<\cdots$. Prove or refute that, for all $(g,\Delta)$ and all $n\ge0$,
 $$-\omega\le E^+_n-E^-_n\le\omega,\qquad E^\pm_{n+1}-E^\pm_n\le2\omega,\qquad E^\pm_n\le\left(n+\tfrac12\right)\omega-\frac{g^2}{\omega},$$
@@ -545,7 +589,7 @@ What it claims:
 Caveats:
 - Both papers are Zenodo working papers, neither on arXiv nor peer reviewed. Hence “Claimed solved” rather than “Solved”.
 - For this catalogue, Han's proofs of the three inequalities were rederived step by step, including the commutator identities behind the differential equation (also checked to 40 digits) and the transport equations along the characteristics; no gap was found. Kato's analytic perturbation theory is cited rather than reproved for the joint analyticity in three parameters.
-- In Zhang's proof the contact identities, the Schur-complement bounds and the certificate logic were rederived; the proof of the Laurent identity and the polynomial inequalities of the analytic regions were checked numerically only, without failure. Both certificate scripts were rerun with identical output. The Lean file compiles with the standard axioms only, but formalizes only the finite weak-coupling statement, so no Lean verified badge applies.
+- In Zhang's proof the contact identities, the Schur-complement bounds and the certificate logic were rederived. Four appendices were checked numerically only, without failure: the sign induction (Appendix B), the proof of the Laurent identity (Appendix C), the polynomial inequalities of the analytic regions (Appendix D) and the estimates of Appendix E. Both certificate scripts were rerun with identical output. The Lean file compiles with the standard axioms only, but formalizes only the finite weak-coupling statement, so no Lean verified badge applies.
 - Independent diagonalizations ($0.1\le g\le8$, about 1,600 detunings per coupling, $n\le23$, both parities) found no violation. The third inequality is extremely tight at intermediate coupling, with margins near $2\times10^{-13}$ at $n=21$, $g=0.5$, so numerics alone cannot settle it.
 
 This entry is closed to further proofs of the same statement; later submissions on it are not added, except a Lean formalization of a full proof.`,

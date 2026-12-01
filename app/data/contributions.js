@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-11-30";
+export const CONTRIBUTIONS_UPDATED = "2026-12-01";
 
 export const CONTRIBUTORS = [
   {
@@ -133,11 +133,41 @@ export const CONTRIBUTORS = [
         reportDate: "2026-11-30",
       },
       {
+        entry: "A28", issue: 53, date: "2026-11-30", role: "claimed-solution",
+        title: "Learning an unknown Hamiltonian from Gibbs copies at every fixed temperature",
+        summary: "Every coefficient of an unknown geometrically local Hamiltonian with bounded total coupling per site is learned to error ε from independent Gibbs copies measured in random Pauli bases, with copies and time polynomial in n and 1/ε at every fixed inverse temperature. Second claimed solution, after Liston's of 22 October, with a different algorithm.",
+        review: "Read in full; the conditioning, near-commutation, polynomial KMS and radial inequalities were rederived with no gap found. The three scripts reproduce the archived outputs. The exponents are astronomically large.",
+        lean: "Fifteen algebraic and scalar lemmas formalized; the learner and the analysis are not, so no badge.",
+        ai: "GPT-6.2 and OpenAI Codex assisted the derivations, the proofs and the manuscript.",
+        url: "https://github.com/jpbruneton/open_quantum_problems/issues/53",
+        reportDate: "2026-11-30",
+      },
+      {
+        entry: "A35", issue: 54, date: "2026-11-30", role: "claimed-solution",
+        title: "Polynomial-size unweighted graphs with perfect state transfer across their diameter",
+        summary: "For every L = 4^k, a connected simple unweighted graph with O(L³) vertices, O(L⁴) edges and maximum degree O(L) has perfect state transfer at time π/128 between two vertices at distance L equal to its diameter, answering Coutinho and Guo's Open Problem 2.2.",
+        review: "Read in full with no gap found; the exact algebra was checked for L = 4, 16, 64 and 256, and the L = 16 graph (155,650 vertices) was rebuilt independently, with transfer probability 1 to within 3×10⁻¹⁴.",
+        lean: "Component lemmas only; no badge.",
+        ai: "ChatGPT and OpenAI Codex generated the proof, with AI reviewers; no human sign-off reported.",
+        url: "https://github.com/jpbruneton/open_quantum_problems/issues/54",
+        reportDate: "2026-11-30",
+      },
+      {
+        entry: "B24", issue: 52, date: "2026-11-30", role: "progress",
+        title: "Exact forward-scattering leakage in the open PXP chain",
+        summary: "A marked hard-rod recursion gives every residual norm of the forward-scattering approximation exactly at any even length in O(L³) operations, evaluating Turner et al.'s step-error identity in the rod gas of Pandey and Bar Lev. The question it answers at finite length became the new entry B24.",
+        review: "Scripts replayed and the recursion reimplemented independently, agreeing to 2×10⁻¹⁶; the identity itself is due to Turner et al.",
+        lean: "Eighteen supporting declarations; no badge.",
+        ai: "Written with OpenAI Codex; no human review reported.",
+        url: "https://github.com/jpbruneton/open_quantum_problems/issues/52",
+        reportDate: "2026-11-30",
+      },
+      {
         entry: "F20", issue: 47, date: "2026-11-29", role: "claimed-solution",
         title: "Uniqueness of the GAP measure as a hereditary covariant family",
         summary: "Barycentre, unitary covariance and heredity for orthonormal environment bases determine the GAP (Scrooge) measure on every separable Hilbert space, without the continuity assumption under which Goldstein, Lebowitz, Tumulka and Zanghì proved it.",
         review: "Read in full; the hypotheses were compared with the three properties of the source, and the averaging, concentration and continuity steps were rederived, with no gap found.",
-        lean: "The ray-law equality is reported formalized; build not reproduced and model definitions not audited, so no badge.",
+        lean: "Full claimed solution formalized in Lean 4 according to the author (ray and sphere laws, issue #55); statements compared with the claim, build not rerun here. Lean verified badge.",
         ai: "Codex assisted the finite-window implementation, the formal proofs and compilation, following the author's proof route.",
         url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/research/domains/mathematical-physics/papers/MP-P02-geometry-heredity/manuscript/paper.pdf",
         reportDate: "2026-11-30",
@@ -147,7 +177,7 @@ export const CONTRIBUTORS = [
         title: "Number of messages for quantum weak coin flipping",
         summary: "Quantum weak coin flipping with bias ε needs only exp(O(ε^(−1/2))) messages, matching Miller's lower bound, through a symmetric Cauchy encoding of a point game, Chebyshev concentration and a finite-difference reconstruction.",
         review: "Read in full; the main steps were rederived with no gap found; the total-variation and tail estimates were followed but not rederived.",
-        lean: "43 component statements formalized; the main theorem is not, so no badge.",
+        lean: "Upper bound formalized without hypotheses in an explicit circuit model (issue #57); the matching order uses Miller's lower bound as a hypothesis, so no badge.",
         ai: "AI-assisted development, verification, formalization and editing (ChatGPT and OpenAI Codex).",
         url: "https://github.com/gjf-web/open-problems-and-solutions/blob/5790fe59b4151e3160058db68b58529204492a17/research/domains/quantum-information/papers/QI-P13-weak-coin-flipping/manuscript/paper.pdf",
         reportDate: "2026-11-30",
@@ -291,7 +321,7 @@ export const CONTRIBUTORS = [
         title: "A ballistic limiting law for the leftmost up-spin in the XXZ chain at Δ = 1/2",
         summary: "After a domain-wall quench at Δ = 1/2, the leftmost up-spin moves ballistically: −X₁(t)/t converges to a random velocity supported on [√3, 2], whose distribution function is an explicit Fredholm determinant with edge exponents 5/48 and 1/2. The proof turns the Saenz–Tracy–Widom formula into an exact finite-time determinant and takes its long-time limit.",
         review: "Read in full; the asymptotic part was rederived and the edge constants checked numerically. Two algebraic lemmas of the exact part are compressed sketches, but the exact identity they yield matches an independent exact evolution of the chain to about 10⁻¹⁴, and an independent evaluation reproduces the manuscript's large-time values to ten digits.",
-        lean: "Described as in progress; no badge.",
+        lean: "Main theorem formalized in Lean 4 in v1.1.0 according to the author (endpoint exponents outside the formal statement); build not rerun here. Lean verified badge.",
         ai: "ChatGPT assisted with the derivations, the code and the preparation of the manuscript.",
         url: "https://doi.org/10.5281/zenodo.24677289",
         reportDate: "2026-11-30",

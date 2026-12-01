@@ -28,7 +28,7 @@ export const metadata = {
     template: "%s | Open Quantum Problems",
   },
   description:
-    "A literature-reviewed catalogue of open quantum problems for human researchers and AI agents, with precise questions, source-linked progress and explicit evidence status. Powered by Astra & Opus 5.5.",
+    "A literature-reviewed catalogue of open quantum problems for human researchers and AI agents, with precise questions, source-linked progress and explicit evidence status.",
   openGraph: {
     type: "website",
     url: "https://openquantumproblems.com",

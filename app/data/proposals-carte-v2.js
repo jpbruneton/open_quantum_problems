@@ -15,6 +15,15 @@ const ITEMS = [
     cat: "complexity",
     title: "Quantum quadratic ODEs with normal dissipation at the threshold R = 1",
     horizon: "sharp",
+    status: "claimed-solved",
+    claimStanding: [
+      ["Claim", r`Polynomial side of the alternative: $\mathrm{poly}(T,\log n,1/\varepsilon)$ queries under the exact promises of the question, through a rigidity estimate at $R=1$ (Jing-Hong Han, Zenodo v1.0.0, issue #59). The optimal query complexity is not addressed.`],
+      ["Publication", "Zenodo only, not on arXiv; not peer reviewed."],
+      ["Our reading", r`Read in full and checked line by line on 30 November 2026, with no error found. The truncation lemma is the $R=1$ case of Corollary 1 of Liu et al.`],
+      ["Computation", r`Numerical tests here confirm each lemma; an explicit two-dimensional family attains the rigidity rate $3/2-\sqrt2$, which is therefore sharp.`],
+      ["Lean", "No formalization."],
+      ["Independent assessment", "None found."],
+    ],
     extends: [],
     statement: r`For the quadratic ODE $\dot u=F_1u+F_2u^{\otimes2}$ take sparse oracle-given matrices, normal $F_1$ with spectral abscissa $\lambda<0$, a known initial norm, and coherent preparation access to the normalized initial state. Fix $R=\|u(0)\|\|F_2\|/|\lambda|=1$ exactly. Determine the worst-case query complexity of preparing the normalized solution at time $T$ to trace distance $\varepsilon$, with a heralded success flag of probability at least $2/3$ and the error bound on the conditional output. Use the normalization $|\lambda|=1$, bounded coefficient norms and sparsity, and $q=\|u(0)\|/\|u(T)\|=O(1)$. Is there an algorithm polynomial in $T,\log n,1/\varepsilon$, or a superpolynomial lower bound in this regime?
 
@@ -22,9 +31,10 @@ The distinction between equality and a fixed excess over one matters. For any $b
     why: r`The efficient Carleman estimate of [Liu et al.](https://arxiv.org/html/2011.03185v4) assumes strict inequality. The [Lewis et al.](https://arxiv.org/abs/2307.09593) example at the threshold has a non-normal linear part. Moving its forcing to a quadratic term gives the normal example above for fixed $R>1$. At $b=0$ its output directions coalesce, so it gives no lower bound at equality.`,
     baseline: "Liu, Kolden, Krovi, Loureiro, Trivisa & Childs, PNAS 118, e2026805118 (2021), arXiv:2011.03185 (v4, 7 July 2026); Lewis, Eidenbenz, Nadiga & Subaşı, Quantum 8, 1509 (2024), arXiv:2307.09593; Krovi, Quantum 7, 913 (2023), arXiv:2202.01054; Jennings, Korzekwa, Lostaglio, Sornborger, Subasi & Wang, Quantum 10, 2233 (2026), arXiv:2509.07155.",
     caveat: r`The homogeneous normal endpoint with bounded norm ratio is an editorial restriction. The supercritical calculation is provided in the selection report. The lower bound uses black-box access to the initial state.`,
-    assessment: { verdict: "open-narrow",
+    ai: "Han: ChatGPT (GPT-6.2) was used for derivations, proof development, literature review, checks and writing.",
+    assessment: { verdict: "under-review",
       confidence: "medium",
-      summary: r`The retained target is $R=1$ with normal $F_1$ and zero forcing. The report derives the supercritical comparison from an explicit system and a state-preparation oracle hybrid bound. [Jennings et al.](https://arxiv.org/abs/2509.07155) give the relevant corrected convergence hypotheses.` } },
+      summary: r`Claimed solved (30 November 2026). Jing-Hong Han ([Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24680091), not peer reviewed; [issue #59](https://github.com/jpbruneton/open_quantum_problems/issues/59)) gives an algorithm with $\mathrm{poly}(T,\log n,1/\varepsilon)$ queries under exactly the promises of the question, with a heralded success flag of probability at least $2/3$ and conditional trace-distance error $\varepsilon$. This settles the polynomial side of the alternative. The key step is a rigidity estimate at $R=1$. After rescaling, the Hermitian part of $F_1$ is at most $-I$ and the quadratic term has norm at most $1$. A bounded norm ratio $q$ over a long horizon then forces the trajectory to start exponentially close to a direction on which the quadratic term saturates, and the normalized solution at time $T$ lies within $C_Kq^{3/2}e^{-(3/2-\sqrt2)T}$ of the initial state in trace distance, where $C_K$ depends only on a bound $K\ge\|F_1\|$. Beyond a horizon of order $\log(1/\varepsilon)$ the algorithm therefore prepares the initial state. Shorter horizons are handled by Carleman truncation, forward Euler steps, a history state and a quantum linear-system solver; the truncation error $(1-e^{-T})^N$ is the $R=1$ case of Corollary 1 of [Liu et al.](https://arxiv.org/abs/2011.03185v4), exponential in $T$ but polynomial in $1/\varepsilon$ on this window. The proof was checked line by line here, and numerical tests confirm each lemma; an explicit two-dimensional family attains the rate $3/2-\sqrt2\approx0.0858$, so the rigidity exponent is sharp. The polynomial is very large: the truncation order alone grows like $\varepsilon^{-(6+4\sqrt2)}$, an exponent of about $11.7$. The optimal query complexity therefore remains open.` } },
 
   { key: "PA9",
     cat: "complexity",

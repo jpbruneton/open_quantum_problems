@@ -44,6 +44,7 @@ export function llmsTxt() {
     `- [New Research](${url("/new-research")}): research notes with manuscripts, exact certificates and reproducible checks.`,
     `- [OQM Contributors](${url("/contributors")}): results sent by external contributors outside arXiv, with what was checked and their AI-use statements.`,
     `- [Similar projects](${url("/similar")}): other catalogues of open problems.`,
+    `- [About and method](${url("/about")}): who maintains the catalogue, how it is made with AI systems, what the statuses mean and how to cite results.`,
     `- [Full text for language models](${url("/llms-full.txt")}): every active entry with its statement, progress, claim and references.`,
     `- [Source repository](${REPO}): catalogue data, dated review reports and research bundles.`,
     "",

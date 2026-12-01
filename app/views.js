@@ -106,6 +106,9 @@ function Header({ crumbs }) {
           Where available, we link to Lean statements and verified proofs on their original sites.
           Corrections and contributions are welcome.
         </p>
+        <p className="subtitle subtitle-note">
+          Literature-reviewed: primary sources read and checked with AI assistance, under the maintainer's supervision; this is not external peer review. <a href="/about">About and method →</a>
+        </p>
         <div className="header-links">
         <a
           className="gh-link gh-blue"
@@ -126,9 +129,9 @@ function Header({ crumbs }) {
         </a>
         <a className="gh-link about-link" href="/similar">Similar projects</a>
         <a className="gh-link about-link" href="/contributors">OQM Contributors</a>
+        <a className="gh-link about-link" href="/about">About and method</a>
         {TRENDS_PUBLISHED && <a className="gh-link about-link" href="/trends">Quantum trends</a>}
         <span className="monitoring-since">Monitoring since July 2026</span>
-        <span className="powered-by">Powered by Astra &amp; Opus 5.5</span>
         </div>
         {crumbs && (
           <nav className="crumbs">
@@ -207,11 +210,11 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes since 24 November. Every cited paper was read in full.
             <ul>
-              <li>“Claimed solved”: <a href="/p/M18">Rabi-model spectral inequalities</a>, <a href="/p/B23">the XXZ ballistic limiting law</a>, <a href="/p/E31">bound secrecy</a>, <a href="/p/F20">uniqueness of the GAP measure</a> and <a href="/p/A55">messages for weak coin flipping</a>.</li>
-              <li>New Gaussian-channel questions: <a href="/p/C17">constrained minimum output entropy</a> (improved) and <a href="/p/C18">multimode p→q norms</a> (open).</li>
-              <li>Progress on <a href="/p/E19">absolutely PPT states</a>, <a href="/p/H5">Harlow–Hayden hardness</a>, <a href="/p/N8">MABK self-testing</a>, <a href="/p/A24">stabilizer rank</a> and <a href="/p/E8">SLOCC invariants</a>; a second claimed proof and a partial Lean formalization for <a href="/p/A30">the quantum Hamming bound</a>; a gap-free two-copy theorem for <a href="/p/A42">Haar brickwork designs</a>, with its Lean build replayed.</li>
-              <li><a href="/new-research">Research notes</a>: entropy bounds for complete MUBs in dimensions four and five. <a href="/np/PE5">PE5</a> now has a claimed solution.</li>
-              <li><a href="/contributors">Contributors and checked results</a>. <a href={LITERATURE_UPDATE.reportUrl}>Read the 30 November report</a>.</li>
+              <li>“Claimed solved”: <a href="/p/M18">Rabi-model spectral inequalities</a>, <a href="/p/B23">the XXZ ballistic limiting law</a>, <a href="/p/A28">Hamiltonian learning from Gibbs states</a>, <a href="/p/A35">polynomial-size perfect state transfer</a>, <a href="/p/F20">uniqueness of the GAP measure</a> and <a href="/p/A55">messages for weak coin flipping</a>; Lean verified: F20 and B23.</li>
+              <li>New entries: <a href="/p/C17">constrained minimum output entropy</a>, <a href="/p/C18">multimode p→q norms</a> and <a href="/p/B24">forward-scattering leakage in the PXP chain</a>.</li>
+              <li>Each claimed solution now shows <a href="/p/M2">where the claim stands</a>: publication, our reading, Lean coverage and independent assessment.</li>
+              <li>New problems with claimed solutions: <a href="/np/PE5">PE5</a> (Lean verified), <a href="/np/PU1">PU1</a> and <a href="/np/PA8">PA8</a>.</li>
+              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 30 November report</a>.</li>
             </ul>
           </div>
 
@@ -423,6 +426,16 @@ function ProblemView({ id }) {
               <b>Why this status.</b> <MathText text={p.statusNote} />
             </aside>
           )}
+          {p.claimStanding && (
+            <aside className="claim-standing" aria-label="Where this claim stands">
+              <h4>Where this claim stands</h4>
+              <dl>
+                {p.claimStanding.map(([label, text]) => (
+                  <div key={label}><dt>{label}</dt><dd><MathText text={text} /></dd></div>
+                ))}
+              </dl>
+            </aside>
+          )}
 
           <div className="xref-block">
             <h4>In other catalogues</h4>
@@ -579,10 +592,21 @@ function ProposalView({ pkey }) {
           <div className="badge-row" style={{ margin: "6px 0 2px" }}>
             <span className="badge" style={{ color: "var(--muted)" }} title={it.formerly ? `Formerly ${it.formerly}` : undefined}>{it.key}</span>
             <HorizonBadge h={it.horizon} />
-            <span className="badge st-proposed">{it.withdrawal ? "Withdrawn from selection" : "Proposed"}</span>
+            {it.status && !it.withdrawal ? <StatusBadge s={it.status} /> : <span className="badge st-proposed">{it.withdrawal ? "Withdrawn from selection" : "Proposed"}</span>}
+            {!it.withdrawal && <LeanBadge status={it.status} lean={it.lean} />}
           </div>
           <h2>{it.title}</h2>
           {it.formerly && <p className="review-meta">Formerly {it.formerly}</p>}
+          {it.claimStanding && !it.withdrawal && (
+            <aside className="claim-standing" aria-label="Where this claim stands">
+              <h4>Where this claim stands</h4>
+              <dl>
+                {it.claimStanding.map(([label, text]) => (
+                  <div key={label}><dt>{label}</dt><dd><MathText text={text} /></dd></div>
+                ))}
+              </dl>
+            </aside>
+          )}
 
           <div className="xref-block">
             <h4>Grows out of</h4>
@@ -678,7 +702,8 @@ function NewProblemsView() {
                           </td>
                           <td><HorizonBadge h={it.horizon} /></td>
                           <td>
-                            <span className="badge st-proposed" title="Candidate question, not a catalogue entry"><span className="dot" style={{ background: "var(--muted-2)" }} />Proposed</span>
+                            {it.status ? <StatusBadge s={it.status} /> : <span className="badge st-proposed" title="Candidate question, not a catalogue entry"><span className="dot" style={{ background: "var(--muted-2)" }} />Proposed</span>}
+                            {isLeanVerified(it) && <div style={{ marginTop: 6 }}><LeanBadge status={it.status} lean={it.lean} /></div>}
                             {it.assessment && <div style={{ marginTop: 6 }}><VerdictBadge a={it.assessment} /></div>}
                           </td>
                         </tr>
@@ -968,6 +993,39 @@ function SimilarProjectsView() {
   );
 }
 
+// ---------- about and method ----------
+function AboutView() {
+  return (
+    <>
+      <Header crumbs={[{ label: "About and method" }]} />
+      <section className="body">
+        <div className="container detail">
+          <h2>About and method</h2>
+          <p>Open Problems in Quantum Mechanics is an independent catalogue maintained by Jean-Philippe Bruneton (Université Paris Cité, Physics Department). It is distinct from the <a href="https://oqp.iqoqi.oeaw.ac.at/open-quantum-problems" target="_blank" rel="noreferrer">Open Quantum Problems list of IQOQI Vienna</a>, the historical list started by Reinhard Werner, which is listed among <a href="/similar">similar projects</a> and cross-referenced on the entries the two catalogues share.</p>
+
+          <h3>How the catalogue is made</h3>
+          <p>The catalogue is built and updated with frontier AI models (Opus 5.5, Fable, Astra), under the maintainer's direction. The models sweep arXiv and other announcements, read the cited papers in full, check titles, authors, versions and links, compare each claimed result with the exact question, its quantifiers and its assumptions, and draft the entries. A source that cannot be read in full is not cited.</p>
+          <p>The catalogue also receives external contributions through <a href="https://github.com/jpbruneton/open_quantum_problems/issues" target="_blank" rel="noreferrer">GitHub issues and pull requests</a>. They go through the same process: the manuscript is read in full, its proofs and computations are checked, and its sources are verified before any change to the catalogue.</p>
+          <p>The maintainer decides every status change, every new entry and every external contribution. Each update is recorded in a dated, public <a href="https://github.com/jpbruneton/open_quantum_problems/tree/main/docs/reviews" target="_blank" rel="noreferrer">review report</a> that lists its sources, scope and exclusions, and the code and data are on <a href="https://github.com/jpbruneton/open_quantum_problems" target="_blank" rel="noreferrer">GitHub</a>. This review is a careful technical reading; it is not refereeing by independent experts.</p>
+
+          <h3>The maintainer's own research</h3>
+          <p>The <a href="/new-research">New Research</a> page lists notes produced in this project with AI models, under the maintainer's direction. An entry that relies on such a note names it as a research note of this site and records how it was produced. These notes follow the same status rules as external claims: a full resolution announced in one of them makes the entry “Claimed solved”.</p>
+
+          <h3>Statuses</h3>
+          <p>“Open” means that no full resolution is known; “Improved” records significant partial progress. “Claimed solved” means that a complete solution has been announced and is awaiting independent assessment. The “Lean verified” badge marks claimed solutions whose full statement is formalized in Lean, by the authors or another project, with the formalization linked from the entry; these builds are not rerun here. Formalizations of supporting lemmas or special cases are described in the evidence without the badge. Authors' statements of AI use are recorded on each entry; the absence of such a statement is not evidence that no AI was used.</p>
+
+          <h3>Using and citing the catalogue</h3>
+          <p>The catalogue is a research map: precisely stated problems, entry points into the literature, and the current state of claimed progress. Results should be cited from their primary sources, the papers, preprints or formalizations that each entry links to, with attention to their version and peer-review status. The catalogue is selective rather than exhaustive.</p>
+
+          <h3>Corrections and contributions</h3>
+          <p>Corrections, missing references and new results can be submitted through the <a href="https://github.com/jpbruneton/open_quantum_problems/issues/new?template=contribution.yml" target="_blank" rel="noreferrer">contribution form</a>. Accepted contributions are listed on the <a href="/contributors">OQM Contributors</a> page.</p>
+        </div>
+      </section>
+      <Footer />
+    </>
+  );
+}
+
 // ---------- new research ----------
 function NewResearchView() {
   return (
@@ -1045,7 +1103,7 @@ function ContributorsView() {
             Results that contributors sent through GitHub issues and pull requests, with manuscripts posted on GitHub or Zenodo rather than arXiv: {items.length} contributions by {CONTRIBUTORS.length} contributors, {nClaimed} of them claimed full solutions. Each one now appears in the catalogue entry it concerns.
           </p>
           <div className="science-caution">
-            <b>How these results are listed.</b> Every manuscript was read in full, and its proofs, certificates or computations were checked independently before the catalogue changed; each card summarizes those checks and links to the dated report. None of these works is peer reviewed. A claimed full resolution makes the entry “Claimed solved”, never “Solved”, and the “Lean verified” badge requires a full formalization rebuilt here. Most contributors used AI systems, and each card quotes their own statement of that use; a missing statement is not evidence that no AI was used.
+            <b>How these results are listed.</b> Every manuscript was read in full, and its proofs, certificates or computations were checked independently before the catalogue changed; each card summarizes those checks and links to the dated report. None of these works is peer reviewed. A claimed full resolution makes the entry “Claimed solved”, never “Solved”, and the “Lean verified” badge requires a full formalization published by the authors or another project and linked from the entry; its Lean build is not rerun here. Most contributors used AI systems, and each card quotes their own statement of that use; a missing statement is not evidence that no AI was used.
           </div>
           <p className="contributors-how">
             To propose a result, use the <a href="https://github.com/jpbruneton/open_quantum_problems/issues/new?template=contribution.yml" target="_blank" rel="noreferrer">contribution form</a> (see <a href="https://github.com/jpbruneton/open_quantum_problems/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a>). Contributors are also credited as co-authors of the commit that integrates their work.
@@ -1128,4 +1186,4 @@ function truncate(s, n) {
   return cut + "…";
 }
 
-export { Home, CategoryView, SharpView, ImprovedView, ClaimedSolvedView, FilteredProblemsView, ProblemView, NewProblemsView, ProposalView, TrendsView, NotFound, SimilarProjectsView, NewResearchView, ContributorsView, truncate, ALL_PROPOSALS };
+export { Home, CategoryView, SharpView, ImprovedView, ClaimedSolvedView, FilteredProblemsView, ProblemView, NewProblemsView, ProposalView, TrendsView, NotFound, SimilarProjectsView, NewResearchView, ContributorsView, AboutView, truncate, ALL_PROPOSALS };
