@@ -210,11 +210,11 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes since 24 November. Every cited paper was read in full.
             <ul>
-              <li>“Claimed solved”: <a href="/p/M18">Rabi-model spectral inequalities</a>, <a href="/p/B23">the XXZ ballistic limiting law</a>, <a href="/p/A28">Hamiltonian learning from Gibbs states</a>, <a href="/p/A35">polynomial-size perfect state transfer</a>, <a href="/p/F20">uniqueness of the GAP measure</a> and <a href="/p/A55">messages for weak coin flipping</a>; Lean verified: F20 and B23.</li>
-              <li>New entries: <a href="/p/C17">constrained minimum output entropy</a>, <a href="/p/C18">multimode p→q norms</a> and <a href="/p/B24">forward-scattering leakage in the PXP chain</a>.</li>
-              <li>Each claimed solution now shows <a href="/p/M2">where the claim stands</a>: publication, our reading, Lean coverage and independent assessment.</li>
-              <li>New problems with claimed solutions: <a href="/np/PE5">PE5</a> (Lean verified), <a href="/np/PU1">PU1</a> and <a href="/np/PA8">PA8</a>.</li>
-              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 30 November report</a>.</li>
+              <li>1 December, “Claimed solved”: <a href="/p/C20">Holevo additivity for every qubit channel</a> (Lean verified, formerly proposal PC3), <a href="/p/E32">monogamy of negativity</a>, <a href="/p/A56">eight-copy CCZ concentration</a> and <a href="/p/C19">Choi-spectrum inference</a>; <a href="/p/A55">weak coin flipping</a> is now Lean verified.</li>
+              <li>Earlier this week, “Claimed solved”: <a href="/p/M18">Rabi-model spectral inequalities</a>, <a href="/p/B23">the XXZ ballistic limiting law</a> (Lean verified), <a href="/p/A28">Hamiltonian learning from Gibbs states</a>, <a href="/p/A35">polynomial-size perfect state transfer</a> and <a href="/p/F20">uniqueness of the GAP measure</a> (Lean verified).</li>
+              <li>New problems with claimed solutions: <a href="/np/PC4">PC4</a> (entanglement cost of every two-qubit state), <a href="/np/PE5">PE5</a> (Lean verified), <a href="/np/PU1">PU1</a> and <a href="/np/PA8">PA8</a>.</li>
+              <li>Each claimed solution shows <a href="/p/M2">where the claim stands</a>: publication, our reading, Lean coverage and independent assessment.</li>
+              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 1 December report</a>.</li>
             </ul>
           </div>
 

@@ -1000,3 +1000,9 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 | M. V. Berry, M. Tabor, *Level clustering in the regular spectrum*, Proc. R. Soc. Lond. A 356, 375–394 (1977), doi:10.1098/rspa.1977.0140 | Royal Society, accès refusé (403) | M21 | énoncé original de la conjecture (statistique de Poisson pour les systèmes intégrables génériques) ; la fiche cite pour l'instant la formulation d'Aistleitner–Blomer–Radziwiłł et de Kim–Marklof–Welsh | |
 | P. Sarnak, *Values at integers of binary quadratic forms*, CMS Conf. Proc. 21, 181–203 (1997) | actes de conférence, non accessibles | M21 | corrélation de paires poissonnienne pour presque tout tore plat de dimension 2 (la fiche l'énonce d'après Eskin–Margulis–Mozes §1 et Aistleitner–Blomer–Radziwiłł §1.2, sans nommer Sarnak) | |
 | J. M. VanderKam, Duke Math. J. 97, 379–412 et 413–438 (1999) ; Comm. Math. Phys. 210, 203–223 (2000) | revues payantes | M21 | corrélation de paires presque sûre en dimension ≥ 4 et corrélations à k points en dimension ≥ 2k (d'après Kim–Marklof–Welsh) ; non mentionnée dans la fiche | |
+
+## Mise à jour du 1er décembre 2026 (M15, convexité de l'énergie en nombre d'électrons)
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+| --- | --- | --- | --- | --- |
+| M. Martínez González, P. W. Ayers, *Counterexamples to the Convexity of the Energy for Coulomb Particles*, J. Phys. Chem. Lett. 17, 2524 (2026), doi:10.1021/acs.jpclett.5c03648 | ACS, payant ; pas trouvé sur arXiv | M15 | non cité (introuvable aussi pour le mainteneur, 1er décembre 2026) ; contre-exemples à la convexité de l'énergie en nombre de particules coulombiennes (cité par Carvalho Corso, arXiv:2611.40980) ; à lire pour savoir s'ils portent sur des charges entières, auquel cas ils toucheraient directement l'énoncé de M15 | |

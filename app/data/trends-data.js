@@ -703,8 +703,8 @@ export const TRENDS = {
      "title": "Single-letter strong-converse exponent for the erasure and degradable channels"
     },
     {
-     "id": "PC3",
-     "kind": "proposal",
+     "id": "C20",
+     "kind": "catalogue",
      "title": "Holevo additivity for every qubit channel"
     }
    ],

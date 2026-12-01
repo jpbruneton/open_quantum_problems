@@ -5,6 +5,7 @@
 // DeepMind Formal Conjectures (Lean statements of IQOQI problems, milestone 11): added 8 November 2026.
 export const CROSSREFS = {
   A49: [{ catalogue: "QIQCOP Zoo", title: "Optimal dimension of seven-qubit distance-two codes", url: "https://qiqc-op.com/problem/op_5ea7cb9abb281829/", status: "Unsolved" }],
+  A56: [{ catalogue: "QIQCOP Zoo", title: "Optimal universal eight-copy concentration to a CCZ state", url: "https://qiqc-op.com/problem/op_bc61eaba5c332fec/", status: "Unsolved", note: "Asks whether $\\tfrac23m_3$ is the optimum; listed as Unsolved on 1 December 2026." }],
   A50: [{ catalogue: "QIQCOP Zoo", title: "CNOT-count and depth frontier for quantum Golay state preparation", url: "https://qiqc-op.com/problem/op_c847b635f53b0812/", status: "Unsolved" }],
   B23: [{ catalogue: "OpenFrontiers", title: "KPZ behavior in quantum spin chains · AIM workshop question 4.1", url: "https://openfrontiers.vercel.app/problems/aim-0df1011a6fa8a3c46e2c977b7e4eb85f", note: "Broader workshop question. This entry fixes the sharp domain wall and anisotropy." }],
   F9: [{"catalogue": "IQOQI Open Quantum Problems", "title": "#43 Are all extensibly causal processes purifiable?", "url": "https://oqp.iqoqi.oeaw.ac.at/are-all-extensibly-causal-processes-purifiable"}],

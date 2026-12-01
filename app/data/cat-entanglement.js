@@ -256,15 +256,19 @@ The founding example is Dür, Vidal and Cirac's result that three qubits can be 
     ] },
 
   { id: "E9", cat: "entanglement", horizon: "incremental", status: "improved",
-    reviewedAt: "2026-11-08",
+    reviewedAt: "2026-12-01",
     relations: [{ id: "E5", type: "related" }, { id: "E6", type: "related" }, { id: "E10", type: "related" }, { id: "U4", type: "related" }],
     evidence: [
       { kind: "published", role: "progress", summary: "Efficient approximation of regularized relative entropies between structured sequences of sets, with convergence guarantees; certified evaluation for structured cases (IEEE Trans. Inf. Theory 72(4), 2330, April 2026; arXiv v2 of 4 June 2025 reviewed).", url: "https://arxiv.org/abs/2502.15659v2", date: "2025-06-04", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Exact entanglement cost of every two-qubit Bell-diagonal state, equal to its entanglement of formation; new lower bounds for qudit isotropic states. A structured exact evaluation, not a general certified algorithm.", url: "https://arxiv.org/abs/2610.00187v1", date: "2026-09-17", version: "v1" },
 
       { kind: "preprint", role: "progress", summary: "Explicit asymptotic continuity bound for distillable entanglement, logarithmic in dimension, via an LOCC protocol interconverting nearby states at vanishing ebit cost. A continuity ingredient, not an algorithm with a certified stopping rule.", url: "https://arxiv.org/abs/2610.35722v1", date: "2026-10-26", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Claimed closed form E_C = E_F = W(C) for every two-qubit state, via strong superadditivity of the entanglement of formation for a qubit pair with an arbitrary finite-dimensional remainder.", url: "https://arxiv.org/abs/2611.40180v1", date: "2026-11-30", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Related: the exact PPT entanglement cost equals a single finite SDP (the Lami–Mele–Regula hierarchy collapses at level ⌊d_A d_B/2⌋). A PPT, zero-error analogue; not the LOCC cost E_C.", url: "https://arxiv.org/abs/2611.41528v1", date: "2026-11-30", version: "v1" },
     ],
     provenance: [
+      { summary: "Dong, Song, Ye, Adesso and Wang state that they set the research objectives and directed the proof strategy, using OpenAI Codex (GPT-6 Astra) to help develop and check the proof of Theorem 1 and to prepare the manuscript, and that they reviewed the proof step by step and take full responsibility.", url: "https://arxiv.org/abs/2611.40180v1", version: "v1" },
+      { summary: "Mele, Sen and Lami acknowledge the use of ChatGPT 5.6 Sol and ChatGPT 6 Astra for assistance in deriving results.", url: "https://arxiv.org/abs/2611.41528v1", version: "v1" },
       { summary: "Fang states that OpenAI GPT-6 Astra was used to explore proof strategies, plot figures and support the writing, and that the AI-assisted material was verified.", url: "https://arxiv.org/abs/2610.00187v1", version: "v1" },
 
       { summary: "Schmitt and Sutter acknowledge GPT 6 Astra for assistance in developing the proof.", url: "https://arxiv.org/abs/2610.35722v1", version: "v1" },
@@ -278,11 +282,15 @@ Nonadditivity of entanglement of formation and related channel quantities, made 
 - Fang, Fawzi and Fawzi (arXiv 21 February 2025, v2 reviewed; published in IEEE Trans. Inf. Theory 72(4), April 2026, [doi:10.1109/TIT.2026.3661603](https://doi.org/10.1109/TIT.2026.3661603)) show that, under structural assumptions and with efficient descriptions of the sets involved, regularized relative entropies between sequences of sets can be approximated efficiently with convergence guarantees. Applications include resource-theoretic bounds. This gives certified evaluation for structured relative-entropy quantities; it does not cover $E_C$, $E_D$ or $E_P^\infty$ in general ([arXiv:2502.15659](https://arxiv.org/abs/2502.15659v2)).
 - Beigi, Rubboli and Tomamichel (published 2026) give structural single-copy criteria for additivity of quantum relative-entropy optimizations. These can certify useful special cases; they do not provide a general computability theorem for all the quantities listed here ([arXiv:2507.05696](https://arxiv.org/abs/2507.05696)).
 - Fang (17 September 2026, v1) determines the entanglement cost of every two-qubit Bell-diagonal state, in particular every qubit isotropic and Werner state, and shows that it equals the entanglement of formation. The proof combines log-Sobolev entropy bounds with an exact tensorization theorem of Dong et al. For qudit isotropic states it gives new lower bounds that do not close the gap for $d\ge3$. This settles $E_C$ for a family singled out in the QIQCOP Zoo; the higher-dimensional Werner and isotropic cases remain open ([arXiv:2610.00187](https://arxiv.org/abs/2610.00187v1)).
-- Schmitt and Sutter (26 October 2026, v1) prove that $E_D$ is asymptotically continuous, with an explicit bound depending logarithmically on dimension. The proof is an explicit LOCC protocol converting either of two nearby states into the other at an ebit cost that vanishes with their trace distance. The bound has the same structure as known continuity bounds for entanglement cost and relative entropy of entanglement ([arXiv:2610.35722](https://arxiv.org/abs/2610.35722v1)).`,
+- Schmitt and Sutter (26 October 2026, v1) prove that $E_D$ is asymptotically continuous, with an explicit bound depending logarithmically on dimension. The proof is an explicit LOCC protocol converting either of two nearby states into the other at an ebit cost that vanishes with their trace distance. The bound has the same structure as known continuity bounds for entanglement cost and relative entropy of entanglement ([arXiv:2610.35722](https://arxiv.org/abs/2610.35722v1)).
+- Dong, Song, Ye, Adesso and Wang (30 November 2026, v1) claim that the entanglement cost of every two-qubit state equals its entanglement of formation, $E_C(\rho)=\mathcal W(C(\rho))$ with Wootters' concurrence $C$ and $\mathcal W(c)=h_2\big((1+\sqrt{1-c^2})/2\big)$. The proof establishes strong superadditivity, $E_F(\rho_{A_1A'|B_1B'})\ge E_F(\rho_{A_1B_1})+E_F(\rho_{A'B'})$ whenever $A_1,B_1$ are qubits and $A',B'$ are finite-dimensional, from a Schatten-class Hanner inequality differentiated at $p=2$ and the bound $C(\omega)\le2(|\omega_{00,11}|+|\omega_{01,10}|)$ in local marginal eigenbases ([arXiv:2611.40180](https://arxiv.org/abs/2611.40180v1)). If correct, $E_C$ has a closed form on all two-qubit states, extending Fang's Bell-diagonal case; the proof was read in full here and checked numerically, with no gap found.
+- Related, in a different operational setting: Mele, Sen and Lami (30 November 2026, v1) show that, for operations with positive partial transpose (PPT) and zero error, the entanglement cost of every bipartite state equals a single semidefinite program, because the Lami–Mele–Regula hierarchy collapses at level $\lfloor d_Ad_B/2\rfloor$ ([arXiv:2611.41528](https://arxiv.org/abs/2611.41528v1)). This is a single-letter, efficiently computable formula for an operational regularized cost, but in the PPT relaxation with exact conversion; it neither bounds nor computes the LOCC entanglement cost $E_C$ asked here.`,
     residual: r`Continuity allows approximation from rational inputs, but certified evaluation of $E_D$ still needs computable two-sided bounds that converge, which remain missing. The task must be specified quantity by quantity, with input encoding, additive accuracy and a two-sided certificate. Efficient algorithms, computable convergence rates and analytic formulas are distinct levels of success.`,
     refs: [
       { label: "Fang, Fawzi & Fawzi, 'Efficient approximation of regularized relative entropies and applications', IEEE Trans. Inf. Theory 72(4), 2330 (2026) (arXiv v2; found via the QIQCOP Zoo)", url: "https://arxiv.org/abs/2502.15659v2" },
       { label: "Fang, 'Entanglement cost of quantum depolarization' (2026 preprint, v1)", url: "https://arxiv.org/abs/2610.00187v1" },
+      { label: "Dong, Song, Ye, Adesso & Wang, 'Entanglement Cost of an Arbitrary State of Two Qubits' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.40180v1" },
+      { label: "Mele, Sen & Lami, 'Cost of entanglement simplified: a single-letter formula (after all)' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.41528v1" },
       {"label":"Beigi, Rubboli & Tomamichel, 'Additivity of quantum relative entropies as a single-copy criterion', CMP 407, 134 (2026)","url":"https://arxiv.org/abs/2507.05696"},
       { label: "Hastings, 'Superadditivity of communication capacity using entangled inputs', Nat. Phys. 5 (2009)", url: "https://arxiv.org/abs/0809.3972" },
       { label: "Huang, 'Computing quantum discord is NP-complete', New J. Phys. 16 (2014)", url: "https://arxiv.org/abs/1305.5941" },
@@ -1316,5 +1324,44 @@ Caveats:
     relations: [{ id: "E18", type: "related" }],
     refs: [
       { label: "Sun, Bhatti & Elkouss, 'Existence of bound secrecy in six-state quantum key distribution' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.37185v1" },
+    ] },
+  // Added 1 December 2026 (arXiv listing of 1 December).
+  { id: "E32", cat: "entanglement", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-12-01",
+    claimStanding: [
+      ["Claim", "Liuke Lyu claims the He–Vidal monogamy relation $\\mathcal N_{AB}^2+\\mathcal N_{AC}^2\\le\\mathcal N_{A|BC}^2$ for every pure state of three parties of any finite dimensions (arXiv:2611.40361v1, Theorem 1)."],
+      ["Publication", "arXiv v1 of 30 November 2026, the only version; not peer reviewed."],
+      ["Our reading", "The three-page proof was read in full on 1 December 2026 and every step checked by hand, with no gap found. The inequality, the witness identity and row dominance were also checked numerically on 6,000 random pure states in dimensions up to $4\\otimes4\\otimes4$. He and Vidal's paper was read in full."],
+      ["Lean", "Not formalized."],
+      ["Independent assessment", "None found."],
+    ],
+    title: "Monogamy of the squared negativity for three parties",
+    statement: r`For a bipartite state $\rho_{XY}$ let $\mathcal N_{X|Y}=(\|\rho_{XY}^{T_X}\|_1-1)/2$ be its negativity, the sum of the absolute values of the negative eigenvalues of the partial transpose. Prove or disprove that every pure state $\psi$ of three parties $A$, $B$, $C$ of arbitrary finite dimensions satisfies
+$$\mathcal N_{A|B}^2+\mathcal N_{A|C}^2\le\mathcal N_{A|BC}^2,$$
+where $\mathcal N_{A|B}$ and $\mathcal N_{A|C}$ are computed on the reduced states $\rho_{AB}$ and $\rho_{AC}$ and $\mathcal N_{A|BC}$ on $\psi$ itself.`,
+    definition: r`**Monogamy of entanglement** means that a system strongly entangled with one partner cannot be strongly entangled with another. For three qubits, Coffman, Kundu and Wootters made this quantitative with the squared concurrence, but the concurrence is defined for qubits only, so a computable monogamy relation for systems of arbitrary dimension needs another measure. The negativity is computable for every mixed state. He and Vidal asked whether its square is monogamous ([arXiv:1401.5843](https://arxiv.org/abs/1401.5843v2), Phys. Rev. A 91, 012339 (2015)). They recalled that the three-qubit case had already been proved, sampled random pure states of $m\otimes m\otimes m$ systems for $m=2,3,4$, including a Monte Carlo search near the saturation line, found no violation, and conjectured the inequality "for arbitrary tri-partite systems". They also proved a disentangling theorem: $\mathcal N_{A|BC}=\mathcal N_{A|B}$ holds exactly when the state factorizes as $|\Psi_{AB_1}\rangle\otimes|\Psi_{B_2C}\rangle$ for a splitting of $B$, a case in which the inequality is saturated.`,
+    progress: r`- He and Vidal (2014) give the conjecture and numerical evidence in dimensions $m\otimes m\otimes m$, $m\le4$, and check the generalization $\mathcal N_{A|B_1\cdots B_n}^2\ge\sum_i\mathcal N_{A|B_i}^2$ numerically for four qubits ([arXiv:1401.5843](https://arxiv.org/abs/1401.5843v2)).
+- Before the claim below, Lyu lists proofs for three qubits, for $2\otimes2\otimes2^n$ and for $2\otimes2\otimes3$, and Audenaert's reformulation as a block-matrix inequality with a proof for a qubit $A$ and $d_B=d_C$; the general case was open ([arXiv:2611.40361](https://arxiv.org/abs/2611.40361v1)).`,
+    claim: r`**Liuke Lyu, [“Quantum Negativity Is Monogamous”](https://arxiv.org/abs/2611.40361v1)** (arXiv:2611.40361, v1, 30 November 2026), Theorem 1.
+
+What it claims:
+- $\mathcal N_{A|B}^2+\mathcal N_{A|C}^2\le\mathcal N_{A|BC}^2$ for every pure state of three parties of any finite dimensions, with equality for $\Phi_{AB}\otimes|0\rangle_C$, so no constant factor can be gained.
+- The proof writes $\psi=\sum_is_i|i\rangle_A|w_i\rangle_{BC}$ in Schmidt form, so that $\mathcal N_{A|BC}=\sum_{i<j}s_is_j$. For operators $0\le P,Q\le I$ on $AB$ and $AC$ and weights $p,q\ge0$ with $p^2+q^2\le1$, it builds a real symmetric matrix $M$ with $s^{\mathsf T}Ms=\mathcal N_{A|BC}+p\,\mathrm{Tr}\,P\rho_{AB}^{T_A}+q\,\mathrm{Tr}\,Q\rho_{AC}^{T_A}$; projectors onto the negative eigenspaces and $(p,q)\propto(\mathcal N_{A|B},\mathcal N_{A|C})$ reduce the claim to copositivity of $M$. Copositivity follows from row dominance, $M_{ii}+\sum_{j\in S}M_{ij}\ge0$ for every set $S$ of other indices, which comes from the diagonal blocks of $P-P^2\ge0$, an operator arithmetic–geometric mean bound and the Cauchy–Schwarz inequality.
+- Corollaries: the negativity-based residual tangle is nonnegative in all dimensions, and for mixed states $\mathcal N_{A|B}^2+\mathcal N_{A|C}^2$ is bounded by the square of the convex-roof extended negativity across $A|BC$.
+
+Caveats:
+- A single-author preprint, not peer reviewed; no independent assessment was found. Hence “Claimed solved” rather than “Solved”.
+- The proof was read in full and every step checked by hand for this catalogue, and the inequality was tested numerically; no gap was found. This is not an independent expert assessment.`,
+    residual: r`If the claim holds, the three-party conjecture is settled. Lyu notes that his argument does not extend directly to more parties, so the generalization $\mathcal N_{A|B_1\cdots B_n}^2\ge\sum_i\mathcal N_{A|B_i}^2$ that He and Vidal checked numerically for four qubits is open, as is the characterization of the states that attain equality.`,
+    evidence: [
+      { kind: "preprint", role: "claimed-solution", summary: "Claimed proof of the He–Vidal conjecture N_{A|B}² + N_{A|C}² ≤ N_{A|BC}² for every tripartite pure state in all finite dimensions, by reduction to copositivity of a witness matrix in the Schmidt coefficients and a row-dominance lemma; extension to mixed states with the convex-roof extended negativity.", url: "https://arxiv.org/abs/2611.40361v1", date: "2026-11-30", version: "v1" },
+      { kind: "published", role: "progress", summary: "Conjecture that the squared negativity is monogamous for arbitrary tripartite pure states, with numerical evidence for m⊗m⊗m, m ≤ 4, and a disentangling theorem for the equality case N_{A|BC} = N_{A|B} (Phys. Rev. A 91, 012339 (2015)).", url: "https://arxiv.org/abs/1401.5843v2", date: "2014-01-24", version: "v2" },
+    ],
+    provenance: [
+      { summary: "Lyu states that the main theorem and its proof were developed in collaboration with Claude Opus 5.5 (Anthropic) and Gemini (Google): the copositive form of the witness identity was found by Gemini and the row-dominance argument with Claude. Claude assisted with the numerical checks, and both assisted in polishing the manuscript; the author reviewed and validated the generated code and takes full responsibility for the conclusions.", url: "https://arxiv.org/abs/2611.40361v1", version: "v1" },
+    ],
+    relations: [],
+    refs: [
+      { label: "He & Vidal, 'Disentangling theorem and monogamy for entanglement negativity', Phys. Rev. A 91, 012339 (2015)", url: "https://arxiv.org/abs/1401.5843v2" },
+      { label: "Lyu, 'Quantum Negativity Is Monogamous' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.40361v1" },
     ] },
 ];
