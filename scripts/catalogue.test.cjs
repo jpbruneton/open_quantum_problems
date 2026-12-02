@@ -117,7 +117,9 @@ test("every entry has valid metadata, references and internal relations", () => 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
   // 2 December 2026: issues #63-#67. A52 claimed solved (Gu, #63), without a Lean badge; partial progress on M7, C18, B21 and N22.
   assert.equal(LITERATURE_UPDATE.date, "2026-12-02");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["A52", "M7", "C18", "B21", "N22"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["A52", "M7", "C18", "B21", "N22", "N10"]);
+  // Issue #68 (andrewprojansky): N10 literature on resource theories and noncontextual Pauli Hamiltonians; N10 stays a programme.
+  assert.ok(getProblem("N10").progress.includes("2611.26315") && getProblem("N10").refs.some((r) => r.url.includes("1904.04182")), "N10: literature from issue #68");
   assert.equal(getProblem("A52").status, "claimed-solved", "A52: unrefereed GitHub claim");
   assert.ok(!getProblem("A52").lean, "A52: Lean covers supporting lemmas only");
   assert.ok(getProblem("A52").claim && getProblem("A52").claimStanding && getProblem("A52").provenance.length > 0, "A52: claim, standing panel and AI-use disclosure");
