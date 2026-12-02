@@ -1006,3 +1006,10 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 | Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
 | --- | --- | --- | --- | --- |
 | M. Martínez González, P. W. Ayers, *Counterexamples to the Convexity of the Energy for Coulomb Particles*, J. Phys. Chem. Lett. 17, 2524 (2026), doi:10.1021/acs.jpclett.5c03648 | ACS, payant ; pas trouvé sur arXiv | M15 | non cité (introuvable aussi pour le mainteneur, 1er décembre 2026) ; contre-exemples à la convexité de l'énergie en nombre de particules coulombiennes (cité par Carvalho Corso, arXiv:2611.40980) ; à lire pour savoir s'ils portent sur des charges entières, auquel cas ils toucheraient directement l'énoncé de M15 | |
+
+## Mise à jour du 2 décembre 2026 (issues #63 à #67)
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+| --- | --- | --- | --- | --- |
+| Y. Zhang, *Heisenberg-scaling sparse Hamiltonian learning with a fixed minimum query duration*, v1.0 (1 octobre 2026), doi:10.5281/zenodo.24191556 | Zenodo et github.io refusés par le proxy | A52 | preuve candidate antérieure citée par Gu (issue #63) : normalisation globale, support creux inconnu, compensation à deux temps longs ; à lire pour qualifier la nouveauté de QC-P19 et, le cas échéant, créditer Zhang dans la fiche | |
+| S. Shin, S. Lee, S. Oh, *Heisenberg-limited Hamiltonian learning without short-time control*, PRX Quantum 7, 043011 (2026), doi:10.1103/kjvf-jgqj | APS, accès refusé | A52 | version publiée de arXiv:2604.27838v1 ; selon Gu, elle borne le plancher du Théorème 2 par 1/(16e) (non vérifié) ; à comparer avec la v1 citée | |

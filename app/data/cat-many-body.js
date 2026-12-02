@@ -658,7 +658,8 @@ The question is posed in the Outlook of Fisher, Khemani, Nahum and Vijay, “Ran
   { id: "B21",
     cat: "many-body",
     horizon: "sharp",
-    reviewedAt: "2026-11-16",
+    status: "improved",
+    reviewedAt: "2026-12-02",
     title: "Area law for monitored free fermions at every measurement rate",
     statement: r`(Fava, Piroli, Bernard and Nahum 2024, Sec. V.A.) Consider spinless complex fermions on a chain of $L$ sites with a number-conserving quadratic hopping Hamiltonian (nearest-neighbour hopping $J$, or white-noise random hopping). Each occupation $n_j=c_j^\dagger c_j$ is continuously monitored at rate $\gamma>0$, as a quantum-state-diffusion unravelling (variant: projective measurements at Poisson rate $\gamma$). Starting from a Gaussian state, every trajectory stays Gaussian. Prove that for every $\gamma/J>0$ there is $C(\gamma/J)<\infty$ with $\sup_L\limsup_{t\to\infty}\mathbb E\,S_{\rm vN}(\rho_{[1,L/2]}(t))\le C$, which would rule out a measurement-induced transition in one dimension. Or prove a Berezinskii–Kosterlitz–Thouless-type transition to a phase with $\log L$ entanglement at small $\gamma$.`,
     definition: r`**Monitored free fermions.** Gaussian states remain Gaussian under quadratic Hamiltonians and monitoring of occupations, so a trajectory is described by its correlation matrix $G_{ij}=\langle c_i^\dagger c_j\rangle$ and can be simulated for thousands of sites. Cao, Tilloy and De Luca found that entanglement does not grow extensively under continuous monitoring, SciPost Phys. 7, 024 (2019), [arXiv:1804.04638](https://arxiv.org/abs/1804.04638).
@@ -671,9 +672,15 @@ Fava, Piroli, Bernard and Nahum write that “rigorous results are lacking in th
 - Fava, Piroli, Bernard and Nahum (2024) derive a controlled large-$N_F$ field theory for U(1)-conserving monitored fermions with random hopping; they find an area law for all monitoring rates, with an exponentially large correlation length when the bare coupling is small ([arXiv:2407.08045](https://arxiv.org/abs/2407.08045v3)).
 - Niederegger, Vovk, Starchl and Sieberer (PRB 113, 144317 (2026)) extend the sigma-model analysis to all unravelling phases $0\le\phi<\pi/2$ and find no measurement- or unravelling-induced transition; numerics agree ([arXiv:2510.19459](https://arxiv.org/abs/2510.19459v2)).
 - Yin, Fan and García-García (2026) simulate up to about 18,000 sites with disordered or quasiperiodic potentials and find a critical monitoring strength consistent with zero ([arXiv:2605.10758](https://arxiv.org/abs/2605.10758v3)).
-- None of these is a mathematical proof. Without U(1) symmetry the picture differs: monitored Majorana chains have a genuine transition out of a $(\log L)^2$ phase (Fava et al., PRX 13, 041045 (2023), [arXiv:2302.12820](https://arxiv.org/abs/2302.12820)).`,
-    residual: r`No rigorous bound uniform in $L$ is known at any rate. The sub-target named by Fava et al. is strong monitoring, $\gamma\gg J$, with one flavour: prove exponential decay of $\mathbb E|G_{ij}|^2$ in $|i-j|$ for the random product of Gaussian maps, which bounds the entropy. The full statement for small $\gamma$ is non-perturbative, since the predicted correlation length grows like $\exp(cJ/\gamma)$ for nearest-neighbour hopping (and like $\exp(c\sqrt{J/\gamma})$ for white-noise hopping).`,
+- Jinfu Gu (2 December 2026, GitHub manuscript, [issue #66](https://github.com/jpbruneton/open_quantum_problems/issues/66)) proves the strong-monitoring sub-target for the white-noise variant. For one flavour of complex Brownian hopping ($\mathbb E|dJ|^2=D\,dt$) and efficient diffusive monitoring of every occupation with $\gamma/D\ge90{,}000$, every pure fixed-number Slater initial state has $\limsup_t\mathbb E|G_{ij}|^2\le r^{|i-j|}$ with $r=(11/10)^{-1/8}$, and $\sup_L\limsup_t\mathbb E\,S_{[1,m]}\le4r/(1-r)^2\approx2.8\times10^4$ nats for every prefix cut. The proof reduces the detector-only posterior to a hidden symmetric exclusion process and bounds parity disagreements between two posterior histories by a contour count ([manuscript](https://github.com/gjf-web/open-problems-and-solutions/blob/ba7fcd86782c073dcd359e36baaa1ec2b31e8382/research/domains/quantum-many-body/papers/QMB-P02-brownian-hopping-area-law/manuscript/paper.pdf), Theorem 1). Static hopping, projective measurements and weaker monitoring are not covered.
+- None of the field-theory or numerical works above is a mathematical proof. Without U(1) symmetry the picture differs: monitored Majorana chains have a genuine transition out of a $(\log L)^2$ phase (Fava et al., PRX 13, 041045 (2023), [arXiv:2302.12820](https://arxiv.org/abs/2302.12820)).`,
+    residual: r`For white-noise hopping with diffusive monitoring, a rigorous area law is claimed at strong monitoring, $\gamma/D\ge90{,}000$, with very loose constants (Gu, above; checked here, not peer reviewed); this answers the strong-monitoring sub-target named by Fava et al. for that variant. No rigorous bound uniform in $L$ is known at smaller rates, for static nearest-neighbour hopping $J$ at any rate, or for Poisson projective measurements; for static hopping the sub-target remains to prove exponential decay of $\mathbb E|G_{ij}|^2$ in $|i-j|$ at $\gamma\gg J$ with one flavour. The full statement for small $\gamma$ is non-perturbative, since the predicted correlation length grows like $\exp(cJ/\gamma)$ for nearest-neighbour hopping (and like $\exp(c\sqrt{J/\gamma})$ for white-noise hopping).`,
     evidence: [
+      { kind: "preprint",
+        role: "progress",
+        summary: "Rigorous strong-monitoring area law for one flavour of complex Brownian hopping under efficient diffusive occupation monitoring: for γ/D ≥ 90,000 and every pure fixed-number Slater initial state, late-time E|G_ij|² ≤ r^{|i−j|} with r = (11/10)^{−1/8}, and mean prefix entropy at most 4r/(1−r)² ≈ 28,181 nats uniformly in L. Proof read in full and rederived, exact certificate recomputed here; GitHub manuscript, not peer reviewed, no Lean.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/ba7fcd86782c073dcd359e36baaa1ec2b31e8382/research/domains/quantum-many-body/papers/QMB-P02-brownian-hopping-area-law/manuscript/paper.pdf",
+        date: "2026-12-02" },
       { kind: "published",
         role: "progress",
         summary: "Controlled large-N_F field theory for monitored U(1) fermions with random hopping: area law at every monitoring rate, with an exponentially large correlation length at weak monitoring (PRR 6, 043246). Field theory and numerics, not a proof.",
@@ -699,7 +706,9 @@ Fava, Piroli, Bernard and Nahum write that “rigorous results are lacking in th
         date: "2026-08-18",
         version: "v3" },
     ],
-    provenance: [],
+    provenance: [
+      { summary: "Gu's issue states that, under his direction, GPT-6.2 assisted the original construction; OpenAI Codex (GPT-6) rederived the argument, checked sources and wrote the manuscript and finite checks; a separately tasked GPT-6.2 Astra model reviewed the proof and supplied a second check. No external peer review is recorded.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/66" },
+    ],
     relations: [
       { id: "B20", type: "related" },
     ],
@@ -713,6 +722,7 @@ Fava, Piroli, Bernard and Nahum write that “rigorous results are lacking in th
         url: "https://arxiv.org/abs/2304.03138" },
       { label: "Niederegger, Vovk, Starchl & Sieberer, 'Absence of measurement- and unraveling-induced entanglement transitions in continuously monitored one-dimensional free fermions', PRB 113, 144317 (2026)",
         url: "https://arxiv.org/abs/2510.19459" },
+      { label: "Jinfu Gu, 'A strong-monitoring area law for Brownian hopping with continuous occupation measurements' (GitHub manuscript, frozen at commit ba7fcd8, 2 December 2026; not peer reviewed)", url: "https://github.com/gjf-web/open-problems-and-solutions/blob/ba7fcd86782c073dcd359e36baaa1ec2b31e8382/research/domains/quantum-many-body/papers/QMB-P02-brownian-hopping-area-law/manuscript/paper.pdf" },
     ] },
 
   { id: "B22",

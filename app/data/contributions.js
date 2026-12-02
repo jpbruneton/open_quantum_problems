@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-01";
+export const CONTRIBUTIONS_UPDATED = "2026-12-02";
 
 export const CONTRIBUTORS = [
   {
@@ -115,6 +115,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/d3741141-arch/e24-graph-state-local-equivalence/blob/7f45a687cbbc31e4d7b1d42bf9db7c8b04b6ab8d/paper/E24.pdf",
         reportDate: "2026-11-30",
       },
+      {
+        entry: "M7", issue: 64, date: "2026-12-02", role: "progress",
+        title: "Explicit gap bounds from PEPS boundary response",
+        summary: "Explicit constants from Kastoryano's boundary-response method: a parent-Hamiltonian gap of at least 243/102400 on open rectangles (3/4 by a direct heat-bath comparison) for square-lattice PEPS with Potts or clock edge couplings |J| ≤ 1/12, and a gap above 2^(−(29+36·4^N)), N = 1,972,548,050, for Kastoryano's open hexagonal AKLT regions: explicit, but numerically uninformative, and conditional on his unrefereed preprint.",
+        review: "Read in full together with Kastoryano's arXiv:2609.27993v1; the boundary-metric comparison and the passage to the physical projectors were checked against his Lemma A.2, the cut count, recursion and seed were recomputed independently, and the author's check script reproduced its output byte for byte. The cut count assumes an even overlap width, true for the regions used but not stated.",
+        lean: "Large archive (no sorry, added axiom or native_decide found by static inspection); not rebuilt here, and the badge does not apply to partial progress.",
+        ai: "Codex developed the arguments, certificates, Lean sources and manuscript, and web ChatGPT rederived the square-lattice estimate and replayed selected certificates, coordinated by the author. Independent human expert review is outstanding.",
+        url: "https://github.com/d3741141-arch/m7-peps-gap-bounds/blob/76ce65d692310e4f84e369baed511174b8ff6e61/paper/manuscript.pdf",
+        reportDate: "2026-12-02",
+      },
     ],
   },
   {
@@ -122,6 +132,36 @@ export const CONTRIBUTORS = [
     login: "gjf-web",
     about: "Manuscripts developed with ChatGPT and OpenAI Codex, which the repository's provenance record credits with most of the proof development, the Lean work and the drafting.",
     items: [
+      {
+        entry: "A52", issue: 63, date: "2026-12-01", role: "claimed-solution",
+        title: "Learning extensive local Hamiltonians with two fixed long evolution times",
+        summary: "Every coefficient of a local Hamiltonian with bounded weight and incidence is learned to error ε using only two predetermined durations L, L + δ ≥ T, with total evolution time O(log(2n/p)/ε) and polynomial computation, which answers both questions of A52; a matching adaptive lower bound Ω(log(2n/p)/ε) is also proved.",
+        review: "Read in full; the locality estimate, the two-time initializer, the compensated echo, the size-weighted second-order bound, the budgets, the adaptive lower bound and the unbounded-incidence extension were rederived, and small exact simulations agreed with the predicted scalings. No gap found.",
+        lean: "29 supporting lemmas with standard axioms only; the theorems are not formalized, so no badge.",
+        ai: "Gu directed the research; ChatGPT (GPT-6.2) assisted with the original construction, and OpenAI Codex rederived the estimates, developed the converse and the extension, wrote the manuscript and the Lean, and ran the checks. No external expert review is recorded.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/778433092eb8a84aeffca9126b3bfb68ccbb6de0/research/domains/quantum-computing/papers/QC-P19-long-time-hamiltonian-learning/manuscript/paper.pdf",
+        reportDate: "2026-12-02",
+      },
+      {
+        entry: "C18", issue: 65, date: "2026-12-02", role: "progress",
+        title: "Odd-integer multiplicativity of Gaussian p→q norms",
+        summary: "For the quantum-limited attenuator and amplifier, every number of modes and every odd m ≥ 3, the 2→m and m/(m−1)→2 norms are multiplicative over all inputs, entangled or not, and are attained by products of one-mode thermal maximizers.",
+        review: "Read in full and every step rederived; the author's replay script reproduced its output, and an independent optimization over entangled inputs on two-mode Fock truncations matched the product value. No gap found.",
+        lean: "",
+        ai: "Gu specified the claim and the audit questions; OpenAI Codex reconstructed the proof, drafted the text and ran the checks, and a separate GPT-6.2 Astra editor reviewed the argument.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/288c7c77e713bdfcb844197250795d3e7e998b95/research/domains/quantum-information/problems/QI-C18-odd-integer-norms/manuscript/paper.pdf",
+        reportDate: "2026-12-02",
+      },
+      {
+        entry: "B21", issue: 66, date: "2026-12-02", role: "progress",
+        title: "A strong-monitoring area law for Brownian hopping",
+        summary: "For one flavour of complex Brownian hopping with efficient diffusive monitoring of every occupation and γ/D ≥ 90,000, correlations decay exponentially and the mean entanglement of every prefix is bounded uniformly in the chain length: the strong-monitoring sub-target of Fava et al. for this variant, with very loose constants.",
+        review: "Read in full; the Born-rule construction, the reduction to a hidden exclusion process, the two-history bound and the contour count were rederived; the exact certificate 1981/8195 < 1/4 was recomputed independently and an independent trajectory simulation showed the expected decay. No gap found.",
+        lean: "",
+        ai: "Under Gu's direction, GPT-6.2 assisted the original construction; OpenAI Codex rederived the argument and wrote the manuscript and checks, and a separate GPT-6.2 Astra model reviewed the proof.",
+        url: "https://github.com/gjf-web/open-problems-and-solutions/blob/ba7fcd86782c073dcd359e36baaa1ec2b31e8382/research/domains/quantum-many-body/papers/QMB-P02-brownian-hopping-area-law/manuscript/paper.pdf",
+        reportDate: "2026-12-02",
+      },
       {
         entry: "A55", issue: 61, date: "2026-12-01", role: "claimed-solution",
         title: "End-to-end Lean proof for the number of messages in weak coin flipping",
@@ -376,6 +416,23 @@ export const CONTRIBUTORS = [
         url: "https://doi.org/10.5281/zenodo.23484691",
         linkLabel: "Open the Zenodo deposit",
         reportDate: "2026-11-08",
+      },
+    ],
+  },
+  {
+    name: "0xVora",
+    login: "0xVora",
+    about: "",
+    items: [
+      {
+        entry: "N22", issue: 67, date: "2026-12-02", role: "progress",
+        title: "Universal projective-simulability bounds and the flagged Hesse SIC",
+        summary: "The universal bound v_d ≥ 2/d − (2−√2)/(2(d−1)), giving v₃ ≥ 0.5202 and v₄ ≥ 0.4024; the exact degree-6 value v₄* = 0.78233… of the flagged Hesse SIC, so v₄ ≤ v₄*; and computer-assisted proofs that the 81 Hesse fiducials are optimal among flagged Weyl–Heisenberg covariant POVMs in d = 4, with strict local optimality among all 10-outcome POVMs.",
+        review: "Read in full; the universal bound was rederived by hand, the minimal polynomial and the phase typo in Cobucci et al. confirmed, and the global, local and Hesse certificates replayed, with deliberately corrupted certificates rejected. The results that need a commercial solver were not replayed.",
+        lean: "",
+        ai: "Google Gemini (within Google Antigravity) was used under the author's direction for exploration, certificate engineering, verification scripts and manuscript drafting.",
+        url: "https://github.com/0xVora/nonprojective-povm-d4/blob/1cc66a5da656191053c1256cd521adf6f415e640/paper/manuscript.pdf",
+        reportDate: "2026-12-02",
       },
     ],
   },
