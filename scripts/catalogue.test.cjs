@@ -53,8 +53,8 @@ function validUrl(value, label) {
 }
 
 test("all 111 original IDs remain addressable; 12 additions and 10 archives are counted correctly", () => {
-  assert.equal(ALL_PROBLEMS.length, 252);
-  assert.equal(PROBLEMS.length, 242);
+  assert.equal(ALL_PROBLEMS.length, 253);
+  assert.equal(PROBLEMS.length, 243);
   assert.equal(ARCHIVED_PROBLEMS.length, 10);
   assert.equal(new Set(ALL_PROBLEMS.map((p) => p.id)).size, ALL_PROBLEMS.length);
   for (const [prefix, n] of Object.entries(originalSeries)) {
@@ -115,9 +115,12 @@ test("every entry has valid metadata, references and internal relations", () => 
 });
 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
-  // 2 December 2026: issues #63-#67. A52 claimed solved (Gu, #63), without a Lean badge; partial progress on M7, C18, B21 and N22.
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-02");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["A52", "M7", "C18", "B21", "N22", "N10"]);
+  // 3 December: live issues #71 and #73-#76, plus the midweek arXiv review.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-03");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["A6", "A7", "A24", "A33", "A39", "A40", "E1", "E2", "E13", "E29", "E33", "N18", "N21", "C12", "QF5", "O10", "B16", "QG7"]);
+  // The earlier accepted contributions retain their evidence and history.
+  const december2 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-02");
+  assert.deepEqual(december2.ids, ["A52", "M7", "C18", "B21", "N22", "N10"]);
   // Issue #68 (andrewprojansky): N10 literature on resource theories and noncontextual Pauli Hamiltonians; N10 stays a programme.
   assert.ok(getProblem("N10").progress.includes("2611.26315") && getProblem("N10").refs.some((r) => r.url.includes("1904.04182")), "N10: literature from issue #68");
   assert.equal(getProblem("A52").status, "claimed-solved", "A52: unrefereed GitHub claim");
@@ -157,7 +160,8 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(new Set(update.ids).size, update.ids.length);
     assert.ok(update.date > REVIEW.date);
     if (index) assert.ok(update.date < LITERATURE_UPDATES[index - 1].date, "updates must be newest first");
-    for (const id of update.ids) assert.ok(PROBLEMS.some((p) => p.id === id), `updated entry ${id} must be active`);
+    // Archived benchmarks can receive source updates without becoming active again.
+    for (const id of update.ids) assert.ok(ALL_PROBLEMS.some((p) => p.id === id), `updated entry ${id} must exist`);
     validUrl(update.reportUrl, update.date);
     assert.ok(fs.existsSync(path.join(root, "docs/reviews", `${update.date}-literature-update.md`)), "missing update report");
   }
@@ -166,11 +170,11 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(p.reviewedAt, latest?.date ?? REVIEW.date, p.id);
     if (ids.includes(p.id)) assert.ok(p.evidence.some((e) => e.date && (e.version || e.kind === "published")), `${p.id}: missing dated, versioned or published evidence`);
   }
-  for (const [id, source] of [["C4", "2609.08998v1"], ["C5", "2609.10520v1"], ["A4", "2609.13032v1"], ["A7", "2609.20780v1"], ["E10", "2610.03630v1"]]) {
+  for (const [id, source] of [["C4", "2609.08998v1"], ["C5", "2609.10520v1"], ["A4", "2609.13032v1"], ["A7", "2609.20780v2"], ["E10", "2610.03630v1"]]) {
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
     assert.ok(getProblem(id).evidence.some((e) => e.kind === "preprint" && e.url.includes(source)), id);
   }
-  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A28", "A30", "A31", "A34", "A35", "A37", "A4", "A42", "A46", "A47", "A52", "A54", "A55", "A56", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C19", "C20", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E31", "E32", "F17", "F18", "F20", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "O12", "O13"]);
+  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A33", "A34", "A35", "A37", "A4", "A42", "A46", "A47", "A52", "A54", "A55", "A56", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C19", "C20", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "F17", "F18", "F20", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "O12", "O13"]);
   assert.equal(getProblem("C10").status, "improved", "a solved subcase must not close the broader programme");
   assert.equal(PROBLEMS.filter((p) => p.status === "solved").length, 0, "pending claims must not count as established solutions");
   const earlierE10 = getProblem("E10").evidence.find((e) => e.url.includes("2609.29539v1"));
@@ -411,14 +415,14 @@ test("every active and archived detail view renders with valid links and Astra &
 
 test("home, all categories, filtered lists and missing-page views render", () => {
   const home = render(views.Home);
-  assert.ok(home.includes("242") && home.includes("Active entries"));
+  assert.ok(home.includes("243") && home.includes("Active entries"));
   assert.ok(!home.includes("#review") && !home.includes("Powered by"));
   assert.ok(home.includes('href="/improved"'));
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 99 improved problems"'));
-  assert.ok(home.includes('aria-label="See all 53 claimed solved problems"'));
+  assert.ok(home.includes('aria-label="See all 101 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 57 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
   assert.ok(!home.includes("IDs M1–"), "category count must not fabricate contiguous IDs");

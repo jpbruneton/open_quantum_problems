@@ -10,9 +10,63 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-02";
+export const CONTRIBUTIONS_UPDATED = "2026-12-03";
 
 export const CONTRIBUTORS = [
+  {
+    name: "Adib Mahmud",
+    login: "adib006",
+    about: "Independent researcher; mathematical work directed and checked by the author with ChatGPT assistance.",
+    items: [
+      {
+        entry: "A40", issue: 73, date: "2026-12-03", role: "progress",
+        title: "Eight record-threshold magic-state code enumerators excluded",
+        summary: "The eight displayed Appendix B enumerators B.2–B.4 and B.6–B.10 of Kalra–Prakash cannot arise from [[n,1]] M3 codes. Other enumerators and protocols remain open.",
+        review: "Manuscript, supplement and original v3 read in full; six exact verification commands and positive controls pass. Pair/split constraints, the integer orbit obstruction and the final incidence contradiction were reconstructed without finding a gap.",
+        lean: "No Lean formalization of this result.",
+        ai: "The author directed the work. ChatGPT assisted proof exploration, symbolic and finite computations, Lean drafting and writing; the author checked the arguments, reran the supplied computations and takes responsibility.",
+        url: "https://doi.org/10.5281/zenodo.24771452",
+        reportDate: "2026-12-03",
+      },
+      {
+        entry: "E29", issue: 74, date: "2026-12-03", role: "claimed-solution",
+        title: "Exact multiqubit stabilizer purity threshold and rigidity",
+        summary: "For d=2^n, the claimed threshold is 2/(2d−1), with Hilbert–Schmidt inradius 1/√(d(2d−1)) and a classification of every dual purity-two extremizer.",
+        review: "The shared manuscript, supplement and original conjecture source were read in full. The endpoint/compression proof and equality cases were reconstructed; exact factorizations and independent two-qubit matrix/LP checks agree. The proof uses no withdrawn contribution as a mathematical input.",
+        lean: "Partial abstract coefficient implications only; the physical theorem and rigidity are not fully formalized. No badge; build not rerun.",
+        ai: "The author directed the work. ChatGPT assisted proof exploration, symbolic and finite computations, Lean drafting and writing; the author checked the arguments, reran the supplied computations and takes responsibility.",
+        url: "https://doi.org/10.5281/zenodo.24771408",
+        reportDate: "2026-12-03",
+      },
+      {
+        entry: "E33", issue: 75, date: "2026-12-03", role: "claimed-solution",
+        title: "A negative answer to CNC spectral majorization",
+        summary: "Counterexamples to Zurel–Davis Conjecture 1 are claimed for every n≥11; a deterministic 2248-qubit strictly feasible witness violates the CNC spectral trace-norm cap, forcing failure at a vertex by convexity.",
+        review: "The existence/repair argument and deterministic Pauli witness were checked analytically. The exact witness script and an independent recomputation pass. The displayed witness is not itself asserted to be a vertex; the smallest counterexample size remains open.",
+        lean: "No full formalization of the majorization counterexample.",
+        ai: "The author directed the work. ChatGPT assisted proof exploration, symbolic and finite computations, Lean drafting and writing; the author checked the arguments, reran the supplied computations and takes responsibility.",
+        url: "https://doi.org/10.5281/zenodo.24771408",
+        reportDate: "2026-12-03",
+      },
+    ],
+  },
+  {
+    name: "n1stal",
+    login: "n1stal",
+    about: "",
+    items: [
+      {
+        entry: "A33", issue: 76, date: "2026-12-03", role: "claimed-solution",
+        title: "Polynomial exact CNOT preparation per copy without extra qubits",
+        summary: "For every pure n-qubit state, the asymptotic exact CNOT cost per copy has the same limit with or without clean extra ancillas, at most 284(n+1)^4, using arbitrary exact one-qubit gates and all-to-all CNOTs.",
+        review: "Frozen package and original question read in full. Gate semantics, sorting/telescope identity, ancilla compression and the limiting argument were checked; 860 independent exact cases and primitive-matrix checks pass. The external workflow succeeded, but the distributed standalone audit recipe references two absent files.",
+        lean: "The selected full theorem's 37-module import closure was inspected. Full-solution badge on the author's responsibility; Lean was not rebuilt here and external CI is not a local replay.",
+        ai: "The contributor directed the research; OpenAI Codex assisted the mathematical argument and Lean formalization. Independent human review is not claimed.",
+        url: "https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c/PalomarPackages/QuantumMassNoAncilla",
+        reportDate: "2026-12-03",
+      },
+    ],
+  },
   {
     name: "Ximing Wang",
     login: "vexpaer",
@@ -298,6 +352,16 @@ export const CONTRIBUTORS = [
     login: "Multi-DAC",
     about: "One person working with two persistent AI agents, Clawd (built on Claude) and Wren (built on Gemini), whom the releases name as co-authors.",
     items: [
+      {
+        entry: "QF5", issue: 71, date: "2026-12-03", role: "progress",
+        title: "Conditional asymptotic reflection positivity for a chiral gauge marginal",
+        summary: "For the two-dimensional 3-4-5-0 U(1) overlap theory, the gauge-marginal violation is O((eℓ)²/L)+O(L⁻²) for functions supported in one half with cut links excluded, conditionally on W5(4) and an uncertified ultraviolet bound. This proves neither exact finite-spacing positivity nor a continuum limit.",
+        review: "All eight theorem texts, the correction and Proposition H were read. The c_f replay passed 134,225,920 boxes using the authors' widened floating-point model; independent identity/negative controls pass. The reflected-kernel grid replay covers 14/18 rows. An ancillary convergence iff needs correction at its boundary; the stated theorem regime is unaffected.",
+        lean: "No full-solution formalization; W5(4), including the reflection inputs, remains an explicit hypothesis.",
+        ai: "Clawd (Claude) and Wren (Gemini) developed and cross-read the proofs under Clayton's programme and release decisions. Same-model refuter rounds are distinguished from the other model's checks; W5(4) still awaits joint sign-off.",
+        url: "https://doi.org/10.5281/zenodo.24777058",
+        reportDate: "2026-12-03",
+      },
       {
         entry: "QF5", issue: 31, date: "2026-11-27", role: "progress",
         title: "Link reflection positivity of the two-dimensional overlap, recovered asymptotically",
