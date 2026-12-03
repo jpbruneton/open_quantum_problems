@@ -1,14 +1,14 @@
 # Literature update, 30 November 2026: issues #33 to #48, arXiv sweep of 26–30 November and new versions of cited sources
 
-**Subsequent author withdrawal, 3 December 2026.** The author withdrew contribution #56 pending publication. Its PE5 review edition and full-solution Lean formalization are no longer listed, and the PE5 Lean badge was removed with the maintainer's agreement. PE5 remains Claimed solved on the unwithdrawn original contributions #43 and #41. The dated assessment below records the earlier review; it is superseded for the withdrawn #56 contribution. The same withdrawal names #48, which had already been declined and was not integrated. It does not withdraw the author's other contributions.
+**Subsequent author withdrawal, 3 December 2026.** One contributor withdrew all of his submissions pending formal publication. The sections that discussed them are removed, and the affected entries were restored to their state before those contributions.
 
 Before starting, `origin/main` was fetched (head `13558d9`). The open issues received over the weekend are handled in the section “Issues #33 to #40”. The arXiv submissions announced on Thursday 26 and Friday 27 November 2026 were then screened: 536 distinct identifiers (48 submitted on 25 November after 19:00 UTC, 252 on 26 November and 236 on 27 November) in quant-ph, hep-th, gr-qc, math-ph, hep-lat, cond-mat (str-el, stat-mech, quant-gas, dis-nn), cs.CC, cs.IT, cs.DS, math.OA, math.SP, math.PR and math.FA. No announcement took place on 28 and 29 November. The Monday 30 November listing, which had not appeared at the first pass (06:55 UTC), was screened later the same day; see the section “arXiv listing of Monday 30 November”. Every arXiv identifier cited in the catalogue and the proposals was checked for new versions and withdrawals. Every source cited below was read in full unless stated otherwise; the checks described were done for this review and are not independent expert assessments.
 
 ## Status changes
 
-To “Claimed solved”: O13 and A42 (from Improved), A37 and E24, all from contributions sent as GitHub issues. New entries E31 (bound secrecy in six-state quantum key distribution), F20 (uniqueness of the GAP measure) and A55 (number of messages for quantum weak coin flipping), all Claimed solved. The proposal PE5 records a claimed solution. F12 is restated for irreducible local state spaces and stays Improved.
+To “Claimed solved”: O13 and A42 (from Improved), A37 and E24, all from contributions sent as GitHub issues. New entry E31 (bound secrecy in six-state quantum key distribution), Claimed solved; new open entries F20 (uniqueness of the GAP measure) and A55 (number of messages for quantum weak coin flipping). The proposal PE5 records a claimed solution. F12 is restated for irreducible local state spaces and stays Improved.
 
-Entries updated without a status change: F12, G6, E29 and O10 (issues), E16, E1, N15, E22, N3, A44, E21 and C10 (arXiv), plus the proposals PN5 and PN3. E16 stays “Claimed solved” with a second claimed example; E1 stays “Claimed solved” and gains progress; N15 stays Improved and gains progress.
+Entries updated without a status change: F12, G6 and E29 (issues), E16, E1, N15, E22, N3, A44, E21 and C10 (arXiv), plus the proposals PN5 and PN3. E16 stays “Claimed solved” with a second claimed example; E1 stays “Claimed solved” and gains progress; N15 stays Improved and gains progress.
 
 ## arXiv sweep of 26–27 November 2026
 
@@ -115,31 +115,11 @@ Daegeon Kang (A42, E24) is added to the Contributors list of `README.md`, and th
 
 ## Issues #41 to #48
 
-Eight issues arrived on 30 November: two from Jing-Hong Han (`youn34756-ship-it`) and six from Jinfu Gu (`gjf-web`). Gu's repository gives the affiliation School of Physics Science and Engineering, Tongji University. Its provenance record credits ChatGPT and OpenAI Codex with most of the proof development, the Lean formalizations and the drafting, with review by a GPT-6.2 Astra instance. Gu's manuscripts are pinned at commit `5790fe5`. The priority searches (the-omega-institute/trureturing and google-deepmind/formal-conjectures issues and pull requests, the repositories of KitaKen1, arXiv) found no antecedent for any of the results below. No Lean build was reproduced.
+Eight issues arrived on 30 November, two of them from Jing-Hong Han (`youn34756-ship-it`). The other six were later withdrawn by their author; their discussion is removed.
 
-### PE5 · issues #43 (Gu) and #41 (Han): Claimed solved
+### Withdrawn contributions
 
-Gu's manuscript (QI-P15 v1.0.0) was read in full and answers PE5 exactly. A two-message protocol, Bob then Alice then Bob, attains $(1+\sin2\theta)/4$ on $[0,\pi/4]$, hence $(2+\sqrt2)/8$ at $\theta=\pi/8$. An independent script built from the Kraus operators confirms completeness at every step, positivity of all effects, and a success probability of $(1+\sin2\theta)/4$ to within $3\times10^{-16}$ at seven angles for each of the four states. A semidefinite program over PPT measurements gives the same value, so LOCC, separable and PPT optima coincide here. The Lean development covers the separable optimum over product effects and the protocol, not the reduction from general LOCC instruments or the claimed necessity of two messages. Han's issue #41 reports the same value, but his manuscript is on Zenodo, which is blocked here; it is listed in `manual_todo.md`. **Decision:** the PE5 assessment records the claimed solution.
-
-### O10 · issue #44 (Gu): progress
-
-The manuscript on the Gaussian Chen–Kastoryano–Gilyén sampler for the free $L\times L$ transverse-field Ising square was read in full. The upper bound $t_{\rm mix}\le e^{O(L)}$ is new; its steps were checked: the volume-uniform imaginary-time Dyson bound (condition (192) of Gamarnik–Kiani–Zlokapa v3 gives $q(\beta/4)<1$, numerically at most about $0.19$), the Dirichlet-form identity, the closed differential inequality for the commutator vector, the cut comparison, the tensorization of the gap and the balanced cuts. The lower bound $e^{\Omega(L)}$ is a choice of constants inside Gamarnik–Kiani–Zlokapa's proof, as the manuscript states. **Decision:** progress on O10, which stays Improved.
-
-### A42 · issue #45 (Gu): initial draft deferred; revised two-copy result accepted below
-
-The draft (v0.1.0) proves logarithmic depth at $k=2$ without the Baer–Haah gap, through an exact reduction to a checkerboard Ising heat bath that was checked against exact Choi errors for small $n$. For general $k$ it gives the explicit bound $C[k^2\log(k+1)+\log(n/\varepsilon)]$, conditional on Baer–Haah. The manuscript states that the author's scientific sign-off is pending. **Initial decision:** deferred; A42 stayed Claimed solved on Kang's claim. The later frozen submission and the maintainer's decision to integrate its two-copy result are recorded below.
-
-### A55 · issue #46 (Gu): new entry, Claimed solved
-
-The question of the number of messages of quantum weak coin flipping is posed by Aharonov, Chailloux, Ganz, Kerenidis and Magnin (arXiv:1402.7166) and by Miller (arXiv:1909.10103v2), whose Theorem 8.2 gives $\exp(\Omega(\varepsilon^{-1/2}))$; Arora, Roland, Vlachou and Weis (arXiv:2402.15855v2) list it among open optimality questions. All three were read in full. Gu's manuscript (QI-P13 v1.0.0), read in full, claims the matching upper bound $\exp(O(\varepsilon^{-1/2}))$. The axis completion, the Cauchy encoding identities, the Chebyshev concentration, the operator recurrence and finite-difference stencil, the boundary repairs and the bias budget were rederived without finding a gap; the total-variation and tail estimates and the exact hypotheses of the conversion theorems were followed but not rederived. Pelchat's 2013 thesis and Miller's 2022 survey could not be opened and are listed in `manual_todo.md`.
-
-### F20 · issue #47 (Gu): new entry, Claimed solved
-
-Goldstein, Lebowitz, Tumulka and Zanghì (quant-ph/0309021v4, read in full) conjecture in §6.2 that barycentre, covariance and heredity characterize the GAP measure, and prove it for continuous families. Agote and Roncaglia (arXiv:2611.36309v1, read in full) still describe it as proved only under continuity; Tumulka (arXiv:2004.14226, read in full) provides the infinite-dimensional construction and continuity of GAP. Gu's manuscript (MP-P02 v1.3.0, in Chinese) uses exactly these three properties, with a weaker heredity (orthonormal bases fixed in advance) and no continuity assumption on the family. Its argument was rederived by hand without finding a gap, except that the variance constant in the concentration step looks closer to 3 than to 1, which does not affect the conclusion. Jozsa, Robb and Wootters (1994) could not be read and is not cited.
-
-### Issue #48 (Gu): declined
-
-The seven results answer questions formulated in Gu's own repository, not questions posed in the published literature; the "M10" of the issue is his repository's problem, not the catalogue's. They are not added.
+*Removed on 3 December 2026: these contributions were withdrawn by their author pending formal publication.*
 
 ### B23 · issue #42 (Han): pending
 
@@ -147,11 +127,11 @@ The manuscript is on Zenodo and could not be read from the cloud session; it was
 
 ## Zenodo sources, read in a local session
 
-Zenodo is blocked from the cloud sessions but reachable from the maintainer's machine, where the records of issues #33, #41 and #42 were downloaded later on 30 November (checksums matching the records). Issues #33, #41 and #42 were closed after the checks below. Issues #37, #38, #39 and #44, integrated above, were thanked and closed in the same session, and #48 was closed with a comment explaining the scope decision and inviting a new issue if a published source poses one of the questions.
+Zenodo is blocked from the cloud sessions but reachable from the maintainer's machine, where the records of issues #33, #41 and #42 were downloaded later on 30 November (checksums matching the records). Issues #33, #41 and #42 were closed after the checks below. Issues #37, #38 and #39, integrated above, were thanked and closed in the same session.
 
 ### PE5 · issue #41 (Jing-Hong Han): concurrent claimed solution and further results
 
-“Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states”, v1.0.0 ([doi:10.5281/zenodo.24677687](https://doi.org/10.5281/zenodo.24677687), created 30 November 08:45 UTC), was read in full from its TeX source, with the README, the metadata and both verification scripts. The separable optimum (credited to the site's note) and the Bob–Alice–Bob protocol were rederived by hand for $\theta\le\pi/4$: with $x=t_j/4+3t_k/4$ one finds $y_j=t_j/\sqrt2$, and every terminal pair lies where the separable bound is tight. The case $\theta>\pi/4$ was followed and checked numerically. An independent script built from the local Kraus operators confirms, at eleven angles in $[0,\pi/2]$, completeness of every stage to $10^{-12}$, positivity of all effects and a success probability equal to the target for all four states to $3\times10^{-16}$; a semidefinite program over PPT measurements gives the claimed separable values. The mechanism is Gu's (#43): the same identity $(t_j+3t_k)\times u_k\propto t_j$, the same planes for Alice's three-outcome measurement and the same weights $1{:}3$; Gu fixes one vertex and lets Bob send one bit, while Han's version is symmetric over the four vertices. Gu's version appeared in his repository at 08:05 UTC and Han's report reached this catalogue first (08:53 against 10:07); the two are recorded as concurrent and independent.
+“Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states”, v1.0.0 ([doi:10.5281/zenodo.24677687](https://doi.org/10.5281/zenodo.24677687), created 30 November 08:45 UTC), was read in full from its TeX source, with the README, the metadata and both verification scripts. The separable optimum (credited to the site's note) and the Bob–Alice–Bob protocol were rederived by hand for $\theta\le\pi/4$: with $x=t_j/4+3t_k/4$ one finds $y_j=t_j/\sqrt2$, and every terminal pair lies where the separable bound is tight. The case $\theta>\pi/4$ was followed and checked numerically. An independent script built from the local Kraus operators confirms, at eleven angles in $[0,\pi/2]$, completeness of every stage to $10^{-12}$, positivity of all effects and a success probability equal to the target for all four states to $3\times10^{-16}$; a semidefinite program over PPT measurements gives the claimed separable values.
 
 Han adds three results. The exact one-message optimum $\big(1+\sqrt{1-\mu^2}\big)/4$, $\mu=\max\big(0,(1+8\cos2\theta)/9\big)$, was checked through the reduction to Bob's four-state qubit problem and against direct numerical optimization at eight angles ($10^{-9}$); it shows that the one-message value $0.41825$ at $\pi/8$ is optimal, and at $\cos2\theta=-1/20$ it gives $1/4+\sqrt{14}/15\approx0.49944<1/2$ although the covering angle exceeds $\pi/4$, which answers negatively a question left open in the site's note. For an irregular tetrahedron the manuscript proves that LOCC, uniformly in the number of rounds, stays strictly below the separable value for every $0<\theta<\pi/4$: the reduction to rank-one local outcomes, the uniform path lemma (Doob's inequality and compactness), the reduction to 48 labelled points and the pruning lemma were rederived, and an exact-arithmetic script rebuilt the 48 points, tested the pruning hypotheses on each rotated copy of the axis pairs and reproduced the ratios $49/50$, $605/648$ and $1168561/1200745$. As a control, no edge is exposed for the regular tetrahedron. The robustness of the example under perturbation was followed only. The manuscript does not quantify the gap; since one message already comes within $8.4\times10^{-7}$ of the separable value at $\pi/8$, the gap there is at most that. A strict LOCC–separable gap was already known for product states (Chitambar and Hsieh, arXiv:1304.1555); that paper has not yet been read in full and is not cited in the catalogue. Searches of the-omega-institute/trureturing (fourteen queries) and google-deepmind/formal-conjectures found no antecedent.
 
@@ -201,7 +181,7 @@ The ten other leads read on 28 November are tools or the same topic without bear
 
 ## Completion of the pending C18 and A30 checks
 
-**External contributions checked first.** At the start of this continuation, the remote main branch still pointed to `313c4e3`; there were no open pull requests. Issue #45 was still the unsigned draft already deferred above. New issue #50 proposed optimal eight-copy universal CCZ concentration, combining Zhang's lower protocol with Gu's claimed computer-assisted upper bound. The initial check read the submission, pinned Lean coverage and certificate documentation. A subsequent, explicitly requested [external-issue audit](2026-11-30-external-issues-audit.md) covers the complete certificate replay, new issue #51 and the later frozen revision of #45. At that stage it recorded recommendations without integrating the submissions. The maintainer subsequently accepted the two-copy contribution from #45; see the integration decision below. Issues #50 and #51 remain awaiting a decision.
+**External contributions checked first.** At the start of this continuation, the remote main branch still pointed to `313c4e3`; there were no open pull requests. The issues then open were later withdrawn by their author, and their discussion is removed.
 
 **C18 · Gaussian maximizers for multimode p→q norms.** The pending draft from the preceding Claude session is integrated with status Open and horizon sharp. Its target is multiplicativity of the unweighted Schatten norms of tensor powers of identical quantum-limited attenuators and amplifiers, for at least two modes and 1 < p < q < infinity, anchored in Conjecture V.4 of the 2018 De Palma–Trevisan–Giovannetti–Ambrosio review. The one-mode theorem and the p = 1 and p = q boundaries remain previous progress. Weighted hypercontractivity concerns different norms and is not evidence of progress on this target. C10 and C17 link to C18; C17 keeps the fixed-input-entropy problem.
 
@@ -213,19 +193,9 @@ All 35 Lean source files were fetched at that revision. The package specifies Le
 
 **IndexNow.** At the end of the initial continuation, the last successful submission was dated 27 November 2026 and no new batch had been sent. The maintainer subsequently requested a submission after the external-issue audit and explicitly authorized commit and push of the validated pending changes. That submission follows verification of the resulting live deployment and is recorded in `scripts/indexnow.sent.json`. The thirteen low-confidence predictor leads remain deferred as previously decided.
 
-## Integration following the external-issue audit: A42, issue #45
+## Withdrawn contributions
 
-**Decision (maintainer, 30 November 2026).** Accept Jinfu Gu's physical two-copy result as additional progress on A42, and close issue #45 after commit and push. The accepted source is v1.0.0-rc.1, frozen at `8d462ef2410515fd1a316ecb7a9ff5f5ec66f113`. The author's revised submission explicitly authorizes review of that edition on the basis of the two-copy theorem; a separate personal scientific sign-off on the entire manuscript remains unrecorded. This supersedes the earlier deferral for the narrower accepted contribution.
-
-The manuscript and its three appendices were read in full in the [external-issue audit](2026-11-30-external-issues-audit.md). The actual product Haar circuit on every open chain of $n\ge2$ qubits, with either starting matching and one matching per layer, obeys both completely positive inequalities against the global Haar second moment, including every finite ancilla, for
-
-$$D\ge1+\left\lceil\frac{\log(2(n+1)(1+\varepsilon)/\varepsilon)}{\log(9/8)}\right\rceil,\qquad 0<\varepsilon<1.$$
-
-The full physical upper-depth theorem is `A42.Brickwork.physicalSecondDesign`. The additional `physicalSecondErrorDepth` theorem gives $(D-1)\log(1/\lambda_n)\ge\log(1/(2\varepsilon))$ for $n\ge4$ and $D\ge2$, where $\lambda_n=(4/5)\cos(\pi/n)$. Both use the direct two-copy Ising reduction and no assumed Baer–Haah gap. The pinned Lean 4.19.0 build and `lake env lean -DwarningAsError=true Main.lean` completed successfully with standard foundations only. Exact rational sector kernels for chains of two to five qubits, the full computational-matrix-unit checks for two and three qubits, the depth-one negative controls and the submitted manifest also passed; the replay transcript and generated asset agree byte for byte. The lower-bound Lean source was additionally read in full during integration. No unchanged certificate or Lean build was rerun solely for this integration.
-
-Kang's earlier fixed-order claimed solution remains first and A42 stays Claimed solved. The sharp size-dependent depth, crossover and general-order analytic bound are distinguished from the complete two-copy formal theorem; the broader candidate is not recorded as another full resolution. A42 receives no Lean verified badge. The obsolete residual asking for a direct gap-free two-copy logarithmic-depth proof is replaced with the remaining assessment, replica-order and sharp-asymptotic questions.
-
-The accepted contribution appears in A42's progress, scoped claim discussion, evidence, provenance and references, with direct links to both Lean theorems. Jinfu Gu's README credit and Contributors card record #45, what was replayed, the limited formal scope and the manuscript's own AI-use disclosure. The integrating commit credits `gjf-web` as co-author (`180855679+gjf-web@users.noreply.github.com`, numeric ID verified in the GitHub issue-author record). The home-page update mentions the two-copy theorem. Issues #50 and #51 remain outside this integration. No pull request is open, so the integration is made directly on `main`. After these changes, `npm test`, the direct 17-test run, `npm run build` and `git diff --check` pass. The generated A42 and Contributors pages contain the result and both formal links; A42 displays no full-solution Lean badge.
+*Removed on 3 December 2026: these contributions were withdrawn by their author pending formal publication.*
 
 ## Validation
 
@@ -233,29 +203,17 @@ The accepted contribution appears in A42's progress, scoped claim discussion, ev
 
 ## External issues #52–#60, follow-ups and claim panels (evening of 30 November and 1 December)
 
-`origin/main` was fetched first; no pull request was open. Issues #52–#57 (Jinfu Gu, `gjf-web`) and #58–#60 (Jing-Hong Han, `youn34756-ship-it`) were audited in a local session, with Zenodo reachable. Each manuscript was read in full, its key steps rederived and its scripts replayed or reimplemented. Following the maintainer's decision, Lean builds were not rerun: Lean projects were inspected statically (statements against the claim; no `sorry`, added axiom or `native_decide`), and the Lean verified badge rests on the authors' formalization. The audits are AI-assisted technical reviews, not independent expert assessments. The maintainer accepted every recommendation below.
+`origin/main` was fetched first; no pull request was open. Issues #58–#60 (Jing-Hong Han, `youn34756-ship-it`) were audited in a local session, with Zenodo reachable, together with six issues later withdrawn by their author. Each manuscript was read in full, its key steps rederived and its scripts replayed or reimplemented. Following the maintainer's decision, Lean builds were not rerun. The audits are AI-assisted technical reviews, not independent expert assessments.
 
-### A28 · issue #53 (Gu): Claimed solved
+### Withdrawn contributions
 
-Gu's manuscript v1.1.0 (commit `dffc18a`) learns every coefficient of a geometrically local Hamiltonian with bounded total coupling per site from Gibbs copies measured in random Pauli bases, in time and copies polynomial in n and 1/ε at every fixed temperature. The audit found no gap and reproduced the three scripts. It also found an earlier full claim that A28 had missed: Matthew Liston, Zenodo 10.5281/zenodo.23579855 (v1.0, 22 October 2026), read in full. A28 now lists Liston first and Gu as an independent second claimed solution; both are AI-assisted and unrefereed, with partial Lean only (no badge). The exponents are astronomically large.
-
-### A35 · issue #54 (Gu): Claimed solved for Open Problem 2.2
-
-For every L = 4^k, a connected simple unweighted graph with O(L³) vertices and O(L⁴) edges has perfect state transfer at time π/128 across its diameter L. The proof was read in full; the exact algebra was checked for L = 4, 16, 64 and 256, and the L = 16 graph (155,650 vertices) was rebuilt independently, with transfer probability 1 to within 3×10⁻¹⁴. Lean covers component lemmas only. Coutinho and Guo's Open Problem 2.1 and the best exponents moved to the residual. The date of Coutinho's "Quantum walks and the size of the graph" was corrected to Discrete Math. 342(10), 2765–2769 (2019), checked on Crossref.
-
-### B24 · issue #52 (Gu): new entry, Improved
-
-The new entry asks what leakage from the forward-scattering subspace does to the Néel revivals of the open PXP chain at large length, following Pandey and Bar Lev (arXiv:2611.36263v1, pp. 4–5) and Turner et al. (PRB 98, 155134). Gu's marked hard-rod recursion gives every residual norm exactly at finite even length in O(L³) operations; it evaluates Turner et al.'s identity (Appendix B) in the rod gas, and was reimplemented here. The large-length behaviour remains open.
-
-### F20 · issue #55, PE5 · issue #56, A55 · issue #57 (Gu): Lean formalizations
-
-F20: the English review edition v1.4.0 (commit `433c24c`) states the variance bound of the concentration step with coefficient one, rederived and checked numerically here; the earlier remark that the constant looked closer to 3 was an error of this catalogue and was removed. The Lean development states the full claim (ray and sphere laws), so F20 receives the Lean verified badge on the author's responsibility. PE5: the Lean development formalizes Gu's full solution (general finite-round protocols, attainment, one-message gap), with measurable feedback and normal instruments assumed in the protocol model; PE5 receives the badge (see below). A55: the upper bound is formalized without hypotheses; the matching order assumes Miller's lower bound, so A55 keeps no badge.
+*Removed on 3 December 2026: these contributions were withdrawn by their author pending formal publication.*
 
 ### PU1 · issue #58, PA8 · issue #59 (Han): Claimed solved; PB5 · issue #60: paused
 
 PU1: a common rational onsite penalty makes every instance of the open-boundary Cubitt–Pérez-García–Wolf family gapped above a common size, so "always gapped" decides; the scope (open boundaries, auxiliary systems of non-negative energy, the normalisation of Prop. 53 / Cor. 54) is stated. The preliminary concern about fast-halting inputs rested on a reversed premise. PA8: a quantum algorithm with poly(T, log n, 1/ε) queries at R = 1 under PA8's exact promises; the rate 3/2−√2 was checked numerically and is attained, but the polynomial is very large, so the optimal complexity stays open. PB5 (#60) is left aside at the maintainer's request.
 
-New problems now carry the same status and badges as catalogue entries when solved (maintainer, 30 November): PE5 (Lean verified), PU1 and PA8 are marked Claimed solved and stay among the new problems, since they were found here rather than on arXiv. A proposal moves to the catalogue only if an earlier arXiv source turns up.
+New problems now carry the same status and badges as catalogue entries when solved (maintainer, 30 November): PE5, PU1 and PA8 are marked Claimed solved and stay among the new problems, since they were found here rather than on arXiv. A proposal moves to the catalogue only if an earlier arXiv source turns up.
 
 ### "Where this claim stands" panels
 
