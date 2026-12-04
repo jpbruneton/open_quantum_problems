@@ -51,10 +51,20 @@ export const CONTRIBUTORS = [
     ],
   },
   {
-    name: "n1stal",
+    name: "Jaime Nistal",
     login: "n1stal",
-    about: "",
+    about: "Conjecture Lab: proofs and counterexamples developed with OpenAI Codex agents and checked in Lean 4.",
     items: [
+      {
+        entry: "A38", issue: 79, date: "2026-12-04", role: "claimed-solution",
+        title: "Zero-start QSP phase-factor iterations can fail",
+        summary: "Undamped zero-start Newton reaches a saturated response after one step, making the second Jacobian system inconsistent, for even targets of arbitrarily small sup norm; the fixed-point iteration avoids every period representative of the maximal solution for some admissible degree-six target.",
+        review: "Paper read in full and matched against Dong–Lin–Ni–Wang's algorithms. Independent computations with the full symmetric-QSP matrix product reproduce the saturation and the vanishing evaluation gradient on small instances, the degree-six coefficients, and the 554-step winding value. The failing degree-six target is shown to exist but is not explicit; at the certified rational endpoint the iteration still reaches the maximal physical solution.",
+        lean: "Both main statements inspected against the paper and the source definitions. Full-solution badge on the author's responsibility; the reported 63-module fresh replay was not rerun here.",
+        ai: "The contributor states that the research, proof writing and Lean formalization were conducted with OpenAI Codex agents, and that the audits and fresh verification were also AI-assisted. Human peer review is not claimed.",
+        url: "https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations",
+        reportDate: "2026-12-04",
+      },
       {
         entry: "A33", issue: 76, date: "2026-12-03", role: "claimed-solution",
         title: "Polynomial exact CNOT preparation per copy without extra qubits",
