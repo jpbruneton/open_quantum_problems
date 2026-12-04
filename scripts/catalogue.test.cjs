@@ -115,9 +115,9 @@ test("every entry has valid metadata, references and internal relations", () => 
 });
 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
-  // 4 December: live issue #79 (A38).
+  // 4 December: live issue #79 (A38) and the arXiv listing of 4 December (progress only on B8, E13, A11, C1, C10).
   assert.equal(LITERATURE_UPDATE.date, "2026-12-04");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["A38"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["A38", "B8", "E13", "A11", "C1", "C10"]);
   assert.equal(getProblem("A38").status, "claimed-solved", "A38: unrefereed GitHub claim (issue #79)");
   assert.ok(getProblem("A38").lean && getProblem("A38").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("fb47c5b20d27165dfd1f417dcef00d1fc4e347b7")), "A38: frozen source and author's Lean formalization");
   // 3 December: live issues #71 and #73-#76, plus the midweek arXiv review.

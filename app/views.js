@@ -211,9 +211,9 @@ function Home() {
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full.
             <ul>
               <li>4 December, “Claimed solved”, negative answers: <a href="/p/A38">zero-start QSP phase-factor iterations</a> (Lean verified).</li>
+              <li>4 December, partial progress: <a href="/p/B8">three-fermion cellular automaton</a>, <a href="/p/E13">entropy inequalities without entanglement</a>, <a href="/p/A11">Aaronson–Ambainis simulation</a>, <a href="/p/C1">small nonadditive channels</a> and <a href="/p/C10">additive-noise capacity</a>.</li>
               <li>3 December, “Claimed solved”: <a href="/p/A33">exact preparation per copy</a> (Lean verified), <a href="/p/A24">exact stabilizer-rank lower bounds</a>, <a href="/p/E29">stabilizer purity</a> and new <a href="/p/E33">CNC spectral majorization</a>.</li>
               <li>Partial progress on <a href="/p/A40">magic-state code enumerators</a>, <a href="/p/N21">qutrit steering</a>, <a href="/p/E13">quantum entropy inequalities</a> and <a href="/p/QF5">chiral gauge constructions</a>.</li>
-              <li>Revised evidence for <a href="/p/E1">NPT bound entanglement</a>, <a href="/p/A7">quantum locally testable codes</a>, <a href="/p/B16">thermal quantum memories</a>, <a href="/p/O10">Gibbs preparation</a> and <a href="/np/PC4">qubit-channel simulation cost</a>.</li>
               <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 4 December report</a>.</li>
             </ul>
           </div>
