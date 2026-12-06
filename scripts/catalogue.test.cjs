@@ -115,15 +115,18 @@ test("every entry has valid metadata, references and internal relations", () => 
 });
 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
-  // 6 December: live issues #82-#88, all partial progress; no status changes.
+  // 6 December: live issues #82-#92, all partial progress; no status changes. #60 (proposal PB5) is recorded as conditional progress.
   assert.equal(LITERATURE_UPDATE.date, "2026-12-06");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["N15", "E27", "A41", "E17", "N21", "E28"]);
-  for (const [id, n] of [["N15", 82], ["E27", 83], ["A41", 84], ["E17", 85], ["N21", 86], ["E28", 87], ["E27", 88]]) {
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["N15", "E27", "A41", "E17", "N21", "E28", "N22", "C12", "O6"]);
+  for (const [id, n] of [["N15", 82], ["E27", 83], ["A41", 84], ["E17", 85], ["N21", 86], ["E28", 87], ["E27", 88], ["N22", 89], ["C12", 90], ["E27", 91], ["O6", 92]]) {
     assert.ok(getProblem(id).progress.includes(`issues/${n})`), `${id}: progress bullet for issue #${n}`);
     assert.ok(getProblem(id).provenance.some((item) => item.url.endsWith(`/issues/${n}`)), `${id}: contributor's AI-use statement for issue #${n}`);
   }
   assert.ok(!getProblem("E17").status || getProblem("E17").status === "open", "E17: convergence of d·E_D does not change the status");
   assert.ok(getProblem("E27").progress.includes("trureturing/issues/23105"), "E27: earlier α = 1/2 counterexample credited");
+  assert.equal(getProblem("C12").status, "claimed-solved", "C12: the qubit-anywhere theorem (issue #90) does not change the status");
+  assert.ok(getProblem("E27").progress.includes("shunyaekam/oo-research"), "E27: earlier rank-seven note credited");
+  assert.ok(!getProblem("N22").status || getProblem("N22").status === "open", "N22: universal bounds (issue #89) leave both optimality claims open");
   // 4 December: live issue #79 (A38) and the arXiv listing of 4 December (progress only on B8, E13, A11, C1, C10).
   const december4 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-04");
   assert.deepEqual(december4.ids, ["A38", "B8", "E13", "A11", "C1", "C10"]);

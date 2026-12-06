@@ -61,3 +61,39 @@ For every issue, `the-omega-institute/trureturing` issues and pull requests, `Ki
 ## Contributor record
 
 Both contributors give their names in the issues and manuscripts. Their AI-use statements are recorded in the provenance of each entry and on the Contributors page: Nistal states that the work was conducted with OpenAI Codex agents and claims no external human peer review; Wang states that the manuscripts, proofs and Lean drafts were produced with substantial Gemini assistance under the author's direction, with ChatGPT for review, repository preparation and submission.
+
+## Second batch: issues #60 and #89–#92
+
+Five further submissions were open later on 6 December: issue [#60](https://github.com/jpbruneton/open_quantum_problems/issues/60) on the proposal PB5 (Jing-Hong Han, on hold since 1 December), [#89](https://github.com/jpbruneton/open_quantum_problems/issues/89) on N22 (`sparklesviii23`), [#90](https://github.com/jpbruneton/open_quantum_problems/issues/90) on C12 (Ao-Xiang Liu, `GLiuax`, with Cong-Feng Qiao), and [#91](https://github.com/jpbruneton/open_quantum_problems/issues/91) and [#92](https://github.com/jpbruneton/open_quantum_problems/issues/92) on E27 and O6 (Daegeon Kang, `d3741141-arch`). The same method applies: each source was read in full, key computations were redone with independent code, and the priority searches were run. No Lean build was rerun.
+
+| Issue | Target | Change | Formal scope |
+| --- | --- | --- | --- |
+| [#60](https://github.com/jpbruneton/open_quantum_problems/issues/60) | PB5 (proposal) | Conditional progress; verdict stays open-substantive; caveat sharpened | None |
+| [#89](https://github.com/jpbruneton/open_quantum_problems/issues/89) | N22 | Progress (status stays Open); residual bounds updated | None |
+| [#90](https://github.com/jpbruneton/open_quantum_problems/issues/90) | C12 | Progress (status stays Claimed solved); residual extended | Lean according to the authors; no badge (progress only) |
+| [#91](https://github.com/jpbruneton/open_quantum_problems/issues/91) | E27 | Progress (status stays Improved); residual reworded | None |
+| [#92](https://github.com/jpbruneton/open_quantum_problems/issues/92) | O6 | Progress (status stays Improved); residual extended | None |
+
+### PB5 · Phase recognition (issue #60)
+
+Under the subexponential quantum LWE assumption of Schuster, Kufel, Yao and Huang, Han constructs exact unique ground states of Z₂-symmetric, frustration-free, geometrically constant-local two-dimensional Hamiltonians, in the trivial and Levin–Gu SPT phases, that cannot be distinguished in time poly(N) exp(O(ξ^α)). The manuscript (Zenodo v1.0.0, read in full from the copy deposited in the private research repository) was checked step by step and no error was found. Two conventions limit its reach. The gap is uniform in volume at fixed security parameter m but at most exp(−Ω(m²)): a wrong input costs about λ^τ with λ ≤ 2^(−2m), which an independent computation on small clock graphs confirms. The growth of ξ comes from a decoupled public Ising chain. The result therefore meets the letter of PB5 but not the regime, intended by Schuster et al., where ξ is comparable to the inverse gap. It is recorded as conditional progress in the assessment, and the caveat now says that this regime requires a gap at least 1/poly(ξ). No closely related paper appeared since the hold; arXiv:2510.08503 and arXiv:2602.11262 are still at v2.
+
+### N22 · Universal projective simulability (issue #89)
+
+`sparklesviii23` proves v₃ ≥ 141/200 and v₄ ≥ 3/5 for every finite POVM, well above the previous universal bounds 0.5202 and 0.4024. The duality reduction to at most d² rank-one contacts, the sampling identities and the small-cost cases were rederived; the ternary simulator was reimplemented from its description; both verifiers were replayed and reject mutated certificates. The inequality chains behind the 26 rational profiles were read but not rederived line by line, and the restricted bounds (0.7583, 0.725, 0.61) were not checked. The flagged-Hesse value v₄* is reobtained by an independent route with the same sextic as 0xVora. The author's repository `sparklesviii23/solved-conjectures` is a public repository of AI-assisted solutions; it also contains work on PE5 posted after Han's claim, so it is not an antecedent of any accepted result.
+
+### C12 · PPT pairs through a qubit (issue #90)
+
+Liu and Qiao prove that two PPT maps compose to an entanglement-breaking map whenever the input, intermediate or output dimension is two. The manuscript was read in full with no error found; the auxiliary qutrit operator, the real-annihilator decomposition, the row-contraction identity and the Pauli bound were re-implemented, and an end-to-end test on the Horodecki 2×4 PPT entangled state found no entanglement after composition. The endpoint case and the 2(d−1) bound were already on the entry through Turturean and Bao, by a different proof; the repository's commit dates cannot be authenticated, so the two works are recorded as independent. The Zenodo note of Henry credited for the intermediate case could not be read and is not cited.
+
+### E27 · Schmidt rank eight (issue #91)
+
+Kang proves computational-basis optimality for every Schmidt spectrum on two registers of at most three qubits, including rank eight, where Sierant's compression inequality fails. Each step flagged as unreviewed by the author (centered compression lemma, Hodge conjugation, occupation constraints, spectral shift) was checked line by line; the 210 certificates were re-verified in exact arithmetic and the linear programs solved independently; gradient ascent over U(8) × U(8) never exceeded the computational-basis value. Sierant's Proposition 2 is used as an external input. **Priority:** the rank-seven case on two three-qubit registers was already in a note directed by Aryan Singh (26 November 2026, `shunyaekam/oo-research`, commit cd5bb43, read in full), now credited in E27. A preprint by Heming Xiao (22 November) claims rank seven on every qubit bipartition; it has not been read in full and is listed in `manual_todo.md`.
+
+### O6 · Finite-resource thermal conversion (issue #92)
+
+Kang treats two fixed benchmarks: an exact-output correlated-catalytic cost Θ(max{1/d, 1/W²}) in catalyst dimension and energy width, and a catalyst-free thermal-operation error between 0.122222827 and 0.12356143004, above the covariant Gibbs-preserving optimum 0.12202039324945. The converse was followed line by line; the covariant optimum was recomputed by an independent semidefinite program; the thermal-operation witness was rebuilt and the exact dual arithmetic reproduced. The catalytic construction holds only for very large, non-explicit sizes, and the thermal-operation lower bound rests on 1295 computer-generated moment constraints whose derivations were not checked one by one; the entry says so. Ding, Ding and Hu ([arXiv:2101.05690v2](https://arxiv.org/abs/2101.05690v2), read in full) separate the two operation classes only under large-bath assumptions.
+
+### Priority searches and credits
+
+`the-omega-institute/trureturing`, `KitaKen1` and `google-deepmind/formal-conjectures` were searched for each source; nothing relevant was found beyond trureturing issue #23105, already credited in E27. `sparklesviii23` and Ao-Xiang Liu are new contributors; Kang and Han were already credited. AI-use statements are quoted in each entry's provenance (PB5: `ai` field) and on the Contributors page. The Contributors page lists catalogue entries only, so contributions to proposals (PU1, PA8, PB5) are credited in the README.
