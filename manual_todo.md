@@ -1013,3 +1013,12 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 | --- | --- | --- | --- | --- |
 | Y. Zhang, *Heisenberg-scaling sparse Hamiltonian learning with a fixed minimum query duration*, v1.0 (1 octobre 2026), doi:10.5281/zenodo.24191556 | Zenodo et github.io refusés par le proxy | A52 | preuve candidate antérieure citée par Gu (issue #63) : normalisation globale, support creux inconnu, compensation à deux temps longs ; à lire pour qualifier la nouveauté de QC-P19 et, le cas échéant, créditer Zhang dans la fiche | |
 | S. Shin, S. Lee, S. Oh, *Heisenberg-limited Hamiltonian learning without short-time control*, PRX Quantum 7, 043011 (2026), doi:10.1103/kjvf-jgqj | APS, accès refusé | A52 | version publiée de arXiv:2604.27838v1 ; selon Gu, elle borne le plancher du Théorème 2 par 1/(16e) (non vérifié) ; à comparer avec la v1 citée | |
+
+## Issues #60 et #89–#92, 6 décembre 2026 : références non lues en entier
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+|---|---|---|---|---|
+| K. Henry, « PPT Composition Through a Qubit Is Entanglement Breaking », Zenodo (2026), doi:10.5281/zenodo.21866485 | zenodo.org et doi.org refusés par le proxy | C12 | première preuve, créditée par Liu et Qiao (issue #90), du cas qubit intermédiaire : Φ₂∘Φ₁ entanglement breaking pour Φ₁ : M_{d0} → M_2 et Φ₂ : M_2 → M_{d2} PPT | |
+| Heming Xiao, « Exact nonlocal stabilizer Rényi entropy at Schmidt rank seven », prépublication v3.1 (22 novembre 2026), github.com/heming-xiao/rank-seven-stabilizer-entropy (`paper/rank7_submission.pdf`), doi:10.5281/zenodo.24410528 | README et résumé seulement lus ; .tex lisible sur GitHub mais non lu en entier | E27 | optimalité de la base computationnelle pour tout état de rang de Schmidt sept sur toute bipartition qubit, avec formalisation Lean 4 ; antérieure et plus forte que la partie rang sept de l'issue #91 et de la note de Singh, si elle tient | |
+| sparklesviii23, *Projective simulation of Hesse measurements in dimensions three and four* (n22-visibility.pdf, commit 385b501) et publication-replay.log ; issue sparklesviii23/solved-conjectures#44 | dépôt refusé par le proxy pour ces fichiers ; issue lue en résumé seulement | N22 | rédaction complète de t₄ et des bornes 141/200 et 3/5 (la fiche ne cite que Result.md, lu en entier) | |
+| Han, PB5, Zenodo doi:10.5281/zenodo.24693185 | copie v1.0.0 lue en entier dans `oqmresearch/docs/references-pdf/` ; Zenodo refusé par le proxy | PB5 | vérifier qu'aucune version postérieure à 1.0.0 n'a été déposée | |
