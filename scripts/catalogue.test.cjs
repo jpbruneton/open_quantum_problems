@@ -115,9 +115,18 @@ test("every entry has valid metadata, references and internal relations", () => 
 });
 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
+  // 6 December: live issues #82-#88, all partial progress; no status changes.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-06");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["N15", "E27", "A41", "E17", "N21", "E28"]);
+  for (const [id, n] of [["N15", 82], ["E27", 83], ["A41", 84], ["E17", 85], ["N21", 86], ["E28", 87], ["E27", 88]]) {
+    assert.ok(getProblem(id).progress.includes(`issues/${n})`), `${id}: progress bullet for issue #${n}`);
+    assert.ok(getProblem(id).provenance.some((item) => item.url.endsWith(`/issues/${n}`)), `${id}: contributor's AI-use statement for issue #${n}`);
+  }
+  assert.ok(!getProblem("E17").status || getProblem("E17").status === "open", "E17: convergence of d·E_D does not change the status");
+  assert.ok(getProblem("E27").progress.includes("trureturing/issues/23105"), "E27: earlier α = 1/2 counterexample credited");
   // 4 December: live issue #79 (A38) and the arXiv listing of 4 December (progress only on B8, E13, A11, C1, C10).
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-04");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["A38", "B8", "E13", "A11", "C1", "C10"]);
+  const december4 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-04");
+  assert.deepEqual(december4.ids, ["A38", "B8", "E13", "A11", "C1", "C10"]);
   assert.equal(getProblem("A38").status, "claimed-solved", "A38: unrefereed GitHub claim (issue #79)");
   assert.ok(getProblem("A38").lean && getProblem("A38").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("fb47c5b20d27165dfd1f417dcef00d1fc4e347b7")), "A38: frozen source and author's Lean formalization");
   // 3 December: live issues #71 and #73-#76, plus the midweek arXiv review.

@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-03";
+export const CONTRIBUTIONS_UPDATED = "2026-12-06";
 
 export const CONTRIBUTORS = [
   {
@@ -56,6 +56,26 @@ export const CONTRIBUTORS = [
     about: "Conjecture Lab: proofs and counterexamples developed with OpenAI Codex agents and checked in Lean 4.",
     items: [
       {
+        entry: "N15", issue: 82, date: "2026-12-06", role: "progress",
+        title: "An infinite family of Bell facets with perfect quantum violation",
+        summary: "For every number of outcomes k ≥ 12, an outcome-equality Bell inequality with k+3 and k+64 settings is a facet of the full local polytope and of its equality projection; local bound k−1, while a maximally entangled ququart pair reaches the algebraic maximum k.",
+        review: "Manuscript and proof files read. At k = 12 the quantum strategy, the local bound, the projected facet (independent rank computation) and the three exact rank systems of the full-polytope reduction were recomputed; the lift to larger k was read but not re-derived.",
+        lean: "Main statement inspected: no hypotheses, no sorry or custom axioms. Progress only, so no badge; the reported replay was not rerun here.",
+        ai: "Jaime Nistal states that the mathematical work, writing, formalization and independent AI-assisted checks were conducted with OpenAI Codex agents; external human peer review is not claimed.",
+        url: "https://github.com/n1stal/conjecture-lab/tree/65d13a8534a36a0f5c8bcf094cebfffa40c7e5df/research/outcome-equality-ordinary-v8",
+        reportDate: "2026-12-06",
+      },
+      {
+        entry: "E27", issue: 83, date: "2026-12-06", role: "progress",
+        title: "Which Rényi orders favour the sorted computational basis",
+        summary: "The sorted computational-basis representative beats every paired relabelling of the basis exactly at integer orders α ≥ 2; every other order α > 0, including α = 1, has a strict counterexample by a single label swap.",
+        review: "Proof checked line by line; witnesses verified by exact arithmetic and by summation over all Pauli strings. An α = 1/2 counterexample had appeared earlier in trureturing issue #23105, which the entry credits.",
+        lean: "Statements inspected against the definitions (actual Pauli matrices and standard normalization); no sorry or custom axioms. Progress only, no badge; build not rerun here.",
+        ai: "Jaime Nistal states that the mathematical research, proof writing, formalization and checks used OpenAI Codex agents; external human peer review is not claimed.",
+        url: "https://github.com/n1stal/conjecture-lab/tree/7dca1f9cd67dd76c19b86631da162b494a3bd705/research/schmidt-reference-renyi",
+        reportDate: "2026-12-06",
+      },
+      {
         entry: "A38", issue: 79, date: "2026-12-04", role: "claimed-solution",
         title: "Zero-start QSP phase-factor iterations can fail",
         summary: "Undamped zero-start Newton reaches a saturated response after one step, making the second Jacobian system inconsistent, for even targets of arbitrarily small sup norm; the fixed-point iteration avoids every period representative of the maximal solution for some admissible degree-six target.",
@@ -82,6 +102,56 @@ export const CONTRIBUTORS = [
     login: "vexpaer",
     about: "Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
     items: [
+      {
+        entry: "A41", issue: 84, date: "2026-12-06", role: "progress",
+        title: "A quadratic lower bound for permutation-invariant codes",
+        summary: "n_min(d) ≥ 3d²/8 for every d ≥ 2, and about 0.395 d² asymptotically, from an explicit dual certificate of the SU(2) linear program.",
+        review: "Manuscript read in full. The linear program was solved independently and matches the published values; the certificate was checked exactly up to n = 400 and numerically up to n = 6500. The large-n error bounds are only listed in the text.",
+        lean: "Conditional on the linear-programming constraints, the quantum Singleton bound and kernel positivity; no badge; build not rerun here.",
+        ai: "Ximing Wang states that the manuscript, proof development and Lean draft were produced with substantial Gemini assistance under the author's direction, and that ChatGPT assisted with scoped review, repository preparation and the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/a41-pi-quadratic-lower-bound-v1.1.0/papers/a41-pi-quadratic-lower-bound",
+        reportDate: "2026-12-06",
+      },
+      {
+        entry: "N21", issue: 86, date: "2026-12-06", role: "progress",
+        title: "An improved all-POVM model for isotropic qutrit states",
+        summary: "An LHS model for all POVMs on isotropic states up to visibility 8275/23328 ≈ 0.3547 for qutrits, above the previous 8/27, by reduction to the exact qubit model on random two-dimensional subspaces.",
+        review: "Proof rederived, closed form recomputed exactly, and the model simulated end to end with Renner's qubit response functions on POVMs with up to nine outcomes. It contradicts the heuristic threshold ≈ 0.3 conjectured from learned models.",
+        lean: "Arithmetic identities only; no badge.",
+        ai: "Ximing Wang states that the manuscript, proof development and Lean draft were produced with substantial Gemini assistance under the author's direction, and that ChatGPT assisted with scoped review, repository preparation and the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/n21-povm-subspace-bounds-v1.0.0/papers/n21-povm-subspace-bounds",
+        reportDate: "2026-12-06",
+      },
+      {
+        entry: "E17", issue: 85, date: "2026-12-06", role: "progress",
+        title: "Convergence of d·E_D for the antisymmetric state",
+        summary: "d·E_D of the antisymmetric state converges as d → ∞, to a limit in [1, 2/ln 2], by superadditivity under local block projections and Fekete's lemma. The value of the limit is open.",
+        review: "Block probabilities and post-measurement states checked in exact arithmetic; the flagged-mixture step, the normalization and the logarithmic-negativity bound verified. Only the LOCC statement is recorded.",
+        lean: "Abstract Fekete step only; no badge.",
+        ai: "Ximing Wang states that the manuscript, proof development and Lean draft were produced with substantial Gemini assistance under the author's direction, and that ChatGPT assisted with scoped review, repository preparation and the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/e17-antisymmetric-convergence-v1.0.0/papers/e17-antisymmetric-convergence",
+        reportDate: "2026-12-06",
+      },
+      {
+        entry: "E28", issue: 87, date: "2026-12-06", role: "progress",
+        title: "The Liu–Low–Yin value is not the maximum for all orders",
+        summary: "A minimax-exponent dichotomy shows that, without a two-valued Pauli spectrum, the Liu–Low–Yin value cannot be the maximal stabilizer Rényi entropy for every α ≥ 2; with Ye's theorem this holds for every n ≥ 4. No fixed order is decided.",
+        review: "Every inequality checked; the obstruction is Ye's, credited by the author.",
+        lean: "Abstract inequalities and the arithmetic of √2 only; no badge.",
+        ai: "Ximing Wang states that the manuscript, proof development and Lean draft were produced with substantial Gemini assistance under the author's direction, and that ChatGPT assisted with scoped review, repository preparation and the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/e28-liu-low-yin-sre-disproof-v1.0.0/papers/e28-liu-low-yin-sre-disproof",
+        reportDate: "2026-12-06",
+      },
+      {
+        entry: "E27", issue: 88, date: "2026-12-06", role: "progress",
+        title: "A strict but tiny reduction of Sierant's constant",
+        summary: "Eighth-root subadditivity of the stabilizer purity gives c₁ ≤ log₂(16 − 2⁻⁴⁸), below 4 by about 3×10⁻¹⁶, and c₁ ≤ log₂(65536/4209) ≈ 3.961 for flat Schmidt spectra.",
+        review: "Proofs checked and numbers recomputed exactly; the three imported statements match Sierant's paper. A remark in the manuscript claiming an error in Sierant's paper is not correct and is not used in the proofs.",
+        lean: "Eighth-root subadditivity formalized; the main bounds assume Sierant's results as hypotheses; no badge.",
+        ai: "Ximing Wang states that the manuscript, proof development and Lean draft were produced with substantial Gemini assistance under the author's direction, and that ChatGPT assisted with scoped review, repository preparation and the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/e27-nonlocal-magic-constant-v2.1.0/papers/e27-nonlocal-magic-constant",
+        reportDate: "2026-12-06",
+      },
       {
         entry: "O13", issue: 34, date: "2026-11-28", role: "claimed-solution",
         title: "Entanglement depth forced by fast complete battery charging",
