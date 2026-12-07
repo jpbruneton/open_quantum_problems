@@ -3,6 +3,23 @@
 
 export const NEW_RESEARCH_NOTES = [
   {
+    title: "The six mutually unbiased bases of a ququint: the exact entropy minimum",
+    meta: "Research note · tight bound proved, computer-assisted proof · 7 December 2026",
+    updated: "2026-12-07",
+    pdf: "/research/six-mub-entropy-ququint.pdf?v=2026-12-07",
+    dossier: "https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/six-mub-entropy-ququint",
+    summary: "A five-level system has six mutually unbiased bases, and no state gives sharp outcomes in all of them. Riccardi, Macchiavello and Maccone found numerically in 2017 that the six Shannon entropies sum to at least about 10.25 bits. The note proves the exact value and finds all the states that attain it. This settles proposal PN4, pending independent assessment.",
+    result: "For every state of C⁵ and every complete set of six mutually unbiased bases, the six Shannon entropies sum to at least V₅ = 6 + 5 h((5+√5)/10) ≈ 10.2524 bits. Equality holds for exactly 300 pure states: the normalized differences of two vectors of one basis with a relative phase that is a fifth root of unity. Symmetries reduce every pure state to an eight-dimensional box. An analytic inequality covers a neighbourhood of the minimizer, and an exhaustive branch-and-bound in exact integer arithmetic proves strict inequality on the rest of the box. The search visits 915,358,860 boxes, bounds each entropy below by a chord, and uses directed rounding throughout. Mixed states follow by concavity. The proof strategy and checker were produced by the AI system Astra; Opus 5.5 replayed the certificate in full and wrote the manuscript.",
+    refs: [
+      { label: "Riccardi, Macchiavello & Maccone, Tight entropic uncertainty relations for systems with dimension three to five (Phys. Rev. A 2017)", doi: "https://doi.org/10.1103/PhysRevA.95.032109", arxiv: "https://arxiv.org/abs/1701.04304v1", note: "Numerical minimization giving 10.25 bits for the six bases of C⁵, with two-vector superpositions as optimizers; the note proves the exact value." },
+      { label: "Chesi & Maccone, Quantum uncertainty and entropy (2026 book chapter)", doi: "https://doi.org/10.1016/B978-0-443-33965-3.00002-X", arxiv: "https://arxiv.org/abs/2604.09384v1", note: "Recent review that still lists the complete-set value in dimension five as numerical." },
+      { label: "Wu, Yu & Mølmer, Entropic uncertainty relation for mutually unbiased bases (Phys. Rev. A 2009)", doi: "https://doi.org/10.1103/PhysRevA.79.022104", arxiv: "https://arxiv.org/abs/0811.2298", note: "Recalls the bound 6 log₂3 ≈ 9.510 for six bases in dimension five." },
+      { label: "Brierley, Weigert & Bengtsson, All mutually unbiased bases in dimensions two to five (Quantum Inf. Comput. 2010)", arxiv: "https://arxiv.org/abs/0907.4097v2", note: "The complete set in dimension five is unique up to equivalence, so one set suffices." },
+      { label: "Fiorentino & Weigert, Uncertainty relations for the support of quantum states (J. Phys. A 2022)", doi: "https://doi.org/10.1088/1751-8121/aca9a4", arxiv: "https://arxiv.org/abs/2209.09817v2", note: "Proves that the same 300 states minimize the total support over the six bases of C⁵ (Theorem 9); the note shows that they are exactly the entropy minimizers." },
+      { label: "Li, Sharp total-support uncertainty for the standard complete set of mutually unbiased bases (2026 preprint)", arxiv: "https://arxiv.org/abs/2609.16030v2", note: "For d = 5 the support extremizers are the two-vector superpositions, a family that contains the entropy minimizers." },
+    ],
+  },
+  {
     title: "Kirkwood–Dirac positivity for finite abelian groups",
     meta: "Research note · classification, computer-assisted proof · 23 November 2026 (first version on Z₃ × Z₃: 17 November 2026)",
     updated: "2026-11-23",
