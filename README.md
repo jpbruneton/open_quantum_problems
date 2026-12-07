@@ -103,6 +103,7 @@ Contributors may request that their full name, official affiliation(s) and links
 - [Jaime Nistal (n1stal)](https://github.com/n1stal): claimed polynomial exact CNOT cost per prepared copy without extra qubits, A33, with a full selected Lean formalization ([#76](https://github.com/jpbruneton/open_quantum_problems/issues/76)); claimed negative answers for zero-start Newton and fixed-point QSP phase-factor iterations, A38, with Lean formalizations of both theorems ([#79](https://github.com/jpbruneton/open_quantum_problems/issues/79)); an infinite family of Bell facets with perfect quantum violation, N15 ([#82](https://github.com/jpbruneton/open_quantum_problems/issues/82)); the exact Rényi-index classification for paired computational-basis relabellings, E27 ([#83](https://github.com/jpbruneton/open_quantum_problems/issues/83)).
 - [sparklesviii23](https://github.com/sparklesviii23): universal projective-simulability bounds 141/200 for qutrits and 3/5 for ququarts, N22 ([#89](https://github.com/jpbruneton/open_quantum_problems/issues/89)).
 - Ao-Xiang Liu ([GLiuax](https://github.com/GLiuax)), with Cong-Feng Qiao: entanglement breaking of every PPT pair with a qubit at the input, relay or output, C12 ([#90](https://github.com/jpbruneton/open_quantum_problems/issues/90)).
+- [JacobRuddiman](https://github.com/JacobRuddiman): claimed exact POVM steering threshold 5/12 for the two-qutrit isotropic state, N21 ([#97](https://github.com/jpbruneton/open_quantum_problems/issues/97)).
 
 ### Data layout
 

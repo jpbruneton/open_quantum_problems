@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-07",
+ "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "flags": [
+  "-std=c++17",
+  "-O3",
+  "-fsanitize=undefined",
+  "-fno-sanitize-recover=undefined",
+  "-fopenmp"
+ ],
+ "transcript": {
+  "sha256": "f48a337de8e286c9ec41e1910f2bdc0b07154510659e85aa194df5076a9bc1d1",
+  "sha256_expected": "f48a337de8e286c9ec41e1910f2bdc0b07154510659e85aa194df5076a9bc1d1",
+  "tiles": 4096,
+  "strict_leaves": 345567677,
+  "local_leaves": 32179,
+  "excluded_leaves": 112081622,
+  "nodes": 915358860,
+  "max_depth": 86
+ },
+ "input_sha256": "66618744222b13a8c589a627b320ea331182978b9c865573dc5c6dca3a615215",
+ "input_sha256_expected": "66618744222b13a8c589a627b320ea331182978b9c865573dc5c6dca3a615215",
+ "tiles_replayed": 4096,
+ "ranges": [
+  [
+   0,
+   4096
+  ]
+ ],
+ "mismatches": [],
+ "ok": true
+}

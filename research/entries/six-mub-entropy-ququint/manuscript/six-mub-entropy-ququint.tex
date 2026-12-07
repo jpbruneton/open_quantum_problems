@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newsavebox{\statementbox}
+\newenvironment{statementframe}{%
+  \par\addvspace{0.55\baselineskip}\noindent
+  \begingroup\setlength{\fboxrule}{0.3pt}\setlength{\fboxsep}{7pt}%
+  \begin{lrbox}{\statementbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+}{%
+  \end{minipage}\end{lrbox}%
+  {\color{black!45}\fbox{\color{black}\usebox{\statementbox}}}%
+  \endgroup\par\addvspace{0.45\baselineskip}%
+}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\repo}{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/six-mub-entropy-ququint}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em plus 0.1em minus 0.1em}
+\title{The six mutually unbiased bases of a ququint:\\
+the exact minimum of the sum of their Shannon entropies}
+\author{Astra and Opus 5.5\\[0.35em]
+\normalsize Research led by Jean-Philippe Bruneton\\[-0.1em]
+\small Universit\'e Paris Cit\'e, France}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Two orthonormal bases are mutually unbiased when a state that is certain in one
+of them is completely random in the other. A five-level quantum system has six
+such bases, and no state can give predictable outcomes in all of them at once.
+The entropic form of this complementarity asks for the smallest possible sum of
+the six Shannon entropies of the measurement outcomes. Riccardi, Macchiavello
+and Maccone found the value $10.25$ bits by numerical minimization in 2017; the
+best proved lower bound was $10.2205$ bits, and the candidate value was known
+to be exact only for states supported on two basis vectors. We prove that for
+every density matrix on $\C^5$ and every complete set of six mutually unbiased
+bases the sum is at least
+$V_5=6+5\,h\bigl(\tfrac{5+\sqrt5}{10}\bigr)\approx10.2524481255$ bits, where $h$
+is the binary entropy, and that equality holds for exactly $300$ pure states:
+the normalized differences of two vectors of one basis with a relative phase
+that is a fifth root of unity. The proof is computer-assisted. Symmetries reduce
+every pure state to an eight-dimensional box, an explicit local inequality
+covers a neighbourhood of the minimizer, and an exhaustive branch-and-bound in
+exact integer arithmetic, with directed rounding throughout, proves strict
+inequality on the rest of the box.
+\end{abstract}
+
+\section{Introduction}
+
+Measuring a quantum system in two mutually unbiased bases gives outcomes that
+cannot both be sharp: if one distribution is a point mass, the other is
+uniform. Entropic uncertainty relations quantify this complementarity by a
+lower bound on the sum of the Shannon entropies of the outcome
+distributions~\cite{WW2010,CBTW2017}. In dimension $d$ at most $d+1$ bases can
+be pairwise mutually unbiased, and a set of $d+1$ such bases is called complete.
+In prime dimension the chirp bases~\eqref{eq:chirp} below, together with the
+computational basis, form a complete set, and for $d\le5$ every complete set is
+unique up to equivalence~\cite{BWB2010}. For a complete set the natural question
+is the exact minimum of the total entropy and the states that attain it. For $d=2$
+the answer is S\'anchez-Ruiz's even-dimension bound, $2$ bits, and for $d=3$ the
+collision-entropy bound, $4$ bits; both are attained~\cite{WW2010,RMM2017}.
+For $d=4$ the value $7$ bits, found numerically by Riccardi, Macchiavello and
+Maccone~\cite{RMM2017}, was proved in a previous research note of this
+site~\cite{OQM2026}. This note settles the next case, $d=5$.
+
+Write $\omega=e^{2\pi i/5}$, $F_5$ for the Fourier matrix with entries
+$\omega^{xy}/\sqrt5$, and $D=\diag(\omega^{x^2})_{x\in\Z_5}$. The six bases are
+the computational basis $B_0$ and the bases $B_{a+1}$ formed by the columns of
+$D^aF_5$, $a\in\Z_5$, whose vectors are the chirps
+\begin{equation}\label{eq:chirp}
+  \ket{b_{a,k}}=\frac1{\sqrt5}\sum_{x\in\Z_5}\omega^{ax^2+kx}\ket x .
+\end{equation}
+For a density matrix $\rho$ on $\C^5$ let $p_{j,k}=\bra{b}\rho\ket{b}$ for the
+$k$th vector $b$ of $B_j$, and let
+\[
+  S(\rho)=\sum_{j=0}^{5}H(p_{j,\cdot}),\qquad H(q)=-\sum_kq_k\log_2q_k ,
+\]
+be the sum of the six Shannon entropies in bits. Write
+$h(x)=-x\log_2x-(1-x)\log_2(1-x)$.
+
+\begin{statementframe}
+\begin{theorem}\label{thm:main}
+For every density matrix $\rho$ on $\C^5$,
+\begin{equation}\label{eq:main}
+  S(\rho)\ \ge\ V_5=6+5\,h\!\left(\frac{5+\sqrt5}{10}\right)
+  =10.2524481255\ldots
+\end{equation}
+Equality holds if and only if $\rho=\ket\psi\bra\psi$ with
+$\psi=(\ket u-\omega^s\ket v)/\sqrt2$ for two distinct vectors $u,v$ of one of
+the six bases and $s\in\Z_5$. There are exactly $300$ such rays, $50$ for each
+basis. The same bound holds for every complete set of six mutually unbiased
+bases of $\C^5$, with the images of these $300$ rays as equality cases.
+\end{theorem}
+\end{statementframe}
+
+The minimizer $(\ket0-\ket1)/\sqrt2$ has distribution
+$(\tfrac12,\tfrac12,0,0,0)$ in the computational basis, which contributes one
+bit, and in each chirp basis a permutation of $(0,a_+,a_+,a_-,a_-)$ with
+$a_\pm=(5\pm\sqrt5)/20$. Each of these five distributions is the binary
+distribution $\bigl(\tfrac{5+\sqrt5}{10},\tfrac{5-\sqrt5}{10}\bigr)$ with each
+outcome split into two equal halves, so it contributes
+$1+h\bigl(\tfrac{5+\sqrt5}{10}\bigr)$ bits; this gives $V_5$. The point of the
+theorem is that no state with more spread-out amplitudes does better: a sharper
+distribution in one basis always costs more entropy in the others.
+
+The proof has three ingredients. A group of symmetries permuting the thirty
+measurement projectors reduces every pure state to a vector
+$(1,z_1,z_2,z_3,z_4)$ in an explicit box of $\C^4\cong\mathbb R^8$
+(Section~\ref{sec:chart}). An analytic inequality proves the theorem in a
+neighbourhood of the minimizer, which appears in the box at the single point
+$z=(-1,0,0,0)$ (Section~\ref{sec:local}). On the rest of the box a
+branch-and-bound proves $S>V_5$ strictly, by bounding each entropy below with a
+chord of the concave function $-p\ln p$ over an interval enclosing its
+probability (Section~\ref{sec:certificate}). Every operation after the
+generation of the rational input data is exact integer arithmetic with
+directed rounding. The run visits $915\,358\,860$ boxes.
+
+\section{Related work}\label{sec:related}
+
+\emph{Bounds for complete sets.} For a complete set of mutually unbiased bases
+the collision probabilities of a pure state sum to $2$, because a complete set
+forms a complex projective $2$-design~\cite{CBTW2017}. Since the Shannon
+entropy dominates the collision entropy, this gives the bound
+$(d+1)\log_2\frac{d+1}{2}$ of Ivanovi\'c and S\'anchez-Ruiz~\cite[Eq.~(6)]{WW2010},
+\cite[Eq.~(81)]{CBTW2017}. For $d=5$ it equals $6\log_23\approx9.510$, as
+recalled by Wu, Yu and M{\o}lmer~\cite[Eq.~(20)]{WYM2009}, who also derived
+bounds for subsets of a complete set. Wehner and Winter called tight relations
+for all mutually unbiased bases an open question~\cite[Sec.~III.B.2]{WW2010},
+and Coles, Berta, Tomamichel and Wehner list the strongest bound for a given
+number of bases as open~\cite[App.~A]{CBTW2017}.
+
+\emph{Numerical values and experiments.} Riccardi, Macchiavello and
+Maccone~\cite{RMM2017} minimized the entropy sum numerically for every number of
+mutually unbiased bases in dimensions three to five and reported $10.25$ for
+the complete set in $d=5$, with two-vector superpositions as optimizers.
+Serino et al.\ tested these values with frequency-bin photonic
+states~\cite{Serino2025}, and a 2026 review by Chesi and Maccone still lists the
+$d=4$ and $d=5$ values for complete sets as numerical~\cite[Table~1]{CM2026}.
+
+\emph{Earlier results on this site.} The research note~\cite{OQM2026} proved the
+value $7$ for $d=4$ with a polynomial comparison function. Its versions of 23
+and 27 November 2026 also gave, for $d=5$, the non-tight bound $10.2205$ by the
+same method, and proved that $V_5$ is the exact minimum over states supported
+on two vectors of one basis and a strict local minimum in a ball of radius
+$2^{-48}$. A symmetric polynomial comparison cannot reach $V_5$, because the
+power sums of the six distributions stay constant to high precision along a
+curve through the minimizer. The present note supersedes these
+dimension-five results, which have been removed from~\cite{OQM2026}: it
+includes the two-component theorem (Theorem~\ref{thm:two}) and replaces the
+local estimate by a sharper one, valid in a ball of radius $2^{-16}$.
+
+\emph{Support uncertainty.} Fiorentino and Weigert generalized Tao's support
+uncertainty relation to complete sets of mutually unbiased bases in prime
+dimension~\cite{FW2022}. For the same six bases of $\C^5$ they proved that the
+total number of nonzero components in the six bases is at least $22$, and that
+the $300$ states $(\ket u-\omega^s\ket v)/\sqrt2$ attain this value
+\cite[Thm.~9 and Eq.~(47)]{FW2022}. The minimizers of Theorem~\ref{thm:main}
+are therefore already known as extremal states for the support; the new
+statement is that they are exactly the minimizers of the Shannon entropy sum,
+which a support bound does not imply. For odd prime $d\ge5$, Li proved the sharp lower
+bound on the total support of a state in the standard complete set and
+classified its extremizers; for $d=5$ they are the superpositions of two
+vectors of the computational basis~\cite{Li2026}. The minimizers of
+Theorem~\ref{thm:main} form a subset of these support extremizers, selected by
+the relative phase.
+
+\emph{Classification of complete sets.} Brierley, Weigert and Bengtsson showed
+that in $d=5$ every complete set of six mutually unbiased bases is equivalent to
+$\{I,F_5,DF_5,\dots,D^4F_5\}$ under global unitaries, rephasing and permutation
+of vectors, permutation of the bases and complex
+conjugation~\cite[Sec.~4 and App.~A]{BWB2010}. Each of these operations
+transports states and preserves $S$, so it suffices to prove
+Theorem~\ref{thm:main} for this set.
+
+A search on 7 December 2026 of arXiv, of the $44$ works citing~\cite{RMM2017}
+listed by OpenAlex (the candidates among them read in full), and of the public
+repositories that collect AI-assisted solutions of open problems found no
+earlier proof of Theorem~\ref{thm:main}; the best analytic bound we found for
+$d=5$ remains $6\log_23$.
+
+\section{Symmetries and the reduction to one chart}\label{sec:chart}
+
+Let $\mathcal G$ be the group of unitary and antiunitary maps of $\C^5$ that
+send each of the thirty projectors $\ket b\bra b$, $b\in B_0\cup\dots\cup B_5$,
+to another one. Every $g\in\mathcal G$ permutes the thirty outcomes; since two
+orthogonal projectors among them always belong to the same basis, $g$ also
+permutes the six bases, and therefore $S(g\rho g^{-1})=S(\rho)$. The group
+contains the following maps.
+\begin{itemize}
+\item The affine relabellings $\ket x\mapsto\ket{ux+c}$, $u\in\Z_5^\times$,
+  $c\in\Z_5$: they map the chirp $\omega^{ax^2+kx}$ to another chirp with the
+  same leading coefficient multiplied by $u^{-2}$.
+\item The phase gates $\ket x\mapsto\omega^{bx+cx^2}\ket x$: they fix the
+  computational vectors and shift the chirp labels $(a,k)\mapsto(a+c,k+b)$.
+\item The Fourier matrix $F_5$: it exchanges $B_0$ and $B_1$ up to the
+  reflection $x\mapsto-x$, and for $a\ne0$, completing the square in the Gauss
+  sum shows that it maps the chirp $(a,k)$ to a multiple of the chirp
+  $\bigl(-1/(4a),-k/(2a)\bigr)$.
+\item Complex conjugation $K$ in the computational basis: it maps the chirp
+  $(a,k)$ to $(-a,-k)$.
+\end{itemize}
+Since $D^aF_5$ maps $B_0$ onto $B_{a+1}$, the group acts transitively on the
+six bases.
+
+The six bases are informationally complete. The traceless diagonal matrices
+of the six bases span six subspaces of dimension $4$ of the traceless Hermitian
+matrices, mutually orthogonal for the Hilbert--Schmidt product because the
+bases are mutually unbiased, so they fill the whole space of dimension $24$. For
+two density matrices $\rho,\sigma$ with outcome probabilities $p,q$ this gives
+\begin{equation}\label{eq:purity}
+  \sum_{j,k}\bigl(p_{j,k}-q_{j,k}\bigr)^2=\Tr(\rho-\sigma)^2 .
+\end{equation}
+
+\begin{lemma}[Chart]\label{lem:chart}
+For every unit vector $\psi\in\C^5$ there is $g\in\mathcal G$ such that $g\psi$
+is a multiple of $(1,z_1,z_2,z_3,z_4)$, where $z_j\in\C$ satisfy
+\begin{enumerate}
+\item[(a)] $|z_j|\le|z_1|\le1$ for $j=2,3,4$;
+\item[(b)] $\Real z_1\le0$, $\Imag z_1\ge0$, $\Real z_2\le0$ and
+  $|\Imag z_i|\le\frac34|\Real z_i|$ for $i=1,2$;
+\item[(c)] in each of the five chirp bases, any two outcomes $b,b'$ satisfy
+  $|\langle b,\zeta\rangle|^2+|\langle b',\zeta\rangle|^2\le1+|z_1|^2$, where
+  $\zeta=(1,z_1,\dots,z_4)$.
+\end{enumerate}
+In particular all real coordinates of $z$ lie in the box
+$\mathcal B=[-1,0]\times[0,1]\times[-1,0]\times[-1,1]^5$, with
+$z_1=x_0+ix_1$, $z_2=x_2+ix_3$, $z_3=x_4+ix_5$, $z_4=x_6+ix_7$.
+\end{lemma}
+
+\begin{proof}
+Among the sixty pairs of outcomes belonging to a common basis, choose a pair
+whose probabilities under $\psi$ have the largest sum. An element of
+$\mathcal G$ maps its basis to $B_0$; an affine relabelling then sends the two
+selected indices to $0$ and $1$ in either order, and we choose the order that
+puts the larger probability at $0$. That amplitude is nonzero. Dividing by it
+gives $(1,z_1,\dots,z_4)$ with $|z_1|\le1$, and $|z_j|\le|z_1|$ for $j\ge2$
+because the selected pair carries the two largest computational probabilities.
+Condition (c) holds because the selected pair was maximal among all pairs in
+all bases, and the operations used permute these pairs.
+
+The phase gate $\omega^{bx+cx^2}$ multiplies $z_1$ by $\omega^{b+c}$ and $z_2$ by
+$\omega^{2b+4c}$ and leaves the first coordinate unchanged. The matrix
+$\bigl(\begin{smallmatrix}1&1\\2&4\end{smallmatrix}\bigr)$ has determinant
+$2\ne0$ in $\Z_5$, so $z_1$ and $z_2$ can be multiplied by independent fifth
+roots of unity. The five sectors of angle $2\pi/5$ centred on the rays
+$-\omega^m\mathbb R_+$ cover $\C$, so we can bring $z_1$ and $z_2$ into the
+sector $|\arg(-z)|\le\pi/5$, in which $\Real z\le0$ and
+$|\Imag z|\le\tan(\pi/5)|\Real z|<\frac34|\Real z|$. If $\Imag z_1<0$, we finally
+apply $K$, which preserves this sector. Phase gates and $K$ preserve the moduli
+and permute the pairs of outcomes, so (a) and (c) still hold.
+\end{proof}
+
+In the chart, a probability of an outcome $b$ is $N_b(z)/D(z)$, where
+$D=1+\sum_j|z_j|^2$ and $N_b=|\langle b,\zeta\rangle|^2$ is a Hermitian
+quadratic form in $\zeta$, that is, a real quadratic polynomial in the eight
+coordinates built from the $25$ monomials $1$, $|z_j|^2$, $\Real z_j$,
+$\Imag z_j$, $\Real(\bar z_iz_j)$ and $\Imag(\bar z_iz_j)$, $i<j$. For a chirp
+outcome $(a,k)$ the coefficients are $1/5$ on the diagonal and
+$\frac25\cos\theta$, $-\frac25\sin\theta$ on the off-diagonal pairs, with
+$\theta=2\pi(\phi_i-\phi_j)/5$ and $\phi_x=ax^2+kx$.
+
+\section{Two-component states}\label{sec:two}
+
+The following theorem gives the value of $S$ on the states supported on two
+vectors of one basis. The proof of Theorem~\ref{thm:main} uses it only to
+identify the equality cases.
+
+\begin{statementframe}
+\begin{theorem}\label{thm:two}
+Let $\rho$ be a density matrix on $\C^5$ supported on the span of two vectors
+of one of the six bases. Then $S(\rho)\ge V_5$. For the computational basis,
+equality holds exactly for the pure states $(\ket j-\omega^s\ket k)/\sqrt2$
+with $j<k$ and $s\in\Z_5$. This gives $50$ rays in each basis and $300$
+distinct rays in total; each has exactly four nonzero components in each of
+the five other bases.
+\end{theorem}
+\end{statementframe}
+
+The group $\mathcal G$ acts transitively on the six bases and maps basis
+vectors to multiples of basis vectors, so the statement and the counts can be
+transported from the computational basis to every basis.
+
+\begin{proof}
+Let $\psi=\sqrt p\,\ket j+\sqrt{1-p}\,e^{i\phi}\ket k$ with $j\ne k$, and set
+$r=2\sqrt{p(1-p)}$. Since $k-j$ is invertible modulo $5$, the distribution of
+$\psi$ in each of the five chirp bases is a permutation of
+$p_l=\bigl(1+r\cos(\phi+2\pi l/5)\bigr)/5$, $l=0,\dots,4$, for a phase that
+depends on the basis only through a shift by a multiple of $2\pi/5$. At fixed
+$r$, minimizing the entropy of this distribution amounts to maximizing
+$\sum_lf(x_l)$ with $f(x)=(1+x)\ln(1+x)$ and $x_l=r\cos(\phi+2\pi l/5)$. The
+series $f(x)=x+\sum_{k\ge2}(-1)^kx^k/[k(k-1)]$ converges absolutely on
+$[-1,1]$. The power $\cos^k\theta$ is a combination with positive coefficients
+of $\cos(m\theta)$ for $m\le k$ with $m\equiv k\pmod 2$, and the average over
+$l$ keeps only the frequencies $m\in5\Z$, each contributing $\cos(m\phi)$. At
+$\phi=\pi$ every such term equals $(-1)^m=(-1)^k$, so each term of
+$\sum_k(-1)^k\sum_lx_l^k/[k(k-1)]$ takes its largest possible value
+simultaneously. For $r>0$ the frequency $5$ in the term $k=5$ forces
+$\phi\equiv\pi\pmod{2\pi/5}$ at any maximum.
+
+At this phase, the entropy deficit relative to the uniform distribution in
+each of the five chirp bases is a series in $u=r^2$ with nonnegative
+coefficients of $u^{k/2}$, $k\ge2$, hence a convex function of $u$. The entropy
+in the computational basis, $h\bigl((1-\sqrt{1-u})/2\bigr)$, is strictly
+concave in $u$: its derivative is $\operatorname{artanh}(z)/(2z\ln2)$ with
+$z=\sqrt{1-u}$, and $\operatorname{artanh}(z)/z$ increases strictly with $z$.
+The total is therefore strictly concave in $u\in[0,1]$, and its minimum lies
+at an endpoint. At $u=0$ the state is a basis vector and
+$S=5\log_25\approx11.61$. At $u=1$ the distribution in each chirp basis
+consists of a zero and twice each of $(5\pm\sqrt5)/20$, which gives
+$S=V_5<5\log_25$. Strict concavity excludes the intermediate weights, and the
+phase condition gives the $50$ rays. For a mixed state on the same
+two-dimensional span, concavity of the entropy gives $S(\rho)\ge V_5$;
+equality would force all the pure components of $\rho$ to have the same
+distributions in all six bases, and by informational
+completeness~\eqref{eq:purity} $\rho$ would be pure. Each of these rays has a
+single zero, hence four nonzero components, in each chirp basis; two rays from
+different bases are therefore distinct, and the $6\times50=300$ rays are
+distinct.
+\end{proof}
+
+\section{A local inequality at the minimizer}\label{sec:local}
+
+Let $\psi_0=(\ket0-\ket1)/\sqrt2$ and $P=\ket{\psi_0}\bra{\psi_0}$. In the chart
+of Lemma~\ref{lem:chart}, $\psi_0$ is the point $z=(-1,0,0,0)$. For a density
+matrix $\rho$ put $t=1-\Tr(P\rho)$. For the pure state of
+$\zeta=(1,z_1,\dots,z_4)$,
+\begin{equation}\label{eq:tchart}
+  2D\,t=|1+z_1|^2+2\sum_{j=2}^4|z_j|^2 .
+\end{equation}
+
+\begin{statementframe}
+\begin{proposition}\label{prop:local}
+For every density matrix $\rho$ on $\C^5$ with $0<t\le2^{-16}$,
+\[
+  S(\rho)-V_5\ \ge\ t\left[\log_2\frac1t-\Bigl(V_5-6+\frac{8}{\ln2}\Bigr)\right]
+  \ \ge\ t\Bigl(\log_2\frac1t-15.8\Bigr)\ >\ 0 .
+\]
+\end{proposition}
+\end{statementframe}
+
+\begin{proof}
+Under $P$ eight outcomes have probability zero: the computational vectors
+$\ket2,\ket3,\ket4$ and, in each chirp basis $B_{a+1}$, the vector with phases
+$\omega^{a(x^2-x)}$. By orthogonality of characters, the sum of the five
+projectors of the second kind is block diagonal with all-ones blocks on the
+fibres $\{0,1\}$, $\{2,4\}$, $\{3\}$ of the map $x\mapsto x^2-x$. Adding the
+three coordinate projectors, the sum $Z$ of the eight projectors has spectrum
+$\{0,1,2,2,3\}$ and kernel $\C\psi_0$. Hence these outcomes have total
+probability $\Tr(Z\rho)\ge t$ under $\rho$, and each of them has probability at
+most $\Tr\bigl((I-P)\rho\bigr)=t$. Their contribution to $S(\rho)$ is therefore
+at least $t\log_2(1/t)$.
+
+The other $22$ outcomes have probabilities $p\ge a_-=(5-\sqrt5)/20>1/8+1/256$
+under $P$. The trace distance between $\rho$ and $P$ is at most
+$\sqrt{t}\le1/256$, so each such probability $y$ under $\rho$ satisfies
+$|y-p|\le1/256$, and the segment between $p$ and $y$ stays above $1/8$. With
+$\eta(x)=-x\log_2x$ we have $\eta''(x)=-1/(x\ln2)\ge-8/\ln2$ there, so
+\[
+  \eta(y)\ \ge\ \eta(p)+\eta'(p)(y-p)-\frac{4}{\ln2}(y-p)^2 .
+\]
+By~\eqref{eq:purity} the quadratic terms add up to at most
+$\frac4{\ln2}\Tr(\rho-P)^2\le\frac{8t}{\ln2}$, since
+$\Tr(\rho-P)^2=\Tr\rho^2-2(1-t)+1\le2t$.
+
+For the linear terms let $G=\sum\eta'(p)\,\Pi$, the sum running over the
+projectors $\Pi$ of the $22$ outcomes with $p>0$. The maps
+$\ket x\mapsto\omega^{x(x-1)}\ket x$ and $\ket x\mapsto\ket{1-x}$ belong to
+$\mathcal G$, fix the ray of $\psi_0$ and therefore permute these $22$
+outcomes preserving their probabilities, so they commute with $G$. Within the
+eigenspace of eigenvalue $1$ of the first map, spanned by $\ket0,\ket1$, the
+eigenspace of eigenvalue $-1$ of the second is $\C\psi_0$; hence $\psi_0$ is
+an eigenvector of $G$, with eigenvalue
+$g_0=\Tr(GP)=\sum p\,\eta'(p)=V_5-6/\ln2$, because the $22$ probabilities sum
+to $6$. Every $p$ is at most $\frac12$, so
+$\eta'(p)=-\log_2p-1/\ln2\ge1-1/\ln2$, a negative number; as the included
+projectors sum to at most $6I$, $G\ge6(1-1/\ln2)I$. Since $P$ is an
+eigenprojector of $G$,
+\[
+  \sum\eta'(p)(y-p)=\Tr\bigl(G(\rho-P)\bigr)
+  \ \ge\ -\bigl(g_0-6(1-1/\ln2)\bigr)\,t=-(V_5-6)\,t .
+\]
+Adding the three estimates gives the first inequality. Numerically
+$V_5-6+8/\ln2=15.7942\ldots<15.8<16\le\log_2(1/t)$.
+\end{proof}
+
+\section{The certificate}\label{sec:certificate}
+
+\begin{statementframe}
+\begin{proposition}\label{prop:cert}
+Let $z\in\mathcal B$ satisfy conditions (a)--(c) of Lemma~\ref{lem:chart}, and
+let $\rho$ be the pure state of $(1,z_1,\dots,z_4)$. If $t>2^{-16}$, then
+$S(\rho)>V_5$.
+\end{proposition}
+\end{statementframe}
+
+The proof is an exhaustive bisection of $\mathcal B$. Coordinates are dyadic
+with denominator $2^{15}$. The first $12$ bisection levels split $\mathcal B$
+into $4\,096$ tiles that are processed independently. For a box with centre
+$c$ and half-widths $r$, the checker applies four tests in order, and bisects
+the box along a longest side if none succeeds. It aborts if a box of half-width
+$2^{-15}$ in every direction remains undecided.
+
+\emph{Exclusion.} The box is discarded if, at every point, $|z_j|>1$ for some
+$j$, or $|\Imag z_i|>\frac34|\Real z_i|$ for $i\in\{1,2\}$, or $|z_j|>|z_1|$
+for some $j\ge2$, or the two largest lower bounds for the unnormalized
+probabilities in one chirp basis already sum to more than $1+|z_1|^2$. These
+tests use lower and upper bounds of the moduli over the box, so a discarded box
+contains no point satisfying (a)--(c).
+
+\emph{Local ball.} The box is accepted if an upper bound of the right-hand side
+of~\eqref{eq:tchart} times $2^{16}$ is smaller than twice a lower bound of $D$:
+then $t<2^{-16}$ on the whole box and Proposition~\ref{prop:local} applies.
+
+\emph{Entropy chords.} Each of the thirty amplitudes
+$\langle b,\zeta\rangle$ is affine in the eight coordinates. Its real and
+imaginary parts are enclosed over the box by their value at the centre plus the
+sum of absolute coefficients times half-widths, plus an allowance for the input
+error of the coefficients, and rounded outward to the grid $2^{-22}$. This
+gives an interval for $N_b$, and with bounds on $D$ an interval
+$[l,h]\subseteq[0,1]$ for the probability, rounded outward to the grid
+$2^{-20}$. On $[l,h]$ the function $\eta_e(p)=-p\ln p$ lies above the line
+$L_b$ through lower enclosures of $\eta_e(l)$ and $\eta_e(h)$, by concavity; the
+checker rounds the slope down and anchors the line at $l$, which keeps it below
+the chord. The values of $\eta_e$ on the grid are lower enclosures computed from
+$-\ln x=(m-1)\ln2+2\operatorname{artanh}y$, with a binary range reduction that
+gives $0\le y\le\frac13$ and truncated positive series. The sum of the thirty
+lines minus an upper enclosure $\bar V$ of $V_5\ln2$, multiplied by $D>0$, is a
+real quadratic polynomial $\Phi=\sum_b(s_bN_b+c_bD)-\bar VD$ in the eight
+coordinates, and $S(\rho)\ln2\ge\sum_bL_b(p_b)>V_5\ln2$ wherever $\Phi>0$.
+
+\emph{Bound on the box.} The checker bounds $\Phi$ below on the box by its value
+and gradient at the centre, the signed lower bound of each diagonal quadratic
+remainder, and minus the absolute bound of each mixed remainder. The
+coefficients of $\Phi$ carry two kinds of error: the input enclosures of the
+coefficients of $N_b$, and the downward rounding of the products $s_bN_b$. On
+the box the absolute values of the $25$ monomials sum to at most $41$ (at most
+$9$ for the five diagonal monomials, $8$ for the linear ones and $24$ for the
+twelve bilinear ones), so subtracting, for each outcome, $41(1+\lceil|s_b|\rceil)$ units of
+$2^{-40}$ from the constant term covers both, with the slope $s_b$ in natural
+units. A strictly positive lower bound proves
+$S>V_5$ on the box.
+
+\emph{Arithmetic.} The input generator uses only Python's rational arithmetic
+and integer square roots. It encloses $\sqrt5$, the cosines and sines of
+multiples of $2\pi/5$, and $V_5\ln2$, and outputs integers on the scale $2^{40}$
+within one unit of the exact coefficients. The checker uses $64$-bit and
+$128$-bit integers only. It does not carry an a priori proof that no
+intermediate $64$-bit product overflows; this is checked at run time instead:
+the checker is compiled with GCC's undefined-behaviour sanitizer in
+non-recovering mode, which aborts at the first signed integer overflow, and
+with assertions enabled.
+
+\emph{Run.} The complete run classified every box. Table~\ref{tab:run} gives the
+totals. The deepest box was at depth $86$, and every tile satisfies the tree
+identity $\text{nodes}=2\times\text{leaves}-1$. As a negative control, raising
+the target by $0.01$ nat leaves an undecided box near the ray of
+$(1,-\frac{49}{50},0,0,0)$, outside the local ball, and the checker aborts as it
+should.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Tiles at level $12$ & $4\,096$\\
+Leaves proved by the entropy chords & $345\,567\,677$\\
+Leaves inside the local ball & $32\,179$\\
+Leaves discarded by the exclusion tests & $112\,081\,622$\\
+Nodes visited & $915\,358\,860$\\
+\bottomrule
+\end{tabular}
+\caption{Totals of the exhaustive run.}\label{tab:run}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{Pure states.} Let $\psi$ be a unit vector. By Lemma~\ref{lem:chart} we
+may replace it by $g\psi$, which has the same entropy sum and lies in the chart
+with $z\in\mathcal B$ satisfying (a)--(c). If $t>2^{-16}$,
+Proposition~\ref{prop:cert} gives $S>V_5$. If $0<t\le2^{-16}$,
+Proposition~\ref{prop:local} gives $S>V_5$. If $t=0$, then $g\psi$ spans the ray
+of $\psi_0$ and $S=V_5$. Hence $S\ge V_5$ on pure states, and the pure
+equality states form the orbit of the ray of $\psi_0$ under $\mathcal G$.
+
+\emph{The $300$ rays.} Every element of $\mathcal G$ maps basis vectors to
+multiples of basis vectors, so every ray of the orbit is supported on two
+vectors of one basis and attains $V_5$. By Theorem~\ref{thm:two}, such a ray
+is one of the $50$ rays $(\ket u-\omega^s\ket v)/\sqrt2$ of its basis.
+Conversely each of these $300$ rays attains $V_5$, hence lies in the orbit by
+the first paragraph.
+
+\emph{Mixed states.} Each $p_{j,k}$ is linear in $\rho$ and $H$ is concave, so
+for a spectral decomposition $\rho=\sum_i\lambda_i\ket{\psi_i}\bra{\psi_i}$ we
+have $S(\rho)\ge\sum_i\lambda_iS(\psi_i)\ge V_5$. Equality forces every
+$\psi_i$ with $\lambda_i>0$ to be a minimizer and, by strict concavity of $H$,
+all of them to have the same thirty probabilities. By informational
+completeness~\eqref{eq:purity} their projectors coincide, so $\rho$ is pure.
+
+\emph{Other complete sets.} By the classification of Brierley, Weigert and
+Bengtsson~\cite{BWB2010}, every complete set of six mutually unbiased bases of
+$\C^5$ is the image of the standard one under operations that transport states
+and preserve $S$. \qed
+
+\section{Limitations}\label{sec:limitations}
+
+The proof is computer-assisted. The analytic parts are the chart reduction, the
+local inequality, the soundness of each box test, and the treatment of equality
+and mixed states. The decisive computation is the integer branch-and-bound,
+which runs in about nine minutes on $36$ cores and three hours of total
+processor time. Freedom from integer overflow is established by the run-time
+sanitizer, not by an a priori bound. An independent replay of all $4\,096$ tiles, in a separate
+session with a separately compiled binary and a different number of threads,
+reproduced the sorted transcript byte for byte.
+
+The theorem concerns dimension five. The method uses the Clifford symmetries
+of prime dimension and the specific value of $V_5$; extending it to $d=7$ would
+require a far larger search. The local radius $2^{-16}$ is not optimized.
+
+The result has not been refereed. An internal review in a separate session
+rederived the chart reduction, the local inequality and the equality cases,
+replayed $23$ tiles, and ran an instrumented copy of the checker that compared
+every probability interval, chord and quadratic lower bound with an
+independent evaluation at $18.2$ million random points of the visited boxes;
+it found no error. The largest intermediate $64$-bit values it observed were
+about $2^{59.2}$.
+
+\emph{Provenance.} The proof strategy, the checker and the intermediate notes
+were produced by the AI system Astra on 7 December 2026. Opus 5.5 replayed the
+certificate, reviewed the proof and wrote this manuscript. The research was
+directed by Jean-Philippe Bruneton.
+
+\section{Verification materials}\label{sec:verif}
+
+All files are in the public entry directory
+\href{https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/six-mub-entropy-ququint}{\texttt{research/entries/six-mub-entropy-ququint}}.
+The generator
+\href{\repo/checks/global_entropy_input.py}{\texttt{global\_entropy\_input.py}}
+writes the rational enclosures of the target and of the coefficients; the
+checker \href{\repo/checks/global_entropy.cpp}{\texttt{global\_entropy.cpp}}
+runs the branch-and-bound; the driver
+\href{\repo/checks/replay.py}{\texttt{replay.py}} checks the stored transcript,
+regenerates the input and compares its SHA-256 hash, compiles the checker with
+the sanitizer and replays a sample of tiles, a range, or all tiles. The
+certificate is the transcript
+\href{\repo/data/global_entropy_tiles.txt}{\texttt{global\_entropy\_tiles.txt}},
+one row per tile (tile, proved leaves, local leaves, discarded leaves, nodes,
+depth), with SHA-256
+\texttt{f48a337d\allowbreak e286c9ec\allowbreak 41e1910f\allowbreak 2bdc0b07\allowbreak 15451065\allowbreak 9e85aa19\allowbreak 4df5076a\allowbreak 9bc1d1};
+the replay record is
+\href{\repo/data/replay_record.json}{\texttt{replay\_record.json}}. The checks
+need Python~3 and a C++17 compiler with \texttt{\_\_int128} and OpenMP.
+
+\begin{thebibliography}{99}
+
+\bibitem{RMM2017}
+A. Riccardi, C. Macchiavello and L. Maccone,
+\emph{Tight entropic uncertainty relations for systems with dimension three to five},
+Phys. Rev. A \textbf{95}, 032109 (2017);
+\href{https://doi.org/10.1103/PhysRevA.95.032109}{doi:10.1103/PhysRevA.95.032109};
+\href{https://arxiv.org/abs/1701.04304v1}{arXiv:1701.04304v1}.
+
+\bibitem{Serino2025}
+L. Serino, G. Chesi, B. Brecht, L. Maccone, C. Macchiavello and C. Silberhorn,
+\emph{Experimental entropic uncertainty relations in dimensions three to five},
+\href{https://arxiv.org/abs/2507.05025v1}{arXiv:2507.05025v1} (2025);
+published in Phys. Rev. A \textbf{113}, 032420 (2026).
+
+\bibitem{CM2026}
+G. Chesi and L. Maccone,
+\emph{Quantum uncertainty and entropy},
+\href{https://arxiv.org/abs/2604.09384v1}{arXiv:2604.09384v1} (2026), book chapter,
+\href{https://doi.org/10.1016/B978-0-443-33965-3.00002-X}{doi:10.1016/B978-0-443-33965-3.00002-X}.
+
+\bibitem{WW2010}
+S. Wehner and A. Winter,
+\emph{Entropic uncertainty relations---a survey},
+New J. Phys. \textbf{12}, 025009 (2010);
+\href{https://doi.org/10.1088/1367-2630/12/2/025009}{doi:10.1088/1367-2630/12/2/025009};
+\href{https://arxiv.org/abs/0907.3704v1}{arXiv:0907.3704v1}.
+
+\bibitem{CBTW2017}
+P. J. Coles, M. Berta, M. Tomamichel and S. Wehner,
+\emph{Entropic uncertainty relations and their applications},
+Rev. Mod. Phys. \textbf{89}, 015002 (2017);
+\href{https://doi.org/10.1103/RevModPhys.89.015002}{doi:10.1103/RevModPhys.89.015002};
+\href{https://arxiv.org/abs/1511.04857v2}{arXiv:1511.04857v2}.
+
+\bibitem{WYM2009}
+S. Wu, S. Yu and K. M{\o}lmer,
+\emph{Entropic uncertainty relation for mutually unbiased bases},
+Phys. Rev. A \textbf{79}, 022104 (2009);
+\href{https://doi.org/10.1103/PhysRevA.79.022104}{doi:10.1103/PhysRevA.79.022104};
+\href{https://arxiv.org/abs/0811.2298}{arXiv:0811.2298}.
+
+\bibitem{FW2022}
+V. Fiorentino and S. Weigert,
+\emph{Uncertainty relations for the support of quantum states},
+J. Phys. A: Math. Theor. \textbf{55}, 495305 (2022);
+\href{https://doi.org/10.1088/1751-8121/aca9a4}{doi:10.1088/1751-8121/aca9a4};
+\href{https://arxiv.org/abs/2209.09817v2}{arXiv:2209.09817v2}.
+
+\bibitem{Li2026}
+D. Li,
+\emph{Sharp total-support uncertainty for the standard complete set of mutually unbiased bases},
+\href{https://arxiv.org/abs/2609.16030v2}{arXiv:2609.16030v2} (2026).
+
+\bibitem{BWB2010}
+S. Brierley, S. Weigert and I. Bengtsson,
+\emph{All mutually unbiased bases in dimensions two to five},
+Quantum Inf. Comput. \textbf{10}, 803--820 (2010);
+\href{https://arxiv.org/abs/0907.4097v2}{arXiv:0907.4097v2}.
+
+\bibitem{OQM2026}
+Opus 5.5 (research led by J.-P. Bruneton),
+\emph{The five mutually unbiased bases of a ququart: the sum of their Shannon
+entropies is at least seven bits}, Open Quantum Problems research note,
+23 November 2026 (its dimension-five material of 23 and 27 November was
+superseded by the present note and removed on 7 December 2026);
+\href{https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/complete-mub-entropy-ququart}{research/entries/complete-mub-entropy-ququart}.
+
+\end{thebibliography}
+\end{document}
