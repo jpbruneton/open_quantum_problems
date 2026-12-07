@@ -1,6 +1,6 @@
 # The six mutually unbiased bases of a ququint: the exact minimum of the sum of their Shannon entropies
 
-For every density matrix on C^5 and every complete set of six mutually unbiased bases, the sum of the six Shannon entropies of the measurement outcomes is at least V_5 = 6 + 5 h((5+√5)/10) ≈ 10.2524481255 bits, where h is the binary entropy. Equality holds for exactly 300 pure states. For the standard set (the computational basis and the columns of D^a F_5) they are the states (|u⟩ − ω^s |v⟩)/√2, where u and v are distinct vectors of one of the six bases and ω^s is a fifth root of unity; each basis contributes 50. The value 10.25 had been found by numerical minimization (Riccardi, Macchiavello and Maccone, Phys. Rev. A 95, 032109, 2017). The previous research note of this site, [`complete-mub-entropy-ququart`](../complete-mub-entropy-ququart), proved the non-tight bound 10.2205 and the exact value for states supported on two basis vectors. This entry proves the global bound.
+For every density matrix on C^5 and every complete set of six mutually unbiased bases, the sum of the six Shannon entropies of the measurement outcomes is at least V_5 = 6 + 5 h((5+√5)/10) ≈ 10.2524481255 bits, where h is the binary entropy. Equality holds for exactly 300 pure states. For the standard set (the computational basis and the columns of D^a F_5) they are the states (|u⟩ − ω^s |v⟩)/√2, where u and v are distinct vectors of one of the six bases and ω^s is a fifth root of unity; each basis contributes 50. The value 10.25 had been found by numerical minimization (Riccardi, Macchiavello and Maccone, Phys. Rev. A 95, 032109, 2017). Earlier versions (23 and 27 November 2026) of the research note [`complete-mub-entropy-ququart`](../complete-mub-entropy-ququart) proved the non-tight bound 10.2205 and the exact value for states supported on two basis vectors; those dimension-five results are superseded by this entry and were removed from that note. This entry proves the global bound and includes the two-component theorem.
 
 The proof is computer-assisted. Symmetries that permute the thirty measurement projectors bring every pure state to a vector (1, z_1, …, z_4) in an explicit box of R^8. An analytic inequality proves the theorem in a neighbourhood of the minimizer, 1 − Tr(Pρ) ≤ 2^−16. On the rest of the box, an exhaustive branch-and-bound in exact integer arithmetic proves that the sum is strictly larger than V_5. It bounds each entropy below by a chord of −p ln p over an outward-rounded probability interval.
 
@@ -40,9 +40,9 @@ The last two arguments select a half-open range of tiles.
 
 - the symmetry group and the reduction of every pure state to the box (Lemma 2);
 - informational completeness;
-- the local inequality S(ρ) − V_5 ≥ t[log2(1/t) − 15.8] for 0 < t ≤ 2^−16 (Proposition 3);
+- the local inequality S(ρ) − V_5 ≥ t[log2(1/t) − 15.8] for 0 < t ≤ 2^−16 (Proposition 4);
 - the soundness of each box test;
-- the identification of the equality cases, using the two-component theorem of the previous note;
+- the exact minimum over two-component states (Theorem 3, taken over from the earlier versions of the ququart note) and the identification of the equality cases;
 - the treatment of mixed states by concavity;
 - the transfer to every complete set by the classification of Brierley, Weigert and Bengtsson.
 

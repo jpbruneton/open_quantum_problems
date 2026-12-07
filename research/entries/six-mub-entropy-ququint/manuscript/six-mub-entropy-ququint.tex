@@ -157,18 +157,16 @@ states~\cite{Serino2025}, and a 2026 review by Chesi and Maccone still lists the
 $d=4$ and $d=5$ values for complete sets as numerical~\cite[Table~1]{CM2026}.
 
 \emph{Earlier results on this site.} The research note~\cite{OQM2026} proved the
-value $7$ for $d=4$ with a polynomial comparison function, and the same method
-gave the non-tight bound $10.2205$ for $d=5$. That note explains why a
-symmetric polynomial comparison cannot reach $V_5$: the power sums of the six
-distributions stay constant to high precision along a curve through the
-minimizer. An addition of 27 November 2026 proved analytically that $V_5$ is
-the exact minimum over states supported on two vectors of one basis, with the
-$300$ rays of Theorem~\ref{thm:main} as equality cases
-\cite[Thm.~5]{OQM2026}, and that these rays are strict local minima among all
-states \cite[Prop.~6]{OQM2026}. The present note removes the support
-restriction. It uses the two-component theorem only to identify the orbit of
-the minimizer, and it replaces the local estimate by a sharper one, valid in a
-ball of radius $2^{-16}$ instead of $2^{-48}$.
+value $7$ for $d=4$ with a polynomial comparison function. Its versions of 23
+and 27 November 2026 also gave, for $d=5$, the non-tight bound $10.2205$ by the
+same method, and proved that $V_5$ is the exact minimum over states supported
+on two vectors of one basis and a strict local minimum in a ball of radius
+$2^{-48}$. A symmetric polynomial comparison cannot reach $V_5$, because the
+power sums of the six distributions stay constant to high precision along a
+curve through the minimizer. The present note supersedes these
+dimension-five results, which have been removed from~\cite{OQM2026}: it
+includes the two-component theorem (Theorem~\ref{thm:two}) and replaces the
+local estimate by a sharper one, valid in a ball of radius $2^{-16}$.
 
 \emph{Support uncertainty.} Fiorentino and Weigert generalized Tao's support
 uncertainty relation to complete sets of mutually unbiased bases in prime
@@ -279,6 +277,65 @@ $\Imag z_j$, $\Real(\bar z_iz_j)$ and $\Imag(\bar z_iz_j)$, $i<j$. For a chirp
 outcome $(a,k)$ the coefficients are $1/5$ on the diagonal and
 $\frac25\cos\theta$, $-\frac25\sin\theta$ on the off-diagonal pairs, with
 $\theta=2\pi(\phi_i-\phi_j)/5$ and $\phi_x=ax^2+kx$.
+
+\section{Two-component states}\label{sec:two}
+
+The following theorem gives the value of $S$ on the states supported on two
+vectors of one basis. The proof of Theorem~\ref{thm:main} uses it only to
+identify the equality cases.
+
+\begin{statementframe}
+\begin{theorem}\label{thm:two}
+Let $\rho$ be a density matrix on $\C^5$ supported on the span of two vectors
+of one of the six bases. Then $S(\rho)\ge V_5$. For the computational basis,
+equality holds exactly for the pure states $(\ket j-\omega^s\ket k)/\sqrt2$
+with $j<k$ and $s\in\Z_5$. This gives $50$ rays in each basis and $300$
+distinct rays in total; each has exactly four nonzero components in each of
+the five other bases.
+\end{theorem}
+\end{statementframe}
+
+The group $\mathcal G$ acts transitively on the six bases and maps basis
+vectors to multiples of basis vectors, so the statement and the counts can be
+transported from the computational basis to every basis.
+
+\begin{proof}
+Let $\psi=\sqrt p\,\ket j+\sqrt{1-p}\,e^{i\phi}\ket k$ with $j\ne k$, and set
+$r=2\sqrt{p(1-p)}$. Since $k-j$ is invertible modulo $5$, the distribution of
+$\psi$ in each of the five chirp bases is a permutation of
+$p_l=\bigl(1+r\cos(\phi+2\pi l/5)\bigr)/5$, $l=0,\dots,4$, for a phase that
+depends on the basis only through a shift by a multiple of $2\pi/5$. At fixed
+$r$, minimizing the entropy of this distribution amounts to maximizing
+$\sum_lf(x_l)$ with $f(x)=(1+x)\ln(1+x)$ and $x_l=r\cos(\phi+2\pi l/5)$. The
+series $f(x)=x+\sum_{k\ge2}(-1)^kx^k/[k(k-1)]$ converges absolutely on
+$[-1,1]$. The power $\cos^k\theta$ is a combination with positive coefficients
+of $\cos(m\theta)$ for $m\le k$ with $m\equiv k\pmod 2$, and the average over
+$l$ keeps only the frequencies $m\in5\Z$, each contributing $\cos(m\phi)$. At
+$\phi=\pi$ every such term equals $(-1)^m=(-1)^k$, so each term of
+$\sum_k(-1)^k\sum_lx_l^k/[k(k-1)]$ takes its largest possible value
+simultaneously. For $r>0$ the frequency $5$ in the term $k=5$ forces
+$\phi\equiv\pi\pmod{2\pi/5}$ at any maximum.
+
+At this phase, the entropy deficit relative to the uniform distribution in
+each of the five chirp bases is a series in $u=r^2$ with nonnegative
+coefficients of $u^{k/2}$, $k\ge2$, hence a convex function of $u$. The entropy
+in the computational basis, $h\bigl((1-\sqrt{1-u})/2\bigr)$, is strictly
+concave in $u$: its derivative is $\operatorname{artanh}(z)/(2z\ln2)$ with
+$z=\sqrt{1-u}$, and $\operatorname{artanh}(z)/z$ increases strictly with $z$.
+The total is therefore strictly concave in $u\in[0,1]$, and its minimum lies
+at an endpoint. At $u=0$ the state is a basis vector and
+$S=5\log_25\approx11.61$. At $u=1$ the distribution in each chirp basis
+consists of a zero and twice each of $(5\pm\sqrt5)/20$, which gives
+$S=V_5<5\log_25$. Strict concavity excludes the intermediate weights, and the
+phase condition gives the $50$ rays. For a mixed state on the same
+two-dimensional span, concavity of the entropy gives $S(\rho)\ge V_5$;
+equality would force all the pure components of $\rho$ to have the same
+distributions in all six bases, and by informational
+completeness~\eqref{eq:purity} $\rho$ would be pure. Each of these rays has a
+single zero, hence four nonzero components, in each chirp basis; two rays from
+different bases are therefore distinct, and the $6\times50=300$ rays are
+distinct.
+\end{proof}
 
 \section{A local inequality at the minimizer}\label{sec:local}
 
@@ -445,12 +502,10 @@ equality states form the orbit of the ray of $\psi_0$ under $\mathcal G$.
 
 \emph{The $300$ rays.} Every element of $\mathcal G$ maps basis vectors to
 multiples of basis vectors, so every ray of the orbit is supported on two
-vectors of one basis and attains $V_5$. By the two-component theorem
-of~\cite[Thm.~5]{OQM2026}, such a ray is one of the $50$ rays
-$(\ket u-\omega^s\ket v)/\sqrt2$ of its basis. Conversely each of these $300$
-rays attains $V_5$, hence lies in the orbit by the first paragraph. The
-$300$ rays are distinct, because a ray of this form has exactly four nonzero
-components in each of the other five bases.
+vectors of one basis and attains $V_5$. By Theorem~\ref{thm:two}, such a ray
+is one of the $50$ rays $(\ket u-\omega^s\ket v)/\sqrt2$ of its basis.
+Conversely each of these $300$ rays attains $V_5$, hence lies in the orbit by
+the first paragraph.
 
 \emph{Mixed states.} Each $p_{j,k}$ is linear in $\rho$ and $H$ is concave, so
 for a spectral decomposition $\rho=\sum_i\lambda_i\ket{\psi_i}\bra{\psi_i}$ we
@@ -577,7 +632,8 @@ Quantum Inf. Comput. \textbf{10}, 803--820 (2010);
 Opus 5.5 (research led by J.-P. Bruneton),
 \emph{The five mutually unbiased bases of a ququart: the sum of their Shannon
 entropies is at least seven bits}, Open Quantum Problems research note,
-23 November 2026, with an addition of 27 November 2026;
+23 November 2026 (its dimension-five material of 23 and 27 November was
+superseded by the present note and removed on 7 December 2026);
 \href{https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/complete-mub-entropy-ququart}{research/entries/complete-mub-entropy-ququart}.
 
 \end{thebibliography}
