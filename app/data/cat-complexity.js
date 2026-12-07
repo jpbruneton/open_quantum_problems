@@ -1359,7 +1359,7 @@ Caveats:
     cat: "complexity",
     horizon: "incremental",
     status: "claimed-solved",
-    reviewedAt: "2026-12-04",
+    reviewedAt: "2026-12-07",
     lean: { url: "https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations", note: "Jaime Nistal reports Lean 4 formalizations of both negative answers: A38.newton_failure_arbitrarily_small (undamped Newton) and A38FPI.fpi_failure_physical_maximal_degree_six, with the raw restatement A38FPIRegistry.palomar_fpi_result built on the literal complex matrices. Statements and definitions inspected; the author's fresh replay (63 modules) is reported. Build not rerun here." },
     claimStanding: [
       ["Claim", "Both iterations started at zero fail for some strictly admissible even target: the second undamped Newton system is inconsistent for targets of arbitrarily small uniform norm, and the fixed-point iteration stays a positive distance from every period representative of the maximal solution for some degree-six target."],
@@ -1377,7 +1377,7 @@ Iterative solvers started at $\Phi_0=\mathbf 0$ need no complementary polynomial
 - Dong, Lin, Ni and Wang (Quantum 2024) introduced the fixed-point iteration (FPI) and proved by a contraction argument that it converges linearly to the maximal solution when $\|\mathbf c\|_1\le0.861$ ([arXiv:2209.10162](https://arxiv.org/abs/2209.10162v3)).
 - Dong, Lin, Ni and Wang (SIAM J. Sci. Comput. 46, 2024) proposed the Newton method and observed fast convergence in all regimes tested, including the fully coherent regime $\eta\to0$. They note that convergence in an $\ell^1$ neighbourhood of $\mathbf 0$ follows from the same contraction argument as for FPI, give no further proof, and call its behaviour in the fully coherent regime “a mystery” ([arXiv:2307.12468](https://arxiv.org/abs/2307.12468v1)).
 - Ni and Ying (2024) reduced the cost per FPI iteration to $O(d\log^2d)$. Their convergence guarantee is the FPI regime $\|\hat f\|_1<0.861$, and they report that FPI fails to converge in the fully coherent regime ([arXiv:2410.06409](https://arxiv.org/abs/2410.06409v2)).
-- Non-iterative algorithms with stability proofs now exist for $\eta>0$: the Riemann–Hilbert–Weiss algorithm (Alexis, Lin, Mnatsakanyan, Thiele and Wang, CPAM 2026, [arXiv:2407.05634](https://arxiv.org/abs/2407.05634v3)) and the inverse nonlinear FFT with near-linear cost (Ni, Sarkar, Ying and Lin, [arXiv:2505.12615](https://arxiv.org/abs/2505.12615v1)). They settle the existence of a stable phase-factor algorithm, but not the behaviour of the iterative methods.`,
+- Non-iterative algorithms with stability proofs now exist for $\eta>0$: the Riemann–Hilbert–Weiss algorithm (Alexis, Lin, Mnatsakanyan, Thiele and Wang, CPAM 2026, [arXiv:2407.05634](https://arxiv.org/abs/2407.05634v3)) and the stable inverse nonlinear FFT with $O(n\log^2n)$ cost (Ni, Sarkar, Ying and Lin, to appear in Found. Comput. Math., [arXiv:2505.12615](https://arxiv.org/abs/2505.12615v2)). Both stability proofs assume that the complementary polynomial $a^*$ is outer, which the Weiss algorithm provides. They settle the existence of a stable phase-factor algorithm, but not the behaviour of the iterative methods.`,
     claim: r`**Jaime Nistal, [two exact obstructions to zero-start symmetric-QSP iterations](https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations)** (frozen commit, 4 December 2026; [issue #79](https://github.com/jpbruneton/open_quantum_problems/issues/79)).
 
 *Newton.* For every $\varepsilon>0$ there is an even target $f=\sum_{j=0}^m c_jT_{2j}$ of exact degree $2m$ with $\|f\|_\infty<\min\{\varepsilon,1\}$ such that the first Newton step is $\Phi_1=\mathbf c/2$, the response of $\Phi_1$ equals $1$ at $x=1/\sqrt2$, and the second Newton system $DF(\Phi_1)v=\mathbf c-F(\Phi_1)$ has no solution. At a point where the response saturates, the evaluation functional annihilates the range of the Jacobian but not the residual. The targets combine Rudin–Shapiro signs on widely separated carriers with bounded sine sidebands that reverse the negative carrier rotations. Their degree grows very fast as $\varepsilon\to0$. No sufficient condition stated only in terms of $\|f\|_\infty$, independently of $d$, can therefore guarantee the undamped iteration.
@@ -1422,8 +1422,8 @@ The author supplies Lean statements of both theorems. The [4 December review](ht
       { label: "Nistal, 'Two exact obstructions to zero-start symmetric quantum signal processing iterations' (2026 frozen paper and Lean package)", url: "https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations" },
       { label: "Alexis, Lin, Mnatsakanyan, Thiele & Wang, 'Infinite quantum signal processing for arbitrary Szegő functions', Comm. Pure Appl. Math. 79 (2026)",
         url: "https://arxiv.org/abs/2407.05634" },
-      { label: "Ni, Sarkar, Ying & Lin, 'Inverse nonlinear fast Fourier transform on SU(2) with applications to quantum signal processing' (2025 preprint)",
-        url: "https://arxiv.org/abs/2505.12615" },
+      { label: "Ni, Sarkar, Ying & Lin, 'Stable inverse nonlinear fast Fourier transform on SU(2) with applications to quantum signal processing', to appear in Found. Comput. Math. (arXiv v2, 2026)",
+        url: "https://arxiv.org/abs/2505.12615v2" },
     ] },
 
   { id: "A39",

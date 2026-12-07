@@ -81,7 +81,7 @@ export const REVIEW = {
 export const LITERATURE_UPDATES = [{
   date: "2026-12-07",
   label: "7 December 2026",
-  ids: ["N21"],
+  ids: ["N21", "E27", "E31", "E32", "QG4", "A38"],
   reportUrl: "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-07-literature-update.md",
 }, {
   date: "2026-12-06",

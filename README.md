@@ -104,6 +104,7 @@ Contributors may request that their full name, official affiliation(s) and links
 - [sparklesviii23](https://github.com/sparklesviii23): universal projective-simulability bounds 141/200 for qutrits and 3/5 for ququarts, N22 ([#89](https://github.com/jpbruneton/open_quantum_problems/issues/89)).
 - Ao-Xiang Liu ([GLiuax](https://github.com/GLiuax)), with Cong-Feng Qiao: entanglement breaking of every PPT pair with a qubit at the input, relay or output, C12 ([#90](https://github.com/jpbruneton/open_quantum_problems/issues/90)).
 - [JacobRuddiman](https://github.com/JacobRuddiman): claimed exact POVM steering threshold 5/12 for the two-qutrit isotropic state, N21 ([#97](https://github.com/jpbruneton/open_quantum_problems/issues/97)).
+- Heming Xiao ([heming-xiao](https://github.com/heming-xiao)): computational-basis optimality of nonlocal stabilizer entropy at Schmidt rank seven on every qubit bipartition, E27 ([#99](https://github.com/jpbruneton/open_quantum_problems/issues/99)).
 
 ### Data layout
 

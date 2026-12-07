@@ -117,7 +117,16 @@ test("every entry has valid metadata, references and internal relations", () => 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
   // 7 December: live issue #97, claimed isotropic half of N21; with Zhang and Chen's Werner claim the entry becomes claimed solved.
   assert.equal(LITERATURE_UPDATE.date, "2026-12-07");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["N21"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["N21", "E27", "E31", "E32", "QG4", "A38"]);
+  // Issue #99: rank seven on every bipartition, progress on E27 (status stays Improved).
+  assert.equal(getProblem("E27").status, "improved", "E27: rank seven only, progress");
+  assert.ok(getProblem("E27").progress.includes("issues/99)"), "E27: progress bullet for issue #99");
+  assert.ok(getProblem("E27").provenance.some((item) => item.url.endsWith("/issues/99")), "E27: contributor's AI-use statement for issue #99");
+  // 7 December arXiv listing: BB84 bound secrecy (E31) and D6 walls (QG4) as progress; Lyu v2 (E32) and Ni et al. v2 (A38).
+  assert.equal(getProblem("E31").status, "claimed-solved", "E31: the six-state claim is unchanged");
+  assert.ok(getProblem("E31").evidence.some((e) => e.role === "progress" && e.url.includes("2612.06566v1")), "E31: BB84 extension");
+  assert.ok(getProblem("QG4").evidence.some((e) => e.role === "progress" && e.url.includes("2612.07967v1")), "QG4: backreacted D6 walls");
+  assert.ok(getProblem("A38").progress.includes("2505.12615v2"), "A38: v2 of the inverse nonlinear FFT");
   assert.equal(getProblem("N21").status, "claimed-solved", "N21: both halves claimed, neither peer reviewed");
   assert.ok(getProblem("N21").provenance.some((item) => item.url.endsWith("/issues/97")), "N21: contributor's AI-use statement for issue #97");
   assert.ok(getProblem("N21").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("4333415b78f376b8a1aca5e74d3bb0162cc62c84")), "N21: frozen source of issue #97");
@@ -160,7 +169,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.deepEqual(december1.ids, ["A56", "C19", "A55", "E32", "E9", "C1", "R2", "QG6", "M5", "M15", "A39", "C20"]);
   assert.ok(getProblem("C20").lean && getProblem("C20").status === "claimed-solved", "C20: Kitamura and Wu, Lean verified");
   assert.equal(getProblem("E32").status, "claimed-solved", "E32: unrefereed claim");
-  assert.ok(getProblem("E32").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2611.40361v1")), "E32");
+  assert.ok(getProblem("E32").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2611.40361v2")), "E32");
   assert.ok(getProblem("A56").evidence.some((e) => e.role === "progress" && e.url.includes("yuxuanzhang1995")), "A56: Zhang's lower bound credited");
   for (const id of ["E9", "C1", "R2", "QG6", "M15", "A39"]) assert.notEqual(getProblem(id).status, "claimed-solved", `${id}: progress only`);
   // 30 November 2026: arXiv sweep of 26–27 November and new versions of cited sources.
