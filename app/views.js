@@ -210,11 +210,11 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full.
             <ul>
+              <li>7 December, “Claimed solved”: <a href="/p/N21">POVM steering thresholds of qutrit isotropic and Werner states</a> (isotropic half, issue #97) and, in a site research note, <a href="/np/PN4">the entropy minimum for the six mutually unbiased bases of a ququint</a>.</li>
               <li>6 December, partial progress: <a href="/p/N22">universal projective simulability</a>, <a href="/p/C12">PPT pairs through a qubit</a>, <a href="/p/E27">nonlocal magic at Schmidt rank eight</a>, <a href="/p/O6">finite-resource thermal conversion</a> (two contributions, including a proof of strong mode no-broadcasting) and the proposal <a href="/np/PB5">phase recognition</a>.</li>
               <li>6 December, partial progress: <a href="/p/A41">a quadratic bound for permutation-invariant codes</a>, <a href="/p/N21">isotropic qutrit steering</a>, <a href="/p/N15">Bell facets</a>, <a href="/p/E17">the antisymmetric state</a>, <a href="/p/E27">nonlocal magic</a> and <a href="/p/E28">maximal magic</a>.</li>
               <li>4 December, “Claimed solved”, negative answers: <a href="/p/A38">zero-start QSP phase-factor iterations</a> (Lean verified).</li>
-              <li>4 December, partial progress: <a href="/p/B8">three-fermion cellular automaton</a>, <a href="/p/E13">entropy inequalities without entanglement</a>, <a href="/p/A11">Aaronson–Ambainis simulation</a>, <a href="/p/C1">small nonadditive channels</a> and <a href="/p/C10">additive-noise capacity</a>.</li>
-              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 6 December report</a>.</li>
+              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 7 December report</a>.</li>
             </ul>
           </div>
 

@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-06";
+export const CONTRIBUTIONS_UPDATED = "2026-12-07";
 
 export const CONTRIBUTORS = [
   {
@@ -502,6 +502,23 @@ export const CONTRIBUTORS = [
         ai: "AI tools were used for writing and literature search.",
         url: "https://github.com/GLiuax/ppt-composition-conjecture/blob/4e1f30497c93e611495c922354dfccf1e78f2fc2/A%20Qubit%20Forbids%20Entanglement%20Swapping%20between%20PPT%20Links.pdf",
         reportDate: "2026-12-06",
+      },
+    ],
+  },
+  {
+    name: "JacobRuddiman",
+    login: "JacobRuddiman",
+    about: "Independent researcher; construction, proof and checks produced by AI agents (Claude) under the author's direction.",
+    items: [
+      {
+        entry: "N21", issue: 97, date: "2026-12-07", role: "claimed-solution",
+        title: "The isotropic two-qutrit POVM steering threshold is 5/12",
+        summary: "A local-hidden-state model for all POVMs, continuous outcomes included, on the two-qutrit isotropic state for every η ≤ 5/12, the projective threshold: POVMs give no steering advantage. The model uses Haar-distributed hidden states and an exactly Gaussian pair-normal jump process.",
+        review: "Manuscript and supplement read in full. The Gaussian reduction, the pair identities, the closed moment equation and the adjoint identity behind exact Gaussianity were rederived by hand; the birth moments were checked by independent Monte Carlo and exact summation on the Hesse SIC and random tight frames. The minimal-solution step and the continuous-outcome closure were read but not rederived line by line.",
+        lean: "No Lean formalization.",
+        ai: "Claude Opus 5.5 and Fable 5.2, in the Claude app with local file-system access; the author states that the construction, proof, referee reports and checks were produced by AI agents under the author's direction and that no human expert has reviewed the proof.",
+        url: "https://github.com/JacobRuddiman/qutrit-iso-steering/tree/4333415b78f376b8a1aca5e74d3bb0162cc62c84",
+        reportDate: "2026-12-07",
       },
     ],
   },
