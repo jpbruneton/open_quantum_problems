@@ -568,10 +568,14 @@ const VERDICTS = {
   "under-review": { label: "Under review", desc: "Status being checked." },
 };
 
-function VerdictBadge({ a }) {
+function VerdictBadge({ a, status }) {
   if (!a) return null;
   const v = VERDICTS[a.verdict] || { label: a.verdict };
-  return <span className={`badge verdict verdict-${a.verdict}`} title={v.desc}>{v.label}</span>;
+  // A claimed solution keeps the assessment of the question, without the word "Open".
+  const solved = status === "claimed-solved" && a.verdict.startsWith("open-");
+  const label = solved ? v.label.replace(/^Open, (\w)/, (_, c) => c.toUpperCase()) : v.label;
+  const desc = solved ? `${v.desc.replace(/^(Genuinely )?[Oo]pen,? (but |and )?/, "").replace(/^./, (c) => c.toUpperCase())} A full solution is claimed.` : v.desc;
+  return <span className={`badge verdict verdict-${a.verdict}`} title={desc}>{label}</span>;
 }
 
 const ALL_PROPOSALS = PRIORITY_RECORDS.filter(it => !it.withdrawal);
@@ -628,7 +632,7 @@ function ProposalView({ pkey }) {
             <>
               <h4>Critical review</h4>
               <div className="context review-block">
-                <p><VerdictBadge a={it.assessment} />{it.assessment.confidence && <span className="review-meta"> · confidence {it.assessment.confidence}</span>}</p>
+                <p><VerdictBadge a={it.assessment} status={it.status} />{it.assessment.confidence && <span className="review-meta"> · confidence {it.assessment.confidence}</span>}</p>
                 <Paras text={it.assessment.summary} />
               </div>
             </>
@@ -704,7 +708,7 @@ function NewProblemsView() {
                           <td>
                             {it.status ? <StatusBadge s={it.status} /> : <span className="badge st-proposed" title="Candidate question, not a catalogue entry"><span className="dot" style={{ background: "var(--muted-2)" }} />Proposed</span>}
                             {isLeanVerified(it) && <div style={{ marginTop: 6 }}><LeanBadge status={it.status} lean={it.lean} /></div>}
-                            {it.assessment && <div style={{ marginTop: 6 }}><VerdictBadge a={it.assessment} /></div>}
+                            {it.assessment && <div style={{ marginTop: 6 }}><VerdictBadge a={it.assessment} status={it.status} /></div>}
                           </td>
                         </tr>
                       </Fragment>
@@ -1087,7 +1091,7 @@ function NewResearchView() {
 const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 function ContributorsView() {
-  // Newest first, as on New Research; ties keep the contributor order of the data file.
+  // Newest first; ties keep the contributor order of the data file.
   const items = CONTRIBUTORS.flatMap((c) => c.items.map((it) => ({ ...it, contributor: c })))
     .sort((a, b) => b.date.localeCompare(a.date));
   const nClaimed = items.filter((it) => it.role === "claimed-solution").length;
