@@ -540,7 +540,7 @@ export const CONTRIBUTORS = [
     ],
   },
   {
-    name: "tolgamertgulebay-ux",
+    name: "Tolga Mert Gülebay",
     login: "tolgamertgulebay-ux",
     items: [
       {

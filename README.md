@@ -105,7 +105,7 @@ Contributors may request that their full name, official affiliation(s) and links
 - Ao-Xiang Liu ([GLiuax](https://github.com/GLiuax)), with Cong-Feng Qiao: entanglement breaking of every PPT pair with a qubit at the input, relay or output, C12 ([#90](https://github.com/jpbruneton/open_quantum_problems/issues/90)).
 - [JacobRuddiman](https://github.com/JacobRuddiman): claimed exact POVM steering threshold 5/12 for the two-qutrit isotropic state, N21 ([#97](https://github.com/jpbruneton/open_quantum_problems/issues/97)).
 - Heming Xiao ([heming-xiao](https://github.com/heming-xiao)): computational-basis optimality of nonlocal stabilizer entropy at Schmidt rank seven on every qubit bipartition, E27 ([#99](https://github.com/jpbruneton/open_quantum_problems/issues/99)).
-- [tolgamertgulebay-ux](https://github.com/tolgamertgulebay-ux): Golay logical zero with 43 CNOTs in six layers and 45 CNOTs in five, A50 ([#100](https://github.com/jpbruneton/open_quantum_problems/issues/100)).
+- Tolga Mert Gülebay ([tolgamertgulebay-ux](https://github.com/tolgamertgulebay-ux)): Golay logical zero with 43 CNOTs in six layers and 45 CNOTs in five, A50 ([#100](https://github.com/jpbruneton/open_quantum_problems/issues/100)).
 - Zayn Blore ([zblore](https://github.com/zblore)): no correlating reversible dynamics in any composite of two-outcome boxworld systems, F12, with a Lean formalization of the main theorem ([#101](https://github.com/jpbruneton/open_quantum_problems/issues/101)).
 - Xavier Butler ([PhantasticUniverse](https://github.com/PhantasticUniverse)): claimed sharp dimensional threshold for inferring an error channel's Choi spectrum from scrambled conditional states, C19 ([#102](https://github.com/jpbruneton/open_quantum_problems/issues/102)).
 
