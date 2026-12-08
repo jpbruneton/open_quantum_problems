@@ -800,7 +800,7 @@ The entanglement cost is bounded above by the randomness cost of conditional dis
     cat: "entanglement",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-11-16",
+    reviewedAt: "2026-12-08",
     claimStanding: [
       ["Claim", "Zhang claims a deterministic $\\widetilde O(n^{6.38})$ algorithm deciding local-unitary equivalence of $n$-vertex graph states, which puts the problem in $\\mathsf P$ (arXiv:2610.00527v2, Theorem 1.1)."],
       ["Publication", "arXiv v2 of 4 October 2026 (v1 of 30 September 2026); not peer reviewed."],
@@ -812,12 +812,12 @@ The entanglement cost is bounded above by the randomness cost of conditional dis
     statement: r`For a simple graph $G=(V,E)$ on $n$ labelled vertices, let $|G\rangle=\prod_{\{u,v\}\in E}CZ_{uv}\,|+\rangle^{\otimes n}$. Two graph states are LU-equivalent if $|H\rangle=(U_1\otimes\cdots\otimes U_n)|G\rangle$ for some single-qubit unitaries $U_i$. Is there a deterministic algorithm that decides LU-equivalence of two $n$-vertex graph states in time $\mathrm{poly}(n)$? Weaker form: is the problem in $\mathsf{NP}$? (Claudet, thesis 2025, Chapter 8; Claudet 2026, Discussion.)`,
     definition: r`**LC versus LU.** Two graph states are LC-equivalent when the $U_i$ can be chosen in the single-qubit Clifford group. Van den Nest, Dehaene and De Moor showed that LC-equivalence is exactly equivalence under sequences of local complementations, “Graphical description of the action of local Clifford transformations on graph states”, PRA 69, 022316 (2004), [arXiv:quant-ph/0308151](https://arxiv.org/abs/quant-ph/0308151). Bouchet's algorithm for locally equivalent graphs then decides LC-equivalence in polynomial time. The LU–LC conjecture, that LU-equivalent graph states are always LC-equivalent, would have made this test sufficient. Ji, Chen, Wei and Ying refuted it with a 27-qubit counterexample, QIC 10, 97 (2010), [arXiv:0709.1266](https://arxiv.org/abs/0709.1266).
 
-Claudet and Perdrix characterised LU-equivalence by a generalised, “$r$-local”, complementation, [arXiv:2409.20183](https://arxiv.org/abs/2409.20183) (STACS 2025). In the final chapter of his thesis, Claudet asks whether a polynomial-time algorithm exists, and notes that even verifying an $r$-local complementation involves a non-polynomial number of equations, so that membership in NP is open ([arXiv:2511.22271](https://arxiv.org/abs/2511.22271), Chapter 8). His March 2026 paper states that the efficient-algorithm question “remains open for the time being” ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219), Discussion).`,
+Claudet and Perdrix characterised LU-equivalence by a generalised, “$r$-local”, complementation, [arXiv:2409.20183](https://arxiv.org/abs/2409.20183) (STACS 2025). In the final chapter of his thesis, Claudet asks whether a polynomial-time algorithm exists, and notes that even verifying an $r$-local complementation involves a non-polynomial number of equations, so that membership in NP is open ([arXiv:2511.22271](https://arxiv.org/abs/2511.22271), Chapter 8). His March 2026 paper states that the efficient-algorithm question “remains open for the time being” ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219v2), Discussion).`,
     progress: r`- Ji, Chen, Wei and Ying (2007; QIC 2010) gave the first LU-but-not-LC pair of graph states, on 27 qubits ([arXiv:0709.1266](https://arxiv.org/abs/0709.1266)). Tsimakuridze and Gühne (J. Phys. A 50, 195302, 2017) constructed such counterexamples systematically via weighted hypergraph states ([arXiv:1611.06938](https://arxiv.org/abs/1611.06938)).
 - Burchardt, de Jong and Vandré (October 2024) reduced LU verification for stabilizer states to modular linear equations. The number of equations can be exponential, and the general complexity was left unresolved ([arXiv:2410.03961](https://arxiv.org/abs/2410.03961v2)).
 - Claudet and Perdrix (STACS 2025) proved that two graph states are LU-equivalent if and only if their graphs are related by $r$-local complementations, and that these give a strict infinite hierarchy of equivalences between LC and LU ([arXiv:2409.20183](https://arxiv.org/abs/2409.20183v4)).
 - Claudet and Perdrix (ICALP 2025) decided LU-equivalence in quasi-polynomial time $n^{\log_2 n+O(1)}$, by reducing to a single generalised local complementation between standard forms. They also proved LU $=$ LC for graph states on up to 19 qubits ([arXiv:2502.06566](https://arxiv.org/abs/2502.06566v3)).
-- Claudet (26 March 2026) proved LU $=$ LC on up to 26 qubits, so the 27-qubit counterexample is minimal ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219v1)).
+- Claudet (26 March 2026; v2 of 7 December 2026, accepted in Quantum on 1 December 2026) proved LU $=$ LC on up to 26 qubits, so the 27-qubit counterexample is minimal ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219v2)).
 - Hahn, McCarty, Poulsen Nautrup and Claudet (March 2026) showed that counting the graph states LU-equivalent to a given one is #P-hard. This concerns counting, not decision ([arXiv:2603.08847](https://arxiv.org/abs/2603.08847v2)).`,
     claim: r`**Yuxuan Zhang, [“Polynomial-time local-unitary equivalence of graph states”](https://arxiv.org/abs/2610.00527v2)** (arXiv:2610.00527, v1 30 September 2026, v2 4 October 2026).
 
@@ -852,15 +852,16 @@ Caveats:
         version: "v4" },
       { kind: "preprint",
         role: "progress",
-        summary: "LU = LC for graph states on up to 26 qubits, so the 27-qubit counterexample is minimal; states the efficient-algorithm question as still open.",
-        url: "https://arxiv.org/abs/2603.25219v1",
-        date: "2026-03-26",
-        version: "v1" },
+        summary: "LU = LC for graph states on up to 26 qubits, so the 27-qubit counterexample is minimal; states the efficient-algorithm question as still open. v2 accepted in Quantum (1 December 2026).",
+        url: "https://arxiv.org/abs/2603.25219v2",
+        date: "2026-12-07",
+        version: "v2" },
     ],
     provenance: [
       { summary: "Zhang states that the work is part of an experimental series on agentic scientific research: the author set directions, designed the harness and guided revisions, while OpenAI models developed candidate arguments and derivations, searched the literature, wrote and ran computational checks, and drafted and revised the manuscript.",
         url: "https://arxiv.org/abs/2610.00527v2",
         version: "v2" },
+      { summary: "Claudet states in v2 that large language models were used solely to proofread the final version of the manuscript.", url: "https://arxiv.org/abs/2603.25219v2", version: "v2" },
     ],
     relations: [
       { id: "E8", type: "related" },
@@ -870,7 +871,7 @@ Caveats:
       { label: "Claudet, 'Local Equivalences of Graph States', PhD thesis, Université de Lorraine (2025), Chapter 8", url: "https://arxiv.org/abs/2511.22271" },
       { label: "Claudet & Perdrix, 'Deciding Local Unitary Equivalence of Graph States in Quasi-Polynomial Time', ICALP 2025", url: "https://arxiv.org/abs/2502.06566" },
       { label: "Claudet & Perdrix, 'Local equivalence of stabilizer states: a graphical characterisation', STACS 2025", url: "https://arxiv.org/abs/2409.20183" },
-      { label: "Claudet, 'The 27-qubit Counterexample to the LU-LC Conjecture is Minimal' (2026 preprint)", url: "https://arxiv.org/abs/2603.25219" },
+      { label: "Claudet, 'The 27-qubit Counterexample to the LU-LC Conjecture is Minimal' (2026 preprint, v2; accepted in Quantum)", url: "https://arxiv.org/abs/2603.25219v2" },
       { label: "Van den Nest, Dehaene & De Moor, 'Graphical description of the action of local Clifford transformations on graph states', PRA 69, 022316 (2004)",
         url: "https://arxiv.org/abs/quant-ph/0308151" },
       { label: "Ji, Chen, Wei & Ying, 'The LU-LC conjecture is false', QIC 10, 97 (2010)", url: "https://arxiv.org/abs/0709.1266" },
@@ -882,7 +883,7 @@ Caveats:
     cat: "entanglement",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-11-30",
+    reviewedAt: "2026-12-08",
     claimStanding: [
       ["Claim", "Kang, with ChatGPT and Codex, claims $c(3)=79$ and $2^r\\le c(r)\\le2^{20r}$ for every $r\\ge2$, so $\\log_2c(r)$ grows linearly (GitHub preprint v1.1, 30 November 2026, Theorem 1.1)."],
       ["Publication", "GitHub preprint (commit 7f45a68), submitted here in issue #40; not on arXiv, not peer reviewed."],
@@ -895,11 +896,11 @@ Caveats:
     statement: r`(Claudet 2026, Discussion.) For $r\ge1$, let $c(r)$ be the least $n$ for which there are two $n$-vertex graphs whose graph states are $\mathrm{LC}_r$-equivalent but not $\mathrm{LC}_{r-1}$-equivalent, where $\mathrm{LC}_0$ is equality, $\mathrm{LC}_1$ is local Clifford equivalence and $\mathrm{LC}_r$ is equivalence under $r$-local complementations in the sense of Claudet and Perdrix. Known: $c(1)=3$, $c(2)=27$, and $2^{r+2}\le c(r)\le O(2^{r^2})$ for $r\ge2$. Determine $c(3)$, and decide whether $\log_2 c(r)$ grows linearly or quadratically in $r$.`,
     definition: r`**The local-equivalence hierarchy.** Claudet and Perdrix characterised local-unitary equivalence of graph states by $r$-local complementation and showed that the resulting equivalences $\mathrm{LC}_1\subsetneq\mathrm{LC}_2\subsetneq\cdots$ form a strict infinite hierarchy, every LU-equivalence being an $\mathrm{LC}_r$-equivalence for some $r$ ([arXiv:2409.20183](https://arxiv.org/abs/2409.20183), STACS 2025). Physically, $\mathrm{LC}_r$ allows single-qubit unitaries from a finite level of the Clifford hierarchy; $\mathrm{LC}_2$ already allows $Z(\pi/4)$. The value $c(2)$ is the size of the smallest LU-but-not-LC pair, whose existence refuted the LU–LC conjecture (Ji, Chen, Wei and Ying, [arXiv:0709.1266](https://arxiv.org/abs/0709.1266)); for $c(1)=3$, the triangle and the path on three vertices give LC-equivalent but distinct graph states.
 
-Claudet poses the question after proving $c(2)=27$: no value of $c(r)$ for $r\ge3$ is known, and since the upper bound does not forbid super-exponential growth, “the question of the growth of $c$ is currently open” ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219), Discussion).`,
+Claudet poses the question after proving $c(2)=27$: no value of $c(r)$ for $r\ge3$ is known, and since the upper bound does not forbid super-exponential growth, “the question of the growth of $c$ is currently open” ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219v2), Discussion).`,
     progress: r`- Tsimakuridze and Gühne (J. Phys. A 50, 195302, 2017) built families of LU-but-not-LC graph states systematically from weighted hypergraph states ([arXiv:1611.06938](https://arxiv.org/abs/1611.06938)).
 - Claudet and Perdrix (STACS 2025) constructed, for every $r\ge2$, explicit graphs that are $\mathrm{LC}_r$- but not $\mathrm{LC}_{r-1}$-equivalent; their order gives $c(r)=O(2^{r^2})$ ([arXiv:2409.20183](https://arxiv.org/abs/2409.20183v4)).
 - Claudet and Perdrix (ICALP 2025) proved that two graphs of order at most $2^{r+2}-1$ that are $\mathrm{LC}_r$-equivalent are already $\mathrm{LC}_{r-1}$-equivalent, so $c(r)\ge2^{r+2}$; in particular LU $=$ LC up to 19 qubits ([arXiv:2502.06566](https://arxiv.org/abs/2502.06566v3)).
-- Claudet (26 March 2026) proved $c(2)=27$, using a connection between the relevant bipartite graphs and triorthogonal and Reed–Muller codes ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219v1)).`,
+- Claudet (26 March 2026; v2 of 7 December 2026, accepted in Quantum) proved $c(2)=27$, using a connection between the relevant bipartite graphs and triorthogonal and Reed–Muller codes ([arXiv:2603.25219](https://arxiv.org/abs/2603.25219v2)).`,
     claim: r`**Daegeon Kang (coordinator), with ChatGPT and Codex, [“The minimum order separating levels of local equivalence of graph states”](https://github.com/d3741141-arch/e24-graph-state-local-equivalence/blob/7f45a687cbbc31e4d7b1d42bf9db7c8b04b6ab8d/paper/E24.pdf)** (research preprint v1.1, 30 November 2026, commit 7f45a68; submitted on 30 November 2026 in [issue #40](https://github.com/jpbruneton/open_quantum_problems/issues/40)), Theorem 1.1.
 
 What it claims:
@@ -919,10 +920,10 @@ Caveats:
         date: "2026-11-30" },
       { kind: "preprint",
         role: "progress",
-        summary: "c(2) = 27: LU and LC equivalence coincide for graph states on up to 26 qubits. States that no c(r) is known for r ≥ 3 and that the growth of c is open.",
-        url: "https://arxiv.org/abs/2603.25219v1",
-        date: "2026-03-26",
-        version: "v1" },
+        summary: "c(2) = 27: LU and LC equivalence coincide for graph states on up to 26 qubits. States that no c(r) is known for r ≥ 3 and that the growth of c is open. v2 accepted in Quantum (1 December 2026).",
+        url: "https://arxiv.org/abs/2603.25219v2",
+        date: "2026-12-07",
+        version: "v2" },
       { kind: "preprint",
         role: "progress",
         summary: "Graphs of order at most 2^{r+2} − 1 that are LC_r-equivalent are LC_{r−1}-equivalent, hence c(r) ≥ 2^{r+2}. Published at ICALP 2025.",
@@ -945,7 +946,7 @@ Caveats:
       { id: "E8", type: "related" },
     ],
     refs: [
-      { label: "Claudet, 'The 27-qubit Counterexample to the LU-LC Conjecture is Minimal' (2026 preprint), Discussion", url: "https://arxiv.org/abs/2603.25219" },
+      { label: "Claudet, 'The 27-qubit Counterexample to the LU-LC Conjecture is Minimal' (2026 preprint, v2; accepted in Quantum), Discussion", url: "https://arxiv.org/abs/2603.25219v2" },
       { label: "Claudet & Perdrix, 'Local equivalence of stabilizer states: a graphical characterisation', STACS 2025", url: "https://arxiv.org/abs/2409.20183" },
       { label: "Claudet & Perdrix, 'Deciding Local Unitary Equivalence of Graph States in Quasi-Polynomial Time', ICALP 2025", url: "https://arxiv.org/abs/2502.06566" },
       { label: "Claudet, 'Local Equivalences of Graph States', PhD thesis, Université de Lorraine (2025)", url: "https://arxiv.org/abs/2511.22271" },
@@ -1492,5 +1493,65 @@ The full proof was read and its combinatorial, moment and eleven-qubit repair bo
     refs: [
       { label: "Zurel & Davis, 'Basis-independent stabilizerness and maximally noisy magic states' (2026 preprint, v2), Conjecture 1", url: "https://arxiv.org/abs/2602.22336v2" },
       { label: "Mahmud, 'A counterexample to CNC spectral majorization and an independent proof of the multiqubit stabilizer purity threshold' (Zenodo deposit, 3 December 2026; issue #75)", url: "https://doi.org/10.5281/zenodo.24771408" },
+    ] },
+
+  // Added 8 December 2026 (arXiv:2612.09574, 6 December).
+  { id: "E34", cat: "entanglement", horizon: "sharp", status: "improved", reviewedAt: "2026-12-08",
+    title: "Maximally entangled inputs and outputs for every bipartite unitary",
+    statement: r`Let $d\ge2$ be an integer that is not a prime power (the first case is $d=6$), and let $M_d\subset\mathbb{CP}^{d^2-1}$ be the set of maximally entangled pure states of $\mathbb C^d\otimes\mathbb C^d$, those whose reduced state is $I_d/d$. Does every unitary $U\in U(d^2)$ map some maximally entangled state to a maximally entangled state, that is, is $M_d\cap UM_d\neq\emptyset$? A stronger form asks whether $M_d$ is non-displaceable by every Hamiltonian diffeomorphism of $\mathbb{CP}^{d^2-1}$.`,
+    definition: r`A global gate on two qudits may either act on states or be read as a change of the tensor-product structure. A state in $M_d\cap UM_d$ is maximally entangled for both structures, a **mutually entangled state** in the terminology of Puchała, Rudnicki, Chabuda, Paraniak and Życzkowski, PRA 92, 032109 (2015), [arXiv:1506.07709](https://arxiv.org/abs/1506.07709). Equivalently, some maximally entangled input $|\psi\rangle$ has $U|\psi\rangle$ maximally entangled, the **unitary-times-Bell-is-Bell (UBB)** property of Brahmachari, Rajmohan, Rather and Lakshminarayan, PRA 109, 022610 (2024), [arXiv:2210.13307](https://arxiv.org/abs/2210.13307). A negative answer would give a gate with an entanglement ceiling: no maximally entangled input yields a maximally entangled output.
+
+The set $M_d$ is the orbit of $(|00\rangle+\dots+|d-1,d-1\rangle)/\sqrt d$ under local unitaries, diffeomorphic to $PSU(d)$, and a Lagrangian submanifold of projective space, since the Fubini–Study form vanishes on it and its real dimension $d^2-1$ is half the ambient one. Unitaries act by Hamiltonian diffeomorphisms, so the question is a Lagrangian intersection problem. For two qubits, $M_2$ is the real locus $\mathbb{RP}^3$ in the magic Bell basis. By Brahmachari et al., the UBB property for the realignment of a dual-unitary gate would show that all dual-unitary gates lie at the maximal Hilbert–Schmidt distance $\sqrt{2d^2-2d}$ from local product gates.`,
+    progress: r`- Two qubits: Puchała et al. prove existence for every $U\in U(4)$ from the canonical form of two-qubit gates, and from the non-displaceability of $\mathbb{RP}^3\subset\mathbb{CP}^3$ ([arXiv:1506.07709](https://arxiv.org/abs/1506.07709), Proposition 1). Sawicki, Borówka and Życzkowski give a constructive KAK proof with four orthonormal solutions ([arXiv:2612.09574](https://arxiv.org/abs/2612.09574v1), Section 5).
+- Special gates in every dimension: the property holds for gates locally equivalent to a diagonal unitary, and for the swap times a diagonal unitary (Brahmachari et al., [arXiv:2210.13307](https://arxiv.org/abs/2210.13307), Section IV.B). It also holds, with $d^2$ explicit solutions, for every gate locally equivalent to one diagonal in the generalized Bell basis, which is a measure-zero family for $d\ge3$ (Sawicki et al., Section 6).
+- Numerics: Puchała et al. found mutually entangled states for qutrit gates. Brahmachari et al. give a polar-decomposition iteration whose distance to the maximally entangled set never increases, and it found solutions for every gate they tried with $d=3$ and $d=4$. Sawicki et al. report simulations up to $d=100$ that support the conjecture for non-prime-power $d$, without giving details.
+- Prime powers: Sawicki, Borówka and Życzkowski (6 December 2026, v1) prove that $M_d$ is non-displaceable by every Hamiltonian diffeomorphism when $d=p^r$. Hence every $U\in U(d^2)$ has a maximally entangled input with maximally entangled output ([arXiv:2612.09574](https://arxiv.org/abs/2612.09574v1), Theorem 1.1). The proof is non-constructive. It combines the Lagrangian embedding $M_d\cong PSU(d)$, which is monotone with minimal Maslov number $2d$, with published computations of Evans–Lekili and Smith showing that its self-Floer cohomology over $\mathbb F_p$ is nonzero. According to the authors, Iriyeh had earlier treated $d=3$ and $d=2^r$.`,
+    residual: r`Every non-prime-power $d$ remains open, beginning with $d=6$: Conjectures 7.1 (the unitary statement) and 7.2 (Hamiltonian non-displaceability) of Sawicki et al. The method that settles prime powers fails there, because the self-Floer cohomology of $M_d$ vanishes over every coefficient field when $d$ is not a prime power. This vanishing does not show that $M_d$ is displaceable. A resolution needs another invariant or a constructive argument for the unitary group, such as a convergence proof for the Brahmachari et al. iteration; alternatively, an explicit gate $U\in U(36)$ with $M_6\cap UM_6=\emptyset$ would refute both conjectures. The unitary statement may hold even if Hamiltonian non-displaceability fails.`,
+    evidence: [
+      { kind: "preprint", role: "progress", summary: "For every prime-power local dimension d = p^r, the maximally entangled manifold M_d ≅ PSU(d) ⊂ CP^{d²−1} is Hamiltonian non-displaceable, so every bipartite unitary maps some maximally entangled state to a maximally entangled state. Non-constructive; uses published Floer-cohomology computations (Evans–Lekili, Smith). Constructive KAK proof for d = 2, d² explicit solutions for locally dressed generalized-Bell-diagonal gates, and conjectures for every d (first open case d = 6). Not peer reviewed.", url: "https://arxiv.org/abs/2612.09574v1", date: "2026-12-06", version: "v1" },
+      { kind: "published", role: "progress", summary: "States the unitary-times-Bell-is-Bell conjecture; proves it for d = 2 and for gates locally equivalent to diagonal unitaries in every d; a polar-decomposition iteration with non-increasing distances verifies it numerically for d = 3, 4; links it to the maximal distance of dual unitaries from local product gates (PRA 109, 022610 (2024)).", url: "https://arxiv.org/abs/2210.13307v2", date: "2023-12-04", version: "v2" },
+      { kind: "published", role: "progress", summary: "Introduces mutually entangled states; proves existence for every two-qubit gate (canonical form; RP³ non-displaceability) and conjectures the N × N case from qutrit numerics, noting that non-displaceability of the maximally entangled manifold would suffice (PRA 92, 032109 (2015)).", url: "https://arxiv.org/abs/1506.07709v3", date: "2015-07-15", version: "v3" },
+    ],
+    provenance: [
+      { summary: "Sawicki, Borówka and Życzkowski state that the illustrative examples of Section 4 were constructed with some aid of ChatGPT Pro Sol 5.6.", url: "https://arxiv.org/abs/2612.09574v1", version: "v1" },
+    ],
+    relations: [{ id: "N2", type: "related" }],
+    refs: [
+      { label: "Sawicki, Borówka & Życzkowski, 'Maximally entangled states are non-displaceable in prime-power local dimensions' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.09574v1" },
+      { label: "Brahmachari, Rajmohan, Rather & Lakshminarayan, 'Dual unitaries as maximizers of the distance to local product gates', Phys. Rev. A 109, 022610 (2024)", url: "https://arxiv.org/abs/2210.13307" },
+      { label: "Puchała, Rudnicki, Chabuda, Paraniak & Życzkowski, 'Certainty relations, mutual entanglement and non-displacable manifolds', Phys. Rev. A 92, 032109 (2015)", url: "https://arxiv.org/abs/1506.07709" },
+    ] },
+
+  // Added 8 December 2026 (arXiv:2612.11228, 7 December).
+  { id: "E35", cat: "entanglement", horizon: "sharp", status: "improved", reviewedAt: "2026-12-08",
+    title: "Smallest local dimensions for a PPT state of Schmidt number three",
+    statement: r`Let $M_{\rm PPT}(m,n)$ be the largest Schmidt number of a state on $\mathbb C^m\otimes\mathbb C^n$ whose partial transpose is positive semidefinite (a PPT state). It is known that $M_{\rm PPT}(3,3)=2$ and $M_{\rm PPT}(4,5)\ge3$. Is there a PPT state of Schmidt number three on $\mathbb C^4\otimes\mathbb C^4$, that is, is $M_{\rm PPT}(4,4)=3$? Equivalently, is there a $2$-positive linear map $M_4(\mathbb C)\to M_4(\mathbb C)$ that is not decomposable? The companion question asks whether $M_{\rm PPT}(3,n)=3$ for some $n\ge4$; for $n=4$ this is the existence of a $2$-positive indecomposable map $M_3(\mathbb C)\to M_4(\mathbb C)$, and a positive answer would also give $M_{\rm PPT}(4,4)=3$, since $\mathbb C^3\otimes\mathbb C^4$ embeds in $\mathbb C^4\otimes\mathbb C^4$.`,
+    definition: r`The **Schmidt number** of a mixed state is the least $k$ such that the state is a convex combination of pure states of Schmidt rank at most $k$; it equals one exactly for separable states and never exceeds the smaller local dimension. PPT states cannot be distilled, and when the product of the local dimensions is at most six they are separable. The question asks how much entanglement dimensionality positivity of the partial transpose allows in the smallest systems where it can be entangled. A state has Schmidt number at most $k$ if and only if every $k$-positive map leaves it positive under partial application, and a positive map is decomposable (a completely positive map plus a completely positive map composed with the transpose) if and only if it is positive on every PPT state. Hence every PPT state on $\mathbb C^m\otimes\mathbb C^n$ has Schmidt number at most $k$ exactly when every $k$-positive map between the corresponding matrix algebras is decomposable (Huber, Lami, Lancien and Müller-Hermes, Section II, [arXiv:1802.04975](https://arxiv.org/abs/1802.04975)).
+
+For two qutrits, Yang, Leung and Tang proved the conjecture of Sanpera, Bruß and Lewenstein that PPT states have Schmidt number at most two, by showing that every $2$-positive map $M_3\to M_3$ is decomposable; they asked whether a $2$-positive indecomposable map $M_3\to M_4$ exists (Theorem 3.2 and Question 3.9, [arXiv:1603.03534](https://arxiv.org/abs/1603.03534)). Huber et al. ask for $M_{\rm PPT}(m,n)$ in general. Pál and Vértesi ask for “the dimensionality of the smallest PPT state which has Schmidt number at least three” ([arXiv:1904.08282](https://arxiv.org/abs/1904.08282), Section IV). Krebs and Gachechiladze leave open whether Schmidt number three occurs in $3\otimes d$ and the smallest such $4\otimes d$ ([arXiv:2402.12966](https://arxiv.org/abs/2402.12966)). Lee states the $4\otimes4$ question in the form above ([arXiv:2612.11228](https://arxiv.org/abs/2612.11228v1), Section V).`,
+    progress: r`- Lower bounds in growing dimension: Huber, Lami, Lancien and Müller-Hermes construct PPT states on $\mathbb C^d\otimes\mathbb C^d$ with Schmidt number at least $\lceil (d-1)/4\rceil$ (PRL 121, 200503 (2018); [arXiv:1802.04975](https://arxiv.org/abs/1802.04975), Corollary III.3). Pál and Vértesi reach $d/2$ for even $d\ge4$, which gives Schmidt number three in $6\otimes6$ (PRA 100, 012310 (2019); [arXiv:1904.08282](https://arxiv.org/abs/1904.08282)). Johnston and Lovitz prove $M_{\rm PPT}(n,n)\ge n-\lfloor\sqrt{2n-1}\rfloor$, so $M_{\rm PPT}(n,n)/n\to1$; they note that this does not improve small dimensions, and for $n=4$ it gives only $2$ ([arXiv:2609.11849](https://arxiv.org/abs/2609.11849v1), Corollary 2).
+- Smallest examples: Krebs and Gachechiladze give a PPT grid state of Schmidt number three in $5\otimes5$ and one in $4\otimes12$, certified by the range criterion (PRL 132, 220203 (2024); [arXiv:2402.12966](https://arxiv.org/abs/2402.12966)). By local extensions of a two-qutrit state they then obtain Schmidt number three in $4\otimes5$, the smallest system known, together with Schmidt number four in $7\otimes7$ and five in $9\otimes9$ (PRA 113, 062428 (2026); [arXiv:2509.07086](https://arxiv.org/abs/2509.07086), Theorem 5). They also show that removing one local direction lowers the Schmidt number by at most one (Theorem 2), that a $3\otimes4$ PPT state with a product vector in its kernel has Schmidt number at most two (Observation 3), and that their intermediate $4\otimes4$ extension has Schmidt number two.
+- Upper bound in $4\otimes4$: Lee (7 December 2026, v1; not refereed) claims $M_{\rm PPT}(4,4)\le3$, so that $2\le M_{\rm PPT}(4,4)\le3$, and equivalently that every $3$-positive map $M_4\to M_4$ is decomposable ([arXiv:2612.11228](https://arxiv.org/abs/2612.11228v1), Theorem 1 and Corollary 4). Every two-ququart PPT state $\rho$ has a rank-two projection $P$ on one party with $(P\otimes I)\rho(P\otimes I)$ nonzero and separable, and the local-projection bound then gives Schmidt number at most $1+(4-2)=3$. When the kernel of $\rho$ contains a product vector, the PPT condition supplies the projection; otherwise it comes from Theorem 1.1(iii) of Kiem, Kye and Na on product solutions of partially conjugated linear systems (Commun. Math. Phys. 338, 621 (2015); [arXiv:1401.3181](https://arxiv.org/abs/1401.3181)), whose hypotheses hold here. The proof was read in full for this entry and each step checked; no gap was found.`,
+    residual: r`If Lee's bound holds, $M_{\rm PPT}(4,4)\in\{2,3\}$. Settling it needs either an explicit two-ququart PPT state with a rigorous certificate of Schmidt number three, for instance through the range criterion as in the $4\otimes5$ example, or a proof that every such state has Schmidt number at most two, for example by finding a nonzero separable compression of rank three on one party. The qutrit–ququart case of Yang, Leung and Tang (Question 3.9) is open as well, and Schmidt number three is unknown in $3\otimes n$ for every $n\ge4$. In $4\otimes5$ the value is $3$ or $4$: Lee's reduction does not extend, because removing one direction from a five-dimensional factor leaves a $2\otimes4$ block that can be PPT entangled.`,
+    evidence: [
+      { kind: "preprint", role: "progress", summary: "Claimed: every PPT state on C⁴⊗C⁴ has a nonzero separable rank-two local compression, hence Schmidt number at most three; equivalently every 3-positive map M4→M4 is decomposable, so 2 ≤ M_PPT(4,4) ≤ 3. Uses Theorem 1.1(iii) of Kiem–Kye–Na when the kernel has no product vector. Full proof read and checked; not peer reviewed. Leaves open whether three is attained.", url: "https://arxiv.org/abs/2612.11228v1", date: "2026-12-07", version: "v1" },
+      { kind: "published", role: "progress", summary: "PPT state of Schmidt number three on C⁴⊗C⁵, the smallest known, built by local extensions of a two-qutrit PPT state and certified by the range criterion; Schmidt number four in 7⊗7 and five in 9⊗9; removing one local direction lowers the Schmidt number by at most one (PRA 113, 062428 (2026)).", url: "https://arxiv.org/abs/2509.07086v1", date: "2025-09-08", version: "v1" },
+      { kind: "published", role: "progress", summary: "PPT grid states of Schmidt number three in 5⊗5 and in 4⊗12; states as open whether Schmidt number three occurs in 3⊗d and the smallest 4⊗d (PRL 132, 220203 (2024)).", url: "https://arxiv.org/abs/2402.12966v1", date: "2024-02-20", version: "v1" },
+      { kind: "published", role: "progress", summary: "Every 2-positive map M3→M3 is decomposable, so two-qutrit PPT states have Schmidt number at most two (M_PPT(3,3) = 2); asks whether a 2-positive indecomposable map M3→M4 exists (Question 3.9) (Linear Algebra Appl. 503, 233–247 (2016)).", url: "https://arxiv.org/abs/1603.03534v1", date: "2016-03-11", version: "v1" },
+    ],
+    provenance: [
+      { summary: "Lee states that ChatGPT (OpenAI), including GPT-6, helped develop the proof of Theorem 1, particularly the choice of local projection and the block-matrix calculations, and assisted with drafting and editing the manuscript and with formalizing parts of the proof in Lean. No Lean source is published with the preprint, so no formalization is credited here.", url: "https://arxiv.org/abs/2612.11228v1", version: "v1" },
+      { summary: "Johnston and Lovitz state that they used ChatGPT-6 Astra to obtain a first version of their proof and an initial draft, which they then verified, simplified and heavily revised.", url: "https://arxiv.org/abs/2609.11849v1", version: "v1" },
+    ],
+    relations: [],
+    refs: [
+      { label: "Lee, 'Every two-ququart PPT state has Schmidt number at most three' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.11228v1" },
+      { label: "Krebs & Gachechiladze, 'Scaling bound entanglement through local extensions', Phys. Rev. A 113, 062428 (2026)", url: "https://arxiv.org/abs/2509.07086" },
+      { label: "Krebs & Gachechiladze, 'High Schmidt number concentration in quantum bound entangled states', Phys. Rev. Lett. 132, 220203 (2024)", url: "https://arxiv.org/abs/2402.12966" },
+      { label: "Johnston & Lovitz, 'PPT states of almost maximal Schmidt number' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.11849v1" },
+      { label: "Pál & Vértesi, 'Class of genuinely high-dimensionally-entangled states with a positive partial transpose', Phys. Rev. A 100, 012310 (2019)", url: "https://arxiv.org/abs/1904.08282" },
+      { label: "Huber, Lami, Lancien & Müller-Hermes, 'High-dimensional entanglement in states with positive partial transposition', Phys. Rev. Lett. 121, 200503 (2018)", url: "https://arxiv.org/abs/1802.04975" },
+      { label: "Yang, Leung & Tang, 'All 2-positive linear maps from M3(C) to M3(C) are decomposable', Linear Algebra Appl. 503, 233–247 (2016)", url: "https://arxiv.org/abs/1603.03534" },
+      { label: "Kiem, Kye & Na, 'Product vectors in the ranges of multi-partite states with positive partial transposes and permanents of matrices', Commun. Math. Phys. 338, 621–639 (2015)", url: "https://arxiv.org/abs/1401.3181" },
     ] },
 ];

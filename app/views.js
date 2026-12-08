@@ -210,11 +210,11 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full.
             <ul>
+              <li>8 December, “Claimed solved”: <a href="/p/C19">the Choi spectrum of an error channel from scrambled conditional states</a> (issue #102); new entries: <a href="/p/E34">maximally entangled inputs and outputs for every bipartite unitary</a> and <a href="/p/E35">the smallest PPT state of Schmidt number three</a>.</li>
+              <li>8 December, partial progress: <a href="/p/A50">the Golay logical zero with 43 CNOTs</a> (issue #100), <a href="/p/F12">reversible dynamics of boxworld composites</a> (issue #101) and, from arXiv, <a href="/p/A11">average-case simulation of quantum queries</a>, <a href="/p/N4">correlation sets at eight questions</a> and <a href="/p/M6">deformed quantum doubles</a>.</li>
               <li>7 December, “Claimed solved”: <a href="/p/N21">POVM steering thresholds of qutrit isotropic and Werner states</a> (isotropic half, issue #97) and, in a site research note, <a href="/np/PN4">the entropy minimum for the six mutually unbiased bases of a ququint</a>.</li>
               <li>7 December, partial progress: <a href="/p/E27">nonlocal magic at Schmidt rank seven</a> (issue #99) and, from arXiv, <a href="/p/E31">bound secrecy for BB84</a> and <a href="/p/QG4">D6 walls in non-supersymmetric AdS</a>.</li>
-              <li>6 December, partial progress: <a href="/p/N22">projective simulability</a>, <a href="/p/C12">PPT pairs through a qubit</a>, <a href="/p/E27">nonlocal magic</a>, <a href="/p/O6">thermal conversion</a>, <a href="/p/A41">permutation-invariant codes</a>, <a href="/p/N15">Bell facets</a>, <a href="/p/E17">the antisymmetric state</a>, <a href="/p/E28">maximal magic</a> and the proposal <a href="/np/PB5">phase recognition</a>.</li>
-              <li>4 December, “Claimed solved”, negative answers: <a href="/p/A38">zero-start QSP phase-factor iterations</a> (Lean verified).</li>
-              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 7 December report</a>.</li>
+              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 8 December report</a>.</li>
             </ul>
           </div>
 

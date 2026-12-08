@@ -16,7 +16,7 @@ All new research starts in the private `oqmresearch` repository, which holds exp
 
 Open problems that are already posed in the literature, from long-standing conjectures to recent questions raised by the authors of new results.
 
-- **243 active entries** across fourteen areas: spectral theory, many-body physics, quantum field theory, undecidability, entanglement, nonlocality, channels and Shannon theory, complexity and algorithms, open systems, foundations, semiclassical gravity, holography, quantum gravity and renormalization. Ten further archive and background pages keep old links working.
+- **245 active entries** across fourteen areas: spectral theory, many-body physics, quantum field theory, undecidability, entanglement, nonlocality, channels and Shannon theory, complexity and algorithms, open systems, foundations, semiclassical gravity, holography, quantum gravity and renormalization. Ten further archive and background pages keep old links working.
 - **Entry pages** follow one structure:
   - statement;
   - Definition, with one well-known, pre-AI reference;
@@ -38,7 +38,7 @@ Open problems that are already posed in the literature, from long-standing conje
   - *improved*: significant partial progress is recorded, as decided case by case by the maintainer;
   - *claimed solved*: a full resolution has been announced but not independently assessed.
 
-  At present 91 entries are open, 101 improved and 51 claimed solved. No entry is marked *solved*: the catalogue retains these resolutions as claims pending independent assessment of their proofs.
+  At present 89 entries are open, 102 improved and 54 claimed solved. No entry is marked *solved*: the catalogue retains these resolutions as claims pending independent assessment of their proofs.
 - **Lean verified** (gold badge): reserved for `claimed-solved` entries whose full claimed solution is formalized in Lean according to its authors. The Lean builds are not rerun by the maintainer, and a formal proof does not replace refereeing of the definitions it formalizes. Formalizations of partial progress or conditional results are described in the evidence without this badge.
 - **Cross-references.** Links under each title point to the same question or related subproblems in the [QIQCOP Zoo](https://qiqc-op.com/) and the [IQOQI Vienna list of open quantum problems](https://oqp.iqoqi.oeaw.ac.at/); scope notes distinguish related tasks where needed. Where Google DeepMind's [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) has a Lean statement of the problem, it is linked too.
 - **Sources of problems.** Besides the literature itself, the catalogue has been checked against:
@@ -105,6 +105,9 @@ Contributors may request that their full name, official affiliation(s) and links
 - Ao-Xiang Liu ([GLiuax](https://github.com/GLiuax)), with Cong-Feng Qiao: entanglement breaking of every PPT pair with a qubit at the input, relay or output, C12 ([#90](https://github.com/jpbruneton/open_quantum_problems/issues/90)).
 - [JacobRuddiman](https://github.com/JacobRuddiman): claimed exact POVM steering threshold 5/12 for the two-qutrit isotropic state, N21 ([#97](https://github.com/jpbruneton/open_quantum_problems/issues/97)).
 - Heming Xiao ([heming-xiao](https://github.com/heming-xiao)): computational-basis optimality of nonlocal stabilizer entropy at Schmidt rank seven on every qubit bipartition, E27 ([#99](https://github.com/jpbruneton/open_quantum_problems/issues/99)).
+- [tolgamertgulebay-ux](https://github.com/tolgamertgulebay-ux): Golay logical zero with 43 CNOTs in six layers and 45 CNOTs in five, A50 ([#100](https://github.com/jpbruneton/open_quantum_problems/issues/100)).
+- Zayn Blore ([zblore](https://github.com/zblore)): no correlating reversible dynamics in any composite of two-outcome boxworld systems, F12, with a Lean formalization of the main theorem ([#101](https://github.com/jpbruneton/open_quantum_problems/issues/101)).
+- Xavier Butler ([PhantasticUniverse](https://github.com/PhantasticUniverse)): claimed sharp dimensional threshold for inferring an error channel's Choi spectrum from scrambled conditional states, C19 ([#102](https://github.com/jpbruneton/open_quantum_problems/issues/102)).
 
 ### Data layout
 

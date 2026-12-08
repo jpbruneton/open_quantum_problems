@@ -539,6 +539,56 @@ export const CONTRIBUTORS = [
       },
     ],
   },
+  {
+    name: "tolgamertgulebay-ux",
+    login: "tolgamertgulebay-ux",
+    items: [
+      {
+        entry: "A50", issue: 100, date: "2026-12-07", role: "progress",
+        title: "Golay logical zero with 43 CNOTs in six layers and 45 CNOTs in five",
+        summary: "Circuits of Hadamard gates followed by CNOTs prepare the logical zero of the [[23,1,7]] Golay code exactly with 43 CNOTs in six layers and with 45 CNOTs in five layers, so g(D) ≤ 43 for every D ≥ 6 and g(5) ≤ 45, one CNOT below the previous best at depth six.",
+        review: "The Zenodo record's Sections 2, 3 and 9 read in full, and all three OpenQASM circuits checked with an independent standard-library simulator (exact state vector and signed stabilizer tableau): each prepares the uniform superposition over the dual of the cyclic Golay code in cyclic coordinates, with logical Z equal to +1, at the stated counts and depths. The record itself states the result up to a permutation of the qubits; its lower bound of 32 CNOTs covers only Hadamard-then-CNOT circuits and was not checked.",
+        lean: "No Lean formalization.",
+        ai: "The contributor states that Claude (Anthropic) assisted with the literature search, the verification scripts and the writing; the record says the circuits were found by computer search.",
+        url: "https://doi.org/10.5281/zenodo.24938991",
+        reportDate: "2026-12-08",
+      },
+    ],
+  },
+  {
+    name: "Zayn Blore",
+    login: "zblore",
+    about: "Chose the problem and its scope and approved the text; Claude Code found the theorem and its proof.",
+    items: [
+      {
+        entry: "F12", issue: 101, date: "2026-12-07", role: "progress",
+        title: "No correlating reversible dynamics in any composite of two-outcome boxworld systems",
+        summary: "For local systems that are cubes [-1,1]^d (two-outcome boxworld, the square gbit for d = 2), every linear bijection preserving a composite that contains the pure product states and admits product effects is orthogonal, permutes the pure product states and the product effects, and preserves the maximal tensor product. With the boxworld classifications, every such map is a relabelling when each d ≥ 2, so these irreducible transitive systems give no counterexample, for any composite between the minimal and maximal tensor products.",
+        review: "README proof checked step by step: the tight frame of pure product states, the enclosing ball touched only at them, the Frobenius-norm identity (uniqueness of the Löwner–John ellipsoid), the support lemma for nonnegative functionals and the preservation of normalization. The classifications of Gross, Müller, Colbeck and Dahlsten and of Al-Safi and Short were read in full and apply with the needed hypotheses. Affine automorphism groups recomputed independently for small composites agree with the theorem.",
+        lean: "The main theorem is formalized in Lean 4 for any number of systems, with no sorry outside the statement file and standard axioms only; the author's CI builds it, but it was not rebuilt here. The relabelling step is cited, not formalized, and the badge does not apply to partial progress.",
+        ai: "Claude Code (Claude Fable 5.2) found the theorem and its proof and drafted the Lean formalization, the README and the issue; GPT-6 Astra and Claude Fable 5.2 reviewed the proof and the Lean.",
+        url: "https://github.com/zblore/boxworld-composites-lean/tree/bb7dfa6d4ef58101b4325d9ad2077cac6f4d9078",
+        reportDate: "2026-12-08",
+      },
+    ],
+  },
+  {
+    name: "Xavier Butler",
+    login: "PhantasticUniverse",
+    about: "Directed and reviewed the work, with AI assistance for proof discovery, verification, formalization and drafting.",
+    items: [
+      {
+        entry: "C19", issue: 102, date: "2026-12-08", role: "claimed-solution",
+        title: "Sharp dimensional threshold for inferring an error channel's Choi spectrum",
+        summary: "The Born-weighted law of the scrambled conditional state is uninformative for D = 1; for one retained qubit it determines the Choi rank and is injective up to rank three, with exactly one colliding pair up to rank four; for every D ≥ 3 it determines the Choi spectrum at every rank, with the purity given by three explicit expectations and R − 1 expectations necessary and sufficient under a rank bound R.",
+        review: "Manuscript read in full. The main identity, the purity formula, injectivity for unknown rank, the grid inversion, the invariance-of-domain lower bound and the reduction at D = 2 were checked by hand; the collisions were confirmed to 60 digits with an independently derived closed-form density, and the purity formula by Monte Carlo at D = 3 and 4. Uniqueness of the collision up to rank four rests on a written case analysis with selected symbolic checks. The several-error collisions had been published earlier by Jaime Nistal (4 December 2026).",
+        lean: "Partial: the algebraic identities and the existence of the roots are formalized; the probability-law equivalence, injectivity and classification are not, so the badge does not apply.",
+        ai: "Google Antigravity and Gemini were used for initial proof discovery, symbolic and numerical verification, Lean formalization and drafting; OpenAI ChatGPT for adversarial refereeing; a sandboxed replay agent for offline verification. Independent human expert review is pending.",
+        url: "https://github.com/PhantasticUniverse/formal-research/tree/b7908601c14276822ffb8e5e9347011244b59099/papers/c19-choi-spectrum-inference",
+        reportDate: "2026-12-08",
+      },
+    ],
+  },
 ];
 
 export const contributionIssueUrl = (it) => (it.issue ? issue(it.issue) : `${REPO}/pull/${it.pullRequest}`);
