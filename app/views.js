@@ -161,6 +161,7 @@ function Home() {
   const nImproved = PROBLEMS.filter((p) => p.status === "improved").length;
   const nClaimedSolved = PROBLEMS.filter((p) => p.status === "claimed-solved").length;
   const leanVerified = PROBLEMS.filter(isLeanVerified);
+  const nContribItems = CONTRIBUTORS.reduce((n, c) => n + c.items.length, 0);
 
   return (
     <>
@@ -200,10 +201,16 @@ function Home() {
               <span className="box-cta">Browse the proposals <span aria-hidden="true">→</span></span>
             </a>
             <a className="box box-science" href="/new-research">
-              <div className="box-kicker">Research notes</div>
-              <h2>New Research</h2>
-              <p>Thirteen research notes, several settling published conjectures, with downloadable manuscripts, exact certificates, reproducible checks and links to the relevant literature.</p>
+              <div className="box-kicker">New Research · by the maintainer</div>
+              <h2>Research notes</h2>
+              <p>{NEW_RESEARCH_NOTES.length} research notes produced in this project, several settling published conjectures, with downloadable manuscripts, exact certificates, reproducible checks and links to the relevant literature.</p>
               <span className="box-cta">Read the research notes <span aria-hidden="true">→</span></span>
+            </a>
+            <a className="box box-contrib" href="/contributors">
+              <div className="box-kicker">New Research · by external contributors</div>
+              <h2>Contributed results</h2>
+              <p>{nContribItems} results sent by {CONTRIBUTORS.length} external contributors through GitHub, each read in full and checked before entering the catalogue, with the contributors' own AI-use statements.</p>
+              <span className="box-cta">See the contributions <span aria-hidden="true">→</span></span>
             </a>
           </div>
 
