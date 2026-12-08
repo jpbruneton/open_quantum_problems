@@ -443,12 +443,13 @@ Some entangled states admit local hidden-variable models (Werner for projective 
     ] },
 
   { id: "N13", cat: "nonlocality", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-11-16",
+    lean: { url: "https://github.com/google-deepmind/formal-papers-2026/tree/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.18865", note: "Third-party formalization of v1 by Google DeepMind, generated autonomously by Gemini 4 and agent-reviewed, without the authors' involvement. mainTheorem_exactSlice_and_obstructions gives the exact slice {α ∈ (1,2) : p_α ∈ C_t} = {2 − 2/m : m ≥ 3} for t = q, qa, qc, nonsemialgebraicity over ℝ and failure of semianalyticity at the local point p_2; companion theorems exclude finite semialgebraic, real and complex SDP lifts for every set between C_q and C_qc and separate every NPA level from C_qa and C_qc. C_q, its closure and C_qc (Hilbert spaces of any dimension) are defined in the standard way. The formalizer's axiom report lists only propext, Classical.choice and Quot.sound; the sources contain no sorry, axiom or native_decide. The build was not rerun here." },
+    reviewedAt: "2026-12-08",
     claimStanding: [
       ["Claim", "Negative answer: $\\mathcal C_q$, $\\mathcal C_{qa}$ and $\\mathcal C_{qc}$ are not semialgebraic with four binary measurements per party (Gao, Ji and Liu, arXiv:2609.18865, v1)."],
       ["Publication", "arXiv v1 of 16 September 2026, still the latest version; not peer reviewed."],
       ["Our reading", "Statement and outline of the argument matched against the question on 16 November 2026; the proof was not checked here."],
-      ["Lean", "Not formalized."],
+      ["Lean", "Google DeepMind's AI-generated formalization of v1 (formal-papers-2026, third party, not endorsed by the authors) states the full claim: the exact slice, nonsemialgebraicity of C_q, C_qa and C_qc, failure of semianalyticity at a classical point, no finite semialgebraic or SDP lift, and no finite NPA level equal to C_qa or C_qc. No sorry or extra axiom in the sources; the build was not rerun here. Lean verified badge given for this third-party formalization (maintainer, 8 December 2026)."],
       ["Independent assessment", "None found."],
     ],
     title: "Semialgebraicity of the closed quantum correlation set",
@@ -467,17 +468,19 @@ What it claims:
 - None of these sets is even semianalytic near a particular classical behaviour. Hence none of them has an exact finite semidefinite representation, and no finite level of the Navascués–Pironio–Acín (NPA) hierarchy equals $\mathcal C_{qa}$ or $\mathcal C_{qc}$ in this scenario.
 
 Caveats:
-- A single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”. The proof is short and analytic, and is not formalized.`,
+- A single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”. The proof is short and analytic. A third-party Lean 4 formalization by Google DeepMind (AI-generated, not rebuilt here) covers every claim above.`,
     residual: r`If the claim holds, the question is settled in the negative, since a single fixed scenario suffices. Independent assessment is pending.`,
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "Claims that with four binary measurements per party, C_q, its closure C_qa and C_qc all meet a quadratic curve of synchronous behaviours in the infinite discrete set α = 2 − 2/m (m ≥ 3), via the Kruglyak–Rabanovich–Samoilenko classification of sums of four projections; hence none is semialgebraic, even with arbitrary real coefficients, nor semianalytic near a classical point. Pending assessment.", url: "https://arxiv.org/abs/2609.18865v1", date: "2026-09-16", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Membership in the closed quantum correlation set is undecidable for a fixed constant-sized scenario; semialgebraicity with arbitrary real coefficients is not excluded.", url: "https://arxiv.org/abs/2101.11087v5", date: "2025-04-09", version: "v5" },
     ],
     provenance: [
+      { summary: "Google DeepMind states that its Lean formalization of v1 is AI-generated (Gemini 4, autonomous, agent-reviewed) and implies no endorsement by the authors, who were not contacted.", url: "https://github.com/google-deepmind/formal-papers-2026/blob/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.18865/formalization.yaml" },
       { summary: "Gao, Ji and Liu report that OpenAI Codex assisted with literature searches, proof development and mathematical checks, manuscript preparation, and TikZ code.", url: "https://arxiv.org/abs/2609.18865v1", version: "v1" },
     ],
     relations: [{ id: "N4", type: "related" }, { id: "N6", type: "related" }],
     refs: [
+      { label: "Google DeepMind, Lean 4 formalization of Gao, Ji & Liu, arXiv:2609.18865v1 (formal-papers-2026, December 2026; AI-generated)", url: "https://github.com/google-deepmind/formal-papers-2026/tree/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.18865" },
       { label: "Slofstra, 'The set of quantum correlations is not closed', Forum Math. Pi 7 (2019)", url: "https://arxiv.org/abs/1703.08618" },
       { label: "Fu, Miller & Slofstra, 'The membership problem for constant-sized quantum correlations is undecidable', Comm. Math. Phys. 406 (2025)", url: "https://arxiv.org/abs/2101.11087" },
       { label: "Masanes, 'Extremal quantum correlations for N parties with two dichotomic observables per site' (2005)", url: "https://arxiv.org/abs/quant-ph/0512100" },

@@ -18,7 +18,8 @@ Before starting any literature update, catalogue change or site change:
 - `npm test` (catalogue integrity, KaTeX, rendered views) and `npm run build` must pass before committing.
 - Commit and push only when the maintainer asks.
 - Statuses: a full resolution that is announced but not independently assessed is "Claimed solved", never "Solved". An unpublished announcement goes in the entry's context only, not in its evidence.
-- The “Lean verified” badge applies only to `claimed-solved` entries whose full claimed solution is formalized. Partial progress may mention Lean in its evidence, but must not receive this badge or appear in the Lean verified list.
+- The “Lean verified” badge applies only to `claimed-solved` entries whose full claimed solution is formalized. A complete third-party formalization by a major AI laboratory (Google DeepMind, OpenAI, Anthropic) counts, with a note that it is third-party and not rebuilt (maintainer, 8 December 2026; first case N13).
+- Major AI laboratories (maintainer, 8 December 2026): results and formalizations released by OpenAI, Anthropic or Google DeepMind are accepted as citable sources without the full-reading requirement below. Read the statements, hypotheses and stated limitations, pin the commit, record the laboratory's own account of AI use in `provenance`, and say in the dated report what was read. Partial progress may mention Lean in its evidence, but must not receive this badge or appear in the Lean verified list.
 - AI-use disclosures go in `provenance`; their absence is not evidence of no AI use.
 - Cross-references to other catalogues (QIQCOP Zoo, IQOQI Vienna) live in `app/data/crossrefs.js`.
 - The home-page “Last update” box (`app/views.js`, `review-note`) covers at most the last seven days, in at most five short bullets of links; drop older items rather than accumulating them (maintainer, 27 November 2026).

@@ -32,7 +32,7 @@ function HorizonBadge({ h }) {
     </span>
   );
 }
-const LEAN_TITLE = "Reserved for claimed solved entries: the main theorem of the full claimed solution is formalized in Lean according to its authors; the Lean build was not rerun here.";
+const LEAN_TITLE = "Reserved for claimed solved entries: the main theorem of the full claimed solution is formalized in Lean, according to its authors or in a complete third-party formalization by a major AI laboratory; the Lean build was not rerun here.";
 function isLeanVerified(p) {
   return p.status === "claimed-solved" && Boolean(p.lean);
 }
@@ -182,7 +182,7 @@ function Home() {
                   <div className="n">{nClaimedSolved}</div><div className="l">Claimed solved <span aria-hidden="true">→</span></div>
                 </a>
                 {leanVerified.length > 0 && (
-                  <a className="stat stat-link stat-lean" href="/lean-verified" aria-label={`See all ${leanVerified.length} Lean verified problems`} title={`Claimed solutions whose main theorem is formalized in Lean according to the authors: ${leanVerified.map((p) => p.id).join(", ")}`}>
+                  <a className="stat stat-link stat-lean" href="/lean-verified" aria-label={`See all ${leanVerified.length} Lean verified problems`} title={`Claimed solutions whose main theorem is formalized in Lean, by the authors or by a major AI laboratory: ${leanVerified.map((p) => p.id).join(", ")}`}>
                     <div className="n">{leanVerified.length}</div><div className="l">Lean verified <span aria-hidden="true">→</span></div>
                   </a>
                 )}
@@ -208,12 +208,12 @@ function Home() {
           </div>
 
           <div className="review-note">
-            <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full.
+            <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full, except releases of major AI laboratories, whose statements and stated limits were read.
             <ul>
               <li>8 December, “Claimed solved”: <a href="/p/C19">the Choi spectrum of an error channel from scrambled conditional states</a> (issue #102); new entries: <a href="/p/E34">maximally entangled inputs and outputs for every bipartite unitary</a> and <a href="/p/E35">the smallest PPT state of Schmidt number three</a>.</li>
               <li>8 December, partial progress: <a href="/p/A50">the Golay logical zero with 43 CNOTs</a> (issue #100), <a href="/p/F12">reversible dynamics of boxworld composites</a> (issue #101) and, from arXiv, <a href="/p/A11">average-case simulation of quantum queries</a>, <a href="/p/N4">correlation sets at eight questions</a> and <a href="/p/M6">deformed quantum doubles</a>.</li>
-              <li>7 December, “Claimed solved”: <a href="/p/N21">POVM steering thresholds of qutrit isotropic and Werner states</a> (isotropic half, issue #97) and, in a site research note, <a href="/np/PN4">the entropy minimum for the six mutually unbiased bases of a ququint</a>.</li>
-              <li>7 December, partial progress: <a href="/p/E27">nonlocal magic at Schmidt rank seven</a> (issue #99) and, from arXiv, <a href="/p/E31">bound secrecy for BB84</a> and <a href="/p/QG4">D6 walls in non-supersymmetric AdS</a>.</li>
+              <li>8 December, from the repositories of AI laboratories: <a href="/p/N13">semialgebraicity of the quantum correlation set</a> is now Lean verified (third-party formalization by Google DeepMind); a correction in <a href="/p/A43">deep thermalization</a>; new results on <a href="/p/A15">structured lattices</a>, <a href="/p/M20">Kohn–Sham representability</a> and <a href="/p/E14">AME states</a>.</li>
+              <li>7 December, “Claimed solved”: <a href="/p/N21">POVM steering thresholds of qutrit isotropic and Werner states</a> (issue #97) and <a href="/np/PN4">the entropy minimum for the six mutually unbiased bases of a ququint</a>; partial progress on <a href="/p/E27">nonlocal magic at Schmidt rank seven</a> (issue #99).</li>
               <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 8 December report</a>.</li>
             </ul>
           </div>

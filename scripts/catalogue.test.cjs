@@ -117,7 +117,7 @@ test("every entry has valid metadata, references and internal relations", () => 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
   // 8 December arXiv listing: average-case Talagrand inequality (A11, A1), synchronous separation (N4); new versions of cited works (E23, E24, B8, F9, A39).
   assert.equal(LITERATURE_UPDATE.date, "2026-12-08");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["E34", "E35", "C19", "A50", "F12", "N19", "A1", "A11", "N4", "M6", "E23", "E24", "B8", "F9", "A39"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["E34", "E35", "C19", "A50", "F12", "N19", "N13", "E1", "E2", "E14", "M20", "E27", "U1", "A43", "A15", "A22", "A1", "A11", "N4", "M6", "E23", "E24", "B8", "F9", "A39"]);
   assert.equal(getProblem("A11").status, "claimed-solved", "A11: Bansal-Lovett-Sinha is progress on the simulation, not a new claim");
   assert.ok(getProblem("A11").evidence.some((e) => e.role === "progress" && e.url.includes("2612.10644v1")), "A11: average-case Talagrand inequality");
   assert.ok(getProblem("N4").evidence.some((e) => e.url.includes("2612.09484v1")), "N4: synchronous eight-question separation");
@@ -212,7 +212,8 @@ test("targeted literature updates preserve untouched review dates and expose pen
   for (const p of ALL_PROBLEMS) {
     const latest = LITERATURE_UPDATES.find((update) => update.ids.includes(p.id));
     assert.equal(p.reviewedAt, latest?.date ?? REVIEW.date, p.id);
-    if (ids.includes(p.id)) assert.ok(p.evidence.some((e) => e.date && (e.version || e.kind === "published")), `${p.id}: missing dated, versioned or published evidence`);
+    // A source frozen at a commit (GitHub tree or blob link with a full SHA) is as stable as a versioned preprint.
+    if (ids.includes(p.id)) assert.ok(p.evidence.some((e) => e.date && (e.version || e.kind === "published" || /\/(tree|blob)\/[0-9a-f]{40}\//.test(e.url))), `${p.id}: missing dated, versioned, frozen or published evidence`);
   }
   for (const [id, source] of [["C4", "2609.08998v1"], ["C5", "2609.10520v1"], ["A4", "2609.13032v1"], ["A7", "2609.20780v2"], ["E10", "2610.03630v1"]]) {
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
@@ -280,7 +281,8 @@ test("targeted literature updates preserve untouched review dates and expose pen
   const november16 = LITERATURE_UPDATES.find((update) => update.date === "2026-11-16");
   for (const [id, source] of [["A23", "2611.06751v1"], ["N13", "2609.18865v1"]]) {
     assert.equal(getProblem(id).status, "claimed-solved", `${id}: a single unrefereed preprint`);
-    assert.ok(!getProblem(id).lean, `${id}: no formalization of the claimed solution`);
+    // 8 December: N13 receives the badge for Google DeepMind's third-party formalization (maintainer decision).
+    assert.equal(Boolean(getProblem(id).lean), id === "N13", `${id}: formalization of the claimed solution`);
     assert.ok(getProblem(id).evidence.some((e) => e.role === "claimed-solution" && e.url.includes(source)), id);
   }
   for (const id of ["A26", "B3", "M6", "M7", "N5", "O2"]) assert.equal(getProblem(id).status, "improved", id);
@@ -465,7 +467,7 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 102 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 104 improved problems"'));
   assert.ok(home.includes('aria-label="See all 54 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
