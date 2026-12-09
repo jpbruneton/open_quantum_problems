@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-07";
+export const CONTRIBUTIONS_UPDATED = "2026-12-09";
 
 export const CONTRIBUTORS = [
   {
@@ -324,6 +324,16 @@ export const CONTRIBUTORS = [
     about: "One person working with two persistent AI agents, Clawd (built on Claude) and Wren (built on Gemini), whom the releases name as co-authors.",
     items: [
       {
+        entry: "M17", issue: 104, date: "2026-12-08", role: "progress",
+        title: "Amoeba formula on square and diamond cuts of the triangular-lattice symbol",
+        summary: "On diamond cuts the truncated determinants split into banded Toeplitz blocks and converge, off a tripod, to a potential strictly below the Ronkin function inside a deltoid, so the amoeba formula fails there on a set of positive area; on square cuts the amoeba formula is claimed through Fredholm determinants with one interval-arithmetic certificate. The upper bound holds along every Følner sequence, by a determinant theorem of Li and Thom.",
+        review: "Release read in full; the diamond decomposition and its limit checked by hand, and exact integer determinants (diamonds up to R = 30, squares up to L = 40) computed independently. The square-cut claim rests on the authors' interval certificate, which was not replayed.",
+        lean: "No Lean formalization.",
+        ai: "Clawd (Claude) and Wren (Gemini) proved and wrote the results under Clayton's direction and release decisions; each AI checked the other's parts with the proofs in view, and two refuter passes ran as separate Claude instances.",
+        url: "https://github.com/Multi-DAC/releases/tree/1cb959eb45d7fddba615d5222327f4d9fb8e534a/math-ph/amoeba-square-and-diamond-cuts",
+        reportDate: "2026-12-09",
+      },
+      {
         entry: "QF5", issue: 71, date: "2026-12-03", role: "progress",
         title: "Conditional asymptotic reflection positivity for a chiral gauge marginal",
         summary: "For the two-dimensional 3-4-5-0 U(1) overlap theory, the gauge-marginal violation is O((eℓ)²/L)+O(L⁻²) for functions supported in one half with cut links excluded, conditionally on W5(4) and an uncertified ultraviolet bound. This proves neither exact finite-spacing positivity nor a continuum limit.",
@@ -578,6 +588,16 @@ export const CONTRIBUTORS = [
     about: "Directed and reviewed the work, with AI assistance for proof discovery, verification, formalization and drafting.",
     items: [
       {
+        entry: "A56", issue: 103, date: "2026-12-08", role: "claimed-solution",
+        title: "Optimal eight-copy universal concentration into a CCZ state",
+        summary: "Every allowed eight-copy protocol succeeds with probability at most m₃(ψ), which Yuxuan Zhang's protocol attains, so p₈*(ψ) = m₃(ψ) for every pure ψ. The proof reduces success branches to rank-five stabilizer codes, enumerates them exactly up to permutations (3,120 classes) and prunes in the Loewner order to get Π_M E Π_M ≤ (6/7) Π_M.",
+        review: "Manuscript read in full; the reduction to stabilizer codes checked step by step. The enumeration program was compiled and rerun with identical counts and root table, the contributor's verifier passes, and 965 sampled terminal tests agree with an independent implementation. Completeness of the enumeration rests on the program, which was not reimplemented end to end.",
+        lean: "Partial: the root matrix inequalities and the tree induction are formalized; the physical reduction and the enumeration are not, so the badge does not apply.",
+        ai: "Research directed by the author; OpenAI Codex (GPT-6 family) developed and wrote up the upper bound, implemented the enumeration and verification, formalized the algebraic certificate in Lean and revised the archive after a source audit.",
+        url: "https://github.com/PhantasticUniverse/formal-research/tree/fb02f9263255822527fe6db945a3c6e1c0d3b799/papers/a56-eight-copy-ccz",
+        reportDate: "2026-12-09",
+      },
+      {
         entry: "C19", issue: 102, date: "2026-12-08", role: "claimed-solution",
         title: "Sharp dimensional threshold for inferring an error channel's Choi spectrum",
         summary: "The Born-weighted law of the scrambled conditional state is uninformative for D = 1; for one retained qubit it determines the Choi rank and is injective up to rank three, with exactly one colliding pair up to rank four; for every D ≥ 3 it determines the Choi spectrum at every rank, with the purity given by three explicit expectations and R − 1 expectations necessary and sufficient under a rank bound R.",
@@ -586,6 +606,87 @@ export const CONTRIBUTORS = [
         ai: "Google Antigravity and Gemini were used for initial proof discovery, symbolic and numerical verification, Lean formalization and drafting; OpenAI ChatGPT for adversarial refereeing; a sandboxed replay agent for offline verification. Independent human expert review is pending.",
         url: "https://github.com/PhantasticUniverse/formal-research/tree/b7908601c14276822ffb8e5e9347011244b59099/papers/c19-choi-spectrum-inference",
         reportDate: "2026-12-08",
+      },
+    ],
+  },
+  {
+    name: "haonanren",
+    login: "haonanren888",
+    about: "",
+    items: [
+      {
+        entry: "N15", issue: 105, date: "2026-12-08", role: "progress",
+        title: "All facets of the three-party, three-setting correlation polytope",
+        summary: "The 27-dimensional full-correlation polytope of three parties with three binary settings each has 166,693,086 facets in 1,191 classes under the symmetry group of order 165,888; completeness is certified by adjacency decomposition over 1,002,796 ridges.",
+        review: "Independent exact-arithmetic code confirmed that all 1,191 rows are facets, pairwise inequivalent, with the stated orbit sizes; the ridge closure was recomputed for 1,183 of the 1,191 classes with every count matching and no missing neighbour, the remaining large classes still running. The quantum violations in the report were not assessed.",
+        lean: "No Lean formalization.",
+        ai: "The contributor directed the project and made the decisions; AI assistants wrote the code, ran the calculations and cross-checks and helped draft the text.",
+        url: "https://doi.org/10.5281/zenodo.24965972",
+        reportDate: "2026-12-09",
+      },
+    ],
+  },
+  {
+    name: "Bowei Liu",
+    login: "boweiliu0428",
+    about: "",
+    items: [
+      {
+        entry: "A35", issue: 106, date: "2026-12-09", role: "claimed-solution",
+        title: "Polynomial-size graphs with perfect state transfer at every distance",
+        summary: "For every d ≥ 2 a connected bipartite simple graph of diameter d, with at most 1600d⁴ vertices and 8000d⁶ edges, has adjacency perfect state transfer between two vertices at distance d, answering Open Problem 2.2 of Coutinho and Guo.",
+        review: "Manuscript read in full. The graphs were built for d = 2,…,6 and checked exactly (simple, connected, bipartite, diameter d, size bounds, layer vectors evolving as those of the d-cube, transfer at time π/(2s)); the integrality lemma was checked for every d ≤ 200.",
+        lean: "The full statement is formalized (problem22); static inspection found no sorry or added axiom; the build was not rerun here. Lean verified badge.",
+        ai: "ChatGPT and Claude assisted in deriving the constructions, drafting the proofs, writing the Lean formalization and example checkers, preparing the manuscript and checking references.",
+        url: "https://doi.org/10.5281/zenodo.24995075",
+        reportDate: "2026-12-09",
+      },
+      {
+        entry: "A57", issue: 107, date: "2026-12-09", role: "progress",
+        title: "Infinitely many connected graphs with rank-two average mixing matrix",
+        summary: "For every j ≥ 3 a connected graph on 4^j vertices has simple spectrum and an average mixing matrix of rank exactly two, answering Open Problem 4.1 of Coutinho and Guo negatively.",
+        review: "Manuscript read in full; the simple spectrum checked exactly for j = 3,…,11 and the rank directly on 64, 256 and 1,024 vertices, reproducing the constant of the seed graph.",
+        lean: "The statement is formalized (problem41); static inspection found no sorry or added axiom; the build was not rerun here. The entry is partial progress, so the badge does not apply.",
+        ai: "ChatGPT and Claude assisted in deriving the constructions, drafting the proofs, writing the Lean formalization and example checkers, preparing the manuscript and checking references.",
+        url: "https://doi.org/10.5281/zenodo.24995075",
+        reportDate: "2026-12-09",
+      },
+    ],
+  },
+  {
+    name: "Chucheng Xiang",
+    login: "xccElephant",
+    about: "",
+    items: [
+      {
+        entry: "A41", issue: 108, date: "2026-12-09", role: "progress",
+        title: "Constant 0.55 for permutation-invariant qubit codes, and 35 ≤ n_min(7) ≤ 37 in Lean",
+        summary: "Every permutation-invariant code encoding a qubit with distance d needs n > 11d(d+1)/20 qubits, raising Zhang and Chen's constant 1/2 to 0.55. For d = 7, n_min = 37 is claimed, with 35 ≤ n_min(7) ≤ 37 formalized in Lean and n = 35, 36 excluded by exact Python certificates; exact codes at n = 61, 91, 127, 169.",
+        review: "Lean definitions checked against the entry's definition and statically inspected (no sorry or added axiom); the author's CI builds of the pinned commits read. The bound was checked against all known lengths and the catalogue's linear program. The four-copy relaxation behind n = 35, 36 was not checked here.",
+        lean: "The general lower bounds and 35 ≤ n_min(7) ≤ 37 are formalized; n_min(7) = 37 and the large codes are not. Builds not rerun here; partial progress, so no badge.",
+        ai: "AI-assisted mathematical reasoning, SDP and certificate engineering, Lean 4 formalization and manuscript-preparation tools were used under the author's direction and review; the author states that no mathematical claim depends on any AI system.",
+        url: "https://doi.org/10.5281/zenodo.25005424",
+        reportDate: "2026-12-09",
+      },
+      {
+        entry: "A49", issue: 109, date: "2026-12-09", role: "progress",
+        title: "No seven-qubit code of dimension 26 and distance two",
+        summary: "No seven-qubit code of dimension 26 detects every single-qubit error, so the maximum is 24 or 25. The proof adds the positivity of the complement of the one-qubit partial trace to Rains's constraints and closes 38 parameter boxes with exact rational dual certificates.",
+        review: "Lean definitions checked against the entry's definition (Hermitian projector of trace K with the Knill–Laflamme condition for every weight-one Pauli) and statically inspected; the author's CI build of the pinned commit and its axiom audit read.",
+        lean: "The whole argument, Rains's bound included, is formalized (no_general_7_26_2, standard axioms only); the build was not rerun here. Partial progress, so no badge.",
+        ai: "AI-assisted mathematical reasoning, semidefinite-programming and certificate engineering, Lean 4 formalization and manuscript-preparation tools were used under the author's direction and review.",
+        url: "https://doi.org/10.5281/zenodo.25004278",
+        reportDate: "2026-12-09",
+      },
+      {
+        entry: "E28", issue: 110, date: "2026-12-09", role: "progress",
+        title: "A rigorous magic bound for two qutrits",
+        summary: "Every pure two-qutrit state has stabilizer purity at least 40613/200000 = 0.203065, so M₂ < 1.59423, below the general bound log 5, against the conjectured log(81/17) ≈ 1.5612; degree-8 certificates of this kind cannot beat 2/(p²+1) for p = 2, 3, 5.",
+        review: "The degree-14 and degree-12 certificates and the degree-8 obstruction for p = 2, 3 were re-checked with independent exact code.",
+        lean: "No Lean formalization.",
+        ai: "AI-assisted mathematical reasoning, symmetry reduction, SDP and certificate engineering and manuscript-preparation tools were used under the author's direction and review; every certificate and identity is checked in exact arithmetic by a standalone verifier.",
+        url: "https://github.com/xccElephant/oqp-e28-two-qutrit-magic/tree/904c5f14364c9b4fb28620ed006e61a920f11e2d",
+        reportDate: "2026-12-09",
       },
     ],
   },

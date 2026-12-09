@@ -45,7 +45,7 @@ For degradable channels the coherent information is additive, so the capacity is
 - Derksen and Lovitz give explicit channels with strictly subadditive minimum output Rényi entropy for every order $p>1$, built from subspaces of high geometric measure of entanglement (October 2025 preprint, revised January 2026) ([arXiv:2510.07547](https://arxiv.org/abs/2510.07547)). A negative result for single-letter formulas, not a capacity theorem.
 - Leung, Lovitz, Nechita and Wu prove violations of minimum output $p$-Rényi additivity for every $p>0$ (July 2026; v2 October 2026) ([arXiv:2607.15210](https://arxiv.org/abs/2607.15210)). Nonadditivity was already known for $p>1$, at $p=1$ and for sufficiently small positive $p$; the theorem covers the whole interval $0<p<1$ that had remained open.
 - Zhu and Wang claim an explicit qutrit channel with zero quantum and private capacities that is neither PPT nor antidegradable, using an all-blocklength relative-entropy argument (July 2026; v3 of 5 October 2026, retitled “Quantum incapacity from observable shadows”) ([arXiv:2607.24693](https://arxiv.org/abs/2607.24693)). The v3 adds that the same channel superactivates every finite-dimensional channel with zero quantum but positive private capacity. This proposes an additional mechanism for incapacity, not a complete structural classification. Hirche claims a zero-capacity channel outside both classes with qubit input and qutrit output ([arXiv:2610.03706](https://arxiv.org/abs/2610.03706v1)); the qubit-to-qubit case is C16.
-- Krohn-Grimberghe certifies exactly a positive-order Rényi violation for the explicit Cubitt–Harrow–Leung–Montanaro–Winter channel pair (August 2026) ([arXiv:2608.17376](https://arxiv.org/abs/2608.17376)).
+- Krohn-Grimberghe certifies exactly a positive-order Rényi violation for the explicit Cubitt–Harrow–Leung–Montanaro–Winter channel pair (August 2026) ([arXiv:2608.17376](https://arxiv.org/abs/2608.17376)). Google DeepMind's AI-generated Lean 4 formalization of v2 of this paper, a third-party work, is complete according to its README; it was not rebuilt here ([formal-papers-2026, commit 74af66e](https://github.com/google-deepmind/formal-papers-2026/tree/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2608.17376)).
 - Lovitz and Wu show that Haar randomness in Hastings-type superadditivity can be replaced by random permutations, a route to derandomization (August 2026) ([arXiv:2608.25961](https://arxiv.org/abs/2608.25961)).
 - Zhen, Zhu, Chen and Wang give a deterministic polynomial-time construction of channels violating minimum-output-entropy additivity (August 2026) ([arXiv:2608.31081](https://arxiv.org/abs/2608.31081)).
 - Shou and Gorshkov give explicit non-random counterexamples to minimum-output von Neumann entropy additivity (20 September 2026; v2 of 24 September) ([arXiv:2609.23946](https://arxiv.org/abs/2609.23946)). With Derksen–Lovitz, explicit nonadditivity is now available at every Rényi order.
@@ -211,7 +211,7 @@ Caveats:
     ] },
 
   { id: "C5", cat: "channels", horizon: "incremental", status: "improved",
-    reviewedAt: "2026-10-05",
+    reviewedAt: "2026-12-09",
     relations: [{ id: "C1", type: "related" }, { id: "E16", type: "related" }, { id: "C16", type: "related" }],
     evidence: [
       { kind: "preprint", role: "progress", summary: "Exact private strong-converse exponent claimed under a joint squared-fidelity criterion, expressed through a regularized quantity.", url: "https://arxiv.org/abs/2609.38144v1", date: "2026-09-29", version: "v1" },

@@ -4,7 +4,7 @@
 
 | Référence à obtenir | Fiche | Point à vérifier |
 | --- | --- | --- |
-| Ye Li, *An Improvement on the Lieb–Oxford Bound*, manuscrit daté du 19 octobre 2026, annoncé comme soumis à Physical Review A | M19 | Le dépôt public `pkupkupku123/improvement-lieb-oxford-bound`, commit `60d71d55c10e2f66ea6387923f6887f47a6355fc`, contient les données et le code mais pas le manuscrit. README et les trois documents de méthode/validation lus intégralement. Obtenir le texte complet, notamment l'extension analytique à plusieurs canaux de covariance et l'annexe C, avant d'ajouter la borne annoncée 1.5342 aux preuves de la fiche. Seul le README public est actuellement cité comme annonce de contexte. |
+| Ye Li, *Improvement on the Lieb–Oxford Bound*, Physical Review A, accepté le 25 novembre 2026 (DOI 10.1103/mqsm-pwgn ; page APS : résumé seulement, version de référence non publiée au 9 décembre 2026) ; manuscrit daté du 19 octobre 2026 | M19 | Le dépôt public `pkupkupku123/improvement-lieb-oxford-bound`, commit `60d71d55c10e2f66ea6387923f6887f47a6355fc`, contient les données et le code mais pas le manuscrit. README et les trois documents de méthode/validation lus intégralement. Obtenir le texte complet, notamment l'extension analytique à plusieurs canaux de covariance et l'annexe C, avant d'ajouter la borne annoncée 1.5342 aux preuves de la fiche. Seul le README public est actuellement cité comme annonce de contexte. |
 
 ## TODO mainteneur, 30 novembre 2026 : B23 (issue #42), références non lues en entier
 
