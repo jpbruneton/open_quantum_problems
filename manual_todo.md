@@ -1021,3 +1021,19 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 | K. Henry, « PPT Composition Through a Qubit Is Entanglement Breaking », Zenodo (2026), doi:10.5281/zenodo.21866485 | zenodo.org et doi.org refusés par le proxy | C12 | première preuve, créditée par Liu et Qiao (issue #90), du cas qubit intermédiaire : Φ₂∘Φ₁ entanglement breaking pour Φ₁ : M_{d0} → M_2 et Φ₂ : M_2 → M_{d2} PPT | |
 | sparklesviii23, *Projective simulation of Hesse measurements in dimensions three and four* (n22-visibility.pdf, commit 385b501) et publication-replay.log ; issue sparklesviii23/solved-conjectures#44 | dépôt refusé par le proxy pour ces fichiers ; issue lue en résumé seulement | N22 | rédaction complète de t₄ et des bornes 141/200 et 3/5 (la fiche ne cite que Result.md, lu en entier) | |
 | Han, PB5, Zenodo doi:10.5281/zenodo.24693185 | copie v1.0.0 lue en entier dans `oqmresearch/docs/references-pdf/` ; Zenodo refusé par le proxy | PB5 | vérifier qu'aucune version postérieure à 1.0.0 n'a été déposée | |
+
+## Veille arXiv du 10 décembre 2026 : références bloquées depuis la session
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait ou ce qu'il faut vérifier | Déposée |
+|---|---|---|---|---|
+| Yuxuan Zhang, « Scalar compressions and asymptotically optimal tough error models », prépublication v2.0 du 16 novembre 2026, https://yuxuanzhang1995.github.io/agentic-research/tough-error-models/ (citée par Liu, arXiv:2612.14414v1) | hôte bloqué (403) ; la v1.1 du 13 novembre a été déposée par le mainteneur et lue en entier le 10 décembre | A32 | La fiche cite la v1.1 (solution revendiquée : c(e,n) = n/(e²+1) + O(1)). Reste à lire la v2.0 et à la comparer à la v1.1 (énoncés, valeurs entières, déclaration d'usage d'IA éventuelle). | v1.1 : `docs/references-pdf/Zhang-tough-error-models-v1.1-2026.pdf` (10 décembre) ; v2.0 : non |
+| Information Composition (Erald Cala), « The quantum gap: Entanglement-assisted zero-error capacity below the Lovász number on a classical graph », Release 001, décembre 2026, https://information-composition.com/releases/001/ (citée par Yinan Li, arXiv:2612.15316v1) | hôte bloqué (403) | C6 | Dérivation indépendante de O(G) et de la séparation Θ* < ϑ, plus des graphes où Θ* est strictement superadditive ; vérifier la date et la priorité. | |
+| Liu, dépôt Lean boweiliu0428/quantum-anticliques-lean | GitHub hors du périmètre de la session | A32 | Énoncé formel du théorème de compression de rang deux (n ≥ m + 2) ; vérifier l'absence de sorry et d'axiome ajouté. Fait le 10 décembre dans le fil des issues (commit d24cc46, inspection statique : ni sorry ni axiome ajouté ; build non relancé). | ✓ |
+| OpenAI, « The Exponential Time Hypothesis is False » (openai/math, révisé le 25 octobre 2026), Théorème D.1, et son history.md | openai/math hors du périmètre de la session | A6 | Le théorème de contraction dont dépend tout le gain sous-exponentiel de Guo et al., arXiv:2612.15446v1 ; vérifier que le manuscrit n'est pas retiré ou révisé avant de garder l'item d'A6. | |
+
+## Issues #111 à #117 du 10 décembre 2026 : références bloquées depuis la session
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait ou ce qu'il faut vérifier | Déposée |
+|---|---|---|---|---|
+| Zixuan He, « All-dimensional upper bounds for projective simulability », Zenodo, doi:10.5281/zenodo.24666544 (30 novembre 2026) | zenodo.org refusé par le proxy | N22 | Preuve de l'inégalité majorante en toute dimension de Cobucci et al. et limsup u_D ≤ 5/8, créditée par Wang (issue #115) ; antécédent direct (budget de rang moyen des drapeaux) de sa borne limsup ≤ 1/4. Non citée. | |
+| E. M. Alfsen, F. W. Shultz, « Unique decompositions, faces, and automorphisms of separable states », J. Math. Phys. 51, 052201 (2010) | non lue en entier dans la session (facultatif) | F12 | Antécédent méthodologique possible de la classification par les faces de Liu (issue #117) : automorphismes des états séparables. Non citée. | |

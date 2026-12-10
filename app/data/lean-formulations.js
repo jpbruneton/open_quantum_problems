@@ -102,4 +102,10 @@ export const LEAN_FORMULATIONS = {
   F9: [
     { label: "PSI · a four-qubit process that is extensibly causal and admits no purification", url: `${psi}/oqp43-extensible-causality/lean/Challenge.lean` },
   ],
+  E19: [
+    { label: "Formal Conjectures · whether every absolutely PPT state is absolutely separable (open), with the Gurvits–Barnum purity bound as a solved variant", url: "https://github.com/google-deepmind/formal-conjectures/blob/b1d610510948fc1fec0ff20dd5bf5ef757916674/FormalConjectures/OpenQuantumProblems/15.lean" },
+  ],
+  M14: [
+    { label: "Formal Conjectures · refined Bessis–Moussa–Villani conjecture: upper bound recorded as false (Cha–Lee), lower bound open", url: "https://github.com/google-deepmind/formal-conjectures/blob/b1c0814cc18e4a2e62cbec6ff1b278384a8806c2/FormalConjectures/OpenQuantumProblems/40.lean" },
+  ],
 };

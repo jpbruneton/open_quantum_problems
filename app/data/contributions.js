@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-09";
+export const CONTRIBUTIONS_UPDATED = "2026-12-10";
 
 export const CONTRIBUTORS = [
   {
@@ -102,6 +102,36 @@ export const CONTRIBUTORS = [
     login: "vexpaer",
     about: "Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
     items: [
+      {
+        entry: "E9", issue: 113, date: "2026-12-10", role: "progress",
+        title: "The antisymmetric state costs one ebit in every dimension",
+        summary: "E_C(α_d) = 1 for every d ≥ 2: every unit vector in a product of n antisymmetric subspaces has reduced purity at most 2^{-n}, so formation and cost are additive on these states. This settles the endpoint left open by Christandl, Schuch and Winter; general Werner states remain open.",
+        review: "The all-dimension note and the dimension-four and dimension-five notes it relies on were read line by line, with no gap found. Gram identities, sector operators and every intermediate inequality were checked numerically; an adversarial search over 20 lists of local dimensions (up to four factors) found no vector above 2^{-n}.",
+        lean: "Final scalar arithmetic only, with the analytic inequalities as hypotheses; no badge; build not rerun.",
+        ai: "Ximing Wang states that the manuscript is AI-assisted research by the author and that ChatGPT assisted with preparing the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/antisymmetric-ququart-exact-cost-v1.10.0/papers/antisymmetric-ququart-exact-cost/all-dimensions",
+        reportDate: "2026-12-10",
+      },
+      {
+        entry: "E9", issue: 114, date: "2026-12-10", role: "progress",
+        title: "Regularized relative entropy of the two-qutrit antisymmetric state",
+        summary: "E_R^∞ = ½log₂3 for the two-qutrit antisymmetric state, against separable states: the two-copy value is already optimal. Equivalently, n uses of the qutrit Werner–Holevo channel have maximal output operator norm 3^{-⌊n/2⌋}, halved for odd n.",
+        review: "Manuscript read line by line, no gap found. Injective norms recomputed up to five copies, the SU(3) third-moment bound tested adversarially, the calibration identities checked on an actual maximizer, and the link to the relative entropy checked for one and two copies. The one- and two-copy values and the n-copy relative-entropy identity were known (Zhu–Chen–Hayashi; Christandl–Schuch–Winter).",
+        lean: "Finite algebra and the final supermultiplicativity step, with the analytic inputs as hypotheses; no badge; build not rerun.",
+        ai: "Ximing Wang states that the manuscript is AI-assisted research by the author and that ChatGPT assisted with preparing the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/qutrit-werner-holevo-all-tensor-powers-v1.0.0/papers/qutrit-werner-holevo-all-tensor-powers",
+        reportDate: "2026-12-10",
+      },
+      {
+        entry: "N22", issue: 115, date: "2026-12-10", role: "progress",
+        title: "Projective simulation of all measurements at visibility 1/15",
+        summary: "Every finite POVM in every dimension is projectively simulable at visibility 1/15 (asymptotically 17500/259863 ≈ 0.0673), up from 0.02; flagged Gaussian measurements show that the worst visibility tends to at most 1/4 in large dimension. The qutrit and ququart bounds are unchanged.",
+        review: "The 1/15 proof was rederived line by line; its rational certificate was recomputed exactly and extended to d ≤ 1500; the pooled repair was checked on explicit projective measurements and the flagged construction exactly on small cores. The random-matrix estimates behind the 1/4 upper bound were read but not rederived.",
+        lean: "Scalar and rational accounting only, in an abstract operator model; no badge; build not rerun here.",
+        ai: "Ximing Wang states that the manuscripts are AI-assisted research by the author, and that ChatGPT assisted with preparing the submission.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/0d75a46bc54141a8e841d7c96d2c110a1c689f08/papers/flagged-povm-quarter-threshold",
+        reportDate: "2026-12-10",
+      },
       {
         entry: "A41", issue: 84, date: "2026-12-06", role: "progress",
         title: "A quadratic lower bound for permutation-invariant codes",
@@ -651,6 +681,16 @@ export const CONTRIBUTORS = [
         url: "https://doi.org/10.5281/zenodo.24995075",
         reportDate: "2026-12-09",
       },
+      {
+        entry: "F12", issue: 117, date: "2026-12-10", role: "progress",
+        title: "No reversible map couples a two-disk spectator to a quantum system",
+        summary: "For any number of two-disk spectators and one d-level quantum system (d ≥ 2) in the minimal tensor product, every affine automorphism permutes identical spectators and acts on each factor separately, so every correlating reversible dynamics in these models is quantum. The report also rederives independently the two-disk counterexample to F12 published by Jaime Nistal on 4 December 2026.",
+        review: "Report read in full; the irreducibility, product effects, gate and four-state obstruction checked; the face classification (Bloch ball, disk or product of disks, segment) and the graph argument reconstructed step by step. The test functional and the dimension of the automorphism Lie algebra (9, 19, 11 and 33 for the cases tried) were checked numerically.",
+        lean: "Not formalized; no badge (progress).",
+        ai: "OpenAI ChatGPT assisted in developing the construction, the proof about faces and the original research draft; OpenAI Codex assisted with reference checks, manuscript preparation and the submission.",
+        url: "https://github.com/boweiliu0428/open-problem-solutions/blob/bc712a486af4a4f6ddc7a3c8b3f050158600c00f/f12-reversible-dynamics/report.pdf",
+        reportDate: "2026-12-10",
+      },
     ],
   },
   {
@@ -687,6 +727,24 @@ export const CONTRIBUTORS = [
         ai: "AI-assisted mathematical reasoning, symmetry reduction, SDP and certificate engineering and manuscript-preparation tools were used under the author's direction and review; every certificate and identity is checked in exact arithmetic by a standalone verifier.",
         url: "https://github.com/xccElephant/oqp-e28-two-qutrit-magic/tree/904c5f14364c9b4fb28620ed006e61a920f11e2d",
         reportDate: "2026-12-09",
+      },
+    ],
+  },
+  {
+    name: "xishan2024",
+    login: "xishan2024",
+    about: "Maintains a public repository of Lean formalizations presented as accompanying Yu-Xuan Zhang's papers.",
+    items: [
+      {
+        entry: "N21", issue: 111, date: "2026-12-10", role: "progress",
+        title: "Lean formalization of the Werner-state POVM steering threshold",
+        summary: "Lean 4 proofs of both theorems of Zhang and Chen (arXiv:2612.03902v1): a single Werner state is unsteerable under all POVMs with standard Borel outcome spaces exactly when η ≤ 1 − 1/d, and two critical copies are steerable by projective measurements, the two-qubit case included. Covers the Werner half of N21 only.",
+        review: "Paper reread in full. Definitions of the Werner state, conditional states, Borel POVMs and the common local hidden-state model checked against the paper; key identities, including the two-copy witness, recomputed independently. No sorry or added axioms in the sources.",
+        lean: "Whole paper formalized according to the contributor (Lean 4.19.0, pinned Mathlib); build not rerun here. No badge, since the isotropic half of the claimed solution is not formalized.",
+        ai: "No AI-use statement in the issue or the repository.",
+        url: "https://github.com/xishan2024/lean-formalizations/tree/6e4f7a59a4a0acf049d065b1192802afb01ea4db/werner",
+        linkLabel: "Open the Lean project",
+        reportDate: "2026-12-10",
       },
     ],
   },
