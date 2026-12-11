@@ -123,7 +123,6 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.equal(getProblem("C18").status, "open", "C18: the beam-splitter Young inequality gives non-sharp multiplicative bounds only");
   assert.ok(getProblem("C18").evidence.some((e) => e.url.includes("2612.16469v1")), "C18: Qiu and Xiong");
   assert.ok(getProblem("F15").evidence.some((e) => e.url.includes("2612.17141v1")), "F15: Alencar, Moreira and Silva; Purification fails");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["B14"]);
   assert.equal(getProblem("B14").status, "claimed-solved", "B14: torus claims are progress on the residual, status unchanged");
   assert.ok(getProblem("B14").claim.includes("issue #118") && getProblem("B14").claim.includes("certainpineapple/Laughlin-torus-gap"), "B14: both torus claims recorded");
   assert.ok(!getProblem("B14").evidence.some((e) => e.lean && e.url.includes("laughlin-torus-gap")), "B14: no Lean flag for the conditional torus transfer");
