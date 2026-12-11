@@ -1,8 +1,8 @@
-# Literature update, 11 December 2026: the arXiv listing of 11 December
+# Literature update, 11 December 2026: issue #118, the torus case of the Laughlin gap (B14), and the arXiv listing of 11 December
 
 The arXiv listing of Friday 11 December 2026 contains a claimed proof of the multimode sharp Young inequality for the beam splitter on its critical line (C18) and a family of probabilistic models with interference of every finite order in which Purification fails (F15). Neither changes a status. No cited preprint has a new version in the replacements of the day.
 
-No open issue or pull request is part of this report.
+The Laughlin bulk-gap entry B14 asks whether the full fermionic $V_1$ interaction in the lowest Landau level keeps a spectral gap above its zero-energy ground space, uniformly in the particle number. The entry already records claimed solutions on the sphere and the plane; the torus at filling 1/3, where the ground space is threefold degenerate, was listed as remaining open. Issue [#118](https://github.com/jpbruneton/open_quantum_problems/issues/118), opened on 10 December by Anton E. P. Aaltio (unrendered427), claims this torus case by transferring a planar gap inequality to every torus with a large shortest period. While checking priority, this review found an earlier and stronger claim of the same torus result that had never been sent to the catalogue: the candidate proof of Hou, public on GitHub since 16 October 2026. Both are recorded as progress on the residual of B14; the status stays Claimed solved.
 
 This is an AI-assisted technical review, not an independent human expert assessment.
 
@@ -10,8 +10,46 @@ This is an AI-assisted technical review, not an independent human expert assessm
 
 | Source | Target | Change | Formal scope |
 | --- | --- | --- | --- |
+| [#118](https://github.com/jpbruneton/open_quantum_problems/issues/118), Aaltio, commit d1f909a | B14 | Progress on the torus residual; status stays Claimed solved | Transfer formalized with the planar inequality as a hypothesis; not rebuilt; no badge |
+| Hou, [certainpineapple/Laughlin-torus-gap](https://github.com/certainpineapple/Laughlin-torus-gap/tree/22144aa114af547e6b9e17403346f372244bdfff), commit 22144aa (16 October 2026) | B14 | Earlier torus claim, added | Authors' selected Lean endpoints; not rebuilt, not inspected |
 | arXiv:2612.16469v1 | C18 | Progress (related conjecture); status stays Open | No Lean |
 | arXiv:2612.17141v1 | F15 | Progress (construction that fails Purification); status stays Open | No Lean |
+
+## B14 · A planar-to-torus transfer (issue #118)
+
+**The claim.** On a magnetic torus with unit magnetic length, arbitrary shear and boundary twists, let $H_T$ be the lowest-Landau-level projection of the periodized interaction $4\pi(\delta_\Lambda+\Delta\delta_\Lambda)$, normalized so that a planar pair of relative angular momentum one has energy one. If the planar Hamiltonian satisfies $H_{\rm pl}^2\ge\gamma H_{\rm pl}$ uniformly in the particle number, with $0<\gamma\le1$, then for every $\delta<1-(1-\gamma)\sqrt{3/2}$ every torus with a large enough shortest period has $\operatorname{spec}(H_T)\subset\{0\}\cup[\delta,\infty)$ in every particle sector. At flux $3N$ and bounded aspect ratio this gives $\langle\psi,H_T\psi\rangle\ge\delta\,\operatorname{dist}(\psi,\ker H_T)^2$ for $N$ large. With $\gamma=1/5$ the bound is $1/50$; with Gao's exact constant $\gamma_*\approx0.2190$ (arXiv:2610.12700v1, Corollary 1.3) it is $1/23$. The threshold is existential.
+
+**The method.** The torus state is contracted into an ensemble of planar states localized by a strip-shaped lowest-Landau-level window of length $2R$ at scale $\sqrt L$, where $L$ is the shortest period. The first moment, the disjoint-pair term and the repeated-pair term of $\|H_T\psi\|^2$ are compared with their planar counterparts with errors relative to the energy $E=\langle\psi,H_T\psi\rangle$; the signed three-particle term is compared through an explicit cofactor kernel. The window moments $m_p=\int|W|^{2p}$ enter through the ratio $m_2/m_3\to\sqrt{3/2}$, which is the only loss in the constant.
+
+**Checks made here.** The manuscript (8 pages), the Lean README, `Transfer.md` and `Verification.txt` were read in full, as was Gao's Corollary 1.3 and its proof. The proofs were read; the cofactor estimate of Section 4.3 was not checked line by line. Independent numerical checks, written for this review and kept with the working files:
+
+- The contact Hamiltonian $H_T=\pi^{-1}\int_T B_r^*B_r\,dr$ of the manuscript, which is also the Lean `torusOperator`, equals the projected periodized $V_1$ interaction computed in real space, to $10^{-15}$, on three tori with different aspect ratios, shears and twists. The orbitals are orthonormal and have the stated boundary multipliers.
+- On a torus with 16 flux quanta the two-body spectrum is 32 eigenvalues within $3\times10^{-4}$ of one and zeros, as the unit normalization requires.
+- Exact diagonalization at flux $3N$ gives exactly three zero modes for $N=3,\dots,6$ and lowest positive eigenvalues $0.512$, $0.361$, $0.413$, $0.391$ on square tori and $0.554$, $0.394$, $0.408$, $0.396$ on a sheared, twisted torus of aspect ratio 1.4, consistent with Gao's planar values near 0.41 and far above $1/23$.
+- The strip moments were computed by quadrature for $R=2,6,20$ and agree with the probabilistic identity of Lemma 5.1 (Monte Carlo) and with the bounds of `Transfer.md`; $m_4\le m_3$ and $m_2/m_3$ decreases toward $\sqrt{3/2}$. The coefficients of the relative projector in Section 2.1 have squared sum exactly one, and the rational comparisons of Corollary 1.2 and of `Transfer.md` hold exactly.
+
+**Lean.** Lean 4.19.0 with pinned Mathlib, 182 files. The sources contain no `sorry`, `admit` or added axiom; the recorded axiom output lists only `propext`, `Classical.choice` and `Quot.sound`. The definitions of the geometry, the theta orbitals, the jets, the torus operator and the hypothesis `FullPlanarGap` (antisymmetric continuous square-integrable Bargmann functions at field one, sum of the relative-angular-momentum-one projections over pairs) were inspected and match the manuscript. `torus_laughlin_gap` and `torus_laughlin_one_fiftieth` are present; `torus_laughlin_one_twenty_third`, named in the issue and the manuscript, is not in the archive. The identification of the contact operator with the periodized $V_1$ interaction is outside the formalization and was checked numerically here. The build was not rerun. No badge: the planar bound is a hypothesis.
+
+**Priority.** Hou's candidate proof (next section) claims the torus gap two months earlier, with a larger constant. The transfer of issue #118 is a different and much shorter argument, and it uses a different input (Gao's planar inequality rather than OpenAI's finite certificate), so it is recorded as a second, independent route. Watched repositories (Omega Institute, Formal Conjectures, sparklesviii23, conjecture-lab, KitaKen1, the AI-laboratory repositories) show no other torus result.
+
+**Provenance.** The issue and the manuscript state that the author relied extensively on ChatGPT to develop the proof, search the literature, draft the manuscript and write the Lean formalization.
+
+## B14 · Hou's torus candidate proof (16 October 2026)
+
+**The source.** "Uniform Laughlin gaps on large flat tori from finite Fock-space certificates", candidate proof for review, 16 October 2026, prepared by Xiang-Jian Hou with advice from Ying-Hai Wu, repository certainpineapple/Laughlin-torus-gap at commit 22144aa. Read in full (English text of the bilingual manuscript, `VERIFICATION.md`, `AI_CONTRIBUTIONS.md`). No withdrawal notice.
+
+**The claim.** In the same normalization, the full fermionic $V_1$ Hamiltonian on a flat torus satisfies $H_F^2\ge\gamma H_F$ on the whole Fock space for every $\gamma<\gamma_F^*=4616733319001/10^{14}\approx0.04617$ once the shortest lattice vector exceeds a threshold, uniform in particle number and twists; at flux $3N$ the kernel is the threefold Laughlin space, so this is a gap above it. The bosonic $V_0$ Hamiltonian satisfies $H_B^2\ge H_B/3$ as soon as the shortest vector is at least 20 in units of $\sqrt2$ magnetic lengths. The method periodizes the seven-row finite certificate of the OpenAI manuscript (and, for bosons, the 138-row certificate of Xin Shen's candidate proof), using a full centre-of-mass jet frame, an exact unfolding of the connected three-body term, Pauli bounds for the fermionic tail and coherent-state occupation bounds for bosons.
+
+**Checks made here.** The scalar budget $1-\eta-61/4096-1222\cdot3\times10^{-6}=\gamma_F^*$, the tail sum $\sum_{m\ge8}(9m^2+12m+3)4^{-m}=61/4096$ and the count 1222 were recomputed exactly. The finite certificates and the Lean development were not rerun.
+
+**Lean.** According to `VERIFICATION.md`, the endpoint `FermionPhysicalUniformGap` states the sector inequality for every $\gamma<\gamma_F^*$ with one systole threshold, and `BosonPhysicalFockThird` the bosonic bound; the kernel dimensions are outside the selected endpoints. Not inspected or rebuilt here.
+
+**Provenance.** AI agents made substantive contributions to the proof, the Lean formalization, the certificates, the verification code and the writing, in OpenAI Codex; only the review roles of gpt-6.1-sol and gpt-6-astra are reliably recorded. The human role is stated as preparation and advice, without a claim of full human verification.
+
+## Other items
+
+The public repository aseidelusa/laughlin-spectator-formalism (created 2 December 2026) announces spectral-gap bounds for bosonic and fermionic Laughlin Hamiltonians on the plane and sphere. It was found during the priority search and not read; it is flagged for the next review of B14 and of proposal PB2.
+
 
 ## C18 · Quantum sharp Young inequality (arXiv:2612.16469v1)
 
