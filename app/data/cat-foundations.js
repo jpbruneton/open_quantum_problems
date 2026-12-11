@@ -492,22 +492,28 @@ Caveats:
     ] },
 
   { id: "F15", cat: "foundations", horizon: "sharp",
-    reviewedAt: "2026-11-09",
+    reviewedAt: "2026-12-11",
     relations: [{ id: "F3", type: "related" }, { id: "F12", type: "related" }],
     title: "A reasonable theory with higher-order interference",
     statement: r`Construct a generalized probabilistic theory with third-order interference $I_3\ne0$ satisfying Causality and Purification and admitting consistent tomographically local composites, or prove that these requirements forbid it. Causality, Purity Preservation, Pure Sharpness and Purification together already imply $I_3=0$; a construction must therefore abandon at least one of the two additional purity principles.`,
     definition: r`**Higher-order interference**: in quantum theory, the interference pattern of three or more paths is determined by the one- and two-path patterns, because probabilities are quadratic in amplitudes. Sorkin (1994) defined the hierarchy of interference terms $I_n$; a non-zero $I_3$ would signal a departure from the Born rule. Three-slit experiments bound it (Sinha et al., Science 329, 418–421 (2010), [arXiv:1007.4193](https://arxiv.org/abs/1007.4193)).`,
     progress: r`- Barnum, Lee, Scandolo and Selby (2017) exclude higher-order interference under Causality, Purity Preservation, Pure Sharpness and Purification. Lee and Selby (2017) instead analyse density cubes and quartic quantum theory; their paper does not establish that exclusion theorem.
 - Barnum, Müller and Ududec (2014) characterize quantum theory by the absence of third-order interference together with other postulates; Dakić, Paterek and Brukner (2014) propose “density cubes” as a candidate theory with $I_3\neq0$.
-- Experimental bounds must account for non-classical paths (Sawant et al. 2014).`,
+- Experimental bounds must account for non-classical paths (Sawant et al. 2014).
+- Alencar, Moreira and Silva (10 December 2026, v1) construct, for every finite set of paths, a probabilistic model whose one- and two-path faces are exactly complex quantum theory, with positive Boolean slit filters that are consistent under closing paths and with commuting branch-local phase controls, and in which a fixed state and effect give Sorkin interference $I_m=\tfrac12\cos(q\cdot\theta)$ of every order $m\ge3$ ([arXiv:2612.17141](https://arxiv.org/abs/2612.17141v1)). Composites are built on the tensor product of the single-system spaces, from minimal tensor products and quantum blocks; they contain entangled quantum states and keep marginal no-signalling for the declared operations. Purification fails there, as the authors prove: a mixed local state with a nonzero higher-order coordinate has no purification. The construction therefore shows that quantum two-path faces and commuting arm controls do not bound the interference order, but it does not meet the Purification requirement of this entry.`,
     residual: r`A construction or no-go theorem for the stated Causality, Purification and composition requirements. Finding minimal axiom sets is a broader classification question. Related: F3 (operational reconstruction), F12.`,
     evidence: [
       { kind: "published", role: "progress", summary: "Causality, Purity Preservation, Pure Sharpness and Purification jointly exclude higher-order interference; Entropy 19, 253 (2017).", url: "https://arxiv.org/abs/1704.05106v3", date: "2017-07-13", version: "v3" },
+      { kind: "preprint", role: "progress", summary: "Models with exact complex-quantum one- and two-path faces, consistent slit filters and commuting branch-local phase controls show Sorkin interference of every finite order; composites contain entangled quantum states, but Purification fails, so the entry's requirements are not met.", url: "https://arxiv.org/abs/2612.17141v1", date: "2026-12-10", version: "v1" },
+    ],
+    provenance: [
+      { summary: "Alencar, Moreira and Silva make no statement about the use of AI tools in v1; the absence of a statement is not evidence of no AI use.", url: "https://arxiv.org/abs/2612.17141v1", version: "v1" },
     ],
     refs: [
       { label: "Lee, Selby, 'Higher-order interference in extensions of quantum theory', Found. Phys. (2017)", url: "https://arxiv.org/abs/1510.03860" },
       { label: "Barnum, Lee, Scandolo, Selby, 'Ruling out higher-order interference from purity principles', Entropy 19, 253 (2017)", url: "https://arxiv.org/abs/1704.05106" },
       { label: "Sinha, Couteau, Jennewein, Laflamme, Weihs, 'Ruling Out Multi-Order Interference in Quantum Mechanics', Science 329, 418–421 (2010)", url: "https://arxiv.org/abs/1007.4193" },
+      { label: "Alencar, Moreira & Silva, 'Multipath Interference of Every Finite Order with Commuting Arm Controls' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.17141v1" },
     ] },
 
   // 16 November 2026: questions from the carte v2 map of the quant-ph corpus.

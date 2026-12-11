@@ -116,9 +116,13 @@ test("every entry has valid metadata, references and internal relations", () => 
 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
   // 9 December (superseded as latest by 10 December): issues #103-#110, the arXiv listing of 9 December, new versions of cited works and third-party Lean formalizations of cited sources.
-  // 10 December: issues #111-#117 (N21, E9 and E17, N22, A32, F12; PN6 is a proposal), the arXiv listing of 10 December (C6, E31, A32, A6, N10) and new versions of sources cited in C12, F9 and C15.
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-10");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["N21", "E9", "E17", "N22", "A32", "F12", "C6", "E31", "A6", "N10", "C12", "F9", "C15"]);
+  // 10 December (superseded as latest by 11 December): issues #111-#117 (N21, E9 and E17, N22, A32, F12; PN6 is a proposal), the arXiv listing of 10 December (C6, E31, A32, A6, N10) and new versions of sources cited in C12, F9 and C15.
+  // 11 December: the arXiv listing of 11 December (C18, F15); no status change.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-11");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["C18", "F15"]);
+  assert.equal(getProblem("C18").status, "open", "C18: the beam-splitter Young inequality gives non-sharp multiplicative bounds only");
+  assert.ok(getProblem("C18").evidence.some((e) => e.url.includes("2612.16469v1")), "C18: Qiu and Xiong");
+  assert.ok(getProblem("F15").evidence.some((e) => e.url.includes("2612.17141v1")), "F15: Alencar, Moreira and Silva; Purification fails");
   assert.equal(getProblem("N21").status, "claimed-solved", "N21: Lean formalization of the Werner half only (issue #111), no badge");
   assert.ok(!getProblem("N21").evidence.some((e) => e.lean && e.role === "claimed-solution"), "N21: no Lean badge from issue #111");
   assert.ok(getProblem("E9").progress.includes("issue #113") && getProblem("E9").progress.includes("issue #114"), "E9: issues #113 and #114");
