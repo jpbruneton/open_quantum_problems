@@ -3,6 +3,20 @@
 
 export const NEW_RESEARCH_NOTES = [
   {
+    title: "A shared bit for three children: two quantum networks with intermediate latents",
+    meta: "Research note · equality of closures for a common binary output, partial answer · 12 December 2026",
+    updated: "2026-12-12",
+    pdf: "/research/intermediate-latents-shared-bit.pdf?v=2026-12-12",
+    dossier: "https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/intermediate-latents-shared-bit",
+    summary: "Centeno and Wolfe compared two quantum networks with the same classical shadow. In both, a source feeds Alice and intermediate stations that serve B, C and D, either one station for all three or three stations for the pairs. They proposed a maximal CHSH violation with C and D copying B's output as a separation. The note shows that the pairwise network realizes this distribution exactly. For a common binary output the two networks have the same closure. This is a partial answer to proposal PF1.",
+    result: "For every finite-dimensional quantum distribution p(a,s|x,y) with binary s and every η < 1, the network with three pairwise stations realizes exactly the distribution in which B, C and D all output s, with p(a,s|x,y) mixed with a fair coin in proportion η : 1 − η. A threshold code over the field with four elements lets the three stations read out one common outcome without copying quantum information. A spherical-design quadrature and Birkhoff's theorem then turn any binary measurement into a mixture of permutation measurements with visibility m/(m+n−1). When the measurements generate a finite group, the visibility is one; this covers the CHSH witness. For every family of qubit measurements the visibility is cos(π/7), with 240 registers. A fixed Clifford readout of the single-excitation encoding cannot identify four Walsh states with probability above 3/4, and the four-outcome case is reduced to an open encoding conjecture. The protocol and proofs were produced by the AI system Astra; Opus 5.5 checked them, wrote the verification script and rewrote the manuscript.",
+    refs: [
+      { label: "Centeno & Wolfe, Distinguishing quantum causal scenarios with indistinguishable classical analogs: the significance of intermediate latents (Phys. Rev. A 2025)", arxiv: "https://arxiv.org/abs/2412.10238v3", note: "Poses the comparison of the two networks of Fig. 8 and proposes the CHSH witness of Eq. (5), which the note realizes exactly in the pairwise network." },
+      { label: "Cleve, Gottesman & Lo, How to share a quantum secret (1999 preprint)", arxiv: "https://arxiv.org/abs/quant-ph/9901025v1", note: "Quantum threshold schemes from polynomial codes; the note uses the degree-one code over the field with four elements." },
+      { label: "Bondarenko, Radchenko & Viazovska, Optimal asymptotic bounds for spherical designs (2011 preprint)", arxiv: "https://arxiv.org/abs/1009.4407v3", note: "Spherical t-designs with C_d t^d points exist on the d-sphere; this bounds the size of the construction." },
+    ],
+  },
+  {
     title: "Kirkwood–Dirac positivity for finite abelian groups",
     meta: "Research note · classification, computer-assisted proof · 23 November 2026 (first version on Z₃ × Z₃: 17 November 2026)",
     updated: "2026-11-23",

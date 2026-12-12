@@ -1,0 +1,29 @@
+{
+ "sharing_code": {
+  "isometry": true,
+  "fourier_amplitudes_match_formula": true,
+  "four_triples_sum_to_logical_fourier_projector": true,
+  "any_two_readouts_fix_the_third": true
+ },
+ "bell_measurement": {
+  "physical_records": 4096,
+  "effects_sum_to_identity": true,
+  "three_children_agree": true,
+  "signed_sum_equals_logical_swap": true
+ },
+ "600_cell": {
+  "vertices": 120,
+  "monomials_checked_degree_0_to_11": 1365,
+  "spherical_11_design": true,
+  "not_a_12_design": true
+ },
+ "theorem3_overlaps": {
+  "all_overlaps_one_half": true
+ },
+ "floating_point_illustration": {
+  "lambda": 0.9009688679024191,
+  "cos_pi_over_7": 0.9009688679024191,
+  "max_error_KF_minus_lambda_FU_and_row_sums": 6.8833827526759706e-15
+ },
+ "all_checks_passed": true
+}

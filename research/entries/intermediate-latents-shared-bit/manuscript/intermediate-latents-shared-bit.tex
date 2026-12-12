@@ -1,0 +1,576 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newsavebox{\statementbox}
+\newenvironment{statementframe}{%
+  \par\addvspace{0.55\baselineskip}\noindent
+  \begingroup\setlength{\fboxrule}{0.3pt}\setlength{\fboxsep}{7pt}%
+  \begin{lrbox}{\statementbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+}{%
+  \end{minipage}\end{lrbox}%
+  {\color{black!45}\fbox{\color{black}\usebox{\statementbox}}}%
+  \endgroup\par\addvspace{0.45\baselineskip}%
+}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Real}{Re}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\repo}{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/intermediate-latents-shared-bit}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em plus 0.1em minus 0.1em}
+\title{A shared bit for three children:\\
+two quantum networks with intermediate latents agree on every\\
+nonlocal correlation with a common binary output}
+\author{Astra and Opus 5.5\\[0.35em]
+\normalsize Research led by Jean-Philippe Bruneton\\[-0.1em]
+\small Universit\'e Paris Cit\'e, France}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A quantum causal network describes which parties can receive quantum systems
+from which sources, possibly through intermediate stations that process those
+systems before passing them on. Centeno and Wolfe compared two networks with
+the same classical shadow: in one, a single source feeds Alice and one
+intermediate station that serves three parties $B$, $C$, $D$; in the other,
+the same source feeds Alice and three intermediate stations, each serving one
+pair of these parties. They asked whether the two networks produce the same
+correlations, and proposed as a candidate separation a maximal violation of
+the Clauser--Horne--Shimony--Holt (CHSH) inequality between Alice and $B$ in
+which $C$ and $D$ reproduce $B$'s output exactly. We show that the network
+with three pairwise stations realizes this distribution exactly, so it does
+not separate the networks. More generally, for every quantum correlation
+between Alice and a binary output that $B$, $C$ and $D$ share, the
+pairwise network realizes exactly the same correlation with the shared bit
+replaced by a fair coin with probability $1-\eta$, for every $\eta<1$; the two
+sets of correlations with a common binary output therefore have the same
+closure. The protocol combines a quantum threshold code over the field with
+four elements, which lets the three stations read out one common outcome
+without copying quantum information, with a spherical-design quadrature and
+Birkhoff's theorem, which turn any binary measurement into a mixture of
+permutations. We also prove that a natural fixed readout cannot extend the
+method to four outcomes, and state the encoding problem that would.
+\end{abstract}
+
+\section{Introduction}
+
+Causal networks with quantum sources describe Bell experiments and their
+generalizations: some nodes are observed parties that receive settings and
+produce outcomes, others are latent sources or stations that only process
+quantum systems. In classical causal inference, a latent node that has latent
+parents can always be removed by letting its parents send their information
+directly to its children; this is Evans's exogenization procedure, recalled by
+Centeno and Wolfe~\cite[Sec.~II]{CW2025}. Quantum information cannot be
+copied, so the procedure fails, and networks with the same exogenized
+classical shadow can produce different quantum correlations. Centeno and
+Wolfe proved several such separations and singled out one pair of networks for
+which the question remained open~\cite[Sec.~VI and Fig.~8]{CW2025}.
+
+In both networks a single quantum source sends one system to Alice, who
+receives a setting $x$ and outputs $a$, and other systems to intermediate
+latent stations, which all receive a setting $y$. The observed parties $B$, $C$
+and $D$ have no settings and output $b$, $c$, $d$. In the network~$T$ (for
+tripartite) one station serves $B$, $C$ and $D$. In the network~$P$ (for
+pairwise) three stations serve the pairs $BC$, $BD$ and $CD$; the three
+systems they receive from the source may be entangled with one another and
+with Alice. Every distribution of $P$ is a distribution of $T$, since a single
+station can simulate the three. Centeno and Wolfe conjectured that the
+converse fails, with the witness
+\begin{equation}\label{eq:cw}
+  P(a,b,c,d\mid x,y)=P_{\mathrm{CHSH}=2\sqrt2}(a,b\mid x,y)\,\delta_{b=c=d},
+\end{equation}
+where $P_{\mathrm{CHSH}=2\sqrt2}$ is a distribution attaining Tsirelson's
+bound~\cite[Eq.~(5)]{CW2025}. It is realized in $T$ by letting the station
+perform Bob's CHSH measurement and send the outcome to its three children.
+They wrote that they could not conceive of a protocol in $P$ producing any
+correlation of the form $P_{\mathrm{nonlocal}}(a,b\mid x,y)\delta_{b=c=d}$
+with two settings $y$~\cite[Eq.~(6)]{CW2025}, and they observed that the
+standard quantum inflation hierarchy does not distinguish the two networks.
+The same question is posed as proposal PF1 of the Open Quantum
+Problems catalogue~\cite{OQMPF1}.
+
+This note answers the question for correlations with a common binary output.
+The obstacle in $P$ is that no station sees all three children: each child
+must compute the same bit from the messages of the two stations that serve it,
+while each station holds only part of the quantum system that the source
+prepared. We remove the obstacle with a quantum threshold code, in which any
+two of three shares determine a logical measurement outcome, and we then show
+that every binary measurement can be approximated, with an exactly known
+visibility, by a mixture of permutation measurements that the code can read
+out. The result is as follows.
+
+\begin{statementframe}
+\begin{theorem}\label{thm:main}
+Let $p(a,s\mid x,y)$ be a quantum distribution of a bipartite Bell experiment
+in finite dimension, with $s\in\{-1,+1\}$ and arbitrary finite alphabets for
+$x$, $a$ and $y$. For every real $0\le\eta<1$, the network $P$ realizes
+exactly, with finite-dimensional systems, the distribution that vanishes
+unless $b=c=d$ and satisfies
+\begin{equation}\label{eq:target}
+  p_\eta(a,s,s,s\mid x,y)=\eta\,p(a,s\mid x,y)+(1-\eta)\,\frac{p(a\mid x)}{2}.
+\end{equation}
+Alice's system and measurements are those of the given realization.
+\end{theorem}
+\end{statementframe}
+
+For each $(x,y)$ the total variation distance between $p_\eta$ and the
+noiseless distribution $p(a,s\mid x,y)\,\delta_{b=c=d=s}$ is at most
+$(1-\eta)/2$, which gives the following consequence.
+
+\begin{statementframe}
+\begin{corollary}\label{cor:closure}
+In the networks $T$ and $P$, the sets of distributions with $b=c=d$ and
+binary $b$ have the same closure. The same holds if the closure is taken
+before the condition $b=c=d$ is imposed.
+\end{corollary}
+\end{statementframe}
+
+For the second statement, take the $(a,b)$ marginal of an approximating
+distribution of $T$, which is a bipartite quantum distribution, and apply
+Theorem~\ref{thm:main} to it with $\eta\to1$. When the measurements of the
+intermediate station generate a finite group, the visibility $\eta=1$ is
+attained (Proposition~\ref{prop:finite}); this covers the witness~\eqref{eq:cw}.
+
+\begin{statementframe}
+\begin{corollary}\label{cor:cw}
+The network $P$ realizes the distribution~\eqref{eq:cw} exactly, with the
+maximally entangled two-qubit state and Bob's measurements $Z$ and $X$. In
+particular, \eqref{eq:cw} does not separate $T$ from $P$.
+\end{corollary}
+\end{statementframe}
+
+The question of Centeno and Wolfe remains open for outputs with more than two
+values, and in particular for three independent bits without the agreement
+condition. In Section~\ref{sec:obstruction} we prove that the fixed readout
+used here cannot distinguish the four joint outcomes of two commuting binary
+measurements in one of the simplest cases (Theorem~\ref{thm:obstruction}),
+and we reduce the four-outcome case to an encoding problem for actions of the
+Klein four-group (Conjecture~\ref{conj:klein} and
+Proposition~\ref{prop:conditional}).
+
+\section{Related work}
+
+Centeno and Wolfe~\cite{CW2025} introduced the comparison of quantum causal
+structures that differ only in their intermediate latents. They proved that
+adding an intermediate latent between Bob and Charlie in the extended Bell
+scenario enlarges the set of correlations, through monogamy relations such as
+$\mathrm{CHSH}(A,B\mid X,Y)+2\langle B_YC_{XY}\rangle\le4$, and that the
+positions of intermediate latents matter, with quantum-specific bounds
+computed by an adapted quantum inflation hierarchy~\cite[Secs.~III--V]{CW2025}.
+All their separating protocols use classical intermediate latents. For the
+two networks of their Fig.~8, the station-sharing argument that realizes
+\eqref{eq:cw} in $T$ has no obvious analogue in $P$, which led them to the
+conjecture discussed above. Theorem~\ref{thm:main} shows that the monogamy
+mechanism behind their separations cannot separate $T$ from $P$ for a common
+binary output: the three pairwise stations can jointly play Bob's role,
+provided they process genuinely quantum shares.
+
+The readout uses a quantum secret-sharing code. Cleve, Gottesman and Lo
+defined $((k,n))$ threshold schemes, in which any $k$ shares reconstruct a
+quantum secret and fewer shares carry no information about it, and built them
+from quantum polynomial codes over prime fields; their basic example is a
+$((2,3))$ scheme on qutrits~\cite{CGL1999}. We use the analogous polynomial
+code over the field $\F_4$ with four elements, on four-dimensional shares, and
+only one of its properties: a logical measurement in the computational or in
+the Fourier basis can be performed transversally, and any two of the three
+classical readouts determine its outcome. No station reconstructs the secret.
+
+The approximation step uses spherical designs. A set of $N$ points on the unit
+sphere is a spherical $t$-design when its average integrates every polynomial
+of degree at most $t$ exactly; Bondarenko, Radchenko and Viazovska proved that
+designs with $N\ge C_dt^d$ points exist on the $d$-dimensional
+sphere~\cite[Thm.~1]{BRV2011}, which bounds the size of our construction.
+
+\section{Reading out one outcome at three stations}\label{sec:readout}
+
+\subsection{A sharing code over the field with four elements}
+
+Write $\F_4=\{0,1,\omega,\omega^2\}$ with $\omega^2=\omega+1$, and let
+$t=(t_1,t_2,t_3)=(1,\omega,\omega^2)$. The absolute trace
+$\tr(u)=u+u^2$ takes values in $\{0,1\}$, and $\chi(u)=(-1)^{\tr(u)}$ is a
+nontrivial additive character of $\F_4$. On a four-dimensional register with
+basis $\{\ket u\}_{u\in\F_4}$, the Fourier vectors are
+$\ket{\hat a}=\frac12\sum_u\chi(au)\ket u$. The source encodes a register by
+the isometry
+\begin{equation}\label{eq:code}
+  \ket s\longmapsto\frac12\sum_{r\in\F_4}\ket{s+t_1r}\ket{s+t_2r}\ket{s+t_3r},
+\end{equation}
+the polynomial code of degree one of Cleve, Gottesman and Lo written over
+$\F_4$, and sends share $i$ to station $i$.
+
+\begin{lemma}\label{lem:readout}
+Let each station measure its share in the Fourier basis, with outcome $a_i$.
+On the encoded state of $\ket s$ the outcome triple $(a_1,a_2,a_3)$ has amplitude
+\[
+  \tfrac14\,\mathbf 1\Bigl[\textstyle\sum_it_ia_i=0\Bigr]\,
+  \chi\Bigl(s\textstyle\sum_ia_i\Bigr).
+\]
+Hence any two of the $a_i$ determine the third and the logical outcome
+$\sum_ia_i$, and the four admissible triples with a given logical outcome $a$
+have effects summing to the projector onto $\ket{\hat a}$. Similarly, the
+computational readouts of the shares are the values at $t_1,t_2,t_3$ of a
+polynomial of degree one whose constant term is the logical value, so any two
+of them determine it.
+\end{lemma}
+
+\begin{proof}
+The amplitude is
+$\frac1{16}\sum_r\chi\bigl(\sum_ia_i(s+t_ir)\bigr)
+=\frac1{16}\chi\bigl(s\sum_ia_i\bigr)\sum_r\chi\bigl(r\sum_it_ia_i\bigr)$,
+and the last sum equals $4$ if $\sum_it_ia_i=0$ and $0$ otherwise. The linear
+form $(a_1,a_2,a_3)\mapsto\sum_it_ia_i$ has all coefficients nonzero, so two
+of the $a_i$ fix the third. For each logical value $a$ the system
+$\sum_it_ia_i=0$, $\sum_ia_i=a$ has four solutions, because the vectors $t$ and
+$(1,1,1)$ are linearly independent. Each solution contributes the effect
+$\frac1{16}\bigl|\sum_s\chi(sa)\ket s\bigr\rangle\bigl\langle\cdot\bigr|
+=\frac14\ket{\hat a}\bra{\hat a}$, and the four add up to the projector. The
+statement on computational readouts is Lagrange interpolation on two of the
+three points.
+\end{proof}
+
+Since the effects are compressions of a projective measurement on the shares,
+the correlations with any reference system, and in particular with Alice, are
+those of the logical measurement. In network $P$ each station sends its
+classical readouts to both of its children; each child holds the readouts of
+two stations and computes the logical outcome, and the three children obtain
+the same value. No quantum share is copied.
+
+\subsection{Measuring a swap and an involutive permutation}
+
+Given two encoded registers, each station applies $(u,v)\mapsto(u,v+u)$ to its
+two shares. By linearity of~\eqref{eq:code} this applies the same map to the
+logical registers. The station then reads its first share in the Fourier basis
+and its second in the computational basis. By Lemma~\ref{lem:readout}, every
+child obtains the logical outcomes $(a,h)$ of the measurement in the basis
+\[
+  \ket{\beta_{a,h}}=\frac12\sum_{u\in\F_4}\chi(au)\ket u\ket{u+h},
+  \qquad a,h\in\F_4 .
+\]
+Exchanging the two registers maps $\ket{\beta_{a,h}}$ to
+$\chi(ah)\ket{\beta_{a,h}}$, because $-h=h$ in characteristic two. The sign
+$\chi(ah)$ is therefore the outcome of a measurement of the swap operator,
+known to all three children.
+
+For $L$ sites, encode a vector $\ket j$, $j=1,\dots,L$, as $L$ logical
+registers in the state $\ket0$ except the $j$th, in the state $\ket1$. An
+involutive permutation $\pi$ of the sites is a product of disjoint
+transpositions. Measuring the swap of each transposed pair and multiplying the
+signs (the empty product is $+1$) measures $\pi$ on the single-excitation
+subspace: the two effects are $\bigl(I\pm\prod_kS_k\bigr)/2$, where $S_k$ are
+the commuting swaps, and $\prod_kS_k$ acts on the single-excitation subspace as
+the permutation matrix of $\pi$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{Reduction.} In the given realization let Bob's binary measurement for
+setting $y$ have effects $(I\pm M_y)/2$ on $\C^d$, where $M_y$ is a Hermitian
+contraction. The reflection
+\[
+  U_y=\begin{pmatrix}M_y&(I-M_y^2)^{1/2}\\(I-M_y^2)^{1/2}&-M_y\end{pmatrix}
+  ,\qquad U_y^2=I,
+\]
+on $\C^{2d}$ compresses to $M_y$ on the first block, so it suffices to realize
+$\eta\,U_y$ as the compression of a binary observable that the three children
+read out jointly, with a common isometry for all $y$. Write $D=2d$ (or $D=d$
+when the $M_y$ are already reflections) and identify $\C^D$ with $\R^n$,
+$n=2D$.
+
+\emph{Quadrature.} Fix an integer $m\ge1$ and points $z_1,\dots,z_N$ on the
+unit sphere of $\C^D$ forming a real spherical $(m+1)$-design~\cite{BRV2011}.
+Their second moments give $\frac DN\sum_iz_iz_i^\dagger=I$, so the matrix $F$
+with rows $\sqrt{D/N}\,z_i^\dagger$ is an isometry $\C^D\to\C^N$. Put
+$f(t)=(1+t)^m$, let $c$ be the mean of $f$ of the first coordinate under the
+uniform measure $\sigma$ on the sphere, and define for each $y$
+\[
+  K_{ij}=\frac{f\bigl(\Real\langle z_i,U_yz_j\rangle\bigr)}{Nc}.
+\]
+Since $U_y$ is Hermitian, $K$ is symmetric; it is entrywise nonnegative, and
+its rows sum to $1$ because the design integrates $f$ exactly. For a unit
+vector $w$, rotational invariance gives
+$\int f(\Real\langle w,z\rangle)\,z\,d\sigma(z)=c\lambda w$ with
+\[
+  \lambda=\frac{m}{m+n-1}.
+\]
+Indeed only the component along $w$ survives, and under $\sigma$ the
+variable $(1+t)/2$, with $t=\Real\langle w,z\rangle$, has the beta
+distribution with both parameters $(n-1)/2$; the weight $(1+t)^m$ adds $m$ to
+the first parameter, and the weighted mean of $t$ is $\lambda$. The integrand
+has degree $m+1$, so the design computes it exactly; with $w=U_yz_i$ this
+gives $KF=\lambda FU_y$.
+
+\emph{Permutations.} By Birkhoff's theorem the doubly stochastic matrix $K$ is
+a convex combination $K=\sum_Rq_RR$ of permutation matrices: by Hall's
+marriage theorem the positive entries of $K$ contain a permutation, which can
+be subtracted with weight equal to its smallest entry, and this terminates. On
+$2N$ sites let
+\[
+  S_R=\begin{pmatrix}0&R\\R^{\mathsf T}&0\end{pmatrix},\qquad
+  V\psi=\tfrac1{\sqrt2}(F\psi,F\psi).
+\]
+Each $S_R$ is an involutive permutation, $V$ is an isometry independent of
+$y$, and, since $K$ is symmetric,
+$V^\dagger\bigl(\sum_Rq_RS_R\bigr)V=\frac12F^\dagger(K+K^{\mathsf T})F
+=\lambda U_y$.
+
+\emph{Protocol.} The source prepares Alice's system and the system $\C^d$ as
+in the given realization, embeds the latter into the first block of $\C^D$,
+applies $V$, encodes each of the $2N$ sites by~\eqref{eq:code}, and sends
+share $i$ of every register to station $i$. It also samples, for each value of
+$y$, a permutation $R$ with probability $q_R$, a coin that is heads with
+probability $\eta/\lambda$, and a fair bit, and sends these classical data to
+all three stations. Station $i$ receives $y$, measures the involutive
+permutation $S_R$ of Section~\ref{sec:readout} if the coin is heads, and
+otherwise forwards the fair bit. Every child outputs the common sign. The
+binary observable read out on the original system is then
+$\frac\eta\lambda\lambda M_y=\eta M_y$, which is~\eqref{eq:target}. Choosing
+$m\ge\max\{1,\eta(n-1)/(1-\eta)\}$ ensures $\lambda\ge\eta$. The number of
+logical registers is $2N$, which is $O\bigl((m+1)^{n-1}\bigr)$ for fixed
+$n$ by~\cite[Thm.~1]{BRV2011}; the classical data grow with the number of
+settings. \qed
+
+\section{Exact constructions}\label{sec:exact}
+
+\subsection{Finite groups and the CHSH witness}
+
+\begin{proposition}\label{prop:finite}
+If the reflections $U_y$ generate a finite group $G$, the network $P$
+realizes the distribution~\eqref{eq:target} with $\eta=1$.
+\end{proposition}
+
+\begin{proof}
+The map $\psi\mapsto\bigl(g\psi/\sqrt{|G|}\bigr)_{g\in G}$ is an isometry
+$\C^D\to\C^{|G|D}$. Replacing $\psi$ by $U_y\psi$ permutes the blocks by
+$g\mapsto gU_y$, an involution without fixed points when $U_y\neq I$; it is
+the involutive permutation of the $|G|D$ coordinates that exchanges
+coordinate $k$ of blocks $g$ and $gU_y$, and its compression is $U_y$.
+Section~\ref{sec:readout} measures it.
+\end{proof}
+
+For Corollary~\ref{cor:cw}, take the state
+$\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$, Alice's observables
+$(Z\pm X)/\sqrt2$ and Bob's observables $Z$ and $X$. The correlators are
+$(1,1,1,-1)/\sqrt2$, the marginals are uniform and the CHSH value is
+$2\sqrt2$. The group generated by $Z$ and $X$ is finite, of order eight, so
+Proposition~\ref{prop:finite} applies. Equivalently, $Z$ and $X$ can be read
+out directly by the code of Section~\ref{sec:readout} restricted to the
+logical labels $0$ and $1$, with the Fourier outcomes grouped according to
+$\chi(a)$.
+
+\begin{remark}
+Within this construction, $\eta=1$ requires a finite group. Suppose a common
+isometry $V$ and involutive permutations $S$ satisfy
+$V^\dagger\,\mathbb E[S]\,V=U$ with $U$ a reflection. On the eigenspace of
+$U$ with eigenvalue $\pm1$, every term of the average has expectation at most
+one in absolute value, so each $S$ in the mixture satisfies $SV\psi=\pm V\psi$;
+hence $SV=VU$, the image of $V$ is invariant, and the $U_y$ lie in the image of
+the finite group generated by the restricted permutations.
+\end{remark}
+
+\subsection{One qubit, every direction, 240 sites}
+
+For $D=2$ the polynomial $f$ can be replaced by any nonzero polynomial of
+degree at most $10$ that is nonnegative on $[-1,1]$, with the $120$ vertices of
+the $600$-cell, which form a spherical $11$-design on the unit sphere of
+$\R^4=\C^2$ (checked exactly in $\mathbb Q(\sqrt5)$ by the checker of
+Section~\ref{sec:verif}). Let
+$U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$ be the Chebyshev polynomials of
+the second kind, orthonormal for the density $(2/\pi)\sqrt{1-t^2}$ of the
+first coordinate on this sphere, and take
+\[
+  f(t)=\Bigl[\sum_{j=0}^{5}\sin\Bigl(\frac{(j+1)\pi}{7}\Bigr)U_j(t)\Bigr]^2 .
+\]
+The recurrence $2tU_j=U_{j-1}+U_{j+1}$, with $U_{-1}=0$, writes $\lambda$ as
+the Rayleigh quotient of the $6\times6$ tridiagonal matrix with zero diagonal
+and $\frac12$ on the two adjacent diagonals, and the sine vector is its
+eigenvector for the largest eigenvalue. Hence
+\[
+  \lambda=\cos\frac\pi7\approx0.900969,
+\]
+and every family of binary qubit measurements, with any finite number of
+settings, is realized in $P$ with visibility $\cos(\pi/7)$ on $2N=240$ logical
+registers. The number of registers does not depend on the number of settings.
+
+\section{Four outcomes: an obstruction and an open problem}\label{sec:obstruction}
+
+The method extends to more outcomes if the stations can read out, from a
+common encoding, the joint eigenspaces of several commuting involutions. The
+single-excitation encoding fails already for the simplest such task.
+
+\begin{statementframe}
+\begin{theorem}\label{thm:obstruction}
+Consider the four normalized rows of the Walsh matrix of order four as
+equiprobable states in the single-excitation subspace of four qubits. No fixed
+Clifford circuit followed by a computational-basis measurement and classical
+decoding identifies the row with probability greater than $3/4$, even with an
+arbitrary ancillary state independent of the row.
+\end{theorem}
+\end{statementframe}
+
+Here a Clifford circuit is a unitary that maps Pauli operators to Pauli
+operators under conjugation.
+
+\begin{proof}
+A sign change of one coordinate of the single-excitation subspace is the
+restriction of the Pauli operator $Z$ on the corresponding site. Conjugating it
+by the circuit gives a Pauli operator, which permutes the computational basis
+up to phases. The multiset of effects of the measurement, restricted to the
+subspace and averaged over the ancillary state, is therefore invariant under
+conjugation by every such sign change. Changing one sign maps the Walsh basis
+to a basis whose overlaps with the original one all have modulus $\frac12$,
+and by invariance the optimal decoding success probabilities of the two bases
+are equal. For each effect $E$, the best contributions of the two bases are
+$\bra{w}E\ket{w}+\bra{w'}E\ket{w'}\le\bigl(1+\tfrac12\bigr)\Tr E$, since two
+rank-one projectors with overlap $\frac12$ sum to an operator of norm
+$\frac32$. Summing over the effects, whose traces add up to $4$, and weighting
+by the prior $\frac14$, the two success probabilities add up to at most
+$\frac32$, so each is at most $\frac34$.
+\end{proof}
+
+The theorem concerns this readout only; it does not bound all protocols in
+$P$. It motivates a change of encoding.
+
+\begin{conjecture}\label{conj:klein}
+Given finitely many permutation actions of the Klein four-group
+$(\Z/2\Z)^2$ on one finite set, there is a common isometry into a system of
+qubits such that, for each action, a fixed Clifford circuit followed by a
+computational-basis measurement and decoding measures the four joint
+eigenspaces of the action to any prescribed accuracy in the operator norm of
+the compressed effects.
+\end{conjecture}
+
+To stay within the readout of Section~\ref{sec:readout}, the circuits may be
+restricted to binary additions followed by $X$ or $Z$ readouts, which the
+$\F_4$ code implements by addition and coarse-graining. A single action can be
+diagonalized directly. The first test case consists of the two regular actions
+on $\{1,2,3,4\}$ and on $\{2,3,4,5\}$, each fixing the remaining point;
+Theorem~\ref{thm:obstruction} shows that the single-excitation encoding fails
+already for the first. An injective assignment of binary strings that makes
+both quadruples affine planes is also impossible: the binary sum of the
+strings of each quadruple would vanish, and subtracting the two relations
+would give points $1$ and $5$ the same string. A successful encoding must
+therefore use superpositions or several strings per point.
+
+\begin{proposition}\label{prop:conditional}
+If Conjecture~\ref{conj:klein} holds with binary additions and $X$ or $Z$
+readouts, then the sets of distributions of $T$ and $P$ with $b=c=d$ and a
+four-valued $b$ have the same closure, and so do those with a three-valued
+$b$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+Dilate the four-outcome measurements of the station to projective
+measurements $\{P_{y,h}\}$ on a common space, by the isometry
+$\psi\mapsto\bigl(\sqrt{E_{y,h}}\psi\bigr)_h$ extended to a unitary for each
+$y$. Label the outcomes by the characters $h$ of the Klein group $G$; the
+unitaries $U_y(g)=\sum_hh(g)P_{y,h}$ are then actions of $G$, and it
+suffices to approximate them simultaneously by permutation actions on a common
+isometric image. Take $4L$ independent uniform points $z_i$ on the unit sphere
+of $\C^D$, and for each $y$ another $L$ independent points, each listed
+together with its four images under $U_y(G)$; each list carries the regular
+action on its blocks of four. All empirical measures converge to $\sigma$,
+so each list can be matched to the first with mean squared distance tending
+to zero (match within the cells of a fine partition, then the few remaining
+points arbitrarily). The matrix $F$ with rows $\sqrt{D/(4L)}\,z_i^\dagger$
+satisfies $F^\dagger F\to I$, and for each $y$ the matrix built from the
+matched list intertwines the transported permutations with $U_y(g)$ exactly,
+because every element of $G$ is its own inverse and $U_y(g)$ is Hermitian, and
+it differs from $F$ by $o(1)$ in Frobenius norm. The polar part
+$F(F^\dagger F)^{-1/2}$ is therefore a common isometry that intertwines up to
+$o(1)$, and the conjecture supplies the readout. A three-valued output is a
+coarse-graining of a four-valued one.
+\end{proof}
+
+\section{Limitations}
+
+Theorem~\ref{thm:main} gives equality of closures, not of the exactly
+realizable sets: a distribution of $T$ with a common binary output and an
+infinite group generated by Bob's reflections could still be a limit of
+distributions of $P$ without being attained. The construction is finite but
+large, with $O\bigl((m+1)^{n-1}\bigr)$ registers for visibility
+$1-O\bigl((n-1)/m\bigr)$, and it uses shared classical randomness distributed
+by the source. The general question of Centeno and Wolfe, in particular for
+three independent bits without agreement, remains open; Proposition~\ref{prop:conditional}
+depends on Conjecture~\ref{conj:klein}, and Theorem~\ref{thm:obstruction}
+excludes only one readout.
+
+A search on 12 December 2026 of arXiv (the source and its three versions,
+work citing the intermediate-latent question, and later papers by its authors)
+and of the public repositories that collect AI-assisted solutions of open
+problems found no earlier treatment of the subcase studied here. The search
+of the literature citing~\cite{CW2025} is incomplete, and the result has not
+been refereed.
+
+\emph{Provenance.} The protocol, the proofs and a first version of this note,
+in French, were produced by the AI system Astra, which also translated it
+into English. Opus 5.5 checked the proofs, wrote the verification script and
+rewrote the manuscript in its present form. The research was directed by
+Jean-Philippe Bruneton.
+
+\section{Verification}\label{sec:verif}
+
+The public entry directory is
+\href{https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/intermediate-latents-shared-bit}{\texttt{research/entries/intermediate-latents-shared-bit}}.
+The checker
+\href{\repo/checks/verify_shared_bit.py}{\texttt{verify\_shared\_bit.py}}
+verifies in integer arithmetic that the code~\eqref{eq:code} is an isometry,
+that its transversal Fourier readout has the amplitudes of
+Lemma~\ref{lem:readout} and sums to the logical Fourier projectors, and that
+all $4\,096$ physical records of the transversal Bell measurement on two
+encoded registers have effects summing to the identity, give the same logical
+outcomes to the three children, and have signed sum equal to the logical swap.
+It verifies in exact arithmetic in $\mathbb Q(\sqrt5)$ that the $120$
+vertices of the $600$-cell integrate all $1\,365$ monomials of degree at most
+$11$ exactly, and that the overlaps used in Theorem~\ref{thm:obstruction} have
+modulus $\frac12$. A floating-point check of $\lambda=\cos(\pi/7)$ and of
+$KF=\lambda FU$ for random qubit reflections is illustrative and plays no
+role in the proofs. The record is
+\href{\repo/data/verification_record.json}{\texttt{verification\_record.json}};
+the checker needs Python~3 and NumPy.
+
+\begin{thebibliography}{9}
+
+\bibitem{CW2025}
+D. Centeno and E. Wolfe,
+\emph{Distinguishing quantum causal scenarios with indistinguishable classical
+analogs: The significance of intermediate latents},
+Phys. Rev. A \textbf{112}, 042206 (2025);
+\href{https://arxiv.org/abs/2412.10238v3}{arXiv:2412.10238v3}.
+
+\bibitem{CGL1999}
+R. Cleve, D. Gottesman and H.-K. Lo,
+\emph{How to share a quantum secret},
+\href{https://arxiv.org/abs/quant-ph/9901025v1}{arXiv:quant-ph/9901025v1} (1999).
+
+\bibitem{BRV2011}
+A. Bondarenko, D. Radchenko and M. Viazovska,
+\emph{Optimal asymptotic bounds for spherical designs},
+\href{https://arxiv.org/abs/1009.4407v3}{arXiv:1009.4407v3} (2011).
+
+\bibitem{OQMPF1}
+Open Quantum Problems, proposal PF1,
+\emph{Distinguishing the Centeno--Wolfe causal structures with intermediate
+latents},
+\href{https://openquantumproblems.com/np/PF1}{openquantumproblems.com/np/PF1}.
+
+\end{thebibliography}
+\end{document}
