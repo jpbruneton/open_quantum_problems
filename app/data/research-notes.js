@@ -36,7 +36,7 @@ export const NEW_RESEARCH_NOTES = [
       { label: "Wu, Yu & Mølmer, Entropic uncertainty relation for mutually unbiased bases (Phys. Rev. A 2009)", doi: "https://doi.org/10.1103/PhysRevA.79.022104", arxiv: "https://arxiv.org/abs/0811.2298", note: "Recalls the bound 6 log₂3 ≈ 9.510 for six bases in dimension five." },
       { label: "Brierley, Weigert & Bengtsson, All mutually unbiased bases in dimensions two to five (Quantum Inf. Comput. 2010)", arxiv: "https://arxiv.org/abs/0907.4097v2", note: "The complete set in dimension five is unique up to equivalence, so one set suffices." },
       { label: "Fiorentino & Weigert, Uncertainty relations for the support of quantum states (J. Phys. A 2022)", doi: "https://doi.org/10.1088/1751-8121/aca9a4", arxiv: "https://arxiv.org/abs/2209.09817v2", note: "Proves that the same 300 states minimize the total support over the six bases of C⁵ (Theorem 9); the note shows that they are exactly the entropy minimizers." },
-      { label: "Li, Sharp total-support uncertainty for the standard complete set of mutually unbiased bases (2026 preprint)", arxiv: "https://arxiv.org/abs/2609.16030v2", note: "For d = 5 the support extremizers are the two-vector superpositions, a family that contains the entropy minimizers." },
+      { label: "Li, Sharp total-support uncertainty for the standard complete set of mutually unbiased bases (2026 preprint)", arxiv: "https://arxiv.org/abs/2609.16030v2", note: "Classifies the support extremizers in every prime dimension p ≥ 5; for d = 5 there are exactly 300 of them, the same rays as the entropy minimizers." },
     ],
   },
   {
