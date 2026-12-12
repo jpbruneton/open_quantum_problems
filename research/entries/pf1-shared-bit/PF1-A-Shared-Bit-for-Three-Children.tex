@@ -1,0 +1,207 @@
+% English translation of PF1-bit-commun.pdf, 12 December 2026.
+% Self-contained manuscript. Run pdflatex twice. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=23pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{teal}{HTML}{006C68}
+\definecolor{rulegray}{HTML}{A8C5C4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={PF1 | A Shared Bit for Three Children},
+  pdfsubject={Quantum causal structures with intermediate latent nodes},
+  pdfdisplaydoctitle=true]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}PF1\quad / \quad\topic}
+\fancyhead[R]{\sffamily\footnotesize 12 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\scriptsize\color{teal}OPEN QUANTUM PROBLEMS\quad / \quad PRIVATE RESEARCH NOTE}
+\fancyfoot[R]{\sffamily\footnotesize\thepage\ / 6}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\newcommand{\topic}{}
+\newcommand{\pageheading}[2]{%
+  \renewcommand{\topic}{#1}\pdfbookmark[1]{#2}{page\thepage}%
+  {\fontsize{23}{27}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\(\square\)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pageheading{MAIN RESULT}{A shared bit for three children}
+
+{\large\color{teal}In the two networks of Centeno and Wolfe, the sets of distributions with a common binary output \(b=c=d\) have the same closure. The simulation preserves agreement exactly. The only noise affects the shared bit, and it can be made arbitrarily small.\par}
+
+\subhead{The two models}
+In model \(T\), a single quantum source supplies Alice and one intermediate node whose children are \(B,C,D\). In model \(P\), a single source supplies Alice and three intermediate nodes whose respective pairs of children are \(BC,BD,CD\). Alice receives \(x\) and outputs \(a\). Every intermediate node receives the same setting \(y\). The children have no further settings. We allow local channels and arbitrary finite dimensions. The three quantum inputs to the intermediate nodes in \(P\) may be entangled.
+
+We can combine the three intermediate nodes of \(P\) into a single node in \(T\). In \(T\), pulling the children's measurements back to the input of that node gives an ordinary measurement with outcome \((b,c,d)\). Conversely, the node can measure the triple and send each component to the corresponding child. Under the agreement constraint, it therefore suffices to study a binary measurement on the system opposite Alice.
+
+\subhead{Theorem 1 \enspace Exact simulation at a prescribed visibility}
+Let \(p(a,s\mid x,y)\) be a finite-dimensional bipartite quantum distribution with \(s\in\{-1,+1\}\). For every real \(0\leq\eta<1\), network \(P\) realizes exactly, in finite dimension, the distribution that vanishes off the diagonal \(b=c=d=s\) and on that diagonal satisfies
+\[
+  \boxed{\displaystyle
+  p_\eta(a,s,s,s\mid x,y)
+  =\eta\,p(a,s\mid x,y)+(1-\eta)\frac{p(a\mid x)}{2}.}
+\]
+The construction leaves Alice's system and measurements unchanged. It reproduces the noisy measurement effects for every input state, even one entangled with a reference system. The finite alphabets of \(x,a,y\) are arbitrary.
+
+For each \(x,y\), the total variation distance to the target distribution is at most \((1-\eta)/2\). Hence the two sets restricted to binary agreement have the same closure. The conclusion also holds if we first take the closure and then impose agreement. Simply retain the \((a,b)\) marginal of each approximating distribution and simulate \(b\) as the shared bit with \(\eta\) tending to \(1\).
+
+\subhead{Scope}
+No continuous function of the probabilities can separate such a point of \(T\) from all distributions in \(P\) by a uniform positive margin. A distribution in \(T\) could still be a limit of distributions in \(P\) without being attained in \(P\). For three bits without the agreement constraint, the joint measurement may have eight outcomes. The theorem does not cover that case.
+
+\newpage
+\pageheading{CONSTRUCTION}{Measuring an involutive permutation}
+
+\subhead{1 \enspace Simultaneous readout by the three children}
+Work over the field \(\F_4=\{0,1,\omega,\omega^2\}\), with \(\omega^2=\omega+1\). Write \(t=(1,\omega,\omega^2)\) and \(\chi(u)=(-1)^{\tr(u)}\), where \(\tr(u)=u+u^2\). For a four-dimensional register, the source applies the following polynomial isometry, a variant of the code of Cleve, Gottesman and Lo~[2].
+\[
+  \ket{s}\ \longmapsto\
+  \frac12\sum_{r\in\F_4}\ket{s+t_1r,\,s+t_2r,\,s+t_3r}.
+\]
+Each intermediate node receives one share. In the computational basis, any pair of outcomes determines \(s\) by interpolation. In the Fourier basis, with coefficients \(\chi(au)/2\), the amplitude of the outcome triple \(\boldsymbol a=(a_1,a_2,a_3)\) on input \(\ket{s}\) is
+\[
+ \frac14\,\mathbf{1}\!\left[\sum_{i=1}^3 t_i a_i=0\right]
+       \chi\!\left(s\sum_{i=1}^3 a_i\right).
+\]
+Indeed, the sum over \(r\) vanishes unless the indicated constraint holds. Any two values thus determine the third and the logical outcome \(\sum_i a_i\). Each logical outcome has four admissible triples because the rows \(t\) and \((1,1,1)\) are linearly independent. Their effects sum to exactly the corresponding Fourier projector. The amplitude calculation also ensures the correct correlations with any reference system.
+
+\subhead{2 \enspace Measuring a swap of two registers}
+Given two separately encoded registers, each intermediate node can apply the addition \((u,v)\mapsto(u,v+u)\) to its two shares. By linearity of the code, this implements logical addition. It merely reparametrizes the two summation variables. We then read the first register in the Fourier basis and the second in the computational basis. The logical outcomes \((a,h)\) describe a Bell measurement with basis vectors
+\[
+   \frac12\sum_{u\in\F_4}\chi(au)\ket{u,u+h}.
+\]
+Swapping the two registers multiplies this vector by \(\chi(ah)\), since \(h=-h\). Each intermediate node sends both children a classical copy of its two physical readouts along with the necessary setting information. All three children therefore recover the same sign. No quantum share is copied.
+
+\subhead{3 \enspace From swaps to a permutation}
+For \(L\) sites, encode \(\ket{j}\) in \(L\) registers, all set to \(0\) except the \(j\)th, which is set to \(1\). Every permutation equal to its inverse is a product of disjoint swaps. Perform the Bell measurements above in parallel and multiply their signs. This measures the permutation on the single-excitation subspace. Indeed, expanding the spectral projectors shows that the two parity effects are \((I\pm\prod_k S_k)/2\), where the \(S_k\) are the swaps. A fixed point requires no readout. The empty product is~\(+1\).
+
+\newpage
+\pageheading{PROOF OF THEOREM 1}{From measurements to permutations}
+
+\subhead{4 \enspace A common quadrature rule}
+A binary measurement with effects \((I\pm M)/2\) has a Hermitian contraction \(M\) on \(\C^d\) as its observable. Dilate it to a reflection on \(\C^{2d}\) by setting
+\[
+ U=\begin{pmatrix}M&(I-M^2)^{1/2}\\ (I-M^2)^{1/2}&-M\end{pmatrix},
+ \qquad U^2=I.
+\]
+The embedding into the first block works for every setting. Let \(D\) be the dimension after this step, which is optional for an already projective family.
+
+Identify \(\C^D\) with \(\R^n\), where \(n=2D\), and equip the unit sphere with uniform probability measure \(\sigma\). For an integer \(m\geq1\), choose \(N\) points \(z_i\) on the sphere whose average integrates every real polynomial of degree at most \(m+1\) exactly. Such configurations exist~[3]. Their second moments make the matrix \(F\) with rows \(\sqrt{D/N}\,z_i^\dagger\) a complex isometry.
+
+For each reflection \(U\), set
+\[
+ K_{ij}=\frac{f(\re\langle z_i,Uz_j\rangle)}{Nc},
+ \qquad f(t)=(1+t)^m,
+\]
+where \(c\) is the mean of \(f(t)\) for the first coordinate \(t\) under \(\sigma\). The matrix \(K\) is symmetric and entrywise nonnegative, and every row sums to \(1\). For any unit vector \(w\), rotational invariance gives
+\[
+ \int f(\re\langle w,z\rangle)\,z\,d\sigma(z)=c\lambda w,
+ \qquad \lambda=\frac{m}{m+n-1}.
+\]
+Indeed, only the real direction \(w\) survives. The coefficient \(\lambda\) is the mean of \(t\) weighted by \(f\). Before weighting, \((1+t)/2\) has a beta distribution with both parameters equal to \((n-1)/2\), since the spherical coordinate density is proportional to \((1-t^2)^{(n-3)/2}\). Weighting adds \(m\) to the first parameter. The quadrature rule is exact through degree \(m+1\). Taking \(w=Uz_i\) and using \(U^\dagger=U\) yields \(KF=\lambda FU\).
+
+\subhead{5 \enspace A finite mixture of swaps}
+By Birkhoff's theorem, \(K\) is a convex combination of permutation matrices \(R\). To see this, repeatedly subtract a permutation supported on the positive entries, with weight equal to the smallest entry on its edges. Hall's criterion guarantees a perfect matching by the row and column sums. On two copies of the index set, use the involutive permutation
+\[
+ S_R=\begin{pmatrix}0&R\\R^{\mathsf T}&0\end{pmatrix},
+ \qquad V\psi=\frac{(F\psi,F\psi)}{\sqrt2},
+ \qquad V^\dagger\,\mathbb{E}[S_R]\,V=F^\dagger KF=\lambda U .
+\]
+The source samples a permutation for each \(y\) in advance, sends the table to all three intermediate nodes, and encodes by \(V\). Page~2 gives the required measurement on \(2N\) sites. For \(\lambda\geq\eta\), keep the result with probability \(\eta/\lambda\). Otherwise transmit a shared fair bit drawn at the source. Compressing to the original space gives \(\eta M\), completing the proof.\qedmark
+
+For fixed \(n\), [3] allows \(N=O((m+1)^{n-1})\). It suffices to take \(m\geq\max\{1,\eta(n-1)/(1-\eta)\}\). The cost \(2N\) counts logical registers before sharing and excludes the classical table. No convergence in fixed dimension is assumed.
+
+\newpage
+\pageheading{EXACT RESULTS AND CHECKS}{Two finite constructions}
+
+\subhead{A family of sharp measurements}
+If the reflections \(U_y\) generate a finite group \(G\), visibility \(1\) is attainable. The map sending \(\psi\) to the blocks \(g\psi/\sqrt{|G|}\) indexed by \(g\in G\) is an isometry. Replacing the input by \(U_y\psi\) permutes these blocks by \(g\mapsto gU_y\). It therefore suffices to swap their coordinates in pairs as on page~2.
+
+Conversely, suppose we use a common isometry and involutive permutations. If a compressed permutation is a reflection, the compression preserves the norm of every vector. The component outside the image must therefore vanish. The image is invariant, and the action factors through a finite group. This remains true for a mixture of permutations whose compression is a reflection, by extremality on each of the two eigenspaces. This criterion applies only to this construction.
+
+Equatorial axes at rational multiples of \(\pi\) give a finite dihedral group. In particular, the \(Z\) and \(X\) axes yield the witness in Eq.~(5) of [1] with the Bell state \(\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2\) and Alice's measurements \((Z\pm X)/\sqrt2\). The correlators are \((1,1,1,-1)/\sqrt2\), the marginals are uniform, and \(\mathrm{CHSH}=2\sqrt2\). We can also read out \(Z\) and \(X\) directly using the code on page~2 restricted to labels \(0\) and \(1\), grouping Fourier outcomes by \(\chi(a)\). This complements the project's \(\pi/4\) case, where CHSH reaches \(2\sqrt{1+1/\sqrt2}\).
+
+\subhead{One qubit, all directions, 240 sites}
+For \(D=2\), we can replace \(f\) by any nonzero polynomial of degree at most \(10\) that is nonnegative on \([-1,1]\), and use the \(120\) vertices of the 600-cell on the unit sphere in \(\R^4\). The verification script \texttt{verifier\_pf1.py} in the original source archive checks the quadrature rule through degree \(11\) exactly in \(\mathbb{Q}(\sqrt5)\). For \(t=\cos\theta\), the polynomials
+\[
+  U_j(t)=\frac{\sin((j+1)\theta)}{\sin\theta}
+\]
+are orthonormal for the density \((2/\pi)\sqrt{1-t^2}\). Take
+\[
+  f(t)=\left[\sum_{j=0}^{5}\sin\!\left(\frac{(j+1)\pi}{7}\right) U_j(t)\right]^2 .
+\]
+The recurrence \(2tU_j=U_{j-1}+U_{j+1}\), with \(U_{-1}=0\), expresses \(\lambda\) as the Rayleigh quotient of the \(6\times6\) tridiagonal matrix with zero diagonal and \(1/2\) on both adjacent diagonals. The vector of sine coefficients is its first mode, giving
+\[
+ \lambda=\cos(\pi/7)\approx 0.900969 .
+\]
+The number of quantum sites is independent of the finite number of settings. The classical table depends on that number.
+
+\subhead{Independent verification}
+The script computes the physical effects of all \(4\,096\) Bell measurement records for two qubits without invoking the logical identity. It verifies in integer arithmetic that the effects are normalized, the three children agree, and the signed sum equals the swap. The check of \(KF\) on six real or complex matrices is numerical and plays no role in the proof.
+
+\newpage
+\pageheading{OBSTRUCTION AND OPEN QUESTION}{The first obstacle with four outcomes}
+
+\subhead{Theorem 2 \enspace A bound on nonadaptive readout}
+Consider the four normalized rows of the order-four Walsh matrix as equiprobable states in the single-excitation subspace of four qubits. A fixed Clifford circuit followed by a computational-basis measurement and classical decoding cannot identify the row with probability greater than \(3/4\), even with an arbitrary ancillary state independent of the row. Here a Clifford circuit is a unitary that maps Pauli operators to Pauli operators by conjugation.
+
+\emph{Proof.} Any choice of sign flips on the four coordinates is implemented by a product of \(Z\) operators on the sites. Conjugating this product by the circuit gives a Pauli operator, which permutes the final measurement basis vectors up to phases. Thus the multiset of effects restricted to the subspace, counted before decoding, is invariant under conjugation by each such sign flip. This remains true after taking the expectation in the ancillary state.
+
+Flipping just one sign maps the Walsh basis to a basis whose overlaps with the original basis all have modulus \(1/2\). By invariance, the optimal decoding probabilities for the two bases with this same measurement are equal. For each effect \(E\), the sum of its best contributions for the two bases, before weighting by the prior, is at most \((3/2)\tr E\). Indeed, the sum of the two selected rank-one projectors has norm \(1+1/2\). Summing over effects gives \(\sum_E\tr E=4\), and the prior contributes a factor of \(1/4\). The two success probabilities therefore sum to at most \(3/2\), proving the bound.\qedmark
+
+This restriction does not apply to all protocols in network \(P\).
+
+\subhead{Working conjecture \enspace Changing the encoding}
+Given a finite family of permutation actions of the Klein four-group \((\mathbb{Z}/2\mathbb{Z})^2\) on the same finite set, does there exist a common isometry into a system of qubits that allows us to measure the four joint eigenspaces of each action to arbitrary accuracy, using a fixed Clifford circuit for each setting followed by decoding?
+
+We measure the error in the operator norm of the compressed effects. To stay within the protocol of page~2, one can restrict the circuits to binary additions followed by \(X\) or \(Z\) readouts. These can be implemented by addition in \(\F_4\) and coarse-graining.
+
+A single action can be diagonalized directly. The first proposed test consists of the two regular actions on \(\{1,2,3,4\}\) and \(\{2,3,4,5\}\), each fixing the remaining point. By Theorem~2, the single-excitation encoding fails already for the first action. A new encoding must work for both. The next page explains why a general construction would suffice.
+
+We can already rule out one simple approach on these five points. If an injective assignment of binary strings makes both quadruples affine planes, the binary sum of the strings in each quadruple is zero. Subtracting the two equalities forces points \(1\) and \(5\) to have the same string. The next attempt should therefore allow superpositions or several strings per point.
+
+\newpage
+\pageheading{REDUCTION AND REFERENCES}{Why test the Klein four-group?}
+
+\subhead{Conditional proposition}
+A positive answer to the conjecture on page~5 in its version with additions and \(X\) or \(Z\) readouts would imply equality of the closures for all measurements with four shared outcomes, hence also for three. The number of qubits and the circuits may depend on the requested accuracy.
+
+Dilate the measurements to projective measurements on a common space. Indeed, for effects \(E_{y,h}\), map \(\psi\) to the direct sum of the vectors \(\sqrt{E_{y,h}}\,\psi\) in blocks indexed by \(h\). This isometry extends to a unitary depending on \(y\), starting from the same initial block. On this space, label the four projectors \(P_{y,h}\) by the characters \(h\) of the Klein four-group \(G\). The unitaries
+\[
+ U_y(g)=\sum_h h(g)\,P_{y,h}
+\]
+define an action of \(G\) for each setting. It suffices to approximate these actions simultaneously by permutations on a common isometric image and then take the four inverse Fourier combinations.
+
+\subhead{Discretization lemma}
+On the unit sphere of \(\C^D\), take a list of \(4L\) independent uniform points. For each \(y\), also draw \(L\) independent uniform points and list, for each of them, its four images under \(U_y(g)\), retaining repeated points. This list carries the regular action on each block of four indices. All these empirical measures converge to the uniform measure by the law of large numbers applied to the blocks.
+
+We can therefore match each list to the first with mean squared error tending to zero. To see this, partition the sphere into finitely many cells of diameter at most \(\delta\). Match points within each cell, then match the remaining points arbitrarily. Their proportion tends to zero. Finally let \(\delta\) tend to zero. Transporting the permutations along these bijections preserves the group relations.
+
+Let \(F\) have rows \(\sqrt{D/(4L)}\,z_i^\dagger\) from the first list. For each \(y\), the corresponding matrix from the matched list exactly intertwines the permutations and \(U_y(g)\), since every element of the group is its own inverse. It differs from \(F\) by \(o(1)\) in Frobenius norm. As \(F^\dagger F\) tends to \(I\), the polar correction \(F(F^\dagger F)^{-1/2}\) is a common isometry with error \(o(1)\). The conjecture would allow us to compose this isometry with the desired readout. This proves the lemma. The encoding step remains open.
+
+\subhead{Sources and limits of the literature search}
+{\small
+\hangindent=1.6em [1]\enspace D.~Centeno and E.~Wolfe, \emph{Phys. Rev. A} \textbf{112}, 042206 (2025), \href{https://arxiv.org/abs/2412.10238v3}{arXiv:2412.10238v3}, Sec.~VI, Fig.~8, Eqs.~(5) and~(6). See also the \href{https://openquantumproblems.com/np/PF1}{Open Quantum Problems entry PF1} and the \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-11-27-proposal-review.md\#pf1}{project review of 27 November 2026}.
+
+\hangindent=1.6em [2]\enspace R.~Cleve, D.~Gottesman and H.-K.~Lo, \emph{How to Share a Quantum Secret}, \href{https://arxiv.org/abs/quant-ph/9901025}{arXiv:quant-ph/9901025}.
+
+\hangindent=1.6em [3]\enspace A.~Bondarenko, D.~Radchenko and M.~Viazovska, \href{https://annals.math.princeton.edu/2013/178-2/p02}{\emph{Annals of Mathematics} \textbf{178} (2013), 443--452}.\par}
+The sources consulted do not settle the subcase studied here. The literature search is incomplete. We make no claim of priority or of a solution to PF1 in general.
+\end{document}
