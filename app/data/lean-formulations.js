@@ -22,7 +22,6 @@ export const LEAN_FORMULATIONS = {
   B14: [
     { label: "OpenAI · uniform spectral gap for the spherical Laughlin Hamiltonian", url: `${openAI}/Laughlin.lean` },
     { label: "OpenAI · planar Laughlin gap inequality", url: `${openAI}/LaughlinPlanar.lean` },
-    { label: "Aaltio · planar-to-torus transfer of the gap, with the planar inequality as a hypothesis (issue #118)", url: "https://github.com/unrendered427/laughlin-torus-gap/blob/d1f909a541fc10bb64c5c809a1f26441d2ce534f/LaughlinTorusLean.zip" },
     { label: "Hou · authors’ selected Lean endpoints for the fermionic and bosonic torus gaps", url: "https://github.com/certainpineapple/Laughlin-torus-gap/blob/22144aa114af547e6b9e17403346f372244bdfff/VERIFICATION.md" },
   ],
   B18: [

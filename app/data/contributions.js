@@ -748,23 +748,6 @@ export const CONTRIBUTORS = [
       },
     ],
   },
-  {
-    name: "Anton E. P. Aaltio",
-    login: "unrendered427",
-    about: "Author of the manuscript, which gives the Department of Applied Physics, Aalto University; proof, manuscript and Lean developed with extensive ChatGPT assistance.",
-    items: [
-      {
-        entry: "B14", issue: 118, date: "2026-12-10", role: "progress",
-        title: "A planar-to-torus transfer for the fermionic Laughlin gap",
-        summary: "A uniform planar bound H² ≥ γH transfers to the full periodized V₁ Hamiltonian on every torus with large shortest period: no spectrum in (0, δ) for δ < 1 − (1 − γ)√(3/2). With Gao's planar constant, a gap of at least 1/23 above the whole zero-energy space at flux 3N, uniformly in shear and twists for bounded aspect ratio. Second torus claim, after Hou's candidate proof of 16 October.",
-        review: "Manuscript (8 pages), Lean README and transfer notes, and Gao's Corollary 1.3 read in full. Independently checked: the contact Hamiltonian equals the projected periodized V₁ interaction on sheared, twisted tori; three zero modes and a positive gap at N ≤ 6; the strip-moment lemma and the exact rational comparisons. Lean definitions inspected; no sorry or added axiom.",
-        lean: "Transfer formalized with the planar inequality as an explicit hypothesis (1/50 from γ = 1/5); the 1/23 specialization named in the manuscript is not in the archive. Build not rerun. No badge.",
-        ai: "The author relied extensively on ChatGPT to develop the proof, search the literature, draft the manuscript and write the Lean formalization.",
-        url: "https://github.com/unrendered427/laughlin-torus-gap/blob/d1f909a541fc10bb64c5c809a1f26441d2ce534f/laughlin_gap_manuscript.pdf",
-        reportDate: "2026-12-11",
-      },
-    ],
-  },
 ];
 
 export const contributionIssueUrl = (it) => (it.issue ? issue(it.issue) : `${REPO}/pull/${it.pullRequest}`);
