@@ -133,6 +133,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.ok(getProblem("N15").progress.includes("for all 1,191 classes"), "N15: ridge closure complete (issue #105)");
   // 14 December, arXiv listing and new versions of cited sources.
   assert.equal(getProblem("E36").status, "claimed-solved", "E36: Brambilla and Perinotti, unrefereed");
+  assert.ok(getProblem("QF3").status !== "claimed-solved" && getProblem("QF3").progress.includes("issue #129") && getProblem("QF3").progress.includes("not addressed"), "QF3: Park's finite-volume screening is progress, status unchanged");
   assert.ok(!getProblem("E36").lean, "E36: the Lean file concerns the false channel extension, not the claim");
   assert.ok(getProblem("E36").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2612.17726v1")), "E36: claimed solution");
   assert.equal(getProblem("A41").status, "improved", "A41: optimal constant still open");
@@ -585,6 +586,11 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.equal(po4.status, "improved", "PO4: restricted-class bounds (issue #124)");
   assert.ok(!PRIORITY_RECORDS.find((it) => it.key === "PN6").lean, "PN6: tensor-power identification not formalized (issue #128), no badge");
   assert.ok(po4.assessment.summary.includes("issue #124") && !/F(ü|u)redi|Nesterov/.test(po4.assessment.summary), "PO4: unread external theorems not cited");
+  // Issue #130: second, independent proof of PN4, formalized in Lean by its authors (statement file read, build not rerun).
+  const pn4 = PRIORITY_RECORDS.find((it) => it.key === "PN4");
+  assert.equal(pn4.status, "claimed-solved", "PN4: research note and second proof");
+  assert.ok(pn4.lean && pn4.lean.url.includes("25047014") && pn4.lean.note.includes("not rerun"), "PN4: Lean verified from the second proof (issue #130)");
+  assert.ok(pn4.assessment.summary.includes("issue #130"), "PN4: second proof recorded");
   // 1 December 2026: PC3 moved to the catalogue as C20; its /np/ route redirects there.
   assert.deepEqual(PROMOTED_PROPOSALS.map((it) => [it.key, it.entry]), [["PC3", "C20"]]);
   for (const it of PROMOTED_PROPOSALS) assert.ok(!keys.has(it.key) && getProblem(it.entry) && !getProblem(it.entry).archive, `${it.key}: promoted to an active entry`);

@@ -114,6 +114,8 @@ Contributors may request that their full name, official affiliation(s) and links
 - [xishan2024](https://github.com/xishan2024): a Lean formalization of the Werner-state POVM steering threshold of Zhang and Chen, N21 ([#111](https://github.com/jpbruneton/open_quantum_problems/issues/111)).
 - Dong Yuan ([yuand17](https://github.com/yuand17)): claimed computer-assisted proof of a uniform gap above 1/120000 for the periodic spin-2 Heisenberg chain, proposal PM2 ([#123](https://github.com/jpbruneton/open_quantum_problems/issues/123)).
 - Chase Crawford ([ChaseCrawff](https://github.com/ChaseCrawff)): claimed BCC optimality among periodic jellium configurations with two points per cell, B19 ([#127](https://github.com/jpbruneton/open_quantum_problems/issues/127)).
+- Jiwoon Park ([jiwoonGit](https://github.com/jiwoonGit)): claimed charge screening and a free-field limit for lattice QED on a fixed twisted four-torus at weak bare charge, QF3 ([#129](https://github.com/jpbruneton/open_quantum_problems/issues/129)).
+- Yijia Zhou ([Yijia-Zhou](https://github.com/Yijia-Zhou)): a second, independent proof of the exact entropy minimum and the 300 minimizers for the six mutually unbiased bases of dimension five, with a Lean 4 formalization, proposal PN4 ([#130](https://github.com/jpbruneton/open_quantum_problems/issues/130)).
 
 ### Data layout
 

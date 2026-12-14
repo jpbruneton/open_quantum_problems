@@ -805,6 +805,23 @@ export const CONTRIBUTORS = [
       },
     ],
   },
+  {
+    name: "Jiwoon Park",
+    login: "jiwoonGit",
+    about: "Author of a manuscript on four-dimensional lattice QED; supplied the renormalisation group strategy, with the main body developed by ChatGPT Astra.",
+    items: [
+      {
+        entry: "QF3", issue: 129, date: "2026-12-14", role: "progress",
+        title: "Charge screening and a free-field limit for lattice QED on a fixed twisted four-torus",
+        summary: "For one Wilson electron and a noncompact photon on the unit four-torus with a charge-conjugating twist, at fixed small bare charge and tuned positive renormalised mass, the renormalised squared charge at fixed resolution is at most (e_b^{-2} + log(s/a)/(24π²))^{-1}, which tends to zero, and the smeared curvature and spinor have free Maxwell and Dirac limits. Infinite volume and growing bare charge are not addressed.",
+        review: "The 281-page manuscript (v1.0.1, identical on GitHub and Zenodo) was read in full. The one-loop vacuum-polarisation coefficient 1/(6π²) and its lattice Ward cancellation were recomputed; the theorem keeps one quarter of it. No error was found, but the proof was not verified line by line: the uniformity of the endpoint constant in the block factor, the directional stiffness comparison and the nonvanishing of the signed one-flavour partition function are the points to assess first.",
+        lean: "No Lean formalization.",
+        ai: "The author supplied the renormalisation group strategy; ChatGPT 6.2 Astra developed the main body of the manuscript, ChatGPT 6.3 Astra finalised the argument and reorganised the paper, and AI helped locate references for the historical discussion.",
+        url: "https://doi.org/10.5281/zenodo.25181826",
+        reportDate: "2026-12-14",
+      },
+    ],
+  },
 ];
 
 export const contributionIssueUrl = (it) => (it.issue ? issue(it.issue) : `${REPO}/pull/${it.pullRequest}`);
