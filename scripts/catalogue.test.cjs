@@ -53,8 +53,8 @@ function validUrl(value, label) {
 }
 
 test("all 111 original IDs remain addressable; 12 additions and 10 archives are counted correctly", () => {
-  assert.equal(ALL_PROBLEMS.length, 256);
-  assert.equal(PROBLEMS.length, 246);
+  assert.equal(ALL_PROBLEMS.length, 257);
+  assert.equal(PROBLEMS.length, 247);
   assert.equal(ARCHIVED_PROBLEMS.length, 10);
   assert.equal(new Set(ALL_PROBLEMS.map((p) => p.id)).size, ALL_PROBLEMS.length);
   for (const [prefix, n] of Object.entries(originalSeries)) {
@@ -118,9 +118,9 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 9 December (superseded as latest by 10 December): issues #103-#110, the arXiv listing of 9 December, new versions of cited works and third-party Lean formalizations of cited sources.
   // 10 December (superseded as latest by 11 December): issues #111-#117 (N21, E9 and E17, N22, A32, F12; PN6 is a proposal), the arXiv listing of 10 December (C6, E31, A32, A6, N10) and new versions of sources cited in C12, F9 and C15.
   // 11 December (superseded as latest by 14 December): the arXiv listing of 11 December (C18, F15) and the second B14 torus claim with the earlier unsubmitted torus candidate proof of Hou (16 October); no status change.
-  // 14 December: issues #120 and #122-#127 (E35, N22, PM2 and PO4 are proposals, E9, A24, B19) the completed N15 ridge closure (issue #105) and issue #128 (Lean verified for O13 and A37, not PN6); PM2 claimed solved, PO4 improved.
+  // 14 December: issues #120 and #122-#127 (E35, N22, PM2 and PO4 are proposals, E9, A24, B19) the completed N15 ridge closure (issue #105) and issue #128 (Lean verified for O13 and A37, not PN6); PM2 claimed solved, PO4 improved. The arXiv listing of 14 December adds E36 (claimed solved) and progress on A41; new versions of cited sources update R3, A54, M6 and M18.
   assert.equal(LITERATURE_UPDATE.date, "2026-12-14");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["E35", "N22", "E9", "A24", "B19", "N15", "O13", "A37"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["E35", "N22", "E9", "A24", "B19", "N15", "O13", "A37", "E36", "A41", "R3", "A54", "M6", "M18"]);
   const december11 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-11");
   assert.deepEqual(december11.ids, ["C18", "F15", "B14"]);
   assert.equal(getProblem("E35").status, "improved", "E35: the real variant (issue #120) leaves the complex question open");
@@ -131,6 +131,16 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.ok(getProblem("A24").progress.includes("issue #126") && getProblem("A24").progress.includes("rajvardhan270"), "A24: qudits, with the earlier prime-dimension claim");
   assert.ok(getProblem("B19").progress.includes("issue #127") && getProblem("B19").residual.includes("three or more points per cell"), "B19: two-point-basis comparison claimed");
   assert.ok(getProblem("N15").progress.includes("for all 1,191 classes"), "N15: ridge closure complete (issue #105)");
+  // 14 December, arXiv listing and new versions of cited sources.
+  assert.equal(getProblem("E36").status, "claimed-solved", "E36: Brambilla and Perinotti, unrefereed");
+  assert.ok(!getProblem("E36").lean, "E36: the Lean file concerns the false channel extension, not the claim");
+  assert.ok(getProblem("E36").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2612.17726v1")), "E36: claimed solution");
+  assert.equal(getProblem("A41").status, "improved", "A41: optimal constant still open");
+  assert.ok(getProblem("A41").evidence.some((e) => e.url.includes("2612.19024v1")), "A41: van Meer et al.");
+  assert.ok(getProblem("R3").progress.includes("2611.28205v2") && !getProblem("R3").progress.includes("leaves $\\phi^3$ theory near six dimensions open"), "R3: phi^3 near six dimensions treated in v2");
+  assert.ok(getProblem("A54").claim.includes("Corollary 3.3") && getProblem("A54").claim.includes("qq\\text{-}QAM}[1]"), "A54: v2 amplification and one-qubit reply");
+  assert.ok(getProblem("M6").progress.includes("He, Xu and Zhou") && getProblem("M6").refs.some((r) => r.url.endsWith("2612.10362v3")), "M6: v3 authors");
+  assert.ok(getProblem("M18").refs.some((r) => r.url.endsWith("2601.17924v5")), "M18: pinned v5");
   assert.equal(getProblem("C18").status, "open", "C18: the beam-splitter Young inequality gives non-sharp multiplicative bounds only");
   assert.ok(getProblem("C18").evidence.some((e) => e.url.includes("2612.16469v1")), "C18: Qiu and Xiong");
   assert.ok(getProblem("F15").evidence.some((e) => e.url.includes("2612.17141v1")), "F15: Alencar, Moreira and Silva; Purification fails");
@@ -265,7 +275,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
     assert.ok(getProblem(id).evidence.some((e) => e.kind === "preprint" && e.url.includes(source)), id);
   }
-  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A32", "A33", "A34", "A35", "A37", "A38", "A4", "A42", "A46", "A47", "A54", "A55", "A56", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C19", "C20", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "F12", "F17", "F18", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "N21", "O12", "O13"]);
+  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A32", "A33", "A34", "A35", "A37", "A38", "A4", "A42", "A46", "A47", "A54", "A55", "A56", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C19", "C20", "C4", "E1", "E10", "E16", "E18", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "E36", "F12", "F17", "F18", "M1", "M12", "M18", "M2", "M5", "N1", "N13", "N19", "N2", "N20", "N21", "O12", "O13"]);
   assert.equal(getProblem("C10").status, "improved", "a solved subcase must not close the broader programme");
   assert.equal(PROBLEMS.filter((p) => p.status === "solved").length, 0, "pending claims must not count as established solutions");
   const earlierE10 = getProblem("E10").evidence.find((e) => e.url.includes("2609.29539v1"));
@@ -423,7 +433,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.equal(getProblem("A54").status, "claimed-solved", "A54: unrefereed single-author preprint");
   assert.ok(!getProblem("A54").lean, "A54: no formalization");
   assert.ok(getProblem("A54").claim && getProblem("A54").provenance.length > 0, "A54: claim text and AI-use disclosure");
-  assert.ok(getProblem("A54").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2611.31236v1")), "A54: claimed solution");
+  assert.ok(getProblem("A54").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2611.31236v2")), "A54: claimed solution (v2 of 11 December)");
   const home = render(views.Home);
   assert.ok(home.includes(LITERATURE_UPDATE.label) && home.includes("Last update"));
 });
@@ -509,14 +519,14 @@ test("every active and archived detail view renders with valid links and Astra &
 
 test("home, all categories, filtered lists and missing-page views render", () => {
   const home = render(views.Home);
-  assert.ok(home.includes("246") && home.includes("Active entries"));
+  assert.ok(home.includes("247") && home.includes("Active entries"));
   assert.ok(!home.includes("#review") && !home.includes("Powered by"));
   assert.ok(home.includes('href="/improved"'));
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
   assert.ok(home.includes('aria-label="See all 104 improved problems"'));
-  assert.ok(home.includes('aria-label="See all 59 claimed solved problems"'));
+  assert.ok(home.includes('aria-label="See all 60 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
   assert.ok(!home.includes("IDs M1–"), "category count must not fabricate contiguous IDs");
