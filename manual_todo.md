@@ -1037,3 +1037,10 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 |---|---|---|---|---|
 | Zixuan He, « All-dimensional upper bounds for projective simulability », Zenodo, doi:10.5281/zenodo.24666544 (30 novembre 2026) | zenodo.org refusé par le proxy | N22 | Preuve de l'inégalité majorante en toute dimension de Cobucci et al. et limsup u_D ≤ 5/8, créditée par Wang (issue #115) ; antécédent direct (budget de rang moyen des drapeaux) de sa borne limsup ≤ 1/4. Non citée. | |
 | E. M. Alfsen, F. W. Shultz, « Unique decompositions, faces, and automorphisms of separable states », J. Math. Phys. 51, 052201 (2010) | non lue en entier dans la session (facultatif) | F12 | Antécédent méthodologique possible de la classification par les faces de Liu (issue #117) : automorphismes des états séparables. Non citée. | |
+
+## Issues #120 et #122 à #127 du 14 décembre 2026 : références non lues en entier
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait ou ce qu'il faut vérifier | Déposée |
+|---|---|---|---|---|
+| Z. Füredi, J. Kahn, P. D. Seymour, « On the fractional matching polytope of a hypergraph », Combinatorica 13, 167–180 (1993), doi:10.1007/BF01303202 | payant (Springer), pas de copie d'auteur trouvée | PO4 | Théorème de couplage fractionnaire pondéré pour les hypergraphes uniformes (constante k − 1 + 1/k), utilisé par Wang (issue #124, Théorème 4) pour F(k_B) ≤ 2(k_B − 1 + 1/k_B) ; vérifier l'énoncé et la numérotation « Theorem 1.3 ». Non citée. | |
+| Yu. Nesterov, « Semidefinite relaxation and nonconvex quadratic optimization », Optim. Methods Softw. 9, 141–160 (1998) | non lue dans la session | PO4 | Inégalité π/2 pour les formes quadratiques semi-définies positives, utilisée par Wang (issue #124) pour F ≤ 3√(2πk_B) à supports deux à deux sécants. Non citée. | |

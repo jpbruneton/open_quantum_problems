@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-11";
+export const CONTRIBUTIONS_UPDATED = "2026-12-14";
 
 export const CONTRIBUTORS = [
   {
@@ -103,6 +103,26 @@ export const CONTRIBUTORS = [
     about: "Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
     items: [
       {
+        entry: "E9", issue: 125, date: "2026-12-11", role: "progress",
+        title: "Exact zero-error LOCC cost of isotropic states",
+        summary: "The regularized exact (zero-error) LOCC entanglement cost of every isotropic state is log₂max{1, dF}, its logarithmic negativity, so exact LOCC and exact PPT dilution coincide on this family; finite products of qubit isotropic states cost exactly ⌈Σ log₂max{1, 2F_i}⌉ ebits. A zero-error quantity related to E9, not the entanglement cost E_C.",
+        review: "Sections 1–2 of the manuscript (the submitted result) read line by line, with no gap found; the size-tilted transport ensemble was rebuilt and checked in exact arithmetic on qubit, qutrit and mixed-dimension cases. The lower bound (Terhal–Horodecki) and the PPT value (recorded by Wang–Wilde) are prior; no earlier LOCC evaluation was found. The later sections of the release were not reviewed.",
+        lean: "Scalar identities of the transport argument only; the coupling, the flow decomposition and the quantum realization are not formalized. Build not rerun here.",
+        ai: "The research, proof development, formalization, verification scripting and manuscript preparation involved generative AI assistance; ChatGPT prepared the submission on the author's behalf.",
+        url: "https://github.com/vexpaer/justsomepaper/tree/c3615f90cf2d5c89e668e9d864457a92ac07aa0c/papers/isotropic-zero-error-schmidt",
+        reportDate: "2026-12-14",
+      },
+      {
+        entry: "A24", issue: 126, date: "2026-12-13", role: "progress",
+        title: "Exponential exact stabilizer-rank bounds for qudits of every dimension",
+        summary: "Extends the Liu–Zhou method to every local dimension d ≥ 2, composite included: d^{0.14n} for a controlled-SWAP witness, and 3^{0.0384n} (d = 3, 6) and 2^{0.0656n} (d = 4) for any product of n non-stabilizer single-qudit states. Conditional on the same external theorems as Liu–Zhou, plus Wong–Jiang's prime-power normal form.",
+        review: "Manuscript read in full; every reduction rederived (tripartite bound, controlled-SWAP evaluation, Pauli-coset bound, qutrit circuit, ququart reduction, splitting lemma for d = 6), and the projection step for two ququarts checked exhaustively; exponents recomputed. The external inputs were not re-proved. An earlier conditional claim for prime dimensions (Gemini 4 Hydrogen and Rajvardhan) is recorded in the entry.",
+        lean: "No Lean formalization.",
+        ai: "The manuscript acknowledges AI assistance in proof exploration, verification scripting and manuscript preparation; ChatGPT prepared the submission on the author's behalf.",
+        url: "https://github.com/vexpaer/justsomepaper/blob/c6233e7a3e7321b65db1b711220fd1955abb6b11/papers/composite-qudit-exact-stabilizer-rank/paper.tex",
+        reportDate: "2026-12-14",
+      },
+      {
         entry: "E9", issue: 113, date: "2026-12-10", role: "progress",
         title: "The antisymmetric state costs one ebit in every dimension",
         summary: "E_C(α_d) = 1 for every d ≥ 2: every unit vector in a product of n antisymmetric subspaces has reduced purity at most 2^{-n}, so formation and cost are additive on these states. This settles the endpoint left open by Christandl, Schuch and Winter; general Werner states remain open.",
@@ -187,7 +207,7 @@ export const CONTRIBUTORS = [
         title: "Entanglement depth forced by fast complete battery charging",
         summary: "A complete proof that charging N cells at speed η needs entanglement depth at least ⌈Nη²⌉, and of the frontier η ≤ 1/√⌈N/k⌉ at depth k announced by Sun, Lu and Jin: a fixed partition from block-swap minors and analyticity, additivity of the energy and of the variance over blocks, then block-wise Margolus–Levitin and Mandelstam–Tamm bounds. A balanced cluster flip shows the bound is sharp.",
         review: "Read in full and every step rederived by hand; no gap found. The Lean statement matches the entry. The fixed-partition lemma and the variance branch had appeared on 26 November in a partial-charging release by Chain.Ren.",
-        lean: "Full statement formalized; build not yet reproduced here, so no badge.",
+        lean: "Full statement formalized (o13_global_conjecture); static inspection found no sorry or added axiom; build not rerun here. Lean verified badge since 14 December 2026 (issue #128).",
         ai: "Gemini found the proofs and wrote the Lean formalization and the manuscript; ChatGPT helped prepare the submission.",
         url: "https://github.com/vexpaer/justsomepaper/blob/67fd424680670ba120544f5f64c52af037d75abb/papers/o13-battery-entanglement-depth/O13_Battery_Entanglement_Depth.pdf",
         reportDate: "2026-11-30",
@@ -197,7 +217,7 @@ export const CONTRIBUTORS = [
         title: "Carleman convergence for nonresonant spectra in the Siegel domain",
         summary: "Carleman linearization of a nonresonant quadratic system in the coupled Siegel domain converges geometrically when an explicit smallness parameter, with a constant depending only on the Siegel exponent ν, is below one; the truncation order is then O(log(T/ε)). The proof adapts Siegel–Pöschel tree counting and replaces the factorial loss of earlier bounds by a majorant inversion.",
         review: "Version 2.0.0 read in full; the counting lemma, the tree expansion, the majorant inversion and the propagator bounds were rederived, with no gap found.",
-        lean: "Formalized in the original coordinates; the main statements have not yet been compared with the entry and the build was not reproduced, so no badge.",
+        lean: "Formalized in the original coordinates; the main statements were compared with the entry on 14 December 2026; build not rerun here. Lean verified badge since 14 December 2026 (issue #128).",
         ai: "Gemini assisted the proof, the drafting and a first formalization; ChatGPT extended the Lean development in version 2.0.0.",
         url: "https://github.com/vexpaer/justsomepaper/blob/8ba6316f46dc00a92e4a6b011fe9222d6916df47/papers/a37-carleman-siegel-convergence/A37_Carleman_Siegel_Convergence.pdf",
         reportDate: "2026-11-30",
@@ -517,6 +537,16 @@ export const CONTRIBUTORS = [
     about: "",
     items: [
       {
+        entry: "N22", issue: 122, date: "2026-12-12", role: "progress",
+        title: "Universal projective simulability at visibility 19/25 for qutrits, with self-contained proofs of 141/200 and 3/5",
+        summary: "Every finite qutrit POVM, of any ranks and number of outcomes, becomes projective-simulable after depolarization at visibility 19/25 = 0.76, by an argument independent of the 141/200 proof; the same manuscript rewrites the proofs of 141/200 and 3/5 as one self-contained argument.",
+        review: "Written reductions of both parts reread line by line, with no error found; small-minimum cases and margins recomputed exactly; the 661 ququart cells and the block counts recomputed from the data; a sample of Gram blocks checked positive definite independently; the verifiers replayed with the stated exact margins. That the 19/25 verifier implements its bookkeeping as described was not checked independently.",
+        lean: "Lean files cover the definitions, the contact reduction and elementary lemmas; none of the three bounds is formalized.",
+        ai: "Astra 6.2 and 6.3 models and Opus 5.5 were used to perform the research under the author's orchestration.",
+        url: "https://github.com/sparklesviii23/solved-conjectures/blob/17b56236bd9d280a76712d0941cd7c025eaec102/research/hesse-n22/n22-package/paper/n22-paper.pdf",
+        reportDate: "2026-12-14",
+      },
+      {
         entry: "N22", issue: 89, date: "2026-12-06", role: "progress",
         title: "Universal projective simulability at visibility 141/200 for qutrits and 3/5 for ququarts",
         summary: "Every finite POVM, of any ranks and number of outcomes, becomes projective-simulable after depolarization at visibility 141/200 = 0.705 in dimension three and 3/5 in dimension four, improving the previous universal bounds 0.5202 and 0.4024.",
@@ -648,7 +678,7 @@ export const CONTRIBUTORS = [
         entry: "N15", issue: 105, date: "2026-12-08", role: "progress",
         title: "All facets of the three-party, three-setting correlation polytope",
         summary: "The 27-dimensional full-correlation polytope of three parties with three binary settings each has 166,693,086 facets in 1,191 classes under the symmetry group of order 165,888; completeness is certified by adjacency decomposition over 1,002,796 ridges.",
-        review: "Independent exact-arithmetic code confirmed that all 1,191 rows are facets, pairwise inequivalent, with the stated orbit sizes; the ridge closure was recomputed for 1,183 of the 1,191 classes with every count matching and no missing neighbour, the remaining large classes still running. The quantum violations in the report were not assessed.",
+        review: "Independent exact-arithmetic code confirmed that all 1,191 rows are facets, pairwise inequivalent, with the stated orbit sizes; the ridge closure was recomputed for all 1,191 classes (1,002,796 ridges) with every count matching and no missing neighbour. The quantum violations in the report were not assessed.",
         lean: "No Lean formalization.",
         ai: "The contributor directed the project and made the decisions; AI assistants wrote the code, ran the calculations and cross-checks and helped draft the text.",
         url: "https://doi.org/10.5281/zenodo.24965972",
@@ -699,6 +729,16 @@ export const CONTRIBUTORS = [
     about: "",
     items: [
       {
+        entry: "E35", issue: 120, date: "2026-12-10", role: "progress",
+        title: "A real PPT state of real Schmidt number three in 4⊗4",
+        summary: "A real PPT state on R⁴⊗R⁴ of birank (7,7) has Schmidt number 2 but real Schmidt number 3, certified by a real 2-positive indecomposable map, so the real analogue of the 4⊗4 value is at least 3; two low-level semidefinite relaxations of k-positivity can only certify decomposable maps. The complex question of E35 is untouched.",
+        review: "State, both decompositions, realignment norm 9/8 and Tr(W̃ρ) = −1/6 re-checked in exact arithmetic; real 2-positivity of the witness checked numerically and the author's exact sum-of-squares verifier run; vom Ende–Khatri–Denisov read in full for the relaxation result.",
+        lean: "No Lean formalization.",
+        ai: "AI-assisted mathematical reasoning, symmetry reduction, sum-of-squares certificate engineering and manuscript-preparation tools were used under the author's direction and review; no AI system is named.",
+        url: "https://doi.org/10.5281/zenodo.25101118",
+        reportDate: "2026-12-14",
+      },
+      {
         entry: "A41", issue: 108, date: "2026-12-09", role: "progress",
         title: "Constant 0.55 for permutation-invariant qubit codes, and 35 ≤ n_min(7) ≤ 37 in Lean",
         summary: "Every permutation-invariant code encoding a qubit with distance d needs n > 11d(d+1)/20 qubits, raising Zhang and Chen's constant 1/2 to 0.55. For d = 7, n_min = 37 is claimed, with 35 ≤ n_min(7) ≤ 37 formalized in Lean and n = 35, 36 excluded by exact Python certificates; exact codes at n = 61, 91, 127, 169.",
@@ -727,6 +767,23 @@ export const CONTRIBUTORS = [
         ai: "AI-assisted mathematical reasoning, symmetry reduction, SDP and certificate engineering and manuscript-preparation tools were used under the author's direction and review; every certificate and identity is checked in exact arithmetic by a standalone verifier.",
         url: "https://github.com/xccElephant/oqp-e28-two-qutrit-magic/tree/904c5f14364c9b4fb28620ed006e61a920f11e2d",
         reportDate: "2026-12-09",
+      },
+    ],
+  },
+  {
+    name: "Chase Crawford",
+    login: "ChaseCrawff",
+    about: "",
+    items: [
+      {
+        entry: "B19", issue: 127, date: "2026-11-24", role: "progress",
+        title: "BCC optimality among periodic configurations with two points per cell",
+        summary: "Claimed computer-assisted proof that BCC uniquely minimizes the classical 3D jellium energy among periodic configurations with at most two points per cell, which include every lattice, HCP and diamond, with a sharp stability inequality whose only equality cases are BCC and FCC.",
+        review: "Paper read; the two-point-basis question confirmed in Section 7 of Muratov–Novaga; BCC, FCC, HCP and diamond energies reproduced by an independent Ewald summation; the exact-rational coverage pass over all certificate files and the inequality checks of the last stage replayed; random sampling found no counterexample. Stages 1–9 of the ball-arithmetic replay were not rerun.",
+        lean: "The lattice case (Theorem 5.1) is proved in Lean 4; the two-site cover is verified in ball arithmetic, not in Lean. Sources inspected, build not rerun here.",
+        ai: "Arguments, programs, certificates, formalization and text were produced with extensive use of Anthropic models (Claude, including Opus 5.5 and Fable 5.2) and OpenAI models (through Codex) under the author's direction; checks were made by separate instances of these systems; the submission was prepared with OpenAI assistance.",
+        url: "https://github.com/ChaseCrawff/bcc-sharp/blob/bb29dc969700a8c2735aae22386a2dfa2f569429/paper/bcc-two-point-coulomb.pdf",
+        reportDate: "2026-12-14",
       },
     ],
   },

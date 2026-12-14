@@ -117,9 +117,20 @@ test("every entry has valid metadata, references and internal relations", () => 
 test("targeted literature updates preserve untouched review dates and expose pending claims", () => {
   // 9 December (superseded as latest by 10 December): issues #103-#110, the arXiv listing of 9 December, new versions of cited works and third-party Lean formalizations of cited sources.
   // 10 December (superseded as latest by 11 December): issues #111-#117 (N21, E9 and E17, N22, A32, F12; PN6 is a proposal), the arXiv listing of 10 December (C6, E31, A32, A6, N10) and new versions of sources cited in C12, F9 and C15.
-  // 11 December: the arXiv listing of 11 December (C18, F15) and the second B14 torus claim with the earlier unsubmitted torus candidate proof of Hou (16 October); no status change.
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-11");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["C18", "F15", "B14"]);
+  // 11 December (superseded as latest by 14 December): the arXiv listing of 11 December (C18, F15) and the second B14 torus claim with the earlier unsubmitted torus candidate proof of Hou (16 October); no status change.
+  // 14 December: issues #120 and #122-#127 (E35, N22, PM2 and PO4 are proposals, E9, A24, B19) the completed N15 ridge closure (issue #105) and issue #128 (Lean verified for O13 and A37, not PN6); PM2 claimed solved, PO4 improved.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-14");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["E35", "N22", "E9", "A24", "B19", "N15", "O13", "A37"]);
+  const december11 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-11");
+  assert.deepEqual(december11.ids, ["C18", "F15", "B14"]);
+  assert.equal(getProblem("E35").status, "improved", "E35: the real variant (issue #120) leaves the complex question open");
+  assert.ok(getProblem("E35").progress.includes("issue #120") && getProblem("E35").evidence.some((e) => e.url.includes("zenodo.25101118")), "E35: Xiang's real PPT state");
+  assert.ok(getProblem("N22").residual.includes("v_3\\ge0.76") && getProblem("N22").progress.includes("issue #122"), "N22: v3 >= 19/25 (issue #122)");
+  assert.ok(getProblem("E9").progress.includes("issue #125") && getProblem("E9").refs.some((r) => r.url.includes("1809.09592v2")), "E9: zero-error LOCC cost of isotropic states");
+  assert.equal(getProblem("A24").status, "claimed-solved", "A24: the qudit extension (issue #126) changes nothing in the qubit target");
+  assert.ok(getProblem("A24").progress.includes("issue #126") && getProblem("A24").progress.includes("rajvardhan270"), "A24: qudits, with the earlier prime-dimension claim");
+  assert.ok(getProblem("B19").progress.includes("issue #127") && getProblem("B19").residual.includes("three or more points per cell"), "B19: two-point-basis comparison claimed");
+  assert.ok(getProblem("N15").progress.includes("for all 1,191 classes"), "N15: ridge closure complete (issue #105)");
   assert.equal(getProblem("C18").status, "open", "C18: the beam-splitter Young inequality gives non-sharp multiplicative bounds only");
   assert.ok(getProblem("C18").evidence.some((e) => e.url.includes("2612.16469v1")), "C18: Qiu and Xiong");
   assert.ok(getProblem("F15").evidence.some((e) => e.url.includes("2612.17141v1")), "F15: Alencar, Moreira and Silva; Purification fails");
@@ -352,7 +363,9 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.ok(getProblem(id).evidence.some((e) => e.role === "claimed-solution" && e.url.includes(source)), id);
   }
   assert.equal(getProblem("A48").status, "improved", "A48: the multivariate QSP preprints use broader query models");
-  assert.equal(getProblem("O13").status, "claimed-solved", "O13: an unrefereed GitHub proof (issue #34) whose Lean build was not reproduced");
+  assert.equal(getProblem("O13").status, "claimed-solved", "O13: an unrefereed GitHub proof (issue #34), Lean verified on the author's formalization (issue #128)");
+  assert.ok(getProblem("O13").lean && getProblem("O13").lean.url.includes("67fd424680670ba120544f5f64c52af037d75abb"), "O13: Lean verified badge pinned (issue #128)");
+  assert.ok(getProblem("A37").lean && getProblem("A37").lean.url.includes("8ba6316f46dc00a92e4a6b011fe9222d6916df47"), "A37: Lean verified badge pinned (issue #128)");
   assert.ok([...getProblem("F16").evidence, ...getProblem("F16").refs].some((e) => e.url.includes("2609.24670")), "F16: cite the refutation of the 1 + ln π conjecture");
   // 23 November 2026: arXiv announcements of 20 and 23 November and replacements of cited sources.
   assert.deepEqual(november23.ids, ["E26", "A3", "C2", "O10", "N20", "O12", "F17"]);
@@ -553,6 +566,15 @@ test("home, all categories, filtered lists and missing-page views render", () =>
     }
   }
   assert.equal(PROPOSAL_COUNT, 52);
+  // 14 December 2026: PM2 claimed solved (issue #123, numerical inputs are Lean hypotheses, no badge); PO4 improved (issue #124).
+  const pm2 = PRIORITY_RECORDS.find((it) => it.key === "PM2");
+  assert.equal(pm2.status, "claimed-solved", "PM2: Yuan's 1/120000 claim");
+  assert.ok(!pm2.lean && pm2.claimStanding.some(([k, v]) => k === "Lean" && v.includes("hypotheses")), "PM2: no Lean badge");
+  assert.ok(pm2.assessment.summary.includes("issue #123") && pm2.assessment.summary.includes("eb3ee0a"), "PM2: note and J/6200 manuscript");
+  const po4 = PRIORITY_RECORDS.find((it) => it.key === "PO4");
+  assert.equal(po4.status, "improved", "PO4: restricted-class bounds (issue #124)");
+  assert.ok(!PRIORITY_RECORDS.find((it) => it.key === "PN6").lean, "PN6: tensor-power identification not formalized (issue #128), no badge");
+  assert.ok(po4.assessment.summary.includes("issue #124") && !/F(ü|u)redi|Nesterov/.test(po4.assessment.summary), "PO4: unread external theorems not cited");
   // 1 December 2026: PC3 moved to the catalogue as C20; its /np/ route redirects there.
   assert.deepEqual(PROMOTED_PROPOSALS.map((it) => [it.key, it.entry]), [["PC3", "C20"]]);
   for (const it of PROMOTED_PROPOSALS) assert.ok(!keys.has(it.key) && getProblem(it.entry) && !getProblem(it.entry).archive, `${it.key}: promoted to an active entry`);

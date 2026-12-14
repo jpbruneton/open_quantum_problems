@@ -415,12 +415,13 @@ Caveats:
     cat: "open-systems",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-11-30",
+    reviewedAt: "2026-12-14",
+    lean: { url: "https://github.com/vexpaer/justsomepaper/blob/67fd424680670ba120544f5f64c52af037d75abb/papers/o13-battery-entanglement-depth/O13Battery/MainTheorem.lean#L574", note: "Wang formalizes the full conjecture in Lean 4 (v4.33.1, pinned Mathlib): o13_global_conjecture gives, for every Hermitian charging Hamiltonian that maps the all-down state to the all-up state up to a phase at time T with entanglement depth at most k along [0, T], η ≤ 1/√⌈N/k⌉ and ⌈Nη²⌉ ≤ k, with the energy measured from the global ground energy; o13_sharpness_cluster_flip attains the frontier for every 1 ≤ k ≤ N. Static inspection found no sorry, added axiom or native_decide; the author's CI (run 46181419523) reports only the standard axioms. The build was not rerun here (issue #128)." },
     claimStanding: [
       ["Claim", "Full solution: $\\operatorname{Ent}[U]\\ge\\lceil N\\eta^2\\rceil$, with the exact frontier and its sharpness (Ximing Wang, GitHub manuscript dated 28 November 2026, submitted in issue #34; revised on 30 November 2026, commit 7ea424a, to cite Chain.Ren's earlier proof of the fixed-partition reduction and the variance bound, with the mathematics unchanged). Sun, Lu and Jin announced the frontier first, with a proof sketch."],
       ["Publication", "GitHub release, not on arXiv; not peer reviewed."],
       ["Our reading", "Manuscript read in full and every step rederived by hand on 30 November 2026, with no gap found; the Lean statement and its definitions were read and match the question. The revision of the same day (commit 7ea424a) was compared with the version read: it changes only the prior-work paragraph, the priority sentence, the scope sentence, one theorem cross-reference and the bibliography, and leaves the Lean files untouched."],
-      ["Lean", "Full claimed solution formalized by Wang, according to the author; build not rerun here."],
+      ["Lean", "Full claimed solution formalized by Wang (o13_global_conjecture, o13_sharpness_cluster_flip, commit 67fd424); statements and definitions read on 30 November and 14 December 2026; static inspection found no sorry or added axiom. Build not rerun here; the badge records the author's formalization (issue #128)."],
       ["Independent assessment", "None found beyond this catalogue's own rederivation."],
     ],
     title: "Entanglement depth forced by fast complete battery charging",
@@ -441,12 +442,12 @@ What it claims:
 
 Caveats:
 - The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. Hence “Claimed solved” rather than “Solved”. Wang does not claim priority for the frontier or the construction, which Sun, Lu and Jin announced first, nor, since the revision of 30 November 2026, for the fixed-partition reduction and the variance bound, which Chain.Ren proved publicly first; the new step is the Margolus–Levitin branch that completes the combined bound.
-- Every step was rederived for this catalogue, and no gap was found. The Lean statement of o13_global_conjecture and its definitions were read and match the conjecture. The Lean build has not yet been reproduced here, so the entry carries no Lean verified badge.`,
+- Every step was rederived for this catalogue, and no gap was found. The Lean statement of o13_global_conjecture and its definitions were read and match the conjecture. The Lean build was not rerun here; the Lean verified badge (issue #128, 14 December 2026) records the author's formalization.`,
     residual: r`If the claim holds, the conjecture and the exact frontier are settled for closed, pure, exact complete charging under a time-independent Hamiltonian. What remains is an independent assessment of the proof. Outside the stated setting (closed, pure, exact complete charging under a time-independent Hamiltonian), the authors list approximate charging, mixed states, open dynamics, time-dependent controls and work extraction. Analogous speed–depth frontiers there are open, as is a version for partial charging (stored work below $2N$).`,
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
-        summary: "Complete public proof of Ent[U] ≥ ⌈Nη²⌉ and of the frontier η ≤ ⌈N/k⌉^{-1/2}: fixed partition by block-swap minors and analyticity, orthogonal block eigencomponents, additivity of the energy and the variance, block-wise Margolus–Levitin and Mandelstam–Tamm bounds; cluster-flip sharpness. Lean 4 formalization of the full statement (build not reproduced here). GitHub manuscript, revised on 30 November 2026 to credit Chain.Ren's earlier proof of the fixed-partition reduction and the variance bound (mathematics unchanged); not peer reviewed.",
+        summary: "Complete public proof of Ent[U] ≥ ⌈Nη²⌉ and of the frontier η ≤ ⌈N/k⌉^{-1/2}: fixed partition by block-swap minors and analyticity, orthogonal block eigencomponents, additivity of the energy and the variance, block-wise Margolus–Levitin and Mandelstam–Tamm bounds; cluster-flip sharpness. Lean 4 formalization of the full statement (build not rerun here). GitHub manuscript, revised on 30 November 2026 to credit Chain.Ren's earlier proof of the fixed-partition reduction and the variance bound (mathematics unchanged); not peer reviewed.",
         url: "https://github.com/vexpaer/justsomepaper/blob/7ea424a82ec9abc360be8773c08a45d1f2b09886/papers/o13-battery-entanglement-depth/O13_Battery_Entanglement_Depth.pdf",
         date: "2026-11-28",
         lean: true },
