@@ -18,13 +18,13 @@ npm run build
 
 - **Sources.** Every cited work is read in full before it is cited, and a work withdrawn by its authors (a retracted article, a withdrawn arXiv version, a closed draft) is never cited. Give a link pinned to a version or a commit, so that the text we checked is the text we cite.
 - **Statement match.** We compare the result with the entry's statement: a special case, a variant or a conditional result is recorded as progress, not as a solution.
-- **Proofs and computations.** We reread the argument and rerun the scripts, certificates and Lean builds that come with it. We say in the dated report what was checked and what was not.
+- **Proofs and computations.** We reread the argument and rerun the scripts and certificates that come with it. Lean builds are not rerun: we read the Lean statements and check them statically for `sorry` and added axioms, and the authors remain responsible for the build. We say in the dated report what was checked and what was not.
 - **Priority.** We search the literature and public repositories for earlier answers.
 
 ## Statuses and badges
 
 - A full resolution that has not been independently assessed is listed as **Claimed solved**, never Solved. Partial progress can move an entry from Open to **Improved**; the maintainer decides case by case, according to how much of the question it settles.
-- The **Lean verified** badge is given only to a claimed full solution whose main theorem is formalized. We check what the Lean statements say and rebuild the project; partial formalizations are recorded in the evidence without the badge.
+- The **Lean verified** badge is given only to a claimed full solution whose main theorem is formalized. We check what the Lean statements say, without rebuilding the project; partial formalizations are recorded in the evidence without the badge.
 - Some entries are closed to further proofs of the same statement once a solution is listed; the entry says so.
 - AI-use statements are recorded as you give them. AI use is not evidence for or against correctness.
 

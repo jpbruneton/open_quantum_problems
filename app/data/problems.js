@@ -63,7 +63,7 @@ export const CATEGORIES = [
   { slug: "holography", code: "H", name: "Holography & gravitational complexity",
     blurb: "Pure AdS₃ gravity, AdS instability, and the complexity of black-hole interiors and of decoding Hawking radiation." },
   { slug: "quantum-gravity", code: "QG", name: "Quantum gravity & cosmology",
-    blurb: "UV finiteness, S-matrix bootstrap, swampland conjectures, asymptotic safety, tests of quantum gravity, the no-boundary state and de Sitter." },
+    blurb: "UV finiteness, S-matrix bootstrap, weak-gravity and AdS-stability conjectures, asymptotic safety, tests of quantum gravity, the no-boundary state and de Sitter." },
   { slug: "renormalization", code: "R", name: "Renormalization group & critical phenomena",
     blurb: "Irreversibility of RG flows, scale versus conformal invariance, gradient flows and the 3D Ising scaling limit." },
 ];
