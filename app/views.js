@@ -492,7 +492,7 @@ function ProblemView({ id }) {
                 </>
               )}
               {p.progress && (<><h4>Progress</h4><div className="context"><Paras text={p.progress} /></div></>)}
-              {p.claim && (<><h4>Claimed solution</h4><div className="context claim-block"><Paras text={p.claim} /></div></>)}
+              {p.claim && (<><h4>{["claimed-solved", "solved"].includes(p.status) ? "Claimed solution" : "Claimed result for a restricted subproblem"}</h4><div className="context claim-block"><Paras text={p.claim} /></div></>)}
               {p.residual && (<><h4>What remains open</h4><div className="context"><Paras text={p.residual} /></div></>)}
             </>
           ) : (

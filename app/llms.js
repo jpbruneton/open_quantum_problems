@@ -84,7 +84,7 @@ function entryText(p) {
     ...section("Statement", p.statement),
     ...section("Definition", p.definition),
     ...section("Progress", p.progress),
-    ...section("Claimed solution", p.claim),
+    ...section(["claimed-solved", "solved"].includes(p.status) ? "Claimed solution" : "Claimed result for a restricted subproblem", p.claim),
     ...section("What remains open", p.residual),
   ];
   if (p.evidence?.length) lines.push(...section("Evidence", p.evidence.map((e) => `- ${e.kind}${e.role ? ` (${e.role})` : ""}: ${e.summary}`).join("\n")));
