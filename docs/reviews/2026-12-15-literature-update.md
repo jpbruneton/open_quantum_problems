@@ -502,7 +502,9 @@ N11 becomes Improved, without a Lean badge. SN2 stays a proposal (no arXiv antec
 
 **N21.** The halves were already attributed correctly (Werner: Zhang and Chen; isotropic: issue #97). The isotropic author is now named Jacob Ruddiman, as in the author's own paper and CITATION file, in the entry, the Contributors page and the README. The missing `claim` field is filled in.
 
-Not applied yet: Astra's remaining editorial points (A1, A14 and A17 residuals; N16 section name; E24 liminf and limsup; G4 split; G9 title; A38 horizon; wording of A57, A32, PF1 and PN2).
+**M18, from the literature map.** Batchelor and Li (arXiv:2611.38075v1, 26 November, read in full) show that Braak's interval counts are unbounded, about $(\log g)/\pi$ per unit interval along $\Delta=g^2-1/2$, and that the counting rule holds for $n\ge g^2+|\Delta|$ and for all $n$ when $|\Delta|\le1$. M18 states Lanuza's three inequalities, not the counting rule, and the paper says unbounded counts are compatible with them; a numerical check here up to $g=32$ found no violation. M18 stays Claimed solved; the paper is recorded as progress and the residual updated. The v5 evidence date of Malagutti and Parmeggiani is corrected to 10 December.
+
+Editorial points applied afterwards (commit 7530946): A1, A14 and A17 residuals; N16 heading; E24 liminf and limsup; G4 in two labelled parts; G9 title; A38 horizon; A57, A32, PF1 and PN2 wording.
 
 ## Contributors
 

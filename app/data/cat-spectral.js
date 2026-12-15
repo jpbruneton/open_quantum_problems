@@ -579,7 +579,7 @@ In dimension $d\ge2$ no general theorem on non-Hermitian multilevel Toeplitz eig
     cat: "spectral",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-12-14",
+    reviewedAt: "2026-12-15",
     claimStanding: [
       ["Claim", "Two claimed full solutions: Han, analytic proofs of all three inequalities (Zenodo v1.1.0, 28 November 2026; proofs complete in v1.0.0, 27 November); Zhang, a computer-assisted proof of the third inequality completing his proofs of the first two (Zenodo v1.6.1, 28 November 2026; full range from v1.5.0)."],
       ["Publication", "Zenodo working papers, not on arXiv; not peer reviewed."],
@@ -599,6 +599,7 @@ Lanuza reports violations at large $\Delta$, all in the odd sector $H_-$ (units 
 - Rudnick (November 2023, v2 May 2024) used it to prove a density-one version of Braak's conjecture: at fixed parameters, the bunching rule holds for almost all $n$ ([arXiv:2311.12622](https://arxiv.org/abs/2311.12622v2)). This says nothing about small $n$, where the counterexamples lie.
 - Lanuza (v1 March 2025, v3 6 August 2026) proves a Weyl-type bound $|E^\pm_n-n\omega+g^2/\omega|\le|\Delta|$ after displacing the mode. It implies the three inequalities, and Braak's conjecture, for $|\Delta|\le\omega/2$. A variational argument (Appendix B) gives the $n=0$ case of the third inequality, with no restriction on $\Delta$ in the appendix. Gershgorin bounds give upper bounds on all levels that are useful only for $g\gg\omega$. For $\omega\ll|g|,|\Delta|$ a harmonic-oscillator approximation describes the low spectrum, without error bounds ([arXiv:2503.15572](https://arxiv.org/abs/2503.15572v3)).
 - Malagutti and Parmeggiani (v1 January 2026, v5 10 December 2026) prove, in a perturbative model of the Rabi system, that Braak's conjecture holds for finite families of eigenvalues, using Rellich's analytic perturbation theory. They do not address the reformulated inequalities ([arXiv:2601.17924](https://arxiv.org/abs/2601.17924v5)).
+- Batchelor and Li (v1, 26 November 2026) show that Braak's counts admit no upper bound uniform in $g$ and $\Delta$. In units $\omega=1$, along $\Delta=g^2-\tfrac12$ every fixed interval $[n,n+1)$ of shifted energy $E+g^2$ contains $(\log g)/\pi+O_n(1)$ levels of each parity as $g\to\infty$; the levels crowd near the barrier energy of the lower adiabatic double well. One certified example, at $g=1024$, has four odd-parity levels in $[0,1)$. They also prove that the cumulative parity counts below any energy differ by at most one, that Braak's counting rule holds for every $n\ge g^2+|\Delta|$, and that it holds for all $n$ when $|\Delta|\le1$. They note that unbounded counts are compatible with the three inequalities, which they describe as open; the paper predates Han's and Zhang's proofs and does not cite them ([arXiv:2611.38075](https://arxiv.org/abs/2611.38075v1)). For this catalogue the paper was read in full, and a numerical check along their path up to $g=32$ and at Lanuza's counterexample points reproduced their counts with no violation of the three inequalities.
 - Zhang, "Partial Spectral Bounds for the Quantum Rabi Model" (Zenodo working paper v1.4.1, 27 November 2026, [doi:10.5281/zenodo.24591166](https://doi.org/10.5281/zenodo.24591166); submitted in [issue #27](https://github.com/jpbruneton/open_quantum_problems/issues/27); not peer reviewed) treats both parity blocks as $N+g(a+a^\dagger)-t(-1)^N$ with $t=\pm\Delta$, in units $\omega=1$. The gap inequality $E^\pm_{n+1}-E^\pm_n<2$ is proved for every $n$, every $g\neq0$ and every $\Delta$ by a commutator sum rule with trial vectors $(a^\dagger)^2\psi_k$ and $a^2\psi_k$. The parity-splitting inequality $|E^+_n-E^-_n|<1$ is proved for every $n$ by a Schur-complement comparison of finite truncations. The third inequality is proved analytically for $n=1$, by computer-assisted proofs for $n=2$ and $n=3$ (exact rational and Arb interval certificates, with the finite-dimensional variational statements formalized in Lean 4), and for every $n$ below an explicit coupling threshold that is extremely small, about $10^{-63}$ for $n=2$. The passage from finite certificates to the full operator is a written min–max argument.
 - For this catalogue, the proof of the gap inequality was rederived without finding a gap. The parity-splitting proof was rederived in full, including the three technical lemmas (the positivity of two Gram differences, the finite-interval recurrence and the last odd interval) that v1.4.1 expanded in response to the review; their intermediate claims were also tested numerically without failure. The certificate scripts and the Lean files were rerun successfully. Independent diagonalizations with $g\le15$ and $|\Delta|\le200$, including Lanuza's three counterexample points, found no violation of any of the three inequalities.
 - On 27 and 28 November 2026 Han and then Zhang deposited complete proofs of the third inequality, Han's analytic and Zhang's computer-assisted; both are recorded as claimed solutions below.`,
@@ -618,8 +619,9 @@ Caveats:
 - Independent diagonalizations ($0.1\le g\le8$, about 1,600 detunings per coupling, $n\le23$, both parities) found no violation. The third inequality is extremely tight at intermediate coupling, with margins near $2\times10^{-13}$ at $n=21$, $g=0.5$, so numerics alone cannot settle it.
 
 This entry is closed to further proofs of the same statement; later submissions on it are not added, except a Lean formalization of a full proof.`,
-    residual: r`If the claims hold, the three inequalities are settled for every level, coupling and detuning; what remains is independent expert assessment of the two working papers. A complete Lean formalization of either proof would also be new. Braak's original counting rule is false at large detuning, and no corrected form of it beyond the three inequalities has been proposed.`,
+    residual: r`If the claims hold, the three inequalities are settled for every level, coupling and detuning; what remains is independent expert assessment of the two working papers. A complete Lean formalization of either proof would also be new. Braak's original counting rule is false at large detuning, where the number of levels in a unit interval grows without bound (logarithmically in $g$ along $\Delta=g^2/\omega-\omega/2$); it holds for $|\Delta|\le\omega$ and, at any parameters, above the level $n=g^2/\omega^2+|\Delta|/\omega$. Whether logarithmic growth is the fastest possible is open.`,
     evidence: [
+      { kind: "preprint", role: "progress", summary: "Braak's interval counts are unbounded: along Δ = g² − 1/2 (ω = 1) every fixed unit interval of shifted energy holds (log g)/π + O(1) levels of each parity (certified example: four odd-parity levels in [0, 1) at g = 1024). Proves |N₊(E) − N₋(E)| ≤ 1 at every energy, Braak's counting rule for n ≥ g² + |Δ|, and for all n when |Δ| ≤ 1; states that the three inequalities remain compatible with unbounded counts. Read in full.", url: "https://arxiv.org/abs/2611.38075v1", date: "2026-11-26", version: "v1" },
       { kind: "preprint",
         role: "claimed-solution",
         summary: "Analytic proofs of the three inequalities for every n, every g ≠ 0 and every Δ (third inequality by a characteristic flow of a first-order equation for the eigenvalues), and a bound on the merged spectrum. Zenodo working paper v1.1.0 (proofs complete in v1.0.0, 27 November 2026); not peer reviewed.",
@@ -646,7 +648,7 @@ This entry is closed to further proofs of the same statement; later submissions 
         role: "progress",
         summary: "In a perturbative model of the Rabi system, Braak's conjecture holds for finite families of eigenvalues (Rellich perturbation theory).",
         url: "https://arxiv.org/abs/2601.17924v5",
-        date: "2026-08-21",
+        date: "2026-12-10",
         version: "v5" },
       { kind: "preprint",
         role: "progress",
@@ -656,12 +658,14 @@ This entry is closed to further proofs of the same statement; later submissions 
         version: "v2" },
     ],
     provenance: [
+      { summary: "Batchelor and Li state that they used ChatGPT Pro to assist with literature searches, mathematical analysis and numerical checks, and the organization and presentation of the manuscript, and that they reviewed and verified all mathematical content, references and figures.", url: "https://arxiv.org/abs/2611.38075v1", version: "v1" },
       { summary: "Issue #27 states that AI tools assisted with the mathematical derivations, the formalization, the software and the manuscript of Zhang's working paper.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/27" },
       { summary: "Han's working paper states that AI tools assisted in exploring proof strategies, deriving and checking identities, and preparing the manuscript.", url: "https://doi.org/10.5281/zenodo.24622129" },
       { summary: "Zhang's v1.6.1 states that AI tools assisted with derivations, formalization, software and editing.", url: "https://doi.org/10.5281/zenodo.24618866" },
     ],
     relations: [],
     refs: [
+      { label: "Batchelor & Li, 'Spectral rigidity beyond Braak's conjecture in the quantum Rabi model' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.38075v1" },
       { label: "Braak, 'Integrability of the Rabi Model', PRL 107, 100401 (2011)", url: "https://arxiv.org/abs/1103.2461" },
       { label: "Han, 'Analytic Spectral Bounds for the Quantum Rabi Model' (Zenodo working paper v1.1.0, 28 November 2026; v1.0.0, 27 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24622129" },
       { label: "Zhang, 'Spectral Bounds for the Quantum Rabi Model' (Zenodo working paper v1.6.1, 28 November 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24618866" },
