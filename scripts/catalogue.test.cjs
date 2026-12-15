@@ -860,3 +860,13 @@ test("robots, sitemap and llms.txt expose every public page and keep the draft t
   for (const p of ALL_PROBLEMS.filter((q) => !q.archive)) assert.ok(full.includes(`## ${p.id} · `), p.id);
   for (const text of [index, full]) assert.ok(!text.includes("/trends"), "draft trends page must stay out of llms.txt");
 });
+
+test("short strings carry no control characters from unescaped LaTeX backslashes", () => {
+  // 15 December 2026: a claimStanding cell written with \rho in a double-quoted string rendered a carriage return.
+  const bad = /[\x00-\x08\x0b\x0c\x0d]/;
+  for (const p of ALL_PROBLEMS) {
+    for (const row of p.claimStanding || []) for (const cell of row) assert.ok(!bad.test(cell), `${p.id}: claimStanding control character`);
+    for (const e of [...(p.evidence || []), ...(p.provenance || [])]) assert.ok(!bad.test(e.summary || ""), `${p.id}: summary control character`);
+    if (p.lean && p.lean.note) assert.ok(!bad.test(p.lean.note), `${p.id}: Lean note control character`);
+  }
+});

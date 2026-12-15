@@ -811,7 +811,7 @@ The conjecture is stated in [arXiv:2611.30969](https://arxiv.org/abs/2611.30969)
   // Added 30 November 2026.
   { id: "F20", cat: "foundations", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-12-15",
     claimStanding: [
-      ["Claim", "Wang, Gu and Qiu (arXiv:2612.22372, v1, 14 December 2026) claim continuity-free uniqueness: every family satisfying (1)–(3) on separable Hilbert spaces has $\mu(\rho)=\mathrm{GAP}(\rho)$, with no continuity or finite-entropy assumption. Their proofs use heredity only for $\mathscr H_2=\mathscr H^{\otimes(n-1)}$, $\rho_2=\rho^{\otimes(n-1)}$ and one suitable product basis for each $n$."],
+      ["Claim", "Wang, Gu and Qiu (arXiv:2612.22372, v1, 14 December 2026) claim continuity-free uniqueness: every family satisfying (1)–(3) on separable Hilbert spaces has $\\mu(\\rho)=\\mathrm{GAP}(\\rho)$, with no continuity or finite-entropy assumption. Their proofs use heredity only for $\\mathscr H_2=\\mathscr H^{\\otimes(n-1)}$, $\\rho_2=\\rho^{\\otimes(n-1)}$ and one suitable product basis for each $n$."],
       ["Publication", "arXiv preprint (v1); not peer reviewed."],
       ["Our reading", "Main text and the 53-page Supplemental Material read in full on 15 December 2026. The uniqueness proofs (Sections S1–S3 and the alternative proofs of Sections S6.2 and S6.4, including the lift to the unit sphere) were checked step by step, with no gap found; the remaining sections (fixed-basis classification, rates, estimators) were read in full and spot-checked."],
       ["Lean", "None found."],
