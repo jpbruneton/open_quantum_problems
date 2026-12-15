@@ -576,7 +576,7 @@ export const CONTRIBUTORS = [
     ],
   },
   {
-    name: "JacobRuddiman",
+    name: "Jacob Ruddiman",
     login: "JacobRuddiman",
     about: "Independent researcher; construction, proof and checks produced by AI agents (Claude) under the author's direction.",
     items: [

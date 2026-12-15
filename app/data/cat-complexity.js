@@ -741,7 +741,7 @@ Standard reference: Regev, “On lattices, learning with errors, random linear c
     ] },
 
   { id: "A23", cat: "complexity", horizon: "incremental", status: "claimed-solved",
-    reviewedAt: "2026-11-16",
+    reviewedAt: "2026-12-15",
     claimStanding: [
       ["Claim", "Meets the question's second target: triangle finding needs $\\Omega(n^{13/12})$ bounded-error queries (Cornelissen, Gilani and Zhou, arXiv:2611.06751, v1, 4 November 2026, Theorem 1.1). The exact exponent stays open."],
       ["Publication", "arXiv preprint, still at v1; not peer reviewed."],
@@ -749,8 +749,8 @@ Standard reference: Regev, “On lattices, learning with errors, random linear c
       ["Lean", "Not formalized."],
       ["Independent assessment", "None found."],
     ],
-    title: "Quantum query complexity of triangle finding",
-    statement: r`Determine the bounded-error quantum query complexity $Q_\triangle(n)$ of deciding whether an $n$-vertex graph, given by its adjacency-matrix oracle, contains a triangle (and finding one). The known bounds are $\Omega(n)\le Q_\triangle(n)\le O(n^{5/4})$; give an $O(n^{5/4-\varepsilon})$ algorithm or an $\Omega(n^{1+\varepsilon})$ lower bound.`,
+    title: "Breaking the known bounds for quantum triangle finding",
+    statement: r`Let $Q_\triangle(n)$ be the bounded-error quantum query complexity of deciding whether an $n$-vertex graph, given by its adjacency-matrix oracle, contains a triangle (and finding one). The known bounds were $\Omega(n)\le Q_\triangle(n)\le O(n^{5/4})$. Improve either bound polynomially: give an $O(n^{5/4-\varepsilon})$ algorithm or an $\Omega(n^{1+\varepsilon})$ lower bound for some $\varepsilon>0$. Determining the exact exponent of $Q_\triangle(n)$ is the broader question; it is recorded in the residual and is not part of this target.`,
     definition: r`**Triangle finding** asks whether a graph given by its adjacency-matrix oracle contains a triangle. It is a benchmark for quantum-walk and learning-graph methods.
 
 Standard reference: Magniez, Santha and Szegedy, “Quantum algorithms for the triangle problem”, SIAM J. Comput. 37 (2007), [arXiv:quant-ph/0310134](https://arxiv.org/abs/quant-ph/0310134).`,
@@ -1296,7 +1296,7 @@ Caveats:
     cat: "complexity",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-12-09",
+    reviewedAt: "2026-12-15",
     lean: { url: "https://github.com/boweiliu0428/quantum-walks-lean/blob/1be84bfdcb20f56bbc8d6220fccc42e5aab1b5f9/QuantumWalks/Results.lean#L34", note: "Liu formalizes the full claimed solution of Open Problem 2.2 in Lean 4 (Mathlib 4.36.0): problem22 states that for every d ≥ 2 the constructed simple graph is connected and bipartite, has diameter d, at most 1600d⁴ vertices and 8000d⁶ edges, and that the transition column of its adjacency matrix at the transfer time is supported on the far vertex. Static inspection found no sorry, no added axiom and no native_decide; the build was not rerun here." },
     claimStanding: [
       ["Claim", "For every $d\\ge2$, a connected bipartite simple graph of diameter $d$ with at most $1600d^4$ vertices and $8000d^6$ edges has adjacency perfect state transfer between two vertices at distance $d$ (Liu, issue #106, 9 December 2026). This answers Open Problem 2.2; Open Problem 2.1 is not addressed."],
@@ -1306,7 +1306,7 @@ Caveats:
       ["Independent assessment", "None."],
     ],
     title: "Perfect state transfer at long distance in polynomial-size unweighted graphs",
-    statement: r`For a simple unweighted graph $G$ with adjacency matrix $A$, perfect state transfer (PST) from $u$ to $v$ occurs if $|(e^{itA})_{vu}|=1$ for some $t>0$. (Coutinho–Guo 2024, Open Problem 2.2.) Is there an infinite family of connected simple graphs with PST between vertices at distance $d\to\infty$ whose number of vertices is bounded by a polynomial in $d$? Quantitative form (Open Problem 2.1): if PST occurs in a graph with $m$ edges and diameter $D$, the best bound is $D^3\le80m$; show $m=\Omega(D^k)$ for some $k>3$.`,
+    statement: r`For a simple unweighted graph $G$ with adjacency matrix $A$, perfect state transfer (PST) from $u$ to $v$ occurs if $|(e^{itA})_{vu}|=1$ for some $t>0$. (Coutinho–Guo 2024, Open Problem 2.2.) Is there an infinite family of connected simple graphs with PST between vertices at distance $d\to\infty$ whose number of vertices is bounded by a polynomial in $d$? The quantitative Open Problem 2.1 of the same survey, which asks to improve the bound $D^3\le80m$ for PST graphs with $m$ edges and diameter $D$ to $m=\Omega(D^k)$ with $k>3$, is a separate question; it is recorded in the residual and is not part of this target.`,
     definition: r`**Perfect state transfer** moves a qubit excitation exactly from $u$ to $v$ under the continuous-time quantum walk $e^{itA}$, as in a spin network with uniform couplings. With engineered couplings the problem is easy: Christandl, Datta, Ekert and Landahl's weighted paths transfer perfectly over any distance with $D+1$ vertices, “Perfect state transfer in quantum spin networks”, PRL 92, 187902 (2004), [arXiv:quant-ph/0309131](https://arxiv.org/abs/quant-ph/0309131). With unit weights, the standard examples, such as hypercubes and Cartesian powers of the path on three vertices, have exponentially many vertices in the transfer distance. Godsil's survey “State transfer on graphs”, [arXiv:1102.4898](https://arxiv.org/abs/1102.4898) (Discrete Math., 2012), develops the spectral theory of PST on graphs, including Cartesian products, cubelike graphs and the fact that among paths only $P_2$ and $P_3$ admit PST.
 
 Coutinho and Guo restate the question as Open Problems 2.1 and 2.2 of “Selected open problems in continuous-time quantum walks”, Special Matrices 12 (2024), [arXiv:2404.02236](https://arxiv.org/abs/2404.02236): the earlier compression procedure “did not lead to an infinite family” of size polynomial in the diameter.`,

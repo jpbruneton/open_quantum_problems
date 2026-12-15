@@ -121,7 +121,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 14 December (superseded as latest by 15 December): issues #120 and #122-#127 (E35, N22, PM2 and PO4 are proposals, E9, A24, B19) the completed N15 ridge closure (issue #105) and issue #128 (Lean verified for O13 and A37, not PN6); PM2 claimed solved, PO4 improved. The arXiv listing of 14 December adds E36 (claimed solved) and progress on A41; new versions of cited sources update R3, A54, M6 and M18.
   // 15 December: issues #131 (F12), #132 (E28), #133 (C11) and #134 (PQF3, a proposal, improved); the arXiv listing of 15 December (E35, U4, E7 and F20 claimed solved; a second claimed solution of A31, Lean verified; progress on C11, C1, C2, C5, C10, C16, A5, A24, B10 and B14; new entries C21, C22, C23, M22, M23, R5 and A58) and new versions of sources cited in E9, QF5, C13, C2, C10 and F9.
   assert.equal(LITERATURE_UPDATE.date, "2026-12-15");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["F12", "E28", "E35", "C1", "U4", "E9", "QF5", "C13", "B14", "B10", "C21", "C2", "C10", "F9", "M22", "M23", "R5", "C11", "C16", "C5", "E7", "A5", "A31", "F20", "A24", "C22", "A58", "C23"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["F12", "E28", "E35", "C1", "U4", "E9", "QF5", "C13", "B14", "B10", "C21", "C2", "C10", "F9", "M22", "M23", "R5", "C11", "C16", "C5", "E7", "A5", "A31", "F20", "A24", "C22", "A58", "C23", "A23", "A35", "E16", "N21", "N11"]);
   const december14 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-14");
   assert.deepEqual(december14.ids, ["E35", "N22", "E9", "A24", "B19", "N15", "O13", "A37", "E36", "A41", "R3", "A54", "M6", "M18"]);
   const december11 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-11");
@@ -542,7 +542,7 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 104 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 105 improved problems"'));
   assert.ok(home.includes('aria-label="See all 70 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));

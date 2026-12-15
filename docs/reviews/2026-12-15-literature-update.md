@@ -477,6 +477,33 @@ No antecedent of any result recorded today was found. The GitHub search API hit 
 
 A new Google repository, google/gemini-math (created 4 December 2026, outside the google-deepmind organization), holds the Gemini parallel-repetition release behind PN3, pinned at commit 8cfe1599. Its statements, hypotheses, stated limits and Lean statement were read; its proofs were not.
 
+## Follow-up of an external review of the catalogue (Astra), 15 December
+
+An AI-generated register (Astra, OpenAI) compared the public catalogue at commit a05bfd6 with the local work and proposed about sixty corrections. Most needed no change. The points below were checked by full readings, written up in four working notes, and applied.
+
+**Fixes (commit def56fc).** The F20 claimStanding cell had single LaTeX backslashes in a double-quoted string, so `\rho` rendered as a carriage return; it is fixed, and a new test rejects control characters in short strings. The B23 residual now states $X_1(t)/t\to-Y$. The C2 residual now points to Yu's claim and to PC2.
+
+**PC2 Claimed solved.** Yu (Zenodo 25136214, v1.0, 12 December, read in full) claims $\eta_c(\nu)=(\nu+1/2)/(\nu+1)$ for every $\nu$, hence $\eta_c(1)=3/4$. For the thermal attenuator the claim rests only on Yu's Gaussian lemma, checked by hand; the witness energy is uncontrolled, so energy-constrained thresholds are untouched.
+
+**A23 and A35, editorial.** A23 is renamed "Breaking the known bounds for quantum triangle finding": the target is a polynomial improvement of either bound, which the $\Omega(n^{13/12})$ claim meets; the exact exponent stays in the residual. A35's statement no longer contains Open Problem 2.1, which is open and is kept in the residual, so the Lean verified badge covers exactly the stated target (Open Problem 2.2).
+
+**B14.** Scheer and Khalaf v2 (arXiv:2610.18854v2, read in full, compared with v1) claims the sphere only: $H^2\ge\varepsilon H$ with $\varepsilon>1/100$ for all sufficiently large flux, uniformly in particle number. The plane, cylinder and torus are not claimed. Evidence, provenance and refs now link v2 (the constant appears only there), and the certificate repository is pinned at commit 85e8cbf (not rerun). Status unchanged.
+
+**E1, E2, E16, PE3.** Faisal v2 (arXiv:2611.34921v2, read in full on 3 and 15 December) was already recorded in E1; its references now carry the v2 title. E16 gains Faisal's zero-key result (Proposition 6), which adapts Theorem 5.3 of the OpenAI manuscript and cites its protocol lemmas without re-proving them. PE3 becomes Claimed solved: the two-qutrit states $(1579I-543F)/12582$ would give $d_{\min}=3$; the $2\otimes4$ case, which needs a PPT state, stays open. Faisal cites Hiroshima arXiv:0802.0329, which its author withdrew; it is not cited here.
+
+**N11 Improved, SN2.** Astra's Goel identifier arXiv:2612.01720 is an unrelated paper; Goel's work is Zenodo 25158338 (v1.02, 13 December, GitHub commit 0b8d8cd). Read in full:
+- Márton, Bene, Diviánszky and Vértesi, arXiv:2611.22893v1: $K_G(3)\ge1.438746$, so $v_{\rm proj}\le0.695050$; the vector value is in floating point.
+- Eriksson, repository at commit e350709: $K_G(3)\le1.450850367789$, so $v_{\rm proj}\ge0.689250953923$; the verifier was rerun (all stages pass) and the passage to all projective measurements checked by hand.
+- Bešević, repository at commit be32066 (Zenodo 25092239): claimed $1.438842579\le K_G(3)\le1.447581355$; analytic steps checked, computations not rerun. The Lean files check arithmetic and the final rational inequalities, not the maximality of the classical bound, the local model or the continuum step, so the README's "end-to-end machine-checked" overstates them.
+- Goel: two-qubit Werner states Bell-local for all POVMs up to $627669/1118930\approx0.56095$ (previously $1/2$), in N11; two-qutrit Werner states local for all projective measurements up to $\eta\approx0.6890227$, in SN2. The qutrit fractions were recomputed and the author's checkers rerun.
+- Correia, Zenodo 25168507: two-qutrit projective locality up to $\eta=17/25$, weaker than Goel and independent; the exact checker was rerun. Its linked GitHub folder returns 404, so only the DOI is cited.
+
+N11 becomes Improved, without a Lean badge. SN2 stays a proposal (no arXiv antecedent) with an updated note.
+
+**N21.** The halves were already attributed correctly (Werner: Zhang and Chen; isotropic: issue #97). The isotropic author is now named Jacob Ruddiman, as in the author's own paper and CITATION file, in the entry, the Contributors page and the README. The missing `claim` field is filled in.
+
+Not applied yet: Astra's remaining editorial points (A1, A14 and A17 residuals; N16 section name; E24 liminf and limsup; G4 split; G9 title; A38 horizon; wording of A57, A32, PF1 and PN2).
+
 ## Contributors
 
 Three external contributions sent through issues were accepted today. Each has a Contributors-page item in `app/data/contributions.js` (report date 15 December) and a line in the Contributors list of `README.md`:
@@ -501,3 +528,4 @@ Issues #129 (Jiwoon Park, QF3) and #130 (Yijia Zhou, PN4) were merged earlier an
 9. **B14.** The erratum caveat on Nachtergaele–Sims–Young Eq. (4.77) and the existential $\alpha_0$ are recorded in this report only. Decide whether the entry text should state them.
 10. **arXiv trackbacks.** The trackbacks for arXiv:2611.03241 (B17) and arXiv:2611.06917 (N2), sent on 23 November, were still not visible on 15 December, about three weeks later. They should be reported as probably rejected if still absent after four weeks. They were not resent.
 11. **C23 and same-author overlap.** Graeme Smith coauthored both the question and the claimed answer. C23 is kept Claimed solved pending an independent assessment. The paper's minor slips (the radius constant missing "$1+$", and the $t$ and $1-t$ swap) could be reported to the authors.
+12. **Watched repositories.** Correia's `Toolbloxindex/solved-problems` repository holds many AI-assisted solutions; consider adding it to the watched list in CLAUDE.md.
