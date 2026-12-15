@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-14";
+export const CONTRIBUTIONS_UPDATED = "2026-12-15";
 
 export const CONTRIBUTORS = [
   {
@@ -819,6 +819,57 @@ export const CONTRIBUTORS = [
         ai: "The author supplied the renormalisation group strategy; ChatGPT 6.2 Astra developed the main body of the manuscript, ChatGPT 6.3 Astra finalised the argument and reorganised the paper, and AI helped locate references for the historical discussion.",
         url: "https://doi.org/10.5281/zenodo.25181826",
         reportDate: "2026-12-14",
+      },
+    ],
+  },
+  {
+    name: "Damjan Žakelj",
+    login: "Freeky7819",
+    about: "Set the research direction; Claude, Neon and Codex did the modelling, the proofs and the Lean formalization.",
+    items: [
+      {
+        entry: "F12", issue: 131, date: "2026-12-14", role: "progress",
+        title: "No correlating reversible dynamics in any composite of two regular polygons",
+        summary: "For a regular n-gon and a regular m-gon system with n, m ≥ 4, possibly different, every linear bijection preserving any set between the pure product states and the maximal tensor product is a product of local dihedral symmetries, composed with the swap when n = m. These irreducible transitive systems therefore give no counterexample. For n = 3, a classical trit, a controlled reflection is a reversible map that is not local.",
+        review: "Proof checked step by step: the tight frame in the Al-Safi–Richens metric, the bound ⟨x,x⟩_H ≤ 9 on the maximal product with equality exactly on pure products, Blore's singular-value step, the rank lemma for n ≠ m and the reconstruction. Exact vertex enumeration of the maximal product for eight pairs with 4 ≤ n, m ≤ 8 confirms the bound and its equality case; the rank lemma was checked on all four-element subsets for small pairs, and the controlled reflection for m = 4, 5, 6.",
+        lean: "The whole statement, including the trit case, is formalized; static inspection found no sorry or added axiom; the build was not rerun here. The entry records partial progress, so the badge does not apply.",
+        ai: "Claude (Anthropic) did the mathematical modelling, the formal statements, the literature search, the review and the write-up; Neon, a non-OpenAI model used in fresh context windows, gave independent blind proofs of each part; Codex (OpenAI) wrote the Lean proofs.",
+        url: "https://github.com/Freeky7819/r42-polygons/tree/c6d35012b71e1210d46945f94b9e98955673fba0",
+        reportDate: "2026-12-15",
+      },
+    ],
+  },
+  {
+    name: "FatManLean",
+    login: "FatManLean",
+    about: "",
+    items: [
+      {
+        entry: "E28", issue: 132, date: "2026-12-14", role: "progress",
+        title: "Sharp stabilizer purity 17/81 for two qutrits",
+        summary: "Every pure two-qutrit state is claimed to have stabilizer purity at least 17/81, so max M₂ = log(81/17), with equality exactly on one Clifford orbit of 233,280 rays; the proof is an exact degree-20 sum-of-squares certificate, and no certificate of this form exists at degree 18. This settles the p = 3 case of the two-qudit conjecture if the proof holds.",
+        review: "Manuscript v4 (11 pages) and the audit report read in full. The authors' verifier was rerun with unmodified sources (Windows, clang build) and reproduced the reference log exactly, degree-18 obstruction included. Independent code here confirmed the rank-five reduction, Clifford invariance, the value at the cubic state, the numerical minimum and the 233,280-ray orbit. The equality argument was read without finding a gap; expert review is pending.",
+        lean: "No Lean formalization.",
+        ai: "The contributor directed the project and posted the draft; ChatGPT developed the proof, code and manuscript, checked sources, reran the checks and drafted the issue; Claude supplied a separate AI audit using the same reduction and certificate.",
+        url: "https://github.com/FatManLean/two-qutrit-stabilizer-purity/tree/ff4fe226b935fc416450fd054923c8c7a6b2d503",
+        reportDate: "2026-12-15",
+      },
+    ],
+  },
+  {
+    name: "Mikita Aharodni",
+    login: "qqhgdkktu",
+    about: "Author of research notes on the qubit depolarizing channel, developed with OpenAI Codex.",
+    items: [
+      {
+        entry: "C11", issue: 133, date: "2026-12-14", role: "progress",
+        title: "Exact three-use threshold of the quadratic test for the depolarizing channel",
+        summary: "The three-use quadratic test has an exact threshold of algebraic degree 174, between 0.22139222157712458061741315580171 and that value plus 10^-32, for all complex inputs; it equals the parity-class optimum. A statement about the test; a capacity bound only through Goel's claimed transfer, recorded in C11 with Yu's Gaussian lemma.",
+        review: "Both notes read (LaTeX sources at c396ef6). The reduction lemma, polar-cap identity, tangent covering and monotonicity were checked by hand. An independent mpmath evaluation reproduces the sign change on the extremal ray inside the 10^-32 interval, and a float search over complex inputs finds nothing beyond the parity optimum. The integer cover and parity certificates were not rerun. Goel's and Yu's preprints, on which the capacity meaning rests, were read in full for this review.",
+        lean: "Partial: integer witness and scalar steps only; no badge; build not rerun.",
+        ai: "I used OpenAI Codex extensively in reviewing the literature, developing the arguments, implementing and checking the computations, preparing the Lean proofs and writing the manuscripts. Codex also helped prepare this submission. The computational cross-checks and AI-assisted reviews do not constitute independent peer review.",
+        url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/c396ef6f771e432eb99e3e8458dbebfa7a4c610d/reports/three-use-threshold-en.pdf",
+        reportDate: "2026-12-15",
       },
     ],
   },
