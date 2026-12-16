@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-15";
+export const CONTRIBUTIONS_UPDATED = "2026-12-16";
 
 export const CONTRIBUTORS = [
   {
@@ -440,6 +440,26 @@ export const CONTRIBUTORS = [
         url: "https://github.com/LingyeNBird/two-qubit-maximal-magic/blob/5dabc72/paper/main.pdf",
         reportDate: "2026-11-26",
       },
+      {
+        entry: "E28", issue: 135, date: "2026-12-16", role: "progress",
+        title: "Strict four-qubit separation below the Liu–Low–Yin value",
+        summary: "Every pure four-qubit state has Σ_P |⟨P⟩|⁴ > 31/16, so max M₂ < log(256/31); by Jensen's inequality the four-qubit maximum lies below the Liu–Low–Yin value at every order α ≥ 2. Companion manuscripts give asymptotic frustration bounds, slice bounds tending to 17/8 and exact minima within cubic-plus-bent Z₄-phase states.",
+        review: "The four-qubit case tree was recounted from the Lean data in exact rationals, the 42 integer dual certificates and the three orbits of sign classes recomputed, and the phase-class minima reproduced by an integer Walsh transform. Two misprints in the manuscript (the Bessel inequality without the identity term, the set of small coordinates) do not affect the Lean proof. The PPT positivity for d ≥ 128 invoked in the asymptotic manuscript is not checked by its code. The contextuality degrees were already in Li, Gupta and Ganesh.",
+        lean: "Lean 4 for the selected theorems of all three manuscripts, standard axioms according to the author and Palomar runs; builds not rerun. Partial progress, so no badge.",
+        ai: "AI coding and reasoning systems (Claude and Gemini 4 Neon) were used extensively under the author's direction for mathematical exploration, Lean 4 formalization, deterministic C and Python verification scripts, manuscript drafting and pre-submission auditing.",
+        url: "https://github.com/LingyeNBird/four-qubit-contextuality-magic/tree/22fd6b2e082f7ecae27741afb08da5d39360cc77",
+        reportDate: "2026-12-16",
+      },
+      {
+        entry: "A36", issue: 136, date: "2026-12-16", role: "claimed-solution",
+        title: "Uniform mixing on cycles under Schanuel's conjecture",
+        summary: "If Schanuel's conjecture holds, the cycle C_n admits instantaneous uniform mixing exactly for n = 3 and n = 4; even cycles are excluded unconditionally. Combined with OpenAI's claimed proof of Schanuel's conjecture (11 December 2026), this settles the Ahmadi–Belk–Tamon–Wendler conjecture, if both claims hold.",
+        review: "The reduction (cyclotomic basis, common irreducible factor, Ostrowski-type argument, cosine-difference lemma, extremum on the cycle) was read in full, and the 1,378 cyclotomic directions were recomputed independently. The case C_21 had already been excluded unconditionally in a Lean proof of 8 October 2026; the catalogue now records it.",
+        lean: "Nine theorems in Lean 4 with standard axioms (Palomar run); Schanuel's conjecture is an explicit hypothesis matching OpenAI's statement, and the two developments were not compiled together, so no badge. Build not rerun.",
+        ai: "Gemini 4 Neon was used under the author's direction for proof structuring, Lean 4 formalization, static verification scripts, manuscript drafting and an independent adversarial pre-submission audit.",
+        url: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/blob/108a44b9bf3faa1dc761f56cda30cee7a407e4f9/paper/main.pdf",
+        reportDate: "2026-12-16",
+      },
     ],
   },
   {
@@ -837,6 +857,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/Freeky7819/r42-polygons/tree/c6d35012b71e1210d46945f94b9e98955673fba0",
         reportDate: "2026-12-15",
       },
+      {
+        entry: "F12", issue: 137, date: "2026-12-16", role: "progress",
+        title: "No correlating reversible dynamics for any number of regular polygons",
+        summary: "For any number of regular polygon systems with at least four vertices each, sizes possibly different, every linear bijection preserving any set between the pure product vertices and the maximal tensor product is a product of local dihedral symmetries and permutations of equal factors. The proof replaces the weighted bound, which fails for three decagons, by a Euclidean-norm bound with equality exactly on product vertices.",
+        review: "The three-decagon counterexample (16 + 5√5 > 27) was recomputed exactly, the dependent quadruples recovered for sizes (4,4,4) and (4,5,6), and the controlled reflection of two trits checked against the 72 local and swap maps. The 19 Lean modules were read statically.",
+        lean: "The statement is formalized in Lean 4; static inspection found no sorry, admit or added axiom; the build was not rerun. Partial progress, so no badge.",
+        ai: "An OpenAI GPT model (Astra) found the counterexample and proved the Euclidean bound and the reversibility theorem; an OpenAI coding agent wrote the Lean statements and proofs; Claude (Anthropic) wrote the prompts and preregistrations, checked the numerics, reviewed the proof and rebuilt the Lean proof; Neon and Grok reviewed the proof blind.",
+        url: "https://github.com/Freeky7819/r42-polygons-k/tree/81e69baa23cd4676f01412940fc86ad3708d502b",
+        reportDate: "2026-12-16",
+      },
     ],
   },
   {
@@ -870,6 +900,40 @@ export const CONTRIBUTORS = [
         ai: "I used OpenAI Codex extensively in reviewing the literature, developing the arguments, implementing and checking the computations, preparing the Lean proofs and writing the manuscripts. Codex also helped prepare this submission. The computational cross-checks and AI-assisted reviews do not constitute independent peer review.",
         url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/c396ef6f771e432eb99e3e8458dbebfa7a4c610d/reports/three-use-threshold-en.pdf",
         reportDate: "2026-12-15",
+      },
+    ],
+  },
+  {
+    name: "Derek Zuk",
+    login: "derekzuk",
+    about: "",
+    items: [
+      {
+        entry: "N22", issue: 139, date: "2026-12-16", role: "progress",
+        title: "Projective simulation of reducible qutrit measurements and a larger Hesse neighbourhood",
+        summary: "Qutrit POVMs whose effects share an eigenvector are projective-simulable at visibility 1983/2500 = 0.7932, above the Hesse value; nine-outcome POVMs in an explicit neighbourhood of the Hesse SIC reach c + δ/24, strictly above the Hesse value c off its orbit. The universal bound is unchanged.",
+        review: "Revision 2 (commit d7da238), which replaces a cancellation found incorrect by the author, was read; the 46,860 positive-definite matrices of the certificate were confirmed by Sylvester's criterion and the rank 55 of the 72-basis system recomputed modulo 1009 with independent code.",
+        lean: "No Lean formalization.",
+        ai: "OpenAI Codex developed the arguments, wrote the verification scripts and drafted the note under human direction; a separate AI agent audited the proofs; for revision 2, Codex identified the gap and developed the revised argument.",
+        url: "https://github.com/derekzuk/qutrit-projective-simulability/tree/d7da2380b43ee7f6da6b763bc7d784488f9f458c/n22",
+        reportDate: "2026-12-16",
+      },
+    ],
+  },
+  {
+    name: "Anson Ye",
+    login: "ansonye42",
+    about: "",
+    items: [
+      {
+        entry: "A50", issue: 140, date: "2026-12-16", role: "progress",
+        title: "Four CNOT layers cannot prepare the Golay logical zero",
+        summary: "No circuit of four CNOT layers, with arbitrary single-qubit Cliffords and any pairings on the 23 wires, prepares the logical zero of the quantum Golay code: g(4) = ∞. With Gülebay's five-layer circuit, the minimum two-qubit depth is five.",
+        review: "The code words of C and its dual were enumerated, the one-layer inequality checked on all two-site Pauli pairs and 720 symplectic bases, the five-layer witness propagated to the exact dual code, and its 56 instructions matched to the Lean witness.",
+        lean: "The 23-wire depth result and the witness are formalized in Lean 4 with standard axioms according to the author; the 17 modules match the author's comparison logs; build not rerun. Partial progress, so no badge.",
+        ai: "Anson Ye directed the project, selected the question and specified the verification and adversarial tests; OpenAI GPT-6.3 Astra in Codex performed the literature searches, developed the proof, wrote the Lean formalization and verification code and drafted the manuscript and the submission; Gemini provided exploratory feedback.",
+        url: "https://github.com/ansonye42/golay-depth-five/blob/f4828a33fb342f7388dc00fabd3dbfb62d2e60ae/paper/golay-depth.pdf",
+        reportDate: "2026-12-16",
       },
     ],
   },
