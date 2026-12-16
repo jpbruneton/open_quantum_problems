@@ -523,7 +523,7 @@ Caveats:
   { id: "F16",
     cat: "foundations",
     horizon: "incremental",
-    reviewedAt: "2026-11-16",
+    reviewedAt: "2026-12-15",
     title: "Optimal lower bound on the Wigner entropy of Wigner-positive states",
     statement: r`For one bosonic mode ($\hbar=1$, vacuum Wigner function $W_0=e^{-x^2-p^2}/\pi$), let $\mathcal D_+$ be the set of density operators whose Wigner function $W_\rho$ is non-negative, and let $h(W_\rho)=-\int W_\rho\ln W_\rho\,dx\,dp$ be the Wigner entropy. Determine $c^\ast=\inf_{\rho\in\mathcal D_+}h(W_\rho)$, and decide whether the infimum is attained. Known: $\ln(2\pi)\le c^\ast<1+\ln\pi$. The upper value $1+\ln\pi$ is the vacuum entropy; the conjecture $c^\ast=1+\ln\pi$ was disproved in September 2026. Van Herstraeten, Cerf and Chabaud (2026, “Discussion and outlook”) pose the question: “A natural follow-up question is to determine the best possible lower bound and whether this lower bound is attained or is an infimum.”`,
     definition: r`**Wigner entropy.** For a Wigner-positive state, $W_\rho$ is a probability density on phase space, and its Shannon differential entropy measures phase-space uncertainty; it is invariant under symplectic (Gaussian unitary) transformations. Van Herstraeten and Cerf introduced it and conjectured $h(W_\rho)\ge1+\ln\pi$ on $\mathcal D_+$, with equality for pure Gaussian states (“Quantum Wigner entropy”, PRA 104, 042211 (2021), [arXiv:2105.12843](https://arxiv.org/abs/2105.12843)). The question is the Wigner analogue of the Wehrl entropy conjecture for the Husimi function, which has been proved; Van Herstraeten and Cerf show that the Wigner conjecture is strictly stronger ([arXiv:2105.12843](https://arxiv.org/abs/2105.12843)). By Hudson's theorem the only pure Wigner-positive states are Gaussian (Rep. Math. Phys. 6, 249 (1974)), so all candidate minimizers below the vacuum value are mixed.
@@ -534,8 +534,9 @@ The question of the optimal constant is posed in the “Discussion and outlook�
 - Dias and Prata (Ann. Henri Poincaré 24, 2341 (2023)) prove the analytical bound $h(W_\rho)\ge d\ln(2\pi)$ in $d$ modes, and the conjectured Wigner–Rényi bound for $\alpha\ge2$ ([arXiv:2303.10531](https://arxiv.org/abs/2303.10531)).
 - The conjecture was further proved for beam-splitter states (Van Herstraeten and Cerf, PRA 112, 062207 (2025), [arXiv:2411.05562](https://arxiv.org/abs/2411.05562)), for the convex hull of Gaussian states via majorization (de Boer, Di Giulio, Keski-Vakkuri and Tonni, PRA 112, 032405 (2025), [arXiv:2412.19698](https://arxiv.org/abs/2412.19698)), and for sufficiently mixed states: the bound $h\ge\ln(2\pi)-\ln\mathrm{tr}\rho^2$ gives it for purity below $2/e$, and Qian and Gagatsos derive purity conditions from non-negativity and $\pi W\le1$ alone (PRA 114, 022408 (2026), [arXiv:2601.16898](https://arxiv.org/abs/2601.16898)).
 - September 2026, three independent refutations. He constructs certified Wigner-positive states with sub-vacuum entropy and shows that the maximal one-mode entropy deficit at mean photon number $E\to0$ scales as $E^{\gamma}/[\ln(1/E)]^{\beta}$ with $\gamma\approx0.741$, $\beta\approx0.586$ ([arXiv:2609.13312](https://arxiv.org/abs/2609.13312)). Liu and Qiao refute vacuum majorization and restore it after radial coarse graining ([arXiv:2609.23277](https://arxiv.org/abs/2609.23277)). Van Herstraeten, Cerf and Chabaud give explicit states in $\mathrm{span}\{|0\rangle,|1\rangle,|2\rangle\}$ with $h=1+\ln\pi-\tfrac23\epsilon^3+O(\epsilon^4)$, find numerically only violations of order at most $10^{-3}$, and disprove the Wigner–Rényi conjecture for $0<\alpha<2$ ([arXiv:2609.24670](https://arxiv.org/abs/2609.24670)).
-- Thio, De Bièvre, Barnes and Arvidsson-Shukur (November 2026) prove the discrete analogues: for Kirkwood–Dirac distributions of mutually unbiased bases and for the Gross–Wigner function, entropy minimizers are pure states with positive quasiprobability ([arXiv:2611.04009](https://arxiv.org/abs/2611.04009)). The continuous case has no such statement.`,
-    residual: r`The value of $c^\ast$ is unknown; the gap between $\ln(2\pi)\approx1.838$ and $1+\ln\pi\approx2.145$ is $\ln(e/2)\approx0.307$, while known violations are below $10^{-3}$. Attainment is open. Minimal targets: improve $\ln(2\pi)$ by an explicit constant on all of $\mathcal D_+$; or determine the minimum, with a rigorous certificate, in a truncated Fock sector such as $\mathrm{span}\{|0\rangle,|1\rangle,|2\rangle\}$, where counterexamples already exist. A multimode question, not posed by the authors: with $c^\ast_m$ the infimum over $m$-mode Wigner-positive states, one has $m\ln(2\pi)\le c^\ast_m\le m\,c^\ast$, and whether $c^\ast_m=m\,c^\ast$ is not settled (differential entropy can fall below the sum of marginal entropies).`,
+- Thio, De Bièvre, Barnes and Arvidsson-Shukur (November 2026) prove the discrete analogues: for Kirkwood–Dirac distributions of mutually unbiased bases and for the Gross–Wigner function, entropy minimizers are pure states with positive quasiprobability ([arXiv:2611.04009](https://arxiv.org/abs/2611.04009)). The continuous case has no such statement.
+- Gröchenig and Nicola (v2 of 12 December 2026) show that vacuum majorization fails even for beam-splitter states, answering the question of Van Herstraeten and Cerf ([arXiv:2411.05562](https://arxiv.org/abs/2411.05562v2), Sec. VI). For $f_\varepsilon\propto h_0+\varepsilon h_4$ (the Fock state $|0\rangle+\varepsilon|4\rangle$), the beam-splitter state of $f_\varepsilon$ with itself puts more Wigner weight on a deformed disc than the vacuum puts on the disc of equal area, by $2\varepsilon^2e^{-s}s^2(s/3-2)+O(\varepsilon^3)$ when the disc carries vacuum weight $1-e^{-s}$ with $s>6$; we recomputed this excess numerically. On centred discs they prove the opposite inequality for every integer power of the Wigner function of the beam-splitter state of $f$ and its reflection ([arXiv:2611.31326](https://arxiv.org/abs/2611.31326v2)). The entropy bound for beam-splitter states is unaffected.`,
+    residual: r`The value of $c^\ast$ is unknown; the gap between $\ln(2\pi)\approx1.838$ and $1+\ln\pi\approx2.145$ is $\ln(e/2)\approx0.307$, while known violations are below $10^{-3}$. Attainment is open. Minimal targets: improve $\ln(2\pi)$ by an explicit constant on all of $\mathcal D_+$; or determine the minimum, with a rigorous certificate, in a truncated Fock sector such as $\mathrm{span}\{|0\rangle,|1\rangle,|2\rangle\}$, where counterexamples already exist. A multimode question, not posed by the authors: with $c^\ast_m$ the infimum over $m$-mode Wigner-positive states, one has $m\ln(2\pi)\le c^\ast_m\le m\,c^\ast$, and whether $c^\ast_m=m\,c^\ast$ is not settled (differential entropy can fall below the sum of marginal entropies). For beam-splitter states the Wigner–Rényi bound is proved for $\alpha\ge1/2$ (Van Herstraeten and Cerf 2025); for $0<\alpha<1/2$ it is open, and the majorization route to it is now closed (Gröchenig and Nicola 2026).`,
     evidence: [
       { kind: "preprint",
         role: "progress",
@@ -567,11 +568,20 @@ The question of the optimal constant is posed in the “Discussion and outlook�
         url: "https://arxiv.org/abs/2601.16898v2",
         date: "2026-08-07",
         version: "v2" },
+      { kind: "preprint",
+        role: "progress",
+        summary: "Vacuum majorization fails for the beam-splitter state of (|0⟩+ε|4⟩)/√(1+ε²) with itself (perturbed disc of vacuum weight above 1−e⁻⁶); sharp centred-disc bounds for integer powers of the Wigner functions of these beam-splitter states. Excess recomputed here.",
+        url: "https://arxiv.org/abs/2611.31326v2",
+        date: "2026-12-12",
+        version: "v2" },
     ],
     provenance: [
       { summary: "Van Herstraeten, Cerf and Chabaud state in the abstract that the key idea of the paper was developed with the help of AI tools, and acknowledge the use of a generative AI tool, taking full responsibility for the content.",
         url: "https://arxiv.org/abs/2609.24670v1",
         version: "v1" },
+      { summary: "Gröchenig and Nicola state that ChatGPT was used solely for language editing and as a computational tool for verifying some symbolic calculations.",
+        url: "https://arxiv.org/abs/2611.31326v2",
+        version: "v2" },
     ],
     relations: [
       { id: "F17", type: "related" },
@@ -586,6 +596,7 @@ The question of the optimal constant is posed in the “Discussion and outlook�
       { label: "He, 'Wigner entropy below vacuum: physical counterexamples and stability limits' (2026 preprint)", url: "https://arxiv.org/abs/2609.13312" },
       { label: "Liu & Qiao, 'Radial Coarse Graining Restores Vacuum Majorization in Wigner Phase Space' (2026 preprint)", url: "https://arxiv.org/abs/2609.23277" },
       { label: "Van Herstraeten, Jabbour & Cerf, 'Continuous majorization in quantum phase space', Quantum 7, 1021 (2023)", url: "https://arxiv.org/abs/2108.09167" },
+      { label: "Gröchenig & Nicola, 'On the concentration of the ambiguity function on centered balls' (2026 preprint, v2)", url: "https://arxiv.org/abs/2611.31326v2" },
       { label: "Lieb, 'Proof of an entropy conjecture of Wehrl', Commun. Math. Phys. 62, 35 (1978)", url: "https://doi.org/10.1007/BF01940328" },
     ] },
 
@@ -852,5 +863,42 @@ Caveats:
       { label: "Tumulka, 'Thermal Equilibrium Distribution in Infinite-Dimensional Hilbert Spaces', Rep. Math. Phys. 86, 303 (2020)", url: "https://arxiv.org/abs/2004.14226" },
       { label: "Wang, Gu & Qiu, 'Universality and Uniqueness of Scrooge Ensembles from Local Measurements' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.22372v1" },
       { label: "Agote & Roncaglia, 'Maximum Rényi entropy principle for the Scrooge ensemble from local filtering' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.36309v1" },
+    ] },
+
+  { id: "F21", cat: "foundations", horizon: "sharp", status: "claimed-solved", reviewedAt: "2026-12-15",
+    lean: { url: "https://github.com/lukasliehr/Informational-Completeness/tree/d00a84ef7b14f059b8025d9b89abaa19a0ff3a36", note: "The authors formalize Theorems 1 and 2 of arXiv:2612.01251 in Lean 4 (commit d00a84e, registered in the Palomar Registry as PALOMAR-2026-11-28-000077; the statements are identical at main 9135a10). Static inspection found sorry only in the challenge file and no added axiom; the comparator permits propext, Quot.sound and Classical.choice. The case of the real line is an instance of the general statement, not a separate declaration. The authors state that AI agents wrote the Lean proofs and that they did not read them line by line. The build was not rerun here." },
+    claimStanding: [
+      ["Claim", "Liehr, Omer, Pineau and Taylor (arXiv:2612.01251, v1, 1 December 2026) claim that on every non-atomic measure space with separable L² there is a unitary U, as close to the identity as desired, such that |ψ| and |Uψ| determine every pure state up to a global phase. On the real line this gives position plus one further observable, which implies Wright's conjecture."],
+      ["Publication", "arXiv preprint (v1); not peer reviewed."],
+      ["Our reading", "Main text and appendices A–G read in full on 15 December 2026 from the TeX source; the construction and the reduction to the dyadic model were followed; the stability theorem (five settings) was read in full but its probabilistic estimates were not checked line by line."],
+      ["Lean", "Authors' Lean 4 formalization of Theorems 1 and 2 (commit d00a84e); sorry only in the challenge file, no added axiom; proofs written by AI agents under the authors' direction and not read line by line by them; build not rerun here."],
+      ["Independent assessment", "None found."],
+    ],
+    title: "Wright's conjecture: observables that determine every pure state on the line",
+    statement: r`For a particle on the line, a measurement setting is a unitary $U$ on $L^2(\mathbb R)$, whose outcome density on $\psi$ is $|U\psi|^2$ (the distribution of the observable $U^\dagger QU$, with $Q$ the position). Position and momentum distributions do not determine every pure state up to a global phase. Wright conjectured that some further observable, together with position and momentum, determines every pure state. Does such an observable exist, and how many measurement settings are needed to determine every pure state, and to do so stably?`,
+    definition: r`**Informational completeness for pure states.** Unitaries $U_1,\dots,U_m$ on $L^2(X,\mu)$ are informationally complete for pure states if $|U_j\psi|=|U_j\varphi|$ for every $j$ implies $\varphi=e^{i\theta}\psi$. They determine pure states stably if $\inf_\theta\|\psi-e^{i\theta}\varphi\|\le C\max_j\||U_j\psi|-|U_j\varphi|\|$ for a constant $C$ and all unit vectors. Pauli's question whether position and momentum suffice has a negative answer; Wright's conjecture, as recorded by Vogt (1978) and recalled by Liehr, Omer, Pineau and Taylor, asks for one more observable. For the real line it was not known before December 2026 whether finitely many observables suffice at all, according to the same authors.`,
+    progress: r`- One setting never suffices, and two settings never suffice when the measure space has an atom of finite measure (for instance on a lattice or a finite set), by Proposition 3 of Liehr, Omer, Pineau and Taylor ([arXiv:2612.01251](https://arxiv.org/abs/2612.01251v1)).
+- In the same paper, five unitaries $U_1=\mathbb 1,U_2,\dots,U_5$ determine pure states stably, with $C=2^{100}$ uniformly over all states (Theorem 2), while no two unitaries on an infinite-dimensional $L^2$ do so (Proposition 6). The proof uses five independent Haar unitaries in large finite dimension and a limiting argument.`,
+    claim: r`**Liehr, Omer, Pineau & Taylor, [“Informational completeness for pure quantum states: minimality and stability”](https://arxiv.org/abs/2612.01251v1)** (arXiv:2612.01251, v1, 1 December 2026).
+
+What it claims (Theorem 1):
+- On every non-atomic measure space $(X,\mu)$ with $L^2(X,\mu)$ separable and for every $\varepsilon>0$, there is a unitary $U$ with $\|U-\mathbb 1\|<\varepsilon$ such that $|\psi|$ and $|U\psi|$ determine $\psi$ up to a global phase, with an explicit reconstruction formula.
+- For $X=\mathbb R$, position and the single observable $U^\dagger QU$ determine every pure state, which implies Wright's conjecture; momentum is not needed.
+- The operator $U$ is built on a dyadic model space as a product of small rotations and transferred to $L^2(X,\mu)$ by a lattice isometry; it is not a standard physical observable.
+
+Caveats:
+- A single v1 preprint, not peer reviewed and not independently assessed; hence “Claimed solved”.
+- The authors' Lean 4 formalization covers Theorems 1 and 2 (commit d00a84e). Its proofs were written by AI agents under the authors' direction, and the authors state that they did not read them line by line; the build was not rerun here.`,
+    residual: r`If the claim stands, Wright's conjecture is settled in a strong form. The authors leave open whether three or four measurement settings can determine pure states stably: five suffice and two do not. Whether physically natural observables, such as finitely many quadratures together with other standard observables, can play the role of the constructed operator is not addressed.`,
+    evidence: [
+      { kind: "preprint", role: "claimed-solution", lean: true, summary: "Position and one further unitary observable determine every pure state on any separable non-atomic L² (Theorem 1), implying Wright's conjecture; five settings give uniform stability (Theorem 2), two never do. Lean 4 formalization of both theorems by the authors, not rebuilt here.", url: "https://arxiv.org/abs/2612.01251v1", date: "2026-12-01", version: "v1" },
+    ],
+    provenance: [
+      { summary: "Liehr, Omer, Pineau and Taylor state that GPT-5.6 Sol, GPT-6 Astra and GPT-6.2 Astra (OpenAI) and Claude Fable 5.2 (Anthropic) were used during the development and Lean verification of the results, that the authors directed every use of these tools and verified all outputs, and that they take full responsibility for the content.", url: "https://arxiv.org/abs/2612.01251v1", version: "v1" },
+      { summary: "The formalization record states that the Lean code was written by AI agents (GPT-5.6 Sol and GPT-6.2 Astra with Codex, Claude Fable 5.2 with Claude Code) working under the authors' direction, that the authors did not read the Lean proofs line by line, and that no review outside the author team took place.", url: "https://github.com/lukasliehr/Informational-Completeness/tree/d00a84ef7b14f059b8025d9b89abaa19a0ff3a36" },
+    ],
+    refs: [
+      { label: "Liehr, Omer, Pineau & Taylor, 'Informational completeness for pure quantum states: minimality and stability' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.01251v1" },
+      { label: "Liehr, Omer, Pineau & Taylor, Lean 4 formalization (GitHub, commit d00a84e)", url: "https://github.com/lukasliehr/Informational-Completeness/tree/d00a84ef7b14f059b8025d9b89abaa19a0ff3a36" },
     ] },
 ];
