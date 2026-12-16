@@ -125,11 +125,13 @@ Caveats:
   { id: "N3", cat: "nonlocality", horizon: "sharp", status: "improved",
     provenance: [
       { summary: "Yang, Liu, Li and Deng report using Claude Opus 5.5 for coding and optimizing algorithm speed in their dimension-ten work (statement unchanged in v2).", url: "https://arxiv.org/abs/2611.21188v2", version: "v2" },
+      { summary: "For the dimension-seven uniqueness theorem, Yang, Liu, Li and Deng state that J. Yang carried out most of the proof, including computer-assisted exploration with ChatGPT; that Y. Liu used ChatGPT to streamline some lengthy arguments; that J. Yang completed the Lean formalization using Claude, ChatGPT, Gemini and DeepSeek, checked by Y. Liu; and that X.-H. Deng checked the manuscript and the formalization.", url: "https://arxiv.org/abs/2612.23626v1", version: "v1" },
       { summary: "The authors report prompting ChatGPT 6 Astra and Claude Fable 5.1 to construct new MUBs, developing the general construction with them, and independently checking all assisted material and claims.", url: "https://arxiv.org/html/2609.40311v1", version: "v1" },
     ],
-    reviewedAt: "2026-11-30",
+    reviewedAt: "2026-12-16",
     relations: [{ id: "N2", type: "benchmark" }, { id: "N1", type: "related" }],
     evidence: [
+      { kind: "preprint", role: "context", summary: "Uniqueness of the complete MUB set in C^7 up to equivalence (every complete set of eight MUBs is equivalent to the standard quadratic set), Lean 4-formalized by the authors (statement checked, build not rerun); a prime dimension, context for N3 only.", url: "https://arxiv.org/abs/2612.23626v1", date: "2026-12-15", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Yang, Liu, Li and Deng claim that no four MUBs in C^10 contain the standard/Fourier pair or three product bases for C^2 tensor C^5. Exactly 3040 Fourier-unbiased rays are certified, and each has at most eight unbiased partners; v2 notes that Grassl and Szöllősi announced the count and the strong unextendibility of the Fourier triples in a 2022 talk without proof. General complete-set existence remains open. v2 states that the programs and about 0.6 GB of certificates are deposited at Zenodo (doi:10.5281/zenodo.24297026, not reachable from this review); verifier programs and logs are ancillary files, not rerun here.", url: "https://arxiv.org/abs/2611.21188v2", date: "2026-11-27", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Constructive lower bounds beyond tensor products in several composite dimensions; these constructions settle neither complete-set existence nor dimension six. Later dimension-six claims are recorded in N2.", url: "https://arxiv.org/abs/2609.40311v1", date: "2026-09-30", version: "v1" },
       { kind: "numerical", role: "progress", summary: "Extension searches for tensor-product MUB constructions found no extension; this is not a nonexistence proof.", url: "https://doi.org/10.3390/info17080796", date: "2026-08-19" }],
@@ -137,7 +139,7 @@ Caveats:
     statement: r`Can a dimension $d$ that is not a prime power admit $d+1$ mutually unbiased bases? As a separate quantitative programme, improve certified bounds on the maximal number $M(d)$ in specified dimensions.`,
     definition: r`**A complete set of mutually unbiased bases** (MUBs) in $\mathbb C^d$ is a family of $d+1$ orthonormal bases such that any two vectors from different bases satisfy $|\langle e_i|f_j\rangle|^2=1/d$. $M(d)$ denotes the maximal number of MUBs in $\mathbb C^d$, and $M(d)\leq d+1$.
 
-Complete sets are known in prime-power dimensions. Whether any non-prime-power dimension supports a complete set is the sharp existence question here; finding every value $M(d)$ is a broader programme. N2 records the dimension-six benchmark. Current baseline: McNulty and Weigert's composite-dimension review, Quantum 10, 2051 (2026), [arXiv:2410.23997](https://arxiv.org/abs/2410.23997).`,
+Complete sets are known in prime-power dimensions; in the prime dimension $7$, Yang, Liu, Li and Deng (15 December 2026, v1; not refereed) prove that every complete set of eight MUBs is equivalent to the standard quadratic set, with a Lean 4 formalization of the full theorem by the authors (build not rerun here), a uniqueness result that does not bear on composite dimensions ([arXiv:2612.23626](https://arxiv.org/abs/2612.23626v1); [Lean](https://github.com/OIerYangJZ/mub7-uniqueness-lean/tree/18ddc9440027293b256c9d4c4b516c7cd6a3a67c)). Whether any non-prime-power dimension supports a complete set is the sharp existence question here; finding every value $M(d)$ is a broader programme. N2 records the dimension-six benchmark. Current baseline: McNulty and Weigert's composite-dimension review, Quantum 10, 2051 (2026), [arXiv:2410.23997](https://arxiv.org/abs/2410.23997).`,
     progress: r`- Writing $d=\prod_i p_i^{k_i}$, tensor products of complete sets give the lower bound $M(d)\geq1+\min_i p_i^{k_i}$.
 - Links with finite geometry motivate conjectures (for example Saniga, Planat and Rosu, [arXiv:math-ph/0403057](https://arxiv.org/abs/math-ph/0403057)). Projective planes of order 10 were proved not to exist by Lam, Thiel and Swiercz in 1989 ([doi:10.4153/CJM-1989-049-4](https://doi.org/10.4153/CJM-1989-049-4)).
 - In August 2026, Wu, Liu and Wu reported standard tensor-product constructions in all 64 non-prime-power dimensions up to 100 and numerical searches for one additional basis to these sets ([doi:10.3390/info17080796](https://doi.org/10.3390/info17080796)). No extension was found. This tests chosen search procedures and starting families, not all possible MUBs, so it does not resolve any universal nonexistence claim.
@@ -146,6 +148,7 @@ Complete sets are known in prime-power dimensions. Whether any non-prime-power d
 
 Complete complex MUBs are not known to be equivalent to finite affine or projective planes. Classical complete sets of mutually orthogonal Latin squares have their own established relation to planes. The nonexistence of projective planes of order 10 does not by itself exclude complete MUBs in dimension 10.`,
     refs: [
+      { label: "Yang, Liu, Li & Deng, 'Uniqueness of complete sets of mutually unbiased bases in dimension seven' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.23626v1" },
       { label: "Yang, Liu, Li & Deng, 'No complete set of mutually unbiased bases in dimension ten contains the Fourier pair or three product bases' (2026 preprint, v2)", url: "https://arxiv.org/abs/2611.21188v2" },
       { label: "Mateo Cárdenes Wuttig, Joseph Tindall, 'More mutually unbiased bases' (2026 preprint, v1)", url: "https://arxiv.org/abs/2609.40311v1" },
       {"label":"McNulty & Weigert, 'Mutually Unbiased Bases in Composite Dimensions — A Review', Quantum 10, 2051 (2026)","url":"https://arxiv.org/abs/2410.23997"},
@@ -442,8 +445,8 @@ Filtering, collective measurements on several copies and network activation chan
       { label: "Designolle, Vértesi & Pokutta, 'Better bounds on finite-order Grothendieck constants', PRA 113, 022401 (2026)", url: "https://arxiv.org/abs/2409.03739" },
     ] },
 
-  { id: "N12", cat: "nonlocality", horizon: "sharp",
-    reviewedAt: "2026-11-08",
+  { id: "N12", cat: "nonlocality", horizon: "sharp", status: "improved",
+    reviewedAt: "2026-12-16",
     title: "Many-copy Bell nonlocality of every entangled state",
     statement: r`Does every entangled bipartite state $\rho$ on $\mathbb C^d\otimes\mathbb C^d$ have a finite $n$ such that $\rho^{\otimes n}$, with Alice's and Bob's copies grouped, produces a Bell-nonlocal behaviour under some collective local POVMs?`,
     definition: r`**Many-copy Bell nonlocality** of a bipartite state $\rho$ means that some finite tensor power $\rho^{\otimes n}$, with each party's copies grouped and measured collectively, produces a Bell-nonlocal behaviour.
@@ -451,13 +454,19 @@ Filtering, collective measurements on several copies and network activation chan
 Some entangled states admit local hidden-variable models (Werner for projective measurements; Barrett for arbitrary POVMs, [arXiv:quant-ph/0107045](https://arxiv.org/abs/quant-ph/0107045)), yet nonlocality can be superactivated by taking several copies. The question is whether every entangled state becomes nonlocal in this way. Standard reference: Palazuelos, “Super-activation of quantum non-locality”, PRL 109, 190401 (2012), [arXiv:1205.3118](https://arxiv.org/abs/1205.3118).`,
     progress: r`- Palazuelos showed that tensor powers of certain local isotropic states violate a Bell inequality ([arXiv:1205.3118](https://arxiv.org/abs/1205.3118)).
 - Cavalcanti, Acín, Brunner and Vértesi proved that every state with fully entangled fraction above $1/d$, i.e. useful for teleportation, is a nonlocal resource in this sense ([arXiv:1207.5485](https://arxiv.org/abs/1207.5485)).
-- In 2026, Renner, Lobo, Konderak, Augusiak and Acín proved a strong form for pure states: enough copies of any pure entangled state give fully nonlocal correlations, with zero local content ([arXiv:2604.26605](https://arxiv.org/abs/2604.26605)).`,
-    residual: r`The general mixed-state question is open. A counterexample must be an entangled state that remains local for every finite tensor power and every collective measurement, not just a state passing finitely many tests. Activation with auxiliary states, local filtering or networks is a different scenario.`,
+- In 2026, Renner, Lobo, Konderak, Augusiak and Acín proved a strong form for pure states: enough copies of any pure entangled state give fully nonlocal correlations, with zero local content ([arXiv:2604.26605](https://arxiv.org/abs/2604.26605)).
+- Barizien, Brunner, Donnadieu and Sekatski (15 December 2026, v1; not refereed) prove that every distillable state is multi-copy Bell nonlocal, with local measurements on $\rho^{\otimes N}$ and neither communication nor filtering; in particular every entangled state of $2\otimes2$ and $2\otimes3$ systems is. The key tool is a binary-output Bell test built from Razborov's corruption bound for set disjointness, whose quantum-to-local ratio $2^{\Omega(n^\alpha)}$ with $\alpha>1$ outgrows the exponential loss caused by completing local filters with failure flags, so any state whose fully entangled fraction can be raised above $1/d$ by local filtering qualifies ([arXiv:2612.24527](https://arxiv.org/abs/2612.24527v1), Theorem 1 and Lemma 3). This strictly extends the fully-entangled-fraction class of Cavalcanti et al. The argument was read in full and the score formulas rechecked here; the corruption-lemma constant was taken from the cited literature.`,
+    residual: r`Every distillable state is now known to be multi-copy nonlocal (Barizien et al.), so a counterexample must be bound entangled, either PPT or NPT bound entangled (see E1): an entangled state that remains local for every finite tensor power and every collective measurement, not just a state passing finitely many tests. Activation with auxiliary states, local filtering or networks is a different scenario.`,
     evidence: [
+      { kind: "preprint", role: "progress", summary: "Every distillable state (stochastic fully entangled fraction above 1/d) is multi-copy Bell nonlocal without communication or filtering, via the loss-robust Razborov Bell test; covers all 2⊗2 and 2⊗3 entangled states. Bound entangled states left open. Read in full; score formulas rechecked; not peer reviewed.", url: "https://arxiv.org/abs/2612.24527v1", date: "2026-12-15", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Every pure entangled state yields fully nonlocal correlations on sufficiently many copies; mixed states remain open.", url: "https://arxiv.org/abs/2604.26605v1", date: "2026-04-29", version: "v1" },
     ],
-    relations: [{ id: "N11", type: "related" }],
+    provenance: [
+      { summary: "Barizien, Brunner, Donnadieu and Sekatski state that the main results were obtained through interactive discussions with OpenAI's GPT Astra 6.2, and that the verification, simplification and writing were done by the authors, who take full responsibility for the content.", url: "https://arxiv.org/abs/2612.24527v1", version: "v1" },
+    ],
+    relations: [{ id: "N11", type: "related" }, { id: "E1", type: "related" }],
     refs: [
+      { label: "Barizien, Brunner, Donnadieu & Sekatski, 'All Distillable States are Multi-Copy Bell Nonlocal' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.24527v1" },
       { label: "Palazuelos, 'Super-activation of quantum non-locality', PRL 109, 190401 (2012)", url: "https://arxiv.org/abs/1205.3118" },
       { label: "Cavalcanti, Acín, Brunner & Vértesi, 'All quantum states useful for teleportation are nonlocal resources', PRA 87, 042104 (2013)", url: "https://arxiv.org/abs/1207.5485" },
       { label: "Renner, Lobo, Konderak, Augusiak & Acín, 'All pure entangled states can lead to fully nonlocal correlations' (2026 preprint, v1)", url: "https://arxiv.org/abs/2604.26605v1" },

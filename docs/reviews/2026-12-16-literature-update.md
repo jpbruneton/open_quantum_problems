@@ -1,4 +1,4 @@
-# Literature update, 16 December 2026: issues #135 to #140
+# Literature update, 16 December 2026: issues #135 to #140 and the arXiv listing of 16 December
 
 Six external contributions arrived on 16 December. Two of them change a status:
 
@@ -221,6 +221,36 @@ The Zenodo download itself was blocked. The 31-wire example and the general theo
 
 Catalogue changes: a progress paragraph, an evidence item, the AI-use statement and a reference. The residual keeps $g(5)\le44$ and 42 CNOTs at any depth. A50 stays Improved without a badge.
 
+## arXiv listing of 16 December
+
+The listing of 16 December (554 items: 219 new submissions, 132 cross-lists and 203 replacements, from quant-ph, math-ph, hep-th, gr-qc, cond-mat.str-el, cond-mat.stat-mech, hep-lat, cs.IT and math.OA) was screened against the catalogue on titles and abstracts. Every paper that changes an entry was then read in full, main text and appendices, unless stated otherwise below. Replacements were read where a cited version changed. Each AI-use statement is recorded in the entry's provenance.
+
+| Source (read in full) | Target | Change |
+| --- | --- | --- |
+| Douglas and Mghirbi, arXiv:2612.23769v1 | E7 | Second, independently obtained claimed solution (no finite reversible generating set for three-qubit pure states, with signed net rates and owed resources). **Lean verified**: the authors' formalization (tag v2.1.1, commit 3b469f3037d3dec5b8d8fe912cfa8bcadd8e2261) covers Theorem A, Corollary 1.1 and Theorem B; definitions inspected, build not rerun. The residual items on owed resources and Vrana's question are answered. The Gu–Wang–Qiu claim remains outside any formalization |
+| Barizien et al., arXiv:2612.24527v1 | N12 | Open → Improved: a counterexample must be bound entangled |
+| Yang, Liu, Li and Deng, arXiv:2612.23626v1 (main text; the 59-page supplement was not read; Lean repository at 18ddc94 inspected) | N3 | Context sentence only (MUBs in dimension 7) |
+| Diebra et al., arXiv:2612.24949v1 | E35 | Second proof of the upper bound along the same route; Singh's lower bound still unassessed |
+| Schmitt, arXiv:2612.24962v1 (unconditional Theorems 1.1, 2.1, 3.1 only); Mazzola, Renner and Sutter, arXiv:2612.25104v1 | E9 | Progress; the Hexagon manuscripts on which Schmitt's conditional claims rest were not read and are not cited |
+| Zeiss and Berta, arXiv:2612.25029v1 (extended abstract) | E3 | Progress; the full Hexagon manuscript was unreachable (manual_todo) |
+| Berta and Cheng, arXiv:2612.24957v1 | C22 | Second independent claimed proof, remainder $o(\sqrt n)$; claimStanding row added |
+| Singh and Wilde, arXiv:2612.25102v1 | C13 | Progress |
+| Pirandola, arXiv:2612.25094v1 | C2 | Exact finite-energy capacity for $\eta>\eta_0$ and $N_S\ge N_*$; $\eta_0$ coincides with $\eta_{\rm SL}$ of Mele et al. v3, posted a day earlier and not cited, by an independent proof |
+| Bhalerao, Bhatia and Leditzky, arXiv:2612.25015v1 | C1 | Progress (additivity $C=\chi$ on a region; C16 not changed, the zero-capacity channels being qutrit) |
+| Arqand and Smith, arXiv:2610.13854v2 | C10 | Citation moved to v2 (multimode extension, strong converse) |
+| Barber and Pirandola, arXiv:2611.33317v2 | C15 | Citation moved to v2, with Appendix I (non-entangling assistance) |
+| Luo and Wei, arXiv:2612.23538v1 | B19 | Progress; the residual now starts at four points per cell |
+| Mishra and Senthilkumar, arXiv:2612.23527v1 | B10 | Progress |
+| Zhang, Haegeman and He, arXiv:2611.09881v2; Arora et al., arXiv:2612.24942v1 | B15 | v2 numbers; cautious bullet on the full-update PEPS gap claim |
+| Wang, arXiv:2612.24026v1 | O5 | Progress |
+| Gould et al., arXiv:2612.19320v1 | M15 | Progress; status open, a certified counterexample remains to be found |
+| Reuvers, arXiv:2612.22877v1 | **B26 (new, improved, sharp)** | Yang's 1962 conjecture on the largest eigenvalue of fermionic reduced density matrices; leading-order theorem |
+| Calisto, Cheung, Remmen, Sciotti and Tarquini, arXiv:2512.11955v2 (Phys. Rev. D 113, 106008) and arXiv:2605.20319v1; Rodina, arXiv:2612.25053v1 | QG3 | Progress: charge-lattice completeness, representation completeness under a high-energy bound, density bound of at least 314/315 |
+
+Not read in full and therefore not cited, added to `manual_todo.md`: Martínez González and Ayers, J. Phys. Chem. Lett. 17, 2524 (2026) (M15); Yang, Rev. Mod. Phys. 34, 694 (1962) and J. Math. Phys. 4, 418 (1963) (B26); the Zeiss–Berta Hexagon manuscript (E3); Mazzola and Renner, "Operational transformation rates of quantum states" (E9).
+
+Priority checks. The nine sources that change an entry (E7, B19, N12, O5, B26, C2, E3, QG3, C22) were searched by arXiv identifier and keywords in the watched repositories: trureturing, google-deepmind/formal-conjectures, KitaKen1, sparklesviii23/solved-conjectures, n1stal/conjecture-lab, Toolbloxindex/solved-problems, openai/math (CONTENTS.md), anthropics/formal-math and the Palomar Registry. Nothing found predates these results or contains them. google-deepmind/formal-papers-2026 at commit 704d409 has no 2612.* folder yet. The nearest related items are only background. For O5, the trureturing pull requests on memory dimension (#33262, #33311, #32948, #38937) concern finite records and fixed qubit resets, not continuous-time fields. For B19, openai/math family 090 concerns two-dimensional jellium. For C2, openai/math family 273 is the entropy photon-number inequality. For N12, formal-conjectures issue #3449 asks for a Lean statement and contains no solution. For E3, trureturing #26701 covers Dicke extensions without the convergence question.
+
 ## Credits
 
 The integrating commit credits the five issue authors with Co-authored-by trailers, the README Contributors list and `app/data/contributions.js`. Zhaoting Ye and Damjan Žakelj gain items; Derek Zuk and Anson Ye are new. PO4 is a proposal and, as for PM2 and PN4, is credited in the README and the commit only. Contributors are described only by what they state in their issues and GitHub profiles.
@@ -229,4 +259,5 @@ The integrating commit credits the five issue authors with Co-authored-by traile
 
 - A36: Lean verified badge granted by the maintainer on 16 December; a single build combining the two developments remains to be done.
 - E28: the census step of the geometry replay (`census.cpp`) was not rerun in this session (no C++ compiler).
-- No GitHub comment has been posted yet.
+- Issues #135–#140 were closed with thank-you comments.
+- B26 cites Yang only through Reuvers; the original 1962 and 1963 papers await download (manual_todo).
