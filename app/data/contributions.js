@@ -455,7 +455,7 @@ export const CONTRIBUTORS = [
         title: "Uniform mixing on cycles under Schanuel's conjecture",
         summary: "If Schanuel's conjecture holds, the cycle C_n admits instantaneous uniform mixing exactly for n = 3 and n = 4; even cycles are excluded unconditionally. Combined with OpenAI's claimed proof of Schanuel's conjecture (11 December 2026), this settles the Ahmadi–Belk–Tamon–Wendler conjecture, if both claims hold.",
         review: "The reduction (cyclotomic basis, common irreducible factor, Ostrowski-type argument, cosine-difference lemma, extremum on the cycle) was read in full, and the 1,378 cyclotomic directions were recomputed independently. The case C_21 had already been excluded unconditionally in a Lean proof of 8 October 2026; the catalogue now records it.",
-        lean: "Nine theorems in Lean 4 with standard axioms (Palomar run); Schanuel's conjecture is an explicit hypothesis matching OpenAI's statement, and the two developments were not compiled together, so no badge. Build not rerun.",
+        lean: "Nine theorems in Lean 4 with standard axioms (Palomar run), with Schanuel's conjecture as an explicit hypothesis matching OpenAI's formalized statement; Lean verified on that basis, the two developments not being compiled together. Build not rerun.",
         ai: "Gemini 4 Neon was used under the author's direction for proof structuring, Lean 4 formalization, static verification scripts, manuscript drafting and an independent adversarial pre-submission audit.",
         url: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/blob/108a44b9bf3faa1dc761f56cda30cee7a407e4f9/paper/main.pdf",
         reportDate: "2026-12-16",

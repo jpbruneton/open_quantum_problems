@@ -21,7 +21,7 @@ This is an AI-assisted technical review, not an independent human expert assessm
 | Source | Target | Change | Formal scope |
 | --- | --- | --- | --- |
 | Zhaoting Ye, four-qubit-contextuality-magic at 22fd6b2, asymptotic-multiqubit-magic at 67ba604, cubic-bent-z4-magic at 4070c5d (issue #135) | E28 | Progress: $\sum_P\langle P\rangle^4>31/16$ for every four-qubit state; the first residual target is removed; status unchanged | Lean for the selected theorems of the three manuscripts, not rebuilt; partial progress, no badge |
-| Zhaoting Ye, cycle-quantum-walk-uniform-mixing at 108a44b (issue #136), with OpenAI's Schanuel manuscript (openai/math at 0a7d702) | A36 | Claimed solved, by combining the two claims; $C_{21}$ credited to trureturing PR #14443; Mullin's conjecture stays open | Ye: nine theorems, with Schanuel's conjecture as an explicit hypothesis. OpenAI: Schanuel formalized, rebuilt by A. Sutherland. Not compiled together, so no badge |
+| Zhaoting Ye, cycle-quantum-walk-uniform-mixing at 108a44b (issue #136), with OpenAI's Schanuel manuscript (openai/math at 0a7d702) | A36 | Claimed solved, by combining the two claims; $C_{21}$ credited to trureturing PR #14443; Mullin's conjecture stays open | Ye: nine theorems, with Schanuel's conjecture as an explicit hypothesis. OpenAI: Schanuel formalized, rebuilt by A. Sutherland. Not compiled together; Lean verified on the identity of statements (maintainer, 16 December) |
 | Damjan Žakelj, r42-polygons-k at 81e69ba (issue #137) | F12 | Progress: any number of regular polygons with $n_j\ge4$; residual and status note updated; status unchanged (claimed solved, negative) | Lean statement and proof, read statically, not rebuilt; the existing badge rests on Nistal's formalization |
 | Nazeeh Abdul-Hadi, open-physics at 7b1196e (issue #138) | PO4 (proposal) | Claimed solved, Lean verified | Battery.Qubit.theorem_1_1 covers the whole qubit theorem; CI at 44fed662 with identical files; not rebuilt |
 | Derek Zuk, qutrit-projective-simulability at d7da238, revision 2 (issue #139) | N22 | Progress: two restricted qutrit classes; status unchanged | No Lean |
@@ -105,7 +105,7 @@ Andrew Sutherland (MIT) reports a sandboxed rebuild of the solution modules at c
 - a lean4lean whole-closure replay passes, while Lean's own fresh checker ran out of memory without rejecting any declaration;
 - the challenge statement has the same text as the Formal Conjectures declaration.
 
-`schanuel_pins.py`, rerun here, finds no change in the relevant modules between the commit Ye compared (d8a83e9) and commit 0a7d702. The two developments have not been compiled together: Ye's file checks only that its hypothesis type unfolds, by `rfl`, to OpenAI's statement. This review therefore records a claimed solution by combination, without the Lean verified badge. The maintainer may decide otherwise.
+`schanuel_pins.py`, rerun here, finds no change in the relevant modules between the commit Ye compared (d8a83e9) and commit 0a7d702. The two developments have not been compiled together: Ye's file checks only that its hypothesis type unfolds, by `rfl`, to OpenAI's statement. This review first recorded the claim without the badge; on 16 December the maintainer granted the Lean verified badge, since both halves are formalized and linked by the identity of statements, the Schanuel half being a third-party formalization by OpenAI.
 
 The search for priority found trureturing pull request #14443, opened by ElonSG and merged on 8 October 2026. It proves in Lean 4, without Schanuel's conjecture, that $C_{21}$ admits no uniform mixing. Its own provenance credits ChatGPT Pro and codex-cli, with a Claude Opus 5.5 orchestrator. The October certificate was replayed in exact integers from the pinned files (`cycle21.py`, rerun here):
 
@@ -227,6 +227,6 @@ The integrating commit credits the five issue authors with Co-authored-by traile
 
 ## Open points for the maintainer
 
-- A36: whether the combination of Ye's conditional Lean theorem with OpenAI's formalized Schanuel proof deserves the Lean verified badge before the two are compiled together.
+- A36: Lean verified badge granted by the maintainer on 16 December; a single build combining the two developments remains to be done.
 - E28: the census step of the geometry replay (`census.cpp`) was not rerun in this session (no C++ compiler).
 - No GitHub comment has been posted yet.
