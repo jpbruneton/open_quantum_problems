@@ -53,8 +53,8 @@ function validUrl(value, label) {
 }
 
 test("all 111 original IDs remain addressable; 12 additions and 10 archives are counted correctly", () => {
-  assert.equal(ALL_PROBLEMS.length, 266);
-  assert.equal(PROBLEMS.length, 256);
+  assert.equal(ALL_PROBLEMS.length, 267);
+  assert.equal(PROBLEMS.length, 257);
   assert.equal(ARCHIVED_PROBLEMS.length, 10);
   assert.equal(new Set(ALL_PROBLEMS.map((p) => p.id)).size, ALL_PROBLEMS.length);
   for (const [prefix, n] of Object.entries(originalSeries)) {
@@ -121,7 +121,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 14 December (superseded as latest by 15 December): issues #120 and #122-#127 (E35, N22, PM2 and PO4 are proposals, E9, A24, B19) the completed N15 ridge closure (issue #105) and issue #128 (Lean verified for O13 and A37, not PN6); PM2 claimed solved, PO4 improved. The arXiv listing of 14 December adds E36 (claimed solved) and progress on A41; new versions of cited sources update R3, A54, M6 and M18.
   // 15 December: issues #131 (F12), #132 (E28), #133 (C11) and #134 (PQF3, a proposal, improved); the arXiv listing of 15 December (E35, U4, E7 and F20 claimed solved; a second claimed solution of A31, Lean verified; progress on C11, C1, C2, C5, C10, C16, A5, A24, B10 and B14; new entries C21, C22, C23, M22, M23, R5 and A58) and new versions of sources cited in E9, QF5, C13, C2, C10 and F9.
   assert.equal(LITERATURE_UPDATE.date, "2026-12-15");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["F12", "E28", "E35", "C1", "U4", "E9", "QF5", "C13", "B14", "B10", "C21", "C2", "C10", "F9", "M22", "M23", "R5", "C11", "C16", "C5", "E7", "A5", "A31", "F20", "A24", "C22", "A58", "C23", "A23", "A35", "E16", "N21", "N11", "M18", "G2", "QG3", "E14", "F16", "H4", "B8", "F21", "A59"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["F12", "E28", "E35", "C1", "U4", "E9", "QF5", "C13", "B14", "B10", "C21", "C2", "C10", "F9", "M22", "M23", "R5", "C11", "C16", "C5", "E7", "A5", "A31", "F20", "A24", "C22", "A58", "C23", "A23", "A35", "E16", "N21", "N11", "M18", "G2", "QG3", "E14", "F16", "H4", "B8", "F21", "A59", "QF1", "A60"]);
   const december14 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-14");
   assert.deepEqual(december14.ids, ["E35", "N22", "E9", "A24", "B19", "N15", "O13", "A37", "E36", "A41", "R3", "A54", "M6", "M18"]);
   const december11 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-11");
@@ -325,9 +325,9 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 8 November 2026: independent engagement does not by itself promote a pending claim.
   assert.ok(getProblem("N2").evidence.some((e) => e.url.includes("2611.06917v1")), "N2: independent second proof recorded");
   assert.ok(getProblem("M5").evidence.some((e) => e.url.includes("2610.34330v2")), "M5: follow-up recorded");
-  assert.equal(getProblem("QF1").status, "open", "an unpublished existence announcement without a mass gap must not move QF1");
+  assert.equal(getProblem("QF1").status, "improved", "QF1: assessed existence half, no mass gap (15 December 2026)");
   assert.match(getProblem("QF1").statement, /mass gap/);
-  assert.match(getProblem("QF1").progress, /No manuscript was public/);
+  assert.ok(getProblem("QF1").evidence.some((e) => e.role === "progress" && e.url.includes("yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/")) && !getProblem("QF1").lean, "QF1: pinned group assessment, no Lean badge");
   assert.equal(getProblem("N19").status, "claimed-solved", "the general geometric criterion is a pending resolution claim");
   assert.ok(getProblem("N19").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2601.21801v1")));
   assert.doesNotMatch(getProblem("N19").statement, /locally unbiased estimator then attains it/);
@@ -536,13 +536,13 @@ test("every active and archived detail view renders with valid links and Astra &
 
 test("home, all categories, filtered lists and missing-page views render", () => {
   const home = render(views.Home);
-  assert.ok(home.includes("256") && home.includes("Active entries"));
+  assert.ok(home.includes("257") && home.includes("Active entries"));
   assert.ok(!home.includes("#review") && !home.includes("Powered by"));
   assert.ok(home.includes('href="/improved"'));
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 105 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 107 improved problems"'));
   assert.ok(home.includes('aria-label="See all 71 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
