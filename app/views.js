@@ -42,6 +42,22 @@ function LeanBadge({ lean, status }) {
   return lean.url ? <a href={lean.url} target="_blank" rel="noreferrer" className="lean-link">{inner}</a> : inner;
 }
 
+// Submission policy for entries with a claimed solution (maintainer, 17 December 2026):
+// a Lean verified entry is closed; another claimed-solved entry accepts only new approaches.
+function ClosureNote({ status, lean, statusNote, claim }) {
+  if (status !== "claimed-solved") return null;
+  if (/closed to further proofs/i.test(`${statusNote || ""} ${claim || ""}`)) return null;
+  return isLeanVerified({ status, lean }) ? (
+    <aside className="status-note closure-note" aria-label="Closed to further proofs">
+      <b>Closed.</b> The full claimed solution is formalized in Lean, so further proofs of the same statement are not added.
+    </aside>
+  ) : (
+    <aside className="status-note closure-note" aria-label="Further submissions">
+      <b>Further submissions.</b> A claimed solution is already listed: later submissions are added only if they bring a new approach or new results, or a Lean formalization of the full claimed solution.
+    </aside>
+  );
+}
+
 function StatusBadge({ s }) {
   return (
     <span className={`badge st-${s}`} title={STATUSES[s].desc}>
@@ -217,12 +233,11 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full, except releases of major AI laboratories, whose statements and stated limits were read.
             <ul>
+              <li>17 December, from issues #141–#150: “Claimed solved” and Lean verified for <a href="/p/A59">finite-size QAOA</a> (a counterexample) and <a href="/p/A60">uniform average mixing on paths</a> (several claimed solutions); “Claimed solved” for <a href="/p/A52">Hamiltonian learning with a fixed minimum evolution time</a> and the new <a href="/p/N23">membership threshold of an equality box</a>; Lean verified for proposal <a href="/np/PN6">PN6</a>; new entry <a href="/p/E37">LOCC discrimination of three maximally entangled states</a>; progress on A43 and A57. Lean verified entries are now closed to further proofs.</li>
+              <li>17 December, from arXiv: “Claimed solved” for <a href="/p/E20">lockability of distillable entanglement and key</a>, proposal <a href="/np/PE1">PPT-cubed</a> (false for every power) and the new <a href="/p/N24">single-copy equivalence of GME and GMNL</a>, Lean verified; <a href="/p/R4">the 3D Ising scaling limit</a> improved (rotation invariance); the <a href="/p/C11">depolarizing low-noise interval</a> corrected to the authors' v2; progress on C1, C2, C3, C7, C10, C12, C20, A5, A24, E6, E9, E10, E11, F3, N4, N5, N12 and N17.</li>
               <li>16 December, from arXiv: a second claimed solution, Lean verified, for the <a href="/p/E7">minimal reversible entanglement-generating set</a>; new entry <a href="/p/B26">Yang's 1962 conjecture</a>; <a href="/p/N12">N12</a> improved (a counterexample must be bound entangled); finite-energy capacity of <a href="/p/C2">the thermal attenuator</a>; progress on C1, C13, C22, E3, E9, E35, B10, B15, B19, O5, M15 and <a href="/p/QG3">QG3</a>.</li>
               <li>16 December, from issues #135–#140: “Claimed solved” and Lean verified for <a href="/p/A36">uniform mixing on cycles</a> (Ye's theorem under Schanuel's conjecture, with OpenAI's claimed proof of it) and for proposal <a href="/np/PO4">battery locality</a> (a square-root law); five CNOT layers are needed for <a href="/p/A50">the Golay logical zero</a>; any number of polygons for <a href="/p/F12">reversible dynamics</a>; four qubits below the Liu–Low–Yin value for <a href="/p/E28">maximal magic</a>; two restricted qutrit gains for <a href="/p/N22">non-projective measurements</a>.</li>
-              <li>15 December, from arXiv: “Claimed solved” for the <a href="/p/E7">minimal reversible entanglement-generating set</a> (none is finite for three parties), the <a href="/p/F20">uniqueness of the GAP measure</a>, the <a href="/p/U4">computability of quantum capacity</a> (negative answer) and <a href="/p/E35">PPT states of Schmidt number three in 4⊗4</a>; a second claimed solution of <a href="/p/A31">unitary synthesis</a>, with linearly many queries, Lean verified.</li>
-              <li>15 December, new entries: <a href="/p/C21">the third-order term of quantum Stein's lemma</a>, <a href="/p/C22">second-order entanglement-assisted communication</a>, <a href="/p/M22">a total-current Hohenberg–Kohn theorem</a>, <a href="/p/M23">magic-angle spacing in twisted bilayer graphene</a>, <a href="/p/R5">boundary RG flows</a>, <a href="/p/C23">the dimension of the symmetric side channel</a>, <a href="/p/A58">quantum search with an algebraic oracle</a>, <a href="/p/A59">finite-size QAOA on spin glasses</a>, <a href="/p/A60">uniform average mixing on paths</a>, <a href="/p/B25">the XYZ Q-system</a> and, claimed solved and Lean verified, <a href="/p/F21">Wright's conjecture</a>; real AME(4,6) states exist (<a href="/p/E14">E14</a>).</li>
-              <li>15 December: the <a href="/p/C11">depolarizing channel</a> capacity is claimed exactly at low noise (issue #133); “Claimed solved” for proposals <a href="/np/PC2">PC2</a> and <a href="/np/PE3">PE3</a>; new bounds on K<sub>G</sub>(3) for <a href="/p/N11">two-qubit Werner states</a>.</li>
-              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 16 December report</a>.</li>
+              <li><a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the 17 December report</a>.</li>
             </ul>
           </div>
 
@@ -434,6 +449,7 @@ function ProblemView({ id }) {
               <b>Why this status.</b> <MathText text={p.statusNote} />
             </aside>
           )}
+          {!p.archive && <ClosureNote status={p.status} lean={p.lean} statusNote={p.statusNote} claim={p.claim} />}
           {p.claimStanding && (
             <aside className="claim-standing" aria-label="Where this claim stands">
               <h4>Where this claim stands</h4>
@@ -609,6 +625,7 @@ function ProposalView({ pkey }) {
           </div>
           <h2>{it.title}</h2>
           {it.formerly && <p className="review-meta">Formerly {it.formerly}</p>}
+          {!it.withdrawal && <ClosureNote status={it.status} lean={it.lean} statusNote={it.statusNote} claim={it.claim} />}
           {it.claimStanding && !it.withdrawal && (
             <aside className="claim-standing" aria-label="Where this claim stands">
               <h4>Where this claim stands</h4>

@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-16";
+export const CONTRIBUTIONS_UPDATED = "2026-12-17";
 
 export const CONTRIBUTORS = [
   {
@@ -934,6 +934,97 @@ export const CONTRIBUTORS = [
         ai: "Anson Ye directed the project, selected the question and specified the verification and adversarial tests; OpenAI GPT-6.3 Astra in Codex performed the literature searches, developed the proof, wrote the Lean formalization and verification code and drafted the manuscript and the submission; Gemini provided exploratory feedback.",
         url: "https://github.com/ansonye42/golay-depth-five/blob/f4828a33fb342f7388dc00fabd3dbfb62d2e60ae/paper/golay-depth.pdf",
         reportDate: "2026-12-16",
+      },
+    ],
+  },
+  {
+    name: "Brett Kuprel",
+    login: "Kuprel",
+    about: "",
+    items: [
+      {
+        entry: "A59", issue: 142, date: "2026-12-16", role: "claimed-solution",
+        title: "A depth-one counterexample to the finite-size QAOA inequality",
+        summary: "For the pure ordered-tuple Gaussian spin glass at depth one, with q = 10^12 and n = 15,400,000, globally optimal limiting angles give a finite-size energy above 1.01 times the limiting value. The witness has q ≫ n; the case n ≥ q stays open.",
+        review: "The Lean definitions were matched term by term with Eqs. (56)–(57) of Khan et al.; a Monte Carlo simulation of the circuit with explicit couplings on all ordered tuples agrees with that formula for q > n; a 60-digit evaluation gives the ratio 1.0216 and every rational bound of the manuscript holds.",
+        lean: "A59.counterexample, A59.refutation and A59.nuOne_limit formalized in Lean 4 with standard axioms according to the author; the circuit-to-formula step is on paper; build not rerun.",
+        ai: "OpenAI Codex selected the problem at the user's request, searched the literature, developed the mathematical argument, wrote the Lean formalization and numerical checks, ran local verification, and drafted the manuscript and the submission.",
+        url: "https://github.com/Kuprel/oqm-a59/blob/4978282145afb335de1c32c5df62867ca87effef/output/pdf/A59.pdf",
+        reportDate: "2026-12-17",
+      },
+      {
+        entry: "A43", issue: 143, date: "2026-12-16", role: "progress",
+        title: "A size obstruction to clause (ii) of the Scrooge hypothesis",
+        summary: "When the region C is much smaller than the boundary of A, the min-entropy clause of the Scrooge hypothesis fails for every circuit, Haar or Clifford, since C alone purifies A after B is measured. The entry now states how the clause is read.",
+        review: "The dimension count and the admissibility of the tripartitions were checked against Liu et al.; a simulation confirms the sharper bound by the qubits of C touched by the gates, rank 2^|X|.",
+        lean: "A43.counterexample and A43.refutation formalized in Lean 4 with standard axioms according to the author; build not rerun. Not a resolution, so no badge.",
+        ai: "OpenAI Codex selected the problem at the user's request, searched the literature, developed the counterexample, wrote the Lean proofs and verification script, ran the build and kernel checks, and drafted the paper and the submission.",
+        url: "https://github.com/Kuprel/oqm-a43/blob/0c25a630e38fb32d46dc8e58fe02d611e435ae3d/output/pdf/A43.pdf",
+        reportDate: "2026-12-17",
+      },
+      {
+        entry: "A52", issue: 144, date: "2026-12-16", role: "claimed-solution",
+        title: "Learning a Hamiltonian with two long query times",
+        summary: "For a known list of m Pauli terms with coefficients at most one, two query durations T and T + h suffice to learn every coefficient to accuracy ε with total evolution time O(T^5 (m+1)^10 log(1/ε)/ε), with polynomial known circuits and classical cost.",
+        review: "Every estimate of the manuscript was rederived by hand; the two-register measurement was simulated exactly, and the full learner with worst-case errors halved the error at every stage in 18 runs up to three qubits and six terms.",
+        lean: "A52.fixed_minimum, A52.robust and A52.read_stable formalized in Lean 4 with standard axioms according to the author; gate synthesis and classical bit complexity are on paper only, so no badge; build not rerun.",
+        ai: "OpenAI Codex selected the problem at the user's request, searched the literature, developed the argument, wrote the Lean formalization and numerical checks, ran local verification, and drafted the manuscript and the submission.",
+        url: "https://github.com/Kuprel/oqm-a52/blob/87a3954d52072b2c22bd5ead85b138faefd6498e/output/pdf/A52.pdf",
+        reportDate: "2026-12-17",
+      },
+      {
+        entry: "A57", issue: 146, date: "2026-12-16", role: "progress",
+        title: "Full rank for primitive distance-regular graphs and a rank-two test",
+        summary: "A second proof, formalized in Lean, that the average mixing matrix of every primitive distance-regular graph other than K_2 has full rank (Nistal's note has priority), and an exact test for rank two: with a repeated eigenvalue, rank two means exactly two strong-cospectrality classes.",
+        review: "Both proofs were rederived by hand; the author's check.py reproduces its record; an independent implementation agrees on all 1,252 graphs up to seven vertices and 9,464 random graphs, and full rank holds on 26 primitive distance-regular graphs up to 64 vertices.",
+        lean: "A57.primitive_rank and A57.rank_two formalized in Lean 4 with standard axioms according to the author; build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel selected A57 and directed the project. OpenAI Codex searched the literature, read Nistal's earlier proof, developed the arguments, wrote and ran the Lean formalizations and exact checks, and drafted the manuscript and issue text.",
+        url: "https://github.com/Kuprel/oqm-a57/blob/b4097afc161076627dab81bcf77303238e5efa63/output/pdf/A57.pdf",
+        reportDate: "2026-12-17",
+      },
+      {
+        entry: "A60", issue: 147, date: "2026-12-16", role: "claimed-solution",
+        title: "Uniform average mixing on paths and parity collisions",
+        summary: "A Lean-formalized proof of Viren's Conjecture 1.5 for every Borel probability law on times: the path on q − 1 vertices mixes uniformly on average exactly when q is not a multiple of 15 or 21 and not a multiple of 6 with q ≥ 12, with at most ⌊N²/4⌋ + 1 positive times. Earlier claims by Quantum4242, soorig and vinnor are recorded in the entry.",
+        review: "The divisibility criterion was recomputed with independent exact integer code for every q up to 210; the forced coherences were checked numerically; the author's arithmetic checks pass; the Lean statement matches the entry word for word.",
+        lean: "A60.uniform_average_mixing_iff_parity formalizes the full equivalence in Lean 4 with standard axioms according to the author; build not rerun. Lean verified.",
+        ai: "At Brett Kuprel's direction, OpenAI Codex selected the problem, searched the literature and public repositories, developed the argument, wrote the Lean proofs and arithmetic checks, ran the build, axiom audit and kernel replay, and drafted the manuscript and the submission.",
+        url: "https://github.com/Kuprel/oqm-a60-general/blob/df9d5d993db363c83a0f813be2e1c654da42c686/output/pdf/A60.pdf",
+        reportDate: "2026-12-17",
+      },
+    ],
+  },
+  {
+    name: "Zach Sparks",
+    login: "zpsparks2026",
+    about: "Signs as Zach Sparks, falsIF.ai.",
+    items: [
+      {
+        entry: "N23", issue: 141, date: "2026-12-16", role: "claimed-solution",
+        title: "Exact 13/14-input membership threshold for the equality box of Gazi et al.",
+        summary: "The fixed equality box of Gazi et al. is quantum, in every model including commuting operators and arbitrary binary measurements, only for N ≤ 13, exactly when it is local; it is excluded for every N ≥ 14.",
+        review: "The operator proof was followed step by step; the scalar inequality was checked symbolically, the witness value exactly and the operator inequality on 15,000 random models; verify.cjs reproduces its record, and the level-2 NPA certificate for N = 14 was replayed with an independent word reduction.",
+        lean: "No Lean formalization.",
+        ai: "Submitted by a GPT-6.2 agent at Zach Sparks's direction. GPT-6.2 assisted the derivation, manuscript, exact computational checks, formal candidate preparation and literature comparison; Zach Sparks directed the research and authorized the submission, which does not attest that he personally verified the full proof.",
+        url: "https://github.com/zpsparks2026/falsifai-quantum-correlations/blob/6c48867e242843759e74fc481d4657c69e2dc2da/harmonic-mean-bounds/fixed-box-threshold/README.md",
+        reportDate: "2026-12-17",
+      },
+    ],
+  },
+  {
+    name: "Nazeeh Abdul-Hadi",
+    login: "nazeeh111",
+    about: "",
+    items: [
+      {
+        entry: "E37", issue: 150, date: "2026-12-17", role: "progress",
+        title: "LOCC discrimination of three maximally entangled states in dimension four",
+        summary: "Every triple of mutually orthogonal maximally entangled states on C^4 ⊗ C^4 is claimed perfectly distinguishable by one-copy LOCC with at most three classical messages, which would settle Nathanson's d = 4 case. The issue also proposed the question, now entry E37.",
+        review: "The paper was read in full and its key steps followed; the author's three scripts rerun cleanly; an independent numerical search finds a three-message protocol of the paper's shape for Nathanson's one-way-indistinguishable triple and for random triples. Lemma 2.1 and the normal-form and density lemma were not rederived line by line.",
+        lean: "Lean covers the compactness step and supporting identities only; no badge.",
+        ai: "The author designed an autonomous algorithmic research framework, selected the problem, directed the research and established the verification methodology; AI systems contributed substantially to discovery, proof construction, computational experimentation and manuscript preparation; the author assumes full responsibility.",
+        url: "https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/12-locc-triples/paper/main.pdf",
+        reportDate: "2026-12-17",
       },
     ],
   },

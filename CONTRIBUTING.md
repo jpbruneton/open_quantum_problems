@@ -25,7 +25,8 @@ npm run build
 
 - A full resolution that has not been independently assessed is listed as **Claimed solved**, never Solved. Partial progress can move an entry from Open to **Improved**; the maintainer decides case by case, according to how much of the question it settles.
 - The **Lean verified** badge is given only to a claimed full solution whose main theorem is formalized. We check what the Lean statements say, without rebuilding the project; partial formalizations are recorded in the evidence without the badge.
-- Some entries are closed to further proofs of the same statement once a solution is listed; the entry says so.
+- An entry whose full claimed solution is formalized in Lean (badge **Lean verified**) is closed: further proofs of the same statement are not added. Some other entries are closed in the same way; the entry says so.
+- On any other Claimed solved entry, a later submission is added only if it brings a new approach or new results, or a Lean formalization of the full claimed solution. Another proof of what is already listed, along the same lines, is not added.
 - AI-use statements are recorded as you give them. AI use is not evidence for or against correctness.
 
 ## Scope
