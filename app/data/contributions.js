@@ -1092,6 +1092,23 @@ export const CONTRIBUTORS = [
       },
     ],
   },
+  {
+    name: "Quantum4242",
+    login: "Quantum4242",
+    about: "",
+    items: [
+      {
+        entry: "U1", issue: 159, date: "2026-12-09", role: "progress",
+        title: "Convergence of the LTI spectral-gap hierarchy for unique injective-MPS chains",
+        summary: "If the interaction annihilates the two-site tensor of an injective matrix product state and the infinite chain has exactly one frustration-free state, the optima of the unrestricted LTI hierarchy of Rai et al. and the least positive periodic eigenvalues converge to the same local variational gap, with no assumption that the periodic gap converges or is positive. The result concerns the periodic gap and gives no decision procedure for U1's open-boundary promise problem.",
+        review: "The manuscript was read in full and the proof structure followed; Rai et al. was read in full to match Eqs. (9)–(12) and (17); the Lean statement and every definition it uses were inspected statically; an independent numerical replay (Ising, clock chains, a random chain with a unique product ground state, AKLT) agrees with the theorem.",
+        lean: "LTI.MainConvergence.ltiSpectralGapConvergence formalizes the full theorem of the issue in Lean 4, with standard axioms according to the recorded CI audit; build not rerun. U1 stays open, so no badge.",
+        ai: "OpenAI ChatGPT and Codex contributed substantively to mathematical exploration, proof development, Lean formalization, debugging, verification, literature search and manuscript preparation under the direction of the account holder; the work has not been independently checked in full by a human or peer reviewed.",
+        url: "https://github.com/Quantum4242/lti-spectral-gap-convergence/blob/30f5a8c43fdef14c63cbb10124987ca48a7ffb43/paper/paper-en.pdf",
+        reportDate: "2026-12-18",
+      },
+    ],
+  },
 ];
 
 export const contributionIssueUrl = (it) => (it.issue ? issue(it.issue) : `${REPO}/pull/${it.pullRequest}`);

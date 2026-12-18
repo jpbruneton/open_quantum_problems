@@ -560,7 +560,7 @@ Haah, Harrow, Ji, Wu and Yu establish sample-optimal tomography bounds in their 
     ] },
 
   { id: "A18", cat: "complexity", horizon: "programme", status: "improved",
-    reviewedAt: "2026-10-26",
+    reviewedAt: "2026-12-18",
     title: "Fault tolerance with budgeted correlated noise",
     statement: r`For explicitly budgeted spatially/temporally correlated or adversarial noise, establish fault-tolerance thresholds and space-time overhead bounds for two- or three-dimensional local architectures. Specify local dimension, strength/correlation or per-step corruption budget, logical width and depth, total failure probability $\varepsilon$, and classical decoding time; aim for qubit implementations with useful constants.`,
     definition: r`**Fault-tolerance threshold theorems** show that quantum computation can be made reliable when physical noise is weak enough. They cover local stochastic noise and several non-Markovian models with quantitative locality or norm bounds; unrestricted adversarial noise is not correctable. The open programme is to identify which bounded correlations remain tolerable while keeping geometry, decoding and total overhead implementable.
@@ -569,8 +569,9 @@ Standard reference for correlated noise: Aharonov, Kitaev and Preskill, “Fault
     progress: r`- In August 2026, Breuckmann, Golowich and Vazirani allowed a globally correlated adversary to corrupt up to $N^{1-o(1)}$ physical qudits per time step ([arXiv:2608.16857](https://arxiv.org/abs/2608.16857v2)). Their construction uses polynomial space, subpolynomial multiplicative depth overhead and, after recursive composition, constant local dimension. Reducing an unbounded alphabet is therefore not the remaining generic problem. The theorem (v2 of 30 September 2026, with minor expository edits) is accepted at FOCS 2026 (8–11 November 2026), together with its classical companion by Anshu, Breuckmann, Golowich, Nguyen and Vazirani, which tolerates almost-linearly many adversarially corrupted bits per time step and yields PCPs for NP from a detect-only variant ([arXiv:2608.16860](https://arxiv.org/abs/2608.16860v1)). Acceptance records peer review of the stated theorems.
 - Bharti, Haug and Tanggara give a logarithmic reliability contribution to memory space-time cost ([arXiv:2608.26272](https://arxiv.org/abs/2608.26272v1)): fixed small logical registers and sufficiently wide amortized computations have different relative-overhead conclusions.
 - Gong and Hu's self-calibration theorem applies to their structured control-error and local-convexity setting, not all correlated noise ([arXiv:2608.05686](https://arxiv.org/abs/2608.05686v2)).
-- Decoding milestones also need model labels. Bazzi and Khater prove, assuming $\mathsf P\ne\mathsf{NP}$, polynomial additive inapproximability gaps for minimum-weight Pauli decoding of surface/toric codes under depolarizing noise, and separate X/Z decoding for their colour-code setting ([arXiv:2608.17109](https://arxiv.org/abs/2608.17109v3)); this does not make the usual independent-error surface-code matching problem NP-hard. Krishnamoorthy et al. express CSS degenerate maximum-likelihood decoding through partition functions and give statistical certificates, or exact certificates when suitable estimators are available ([arXiv:2608.25545](https://arxiv.org/abs/2608.25545v1)). Neither supplies an unconditional efficient optimal decoder for every CSS code.`,
-    residual: r`Small-qubit architectures, quantitative constants and space overhead remain the open part of the programme.`,
+- Decoding milestones also need model labels. Bazzi and Khater prove, assuming $\mathsf P\ne\mathsf{NP}$, polynomial additive inapproximability gaps for minimum-weight Pauli decoding of surface/toric codes under depolarizing noise, and separate X/Z decoding for their colour-code setting ([arXiv:2608.17109](https://arxiv.org/abs/2608.17109v3)); this does not make the usual independent-error surface-code matching problem NP-hard. Krishnamoorthy et al. express CSS degenerate maximum-likelihood decoding through partition functions and give statistical certificates, or exact certificates when suitable estimators are available ([arXiv:2608.25545](https://arxiv.org/abs/2608.25545v1)). Neither supplies an unconditional efficient optimal decoder for every CSS code.
+- Gay and Granha Jeronimo (17 December 2026, v1) simulate every Clifford–Toffoli circuit on $L$ qubits exactly, with zero failure probability, against an adaptive coherent adversary that corrupts a constant fraction $p<cN$ of the $N$ physical qubits at every step, with no limit on the total over time. They use $N\le CL$ qubits, or $N\le(1+\epsilon)L$ including all ancillas (for $L$ large enough, with budget $c\epsilon^AN$), with depth $O(L+t)$ for $t$ Toffoli gates. This improves the budget of Breuckmann, Golowich and Vazirani from a vanishing fraction, about $2^{-O(\sqrt{\log L})}$ of the qubits, to the optimal constant order, and the space from polynomial in $L$ to $(1+\epsilon)L$, at the cost of sequential non-Clifford gates. The memory uses Reed–Solomon quantum locally testable codes on principal covers and the processor cup-product CCZ codes, both imported from earlier work. The architecture is a bounded-degree graph that is not geometrically local, inputs are encoded and final decoding is ideal, decoding is minimum-weight with noiseless classical computation not charged, and the constants are astronomically far from practical. The authors state that the results were developed with ChatGPT Astra 6 Pro and Astra 6.2 Ultra; for this catalogue the source was read in full and about forty constant checks passed ([arXiv:2612.29299](https://arxiv.org/abs/2612.29299v1)).`,
+    residual: r`A constant per-step adversarial budget with space $(1+\epsilon)L$ is now claimed (Gay and Granha Jeronimo, unrefereed), but only on non-geometric bounded-degree architectures with minimum-weight decoding and sequential non-Clifford gates. Geometrically local (2D/3D) architectures, efficiently decodable schemes with parallel depth, quantitative constants and small-qubit implementations remain open.`,
     evidence: [
       { kind: "preprint", role: "progress", summary: "Adversarial fault tolerance with per-step corruption budget, polynomial space and constant alphabet after recursion; v2 (30 September 2026) makes minor expository edits; accepted to FOCS 2026.", url: "https://arxiv.org/abs/2608.16857v2", date: "2026-09-30", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Classical compiler tolerating almost-linearly many adversarially corrupted bits per time step, with PCPs for NP from a detect-only variant; a classical result accepted to FOCS 2026.", url: "https://arxiv.org/abs/2608.16860v1", date: "2026-08-17", version: "v1" },
@@ -578,6 +579,7 @@ Standard reference for correlated noise: Aharonov, Kitaev and Preskill, “Fault
       { kind: "preprint", role: "progress", summary: "Efficient syndrome-based calibration in the stated control-error model and local-convexity regime.", url: "https://arxiv.org/abs/2608.05686v2", date: "2026-08-20", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Minimum-weight decoding inapproximability for specific code/noise models; not a hardness result for independent-X/Z surface-code matching.", url: "https://arxiv.org/abs/2608.17109v3", date: "2026-08-25", version: "v3" },
       { kind: "preprint", role: "progress", summary: "Statistical decoding certification and estimator-dependent exact certificates; no universal fast optimal-decoding theorem.", url: "https://arxiv.org/abs/2608.25545v1", date: "2026-08-26", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Exact fault-tolerant simulation of Clifford–Toffoli circuits against adaptive coherent adversarial faults on a constant fraction p < cN of qubits per step, with N ≤ (1+ε)L counting all ancillas (L ≥ L₀(ε), budget cε^A N) and depth O(L+t); bounded-degree non-local architecture, minimum-weight decoding, uncharged classical computation, astronomically large constants; builds on earlier quantum locally testable codes of the same authors and an imported cup-product CCZ construction. Read in full; unrefereed v1.", url: "https://arxiv.org/abs/2612.29299v1", date: "2026-12-17", version: "v1" },
     ],
     provenance: [
       { summary: "Breuckmann et al. report that proofs and writing are their own, with ChatGPT used for final-draft typographical and presentation checks.", url: "https://arxiv.org/html/2608.16857v2", version: "v2" },
@@ -585,6 +587,7 @@ Standard reference for correlated noise: Aharonov, Kitaev and Preskill, “Fault
       { summary: "Gong–Hu acknowledge ChatGPT/Claude for proof-idea discussions and presentation, retaining responsibility for the proofs and results.", url: "https://arxiv.org/abs/2608.05686v2", version: "v2" },
       { summary: "Bazzi–Khater report reviewed ChatGPT assistance with editing, notation and literature search.", url: "https://arxiv.org/abs/2608.17109v3", version: "v3" },
       { summary: "Krishnamoorthy et al. disclose large-language-model use for text optimization.", url: "https://arxiv.org/abs/2608.25545v1", version: "v1" },
+      { summary: "Gay and Granha Jeronimo state that they proposed using quantum locally testable codes with local Reed–Solomon codes to achieve universal fault tolerance against adversarial errors and developed the results through several rounds of interaction with ChatGPT Astra 6 Pro and Astra 6.2 Ultra; they used ChatGPT and Claude Fable 5.2 for editorial assistance, ChatGPT assisted with integrating the manuscripts and developing additional arguments in this version, and ChatGPT 6.3 Pro was used for proofreading. The authors take responsibility for the contents of the paper.", url: "https://arxiv.org/abs/2612.29299v1", version: "v1" },
     ],
     relations: [{ id: "A6", type: "related" }, { id: "A7", type: "related" }, { id: "O5", type: "related" }],
     refs: [
@@ -597,6 +600,7 @@ Standard reference for correlated noise: Aharonov, Kitaev and Preskill, “Fault
       { label: "Gong & Hu, 'Provably Efficient Self-Calibrating Quantum Fault Tolerance' (2026 preprint)", url: "https://arxiv.org/abs/2608.05686v2" },
       { label: "Bazzi & Khater, 'Hardness of approximation for minimum-weight decoding of two-dimensional topological quantum codes' (2026 preprint)", url: "https://arxiv.org/abs/2608.17109v3" },
       { label: "Krishnamoorthy et al., 'Certified decoding of quantum LDPC codes' (2026 preprint)", url: "https://arxiv.org/abs/2608.25545v1" },
+      { label: "Gay & Granha Jeronimo, 'Fault-Tolerant Quantum Computation with a Constant Fraction of Adversarial Errors' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.29299v1" },
     ] },
 
   { id: "A19", cat: "complexity", horizon: "sharp", status: "improved",
@@ -962,7 +966,7 @@ A proof would make the simplest physical model of chaos a cryptographic object; 
     ] },
 
   { id: "A28", cat: "complexity", horizon: "sharp", status: "claimed-solved",
-    reviewedAt: "2026-11-30",
+    reviewedAt: "2026-12-18",
     claimStanding: [
       ["Claim", "Full solution: Matthew Liston (Zenodo preprint v1.0, 22 October 2026, Theorem 1.1), total coefficient error at most $\\varepsilon$ and support inside the true support, for every fixed locality, degree and inverse temperature."],
       ["Publication", "Zenodo preprint (doi:10.5281/zenodo.23579855), not on arXiv; not peer reviewed."],
@@ -979,7 +983,8 @@ Anshu, Arunachalam, Kuwahara and Soleimanifar gave sample-efficient learning, Na
 - Bakshi, Liu, Moitra and Tang learn the coefficients at any constant temperature in polynomial time, when the interaction structure is known ([arXiv:2310.02243](https://arxiv.org/abs/2310.02243)).
 - For general bounded-degree interaction graphs, structure learning is solved only at high temperature: Lewis, Tang and Wright (June 2026; v2 of 2 October 2026) give an efficient algorithm below an explicit inverse-temperature threshold, and explicitly leave the all-temperature case open ([arXiv:2606.30358](https://arxiv.org/abs/2606.30358v2)).
 - For lattice-like Hamiltonians, Bergamaschi (1 October 2026, v1) gives the first structure-learning algorithm at every fixed $\beta$ ([arXiv:2610.01074](https://arxiv.org/abs/2610.01074v1)). The unknown interaction graph must have bounded degree and polynomial volume growth, but no embedding is given to the learner. The algorithm uses $e^{\mathrm{poly}(\beta)}\log n$ copies, up to accuracy factors, and $n^{\mathrm{poly}(\beta)}$ time. Its "stationarity test" measures the rate of change of local observables under the detailed-balanced Gibbs-sampler Lindbladian of a guessed Hamiltonian.
-- Supplying all candidate Pauli terms to the known-structure algorithms breaks their bounded-degree assumption, which is why general bounded-degree graphs without polynomial volume growth, such as expanders, remained open after these works. An AI-generated claimed solution now covers them (below).`,
+- Supplying all candidate Pauli terms to the known-structure algorithms breaks their bounded-degree assumption, which is why general bounded-degree graphs without polynomial volume growth, such as expanders, remained open after these works. An AI-generated claimed solution now covers them (below).
+- Leeseok Kim and Luis Pedro García-Pintos (17 December 2026, v1) learn one-dimensional chains at any inverse temperature with optimal resources: for Pauli terms of range $r=O(1)$ and coefficients in $[-1,1]$, every coefficient is learned to $\ell_\infty$ accuracy $\varepsilon$ with probability $1-\delta$ from $O\big(e^{O(\beta)}\beta^{-2}\varepsilon^{-2}\log(n/\delta)\big)$ copies of the Gibbs state in classical time $O\big(n\,e^{O(\beta)}\beta^{-2}\varepsilon^{-2}\log(n/\delta)\big)$, with $3^r$ local Pauli settings, matching the Haah–Kothari–Tang lower bounds up to the constant multiplying $\beta$ in the exponent. The authors give $e^{O(\beta^7)}$ as the previous best temperature dependence in one dimension. The terms may be taken to be all Pauli strings of range at most $r$, so the support need not be known, but the ordering of the chain is. The proof bounds the inverse Hessian of the maximum-entropy loss in $\ell_\infty\to\ell_\infty$ norm independently of $n$, from a spectral lower bound $\beta^2e^{-O(\beta)}$ and a spatial moment bound obtained from one-dimensional clustering (Kimura and Kuwahara) and Lieb–Robinson estimates; the running time comes from a matrix-product-operator algorithm for local Gibbs expectations, which also prepares the full chain Gibbs state in time $e^{O(\beta)}\mathrm{poly}(n,1/\varepsilon)$. In one dimension the temperature thus enters only through a single-exponential prefactor; general bounded-degree graphs remain as in the residual. For this catalogue the source was read in full and the Hessian identity, the real-time kernel and the weighted-inverse lemma were checked numerically on small instances; not peer reviewed ([arXiv:2612.29316](https://arxiv.org/abs/2612.29316v1)).`,
     claim: r`**Matthew Liston, [“Learning an unknown bounded-degree quantum Hamiltonian from one thermal state”](https://doi.org/10.5281/zenodo.23579855)** (Zenodo preprint, v1.0, 22 October 2026), Theorem 1.1.
 
 What it claims:
@@ -998,11 +1003,13 @@ Caveats:
       { kind: "preprint", role: "progress", summary: "Structure learning at every fixed inverse temperature for k-local Hamiltonians whose unknown interaction graph has bounded degree and polynomial volume growth, with e^{poly(β)} log n samples and n^{poly(β)} time; general bounded-degree interaction graphs remain open.", url: "https://arxiv.org/abs/2610.01074v1", date: "2026-10-01", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Efficient structure learning from high-temperature Gibbs states; the all-temperature case is explicitly left open.", url: "https://arxiv.org/abs/2606.30358v2", date: "2026-10-02", version: "v2" },
       { kind: "preprint", role: "progress", summary: "Polynomial-time learning of Hamiltonian coefficients from Gibbs states at any constant temperature, with known interaction structure (STOC 2024).", url: "https://arxiv.org/abs/2310.02243v2", date: "2026-05-08", version: "v2" },
+      { kind: "preprint", role: "progress", summary: "Optimal learning of one-dimensional finite-range chains at any inverse temperature: ℓ∞ accuracy ε from O(e^{O(β)} β^{-2} ε^{-2} log(n/δ)) Gibbs copies in time O(n e^{O(β)} β^{-2} ε^{-2} log(n/δ)), matching the Haah–Kothari–Tang lower bounds up to the constant in the exponent; also a polynomial-time MPO preparation of 1D Gibbs states for β = O(log n). Read in full; not peer reviewed.", url: "https://arxiv.org/abs/2612.29316v1", date: "2026-12-17", version: "v1" },
     ],
     provenance: [
       { summary: "Lewis, Tang and Wright state that the main technical proofs, except the lower bound, were written without AI, checked with ChatGPT 5.6 Sol (which found issues they repaired), and that the lower-bound proof was generated with ChatGPT 6 Astra; the final proofs were written and verified by the authors.", url: "https://arxiv.org/abs/2606.30358v2", version: "v2" },
       { summary: "Bergamaschi thanks ChatGPT 5.5–6 and Gemini Argon for help with writing proofs, checking them and producing figures, and reports that ChatGPT 5.6 helped remove a log n factor in a shadow-tomography argument and simplify Lipschitz-estimate proofs.", url: "https://arxiv.org/abs/2610.01074v1", version: "v1" },
       { summary: "Liston describes the work as AI-generated research that he directed and curated: the mathematics, proofs, formalization and manuscript substantially involve AI systems (the paper names OpenAI Astra for the internal audit and manuscript, OpenAI Sol for the conditional Lean certificate and Claude Opus for editorial revision). No independent human proof verification, external endorsement or peer review is claimed.", url: "https://doi.org/10.5281/zenodo.23579855", version: "v1" },
+      { summary: "Kim and García-Pintos acknowledge the use of ChatGPT for assistance in developing proof strategies, identifying errors in proofs and calculations, revising the manuscript, and helping prepare figures.", url: "https://arxiv.org/abs/2612.29316v1", version: "v1" },
     ],
     relations: [{ id: "O9", type: "related" }, { id: "A17", type: "related" }],
     refs: [
@@ -1013,6 +1020,7 @@ Caveats:
       { label: "Lewis, Tang & Wright, 'Learning the structure of open quantum systems' (2026 preprint, v2)", url: "https://arxiv.org/abs/2606.30358v2" },
       { label: "Bergamaschi, 'The stationarity test: a framework for learning quantum many-body systems from their thermal states' (2026 preprint, v1)", url: "https://arxiv.org/abs/2610.01074v1" },
       { label: "Liston, 'Learning an unknown bounded-degree quantum Hamiltonian from one thermal state' (Zenodo preprint, v1.0, 2026)", url: "https://doi.org/10.5281/zenodo.23579855" },
+      { label: "Kim & García-Pintos, 'Optimal learning of quantum spin chains at any temperature' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.29316v1" },
     ] },
 
   { id: "A29", cat: "complexity", horizon: "sharp",
@@ -1305,7 +1313,7 @@ Caveats:
     cat: "complexity",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-12-15",
+    reviewedAt: "2026-12-18",
     lean: { url: "https://github.com/boweiliu0428/quantum-walks-lean/blob/1be84bfdcb20f56bbc8d6220fccc42e5aab1b5f9/QuantumWalks/Results.lean#L34", note: "Liu formalizes the full claimed solution of Open Problem 2.2 in Lean 4 (Mathlib 4.36.0): problem22 states that for every d ≥ 2 the constructed simple graph is connected and bipartite, has diameter d, at most 1600d⁴ vertices and 8000d⁶ edges, and that the transition column of its adjacency matrix at the transfer time is supported on the far vertex. Static inspection found no sorry, no added axiom and no native_decide; the build was not rerun here." },
     claimStanding: [
       ["Claim", "For every $d\\ge2$, a connected bipartite simple graph of diameter $d$ with at most $1600d^4$ vertices and $8000d^6$ edges has adjacency perfect state transfer between two vertices at distance $d$ (Liu, issue #106, 9 December 2026). This answers Open Problem 2.2; Open Problem 2.1 is not addressed."],
@@ -1327,7 +1335,8 @@ Coutinho and Guo restate the question as Open Problems 2.1 and 2.2 of “Selecte
 - Coutinho, Guo and Schmeits (2025; v4 September 2026) introduced the weaker notion of peak state transfer, realised over arbitrary distances by weighted paths with transfer probability tending to $\pi/4$. They ask for the analogous edge lower bound (Open Problem 7.2) ([arXiv:2505.11986](https://arxiv.org/abs/2505.11986v4)).
 - Osborne and Houck (16 November 2026) prove that adjacency peak state transfer, and hence perfect state transfer, between vertices at distance $d$ in a simple graph with $m$ edges requires $m\ge d(d+1)(d+2)/24$, a cubic bound in the transfer distance that is sharp at leading order for peak transfer; they state that no family with PST and a number of edges polynomial in the distance was known ([arXiv:2611.21567](https://arxiv.org/abs/2611.21567v1), Theorem 4.2).
 - Bowei Liu (9 December 2026) claims the first polynomial-size family, for every distance $d\ge2$ (see the claim below).
-- Jaime Nistal (GitHub note, 9 December 2026, about seven hours after Liu's submission) independently gives a different polynomial-size construction, with layer weights that are powers of two and about $d^5\log d$ vertices; it was rebuilt here for even $d\le40$ with exact transfer. The note is AI-assisted (OpenAI Codex), not peer reviewed, and its Lean formalization is pending ([note at commit eebcfda](https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/polynomial-unweighted-perfect-transfer)).`,
+- Jaime Nistal (GitHub note, 9 December 2026, about seven hours after Liu's submission) independently gives a different polynomial-size construction, with layer weights that are powers of two and about $d^5\log d$ vertices; it was rebuilt here for even $d\le40$ with exact transfer. The note is AI-assisted (OpenAI Codex), not peer reviewed, and its Lean formalization is pending ([note at commit eebcfda](https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/polynomial-unweighted-perfect-transfer)).
+- Frederico Cançado, Gabriel Coutinho and Thomás Jung Spier (16 December 2026) claim the optimal orders: the minimum number of vertices of a simple graph with PST at distance $d$ is $\Theta(d^2)$, and the minimum number of edges is $\Theta(d^3)$. For every $d\ge2$ a connected bipartite graph of diameter $d$, with $O(d)$ vertices in each distance layer, transfers at time $\pi/8192$; conversely every graph with PST at distance $d$ has at least $d^2/(\sqrt2\pi)$ vertices and $d^3/(2\pi^2)$ edges. The graphs realize $4096J_d$, a multiple of the Krawtchouk path, through a pseudo-equitable partition whose layer vectors take powers-of-two values; an ordinary equitable realization of the same quotient needs $2^{d+o(d)}$ vertices. This answers Open Problem 2.1 negatively. The constants are large (about $5.7\times10^8d^2$ vertices for even $d$), so the bound improves on Liu's $1600d^4$ only from $d=598$. Hexagon preprint, AI-assisted, with a Lean formalization of both theorems; for this catalogue the source was read in full, the building blocks, the case $d=2$ and the numerical conditions of the construction were rechecked, and the Lean build was not rerun ([Hexagon 2612.02692v1](https://hexagonmath.org/abs/2612.02692v1); [Lean at commit 8f0e64b](https://github.com/frederico-cancado/quadraticPST/tree/8f0e64b582368ae7b08c6829145a46536c97c645)).`,
     claim: r`**Bowei Liu, “Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing”** ([Zenodo, v1.0](https://doi.org/10.5281/zenodo.24995075), 9 December 2026; Lean repository at [commit 1be84bf](https://github.com/boweiliu0428/quantum-walks-lean/tree/1be84bfdcb20f56bbc8d6220fccc42e5aab1b5f9); submitted in [issue #106](https://github.com/jpbruneton/open_quantum_problems/issues/106)).
 
 What it claims:
@@ -1337,7 +1346,7 @@ What it claims:
 Caveats:
 - An unrefereed Zenodo manuscript, hence “Claimed solved”, although the full statement is formalized in Lean.
 - The quantitative Open Problem 2.1 is not addressed.`,
-    residual: r`If the claim holds, Open Problem 2.2 is answered: the number of edges needed for PST over distance $d$ lies between the cubic lower bounds ($D^3\le80m$; $m\ge d(d+1)(d+2)/24$) and $O(d^6)$. Open Problem 2.1 remains: $m=\Omega(D^{3+\delta})$ for PST between strongly cospectral vertices, or a family with $O(d^{3})$ edges; the analogous bound for peak state transfer is open as well. Related open problems from the same survey are a polynomial-time test for pretty good state transfer (Open Problem 2.4) and a combinatorial characterisation of strong cospectrality (Open Problem 2.3).`,
+    residual: r`If the claims hold, Open Problem 2.2 is answered (Liu, $O(d^4)$ vertices; Cançado, Coutinho and Spier, $O(d^2)$ vertices), and so is Open Problem 2.1, negatively: Cançado, Coutinho and Spier claim that $\Theta(d^2)$ vertices and $\Theta(d^3)$ edges are the optimal orders for PST at distance $d$, so no edge bound $m=\Omega(D^k)$ with $k>3$ holds. What remains is quantitative: the leading constants (about $5.7\times10^8d^2$ vertices in the construction against the lower bound $d^2/(\sqrt2\pi)$), quadratic order at transfer time $\pi/2$, and a quadratic-order realization of the Krawtchouk path $J_d$ itself, whose first layer would have only $d$ vertices (their Section 7). The analogous edge bound for peak state transfer is open as well (Coutinho, Guo and Schmeits, Open Problem 7.2). Related open problems from the same survey are a polynomial-time test for pretty good state transfer (Open Problem 2.4) and a combinatorial characterisation of strong cospectrality (Open Problem 2.3).`,
     evidence: [
       { kind: "published",
         role: "progress",
@@ -1356,11 +1365,13 @@ Caveats:
       { kind: "preprint", role: "claimed-solution", summary: "For every d ≥ 2, a connected bipartite simple graph of diameter d with at most 1600d⁴ vertices and 8000d⁶ edges and adjacency PST between vertices at distance d; full statement formalized in Lean 4 (not rebuilt here). Zenodo manuscript; not peer reviewed.", url: "https://doi.org/10.5281/zenodo.24995075", date: "2026-12-09" },
       { kind: "preprint", role: "progress", summary: "Adjacency peak state transfer, hence PST, over distance d in a simple graph with m edges requires m ≥ d(d+1)(d+2)/24.", url: "https://arxiv.org/abs/2611.21567v1", date: "2026-11-16", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Independent polynomial-size PST construction with about d⁵ log d vertices, posted about seven hours after Liu's submission; AI-assisted, Lean pending; GitHub note, not peer reviewed.", url: "https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/polynomial-unweighted-perfect-transfer", date: "2026-12-09" },
+      { kind: "preprint", role: "progress", lean: true, summary: "Optimal orders for PST at distance d: connected bipartite graphs of diameter d with O(d²) vertices, O(d³) edges and transfer at π/8192; every PST graph has at least d²/(√2π) vertices and d³/(2π²) edges. Answers Open Problem 2.1 negatively. Lean formalization of both theorems (quadraticPST at 8f0e64b; not rebuilt here). Hexagon preprint; read in full; small instances, the d = 2 case and the numerical conditions of the construction rechecked. Not peer reviewed.", url: "https://hexagonmath.org/abs/2612.02692v1", date: "2026-12-16", version: "v1" },
     ],
     provenance: [
       { summary: "Liu states in issue #106 that ChatGPT and Claude assisted in deriving the constructions, drafting the mathematical proofs, writing the Lean formalization and example checkers, preparing the manuscript and checking references.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/106" },
       { summary: "Osborne and Houck acknowledge the use of AI tools to brainstorm, check proofs and implement numerical tests, and take full responsibility for the contents.", url: "https://arxiv.org/abs/2611.21567v1", version: "v1" },
       { summary: "Nistal states that the note is AI-assisted research with OpenAI Codex, that the proof was audited twice internally, that novelty is provisional and that Lean verification is pending.", url: "https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/polynomial-unweighted-perfect-transfer" },
+      { summary: "Cançado, Coutinho and Spier state: “The idea to explore pseudo-equitable realizations of Krawtchouk polynomials comes from the authors. We used several rounds of interaction with generative AI (ChatGPT 5.6 onwards, and finally ChatGPT 6.3) to successively improve on the asymptotics, and also on the clarity and simplicity of the arguments, until we finally obtained the optimality displayed in this work. […] All proofs in the manuscript were mostly derived by generative AI. The authors, however, remain fully responsible for the entire content of this work.” They checked that the Lean statements match the theorems of the paper but have not reviewed the Lean proof code in its entirety. Hexagon labels the work “A mix of human-written and AI-generated”, with “some parts” checked and understood by a human.", url: "https://hexagonmath.org/abs/2612.02692v1", version: "v1" },
     ],
     relations: [
       { id: "A36", type: "related" },
@@ -1377,6 +1388,7 @@ Caveats:
       { label: "Osborne & Houck, 'Peak state transfer in trees and the cost of distance' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.21567v1" },
       { label: "Liu, 'Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing' (Zenodo manuscript v1.0 and Lean repository, commit 1be84bf, 9 December 2026; not peer reviewed)", url: "https://doi.org/10.5281/zenodo.24995075" },
       { label: "Nistal, 'OQP A35 — polynomial-size simple unweighted graphs with arbitrarily long exact perfect state transfer' (GitHub note, commit eebcfda, 9 December 2026; not peer reviewed)", url: "https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/polynomial-unweighted-perfect-transfer" },
+      { label: "Cançado, Coutinho & Spier, 'Perfect state transfer at distance d in graphs of quadratic order' (Hexagon preprint, v1, 16 December 2026)", url: "https://hexagonmath.org/abs/2612.02692v1" },
     ] },
 
   { id: "A36",
@@ -1808,13 +1820,14 @@ Bond et al. state the conjecture from numerical searches, [arXiv:2603.10981](htt
     cat: "complexity",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-11-30",
+    reviewedAt: "2026-12-18",
     claimStanding: [
-      ["Claim", "Full positive answer for every fixed $k$, conditional on the Baer–Haah spectral gap (Daegeon Kang, with ChatGPT and Codex, manuscript v1.0, 29 November 2026, Theorem 1.1)."],
-      ["Publication", "GitHub manuscript v1.0, not on arXiv or peer reviewed; the Baer–Haah input (arXiv:2607.20919v3) is itself an unrefereed preprint."],
-      ["Our reading", "Manuscript read in full on 30 November 2026. Kang's key lemmas and the conversion to completely positive order were rederived, and Theorem 4.18 of Baer–Haah was checked in its source, with no gap found; the Baer–Haah gap proof itself was not checked here."],
-      ["Lean", "Partial: Kang's development proves the implication from the assumed spectral gap. It does not cover the full general-order statement."],
-      ["Independent assessment", "None found for Kang's general-order claim."],
+      ["Claim", "Two claimed full positive answers. Daegeon Kang (with ChatGPT and Codex; GitHub manuscript v1.0, 29 November 2026, Theorem 1.1): depth $C_k\\log(N/\\varepsilon)$ for every fixed $k$, conditional on the Baer–Haah spectral gap. Zhi Li (arXiv:2612.28380v1, 17 December 2026, Theorem 2; most proofs discovered by GPT-6 Astra): the sharp depth $\\Theta(k+\\log(n/\\varepsilon))$ for $2\\le k\\le4^{(1-\\delta)n}$ with matching lower bounds, using the brickwork gap constants of Dong and Fan (arXiv:2609.40164v3). Li's claim is new in its explicit, optimal dependence on $k$ and in its lower bounds."],
+      ["Publication", "Kang: GitHub manuscript only. Li: arXiv preprint, not peer reviewed. The gap inputs, Baer–Haah (arXiv:2607.20919v3) and Dong–Fan (arXiv:2609.40164v3), are unrefereed preprints."],
+      ["Our reading", "Kang's manuscript read in full on 30 November 2026; his key lemmas and the conversion to completely positive order were rederived, and Theorem 4.18 of Baer–Haah was checked in its source, with no gap found. Li's preprint read in full on 18 December 2026: the positive reduction, the constant $20/37$, the restriction and rank bounds and the $k=2$ lower bound were rederived, with no gap found; the irrep-dependent gap of Appendix A and the block-conversion recursion were followed, not rederived. Dong–Fan v3 read in full: its Theorem 1.1 and Corollary 8.2 give exactly the constants $16/25$ and $1/5$ that Li uses. Neither gap proof was checked here."],
+      ["Computation", "At $k=2$, a transfer-matrix computation on $\\{I,F\\}^n$ written here reproduces the nontrivial norm of the two-layer operator, from $0.32$ to $0.597$ for $n=4,\\dots,12$, equal to $\\tfrac{16}{25}\\cos^2(\\pi/n)$ and below $16/25$, and a random-edge gap at least $1/(5(L-1))$ for $L\\le10$; exact values of $\\mathbb E|\\mathrm{Tr}\\,U|^4$ lie above Li's lower bound. Dong–Fan's computer-assisted finite cases were not rerun."],
+      ["Lean", "Partial for Kang: his development proves the implication from the assumed spectral gap, not the full statement. None for Li."],
+      ["Independent assessment", "None found for either claim."],
     ],
     title: "Shallow relative-error designs from i.i.d. brickwork circuits",
     statement: r`(Schuster, Haferkamp and Huang 2024, Discussion.) Let $\nu_d$ be the depth-$d$ one-dimensional brickwork circuit on $n$ qubits with open boundaries, every two-qubit gate drawn independently from the Haar measure on $U(4)$. Write $\Phi^{(k)}_\nu(X)=\mathbb E_{U\sim\nu}U^{\otimes k}XU^{\dagger\otimes k}$. Is there, for each fixed $k$, a constant $C_k$ such that $\nu_d$ is an $\varepsilon$-relative-error $k$-design, $(1-\varepsilon)\Phi^{(k)}_{\rm Haar}\preceq\Phi^{(k)}_{\nu_d}\preceq(1+\varepsilon)\Phi^{(k)}_{\rm Haar}$ in the completely positive order, as soon as $d\ge C_k\log(n/\varepsilon)$? Or does i.i.d. brickwork need depth $\omega(\log n)$, although specially assembled circuits reach depth $O(\log(n/\varepsilon)\,k\,\mathrm{polylog}\,k)$?`,
@@ -1827,7 +1840,8 @@ Schuster, Haferkamp and Huang reached logarithmic depth by gluing small random u
 - Belkin, Allen and Clark compute the multiplicative 2-design error of brickwork circuits exactly up to about 50 qubits; the depth fits $\log((3/\pi^2)(n/\varepsilon))/\log(5/4)$, and they say one would like to prove this formula ([arXiv:2510.23726](https://arxiv.org/abs/2510.23726v2), numerical).
 - Laracuente (v3, 18 August 2026) proves that i.i.d. 1D brickwork gives *additive*-error $k$-designs in $O(5^{\log^\ast n}\log(nk/\varepsilon)\,k\log k)$ layers, by relative-entropy decay (Corollary 3.1) ([arXiv:2510.08537](https://arxiv.org/abs/2510.08537v3)).
 - Baer and Haah (v3, 1 November 2026) prove a spectral gap of the brickwork walk independent of $n$ and $t$, so i.i.d. brickwork reaches approximate $t$-designs in $O(nt)$ steps; relative error then follows in depth linear in $n$ ([arXiv:2607.20919](https://arxiv.org/abs/2607.20919v3)).
-- Liu and Helsen (August 2026) give structured 1D relative-error designs in depth $O(\log(n/\varepsilon)+k\log k)$, a $\log k$ factor from the lower bound ([arXiv:2608.18650](https://arxiv.org/abs/2608.18650v1)).`,
+- Liu and Helsen (August 2026) give structured 1D relative-error designs in depth $O(\log(n/\varepsilon)+k\log k)$, a $\log k$ factor from the lower bound ([arXiv:2608.18650](https://arxiv.org/abs/2608.18650v1)).
+- Dong and Fan (v3, 12 December 2026) determine the gap of two-layer Haar brickwork on an open chain in every representation: $1-\tfrac45\cos(\pi/n)$ for $n\ge4$, attained in the second moment, $1/2$ for $n=3$ and $1$ for $n=2$, so the largest nontrivial singular value stays below $4/5$ for every $n$. Uniform random-edge sampling has gap $\Delta_n/(n-1)$, where $\Delta_n$ is the two-layer gap ([arXiv:2609.40164](https://arxiv.org/abs/2609.40164v3), Theorem 1.1 and Corollary 8.2).`,
     claim: r`**Daegeon Kang (coordinator), with ChatGPT and Codex, [“Relative-error unitary designs in logarithmic depth from independent Haar brickwork circuits”](https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf)** (manuscript v1.0, 29 November 2026, commit b461848; submitted on 29 November 2026 in [issue #36](https://github.com/jpbruneton/open_quantum_problems/issues/36)), Theorem 1.1.
 
 What it claims:
@@ -1837,14 +1851,33 @@ What it claims:
 
 Caveats:
 - The manuscript is published on GitHub only; it is not on arXiv and not peer reviewed. The result is conditional on Theorem 4.18 of Baer and Haah, itself an unrefereed preprint. Hence “Claimed solved” rather than “Solved”.
-- The manuscript was read in full for this catalogue. Theorem 4.18 was checked in the Baer–Haah v3 source, and the constraint propagation, the simultaneous contraction on disjoint intervals, the packing count, the pruning recursion and the conversion to completely positive order were rederived; no gap was found. The Lean development assumes the spectral gap, so the entry carries no Lean verified badge.`,
-    residual: r`If the claim holds, logarithmic depth suffices for i.i.d. brickwork at every fixed $k$, as for the glued construction of Schuster, Haferkamp and Huang. What remains is an independent assessment of the proof and of the Baer–Haah gap on which it rests, and the dependence of $C_k$ on $k$: the structured constructions reach $O(\log(n/\varepsilon)+k\log k)$, whereas the claimed constant comes from a $k$-dependent tree and packing argument and is far from explicit. A proof that does not route through the uniform gap in all representations, for instance $k=2$ directly from the Markov chain on $\{I,S\}^n$ with $S$ the swap, would also be of interest.`,
+- The manuscript was read in full for this catalogue. Theorem 4.18 was checked in the Baer–Haah v3 source, and the constraint propagation, the simultaneous contraction on disjoint intervals, the packing count, the pruning recursion and the conversion to completely positive order were rederived; no gap was found. The Lean development assumes the spectral gap, so the entry carries no Lean verified badge.
+
+**Second claimed solution: Zhi Li, [“Unstructured Random Circuits Form Unitary Designs Quickly”](https://arxiv.org/abs/2612.28380v1)** (arXiv preprint v1, submitted on 17 December 2026), Theorem 2. It was posted 18 days after Kang's manuscript, does not cite it and follows a different route.
+
+What is new: an explicit and optimal dependence on $k$, $C_k=O(k)$, with matching lower bounds, where Kang's constant $C_k$ is far from explicit.
+
+What it claims:
+- For all sufficiently large $n$, every $k\ge2$ and every $\varepsilon\in(0,1)$, i.i.d. brickwork with Haar two-qubit gates on an open chain needs depth $\Theta\bigl(\log D_k(2^n)/\log(4^n+k)+\log(n/\varepsilon)\bigr)$ to become an $\varepsilon$-relative-error $k$-design in completely positive order, where $D_k(p)=\binom{p^2+k-1}{k}$. For $2\le k\le4^{(1-\delta)n}$ this is $\Theta_\delta(k+\log(n/\varepsilon))$, which answers the question of the statement with $C_k=O(k)$; for $k\ge4^{(1+\delta)n}$ the depth saturates at $\Theta(4^n+\log(1/\varepsilon))$. The lower bounds are proved in the same paper; at $k=2$ the depth is at least $\log(n/\varepsilon)/\log(5/2)$ up to an additive constant.
+- The proof follows a Markov chain of cut sets, reduces the degree of the test polynomials on blocks that are already Haar random, and proves a new brickwork gap that decays polynomially in the degree of the representation (Appendix A). Its inputs are the two-layer bound $\|Q_oQ_eQ_o-\Pi\|\le16/25$ and the random-edge gap $1/(5(L-1))$ on $L$ sites, both from Dong and Fan ([arXiv:2609.40164](https://arxiv.org/abs/2609.40164v3), Theorem 1.1 and Corollary 8.2), who determine the exact gap $1-\tfrac45\cos(\pi/n)$ for $n\ge4$.
+- For all-to-all random two-qubit gates the same paper gives $\Theta(n(k+\log(n/\varepsilon)))$ gates (Theorem 1).
+
+Caveats:
+- Not peer reviewed. The author states that most proofs were discovered by GPT-6 Astra. The result rests on Dong–Fan v3, itself an unrefereed preprint whose finite cases are computer-assisted; only v3 contains the Haar constants Li uses. The absolute constants are not explicit.
+- Read in full for this catalogue, with no gap found in the parts rederived (see Our reading); the irrep-dependent gap and the block-conversion recursion were followed but not rederived.`,
+    residual: r`Two independent claims answer the question positively: Kang's GitHub manuscript (29 November 2026), at depth $C_k\log(n/\varepsilon)$ for every fixed $k$, and Li's arXiv preprint (17 December 2026), at the sharp depth $\Theta(k+\log(n/\varepsilon))$ for $2\le k\le4^{(1-\delta)n}$ with matching lower bounds. What remains is an independent assessment of both proofs and of the spectral-gap inputs on which they rest: the Baer–Haah gap for Kang, and for Li the exact brickwork gap of Dong and Fan together with his new irrep-dependent gap. The constants are not explicit. The prefactor of $\log(n/\varepsilon)$ is also open: at $k=2$ Li's lower bound gives $\log(n/\varepsilon)/\log(5/2)$, while the numerics of Belkin, Allen and Clark fit $\log(n/\varepsilon)/\log(5/4)$. A proof at $k=2$ directly from the Markov chain on $\{I,S\}^n$, with $S$ the swap, would also be of interest.`,
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
         summary: "Claimed proof that i.i.d. Haar brickwork on an open chain is an ε-relative-error k-design in completely positive order at depth C_k log(N/ε) for every fixed k, conditional on the Baer–Haah two-layer spectral gap (Theorem 4.18 of arXiv:2607.20919v3). Lean 4 development of the implication from the gap; no badge. GitHub manuscript v1.0; not peer reviewed.",
         url: "https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf",
         date: "2026-11-29" },
+      { kind: "preprint",
+        role: "claimed-solution",
+        summary: "Claimed proof that i.i.d. Haar brickwork on an open chain is an ε-relative-error k-design in completely positive order at depth Θ(k + log(n/ε)) for 2 ≤ k ≤ 4^{(1−δ)n} and all sufficiently large n (general formula for every k ≥ 2, saturating at Θ(4^n + log 1/ε)), with matching lower bounds; all-to-all circuits need Θ(n(k + log(n/ε))) gates. Uses the brickwork gap constants 16/25 and 1/5 of Dong–Fan (arXiv:2609.40164v3) and a new irrep-dependent gap; independent of Kang's route. Not peer reviewed.",
+        url: "https://arxiv.org/abs/2612.28380v1",
+        date: "2026-12-17",
+        version: "v1" },
       { kind: "preprint",
         role: "progress",
         summary: "Glued two-layer random circuits form relative-error k-designs in 1D in depth O(log(n/ε)·k·polylog k); log n depth is necessary. The authors ask whether i.i.d. brickwork achieves the same depth.",
@@ -1869,6 +1902,12 @@ Caveats:
         url: "https://arxiv.org/abs/2607.20919v3",
         date: "2026-11-01",
         version: "v3" },
+      { kind: "preprint",
+        role: "claim-input",
+        summary: "Exact two-layer Haar brickwork gap on an open chain in every representation, 1 − (4/5)cos(π/n) for n ≥ 4 (1/2 for n = 3), attained in the second moment; uniform random-edge sampling has gap Δ_n/(n−1). Theorem 1.1 and Corollary 8.2 supply the constants 16/25 and 1/5 of the second claimed solution. Finite cases computer-assisted.",
+        url: "https://arxiv.org/abs/2609.40164v3",
+        date: "2026-12-12",
+        version: "v3" },
       { kind: "numerical",
         role: "progress",
         summary: "Exact multiplicative 2-design error of brickwork circuits up to about 50 qubits; depth fits a logarithmic formula in n/ε.",
@@ -1888,6 +1927,12 @@ Caveats:
         version: "v3" },
       { summary: "Kang's contribution statement attributes the mathematics and the Lean development to ChatGPT (web) and Codex: ChatGPT explored reductions, ran finite checks and proposed the final identifications of Lemmas 3.1 and 3.2; Codex developed the partial-trace proof, implemented the Lean chain and drafted the manuscript. Kang, who reports a master's-level background in the humanities and social sciences, chose the problem by random draw from this catalogue and coordinated the work.",
         url: "https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/CONTRIBUTIONS.md" },
+      { summary: "Li states that most of the proofs were discovered by AI (GPT-6 Astra), the author's role during proof discovery being restricted to conceptual oversight; the author then simplified and distilled the proofs, helped by GPT-6.2 Astra and Gemini 4 Neon. A footnote reports an unverified candidate construction by GPT-6.3 Astra, for which the author claims neither credit nor priority.",
+        url: "https://arxiv.org/abs/2612.28380v1",
+        version: "v1" },
+      { summary: "Dong and Fan state that they used ChatGPT (OpenAI) to assist with proof development, computational verification, literature searches and manuscript preparation, and that they are responsible for the mathematical content.",
+        url: "https://arxiv.org/abs/2609.40164v3",
+        version: "v3" },
     ],
     relations: [
       { id: "A27", type: "related" },
@@ -1903,6 +1948,8 @@ Caveats:
       { label: "Baer & Haah, 'Random unitary circuits with constant spectral gap' (2026 preprint, v3)", url: "https://arxiv.org/abs/2607.20919" },
       { label: "Liu & Helsen, '(Almost) quadruply optimal unitary designs in 1D' (2026 preprint, v1)", url: "https://arxiv.org/abs/2608.18650" },
       { label: "Hunter-Jones & Haferkamp, 'Ideal random quantum circuits pass the LXEB test' (2026 preprint, v1)", url: "https://arxiv.org/abs/2602.22692" },
+      { label: "Li, 'Unstructured Random Circuits Form Unitary Designs Quickly' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.28380" },
+      { label: "Dong & Fan, 'Spectral gaps and slow modes of Pauli rotations and random quantum circuits' (2026 preprint, v3)", url: "https://arxiv.org/abs/2609.40164" },
     ] },
 
   { id: "A43",

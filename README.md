@@ -126,6 +126,7 @@ Contributors are invited, if they wish, to say how they want to appear on the [C
 - Zach Sparks ([zpsparks2026](https://github.com/zpsparks2026)): exact 13/14-input membership threshold for the equality box of Gazi et al., new entry N23 ([#141](https://github.com/jpbruneton/open_quantum_problems/issues/141)).
 - Sohaib Ali ([SohaibAli9](https://github.com/SohaibAli9)): the depth-one finite-size QAOA inequality for q ≤ 20 at every n and for every q at large n, A59 ([#151](https://github.com/jpbruneton/open_quantum_problems/issues/151)).
 - Omer Karahuseyinoglu ([blgymtr](https://github.com/blgymtr)): an elementary proof of the nestedness of quantum p-cost operators, C14, Lean verified through kimihiro64's formalization ([#153](https://github.com/jpbruneton/open_quantum_problems/issues/153)).
+- [Quantum4242](https://github.com/Quantum4242): convergence of the LTI spectral-gap hierarchy for unique injective-MPS chains, U1 ([#159](https://github.com/jpbruneton/open_quantum_problems/issues/159)).
 
 ### Data layout
 

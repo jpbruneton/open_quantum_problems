@@ -8,25 +8,25 @@ const r = String.raw;
 // boundary g-theorem leaves open: a lower bound and an infrared endpoint.
 export const RENORMALIZATION = [
   { id: "R1", cat: "renormalization", horizon: "sharp",
-    reviewedAt: "2026-11-09",
+    reviewedAt: "2026-12-18",
     relations: [{ id: "R2", type: "related" }, { id: "R3", type: "related" }],
     title: "The a-theorem in six dimensions",
     statement: r`For every nontrivial unitary renormalization-group flow between ultraviolet and infrared conformal fixed points in $d=6$, prove $a_{\rm UV}>a_{\rm IR}$, where $a$ is the Euler-anomaly coefficient, or give a counterexample. A stationary theory is excluded from the strict inequality. The search for monotones in every dimension $d\ge5$ is a broader extension.`,
     definition: r`**Irreversibility of the renormalization group** says that flows lose degrees of freedom: some measure of them decreases from the ultraviolet to the infrared fixed point. It is a theorem in $d=2$ ($c$-theorem, Zamolodchikov 1986), $d=3$ ($F$-theorem, Casini–Huerta 2012, whose entropic argument assumes an intrinsic definition of the constant term of the entanglement entropy) and $d=4$ ($a$-theorem, Komargodski–Schwimmer 2011).`,
     progress: r`- Elvang, Freedman, Hung, Kiermaier, Myers and Theisen (2012): the dilaton argument of Komargodski–Schwimmer does not give positivity in $d=6$.
 - Cordova, Dumitrescu and Intriligator (2015 preprint, published 2016): proof for flows of six-dimensional $(1,0)$ superconformal theories onto the tensor branch ([arXiv:1506.03807](https://arxiv.org/abs/1506.03807)).
-- Fazzi, Giri and Levy (2023, revised 2025): Higgs-branch flows between type-A orbi-instanton theories only, despite the general title.
+- Fazzi, Giri and Levy (2023; v3 of 17 December 2026) prove the inequality for Higgs-branch flows at fixed level $k$ between type-A orbi-instanton theories only, despite the general title ([arXiv:2312.17178](https://arxiv.org/abs/2312.17178v3), Theorem 5.11 and Corollary 5.12). Each minimal degeneration of the double affine Grassmannian of $E_8$ lowers their anomaly function by at least $\frac{30971}{210}\approx147.5$, checked case by case with a GAP program supplied as an ancillary file. Reading this as an $a$-theorem assumes that the anomaly is given by their formula when $N+N_\rho\ge k$ and that the Higgs-branch flows are the transverse slices of the conjectured stratification, whose proof would require extending a theorem of Nakajima to affine $E_8$.
 - Casini, Testé and Torroba (2017) re-derive the theorems in $d\le4$ from strong subadditivity and the Markov property of the vacuum ([arXiv:1704.01870](https://arxiv.org/abs/1704.01870)). For $d>4$ the same inequalities constrain the area term and the next subleading term of the entanglement entropy, not the Euler coefficient in $d=6$.
 - For the general variant, Giombi and Klebanov (2014) propose $\tilde F=\sin(\pi d/2)\log Z_{S^d}$, which interpolates between $a$ in even dimensions and the sphere free energy $F$ in odd dimensions; it decreases along the flows in the examples they compute, without a general proof ([arXiv:1409.1937](https://arxiv.org/abs/1409.1937)).`,
     residual: r`A proof for all nontrivial unitary flows in the stated six-dimensional domain, or a counterexample within it. “Generic” flows or additional supersymmetric subclasses do not exhaust this universal claim. The higher-dimensional monotone programme is outside this entry's sharp completion criterion. Related: R2, R3.`,
     evidence: [
-      { kind: "preprint", role: "progress", summary: "a-theorem for Higgs-branch flows between type-A orbi-instanton theories in 6D; a supersymmetric class, not general unitary flows.", url: "https://arxiv.org/abs/2312.17178v2", date: "2025-04-30", version: "v2" },
+      { kind: "preprint", role: "progress", summary: "a-theorem for Higgs-branch flows at fixed level between type-A orbi-instanton theories in 6D (Δa ≥ 30971/210 per minimal degeneration, computer-checked), conditional on the anomaly formula and the conjectured stratification of the affine E8 Coulomb branch; a supersymmetric class, not general unitary flows.", url: "https://arxiv.org/abs/2312.17178v3", date: "2026-12-17", version: "v3" },
     ],
     refs: [
       { label: "Komargodski, Schwimmer, 'On renormalization group flows in four dimensions' (2011)", url: "https://arxiv.org/abs/1107.3987" },
       { label: "Casini, Huerta, 'On the RG running of the entanglement entropy of a circle', Phys. Rev. D 85, 125016 (2012)", url: "https://arxiv.org/abs/1202.5650" },
       { label: "Elvang, Freedman, Hung, Kiermaier, Myers, Theisen, 'On renormalization group flows and the a-theorem in 6d' (2012)", url: "https://arxiv.org/abs/1205.3994" },
-      { label: "Fazzi, Giri, Levy, 'Proving the 6d a-theorem with the double affine Grassmannian' (2023)", url: "https://arxiv.org/abs/2312.17178" },
+      { label: "Fazzi, Giri, Levy, 'Proving the 6d a-theorem with the double affine Grassmannian' (2023 preprint, v3 2026)", url: "https://arxiv.org/abs/2312.17178v3" },
       { label: "Cordova, Dumitrescu, Intriligator, 'Anomalies, renormalization group flows, and the a-theorem in six-dimensional (1,0) theories', JHEP 10 (2016) 080", url: "https://arxiv.org/abs/1506.03807" },
       { label: "Casini, Testé, Torroba, 'Markov property of the CFT vacuum and the a-theorem', Phys. Rev. Lett. 118, 261602 (2017)", url: "https://arxiv.org/abs/1704.01870" },
       { label: "Giombi, Klebanov, 'Interpolating between a and F' (2014)", url: "https://arxiv.org/abs/1409.1937" },
