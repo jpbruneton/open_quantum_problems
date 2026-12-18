@@ -98,7 +98,7 @@ The integrating commit credits the accepted issue authors with Co-authored-by tr
 
 ## Open points for the maintainer
 
-- Jinfu Gu. His GitHub preprint on A52 (gjf-web/Jinfu-Gu-Research, 13 December) is the paper of his withdrawn issue #63. It claims both questions with a stronger bound and a matching lower bound, and an audit here found no substantive gap. His A43 preprint of the same day predates issue #143. On 3 December he withdrew all his submissions and asked for their removal (issue #72). Neither preprint is cited until the maintainer decides.
+- Jinfu Gu. His GitHub preprint on A52 (gjf-web/Jinfu-Gu-Research, 13 December) is the paper of his withdrawn issue #63. It claims both questions with a stronger bound and a matching lower bound, and an audit here found no substantive gap. His A43 preprint of the same day predates issue #143. On 3 December he withdrew all his submissions and asked for their removal (issue #72). The maintainer decided on 18 December not to cite either preprint, in line with that request and with the reply that his results would be republished on his request, with a journal reference.
 - C14: the earlier formalization in trureturing is weaker (algebraic tensor product, no transpose); the badge rests on kimihiro64's.
 - A52: the badge accepts the author's explicit cost model as the formal meaning of polynomial computation time.
 - Palomar Registry and Hexagon checks for A59, N12, C14, A43, A52 and A57 remain to be done from a session that can reach them.
