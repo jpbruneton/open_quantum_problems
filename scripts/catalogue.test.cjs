@@ -122,10 +122,17 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 15 December (superseded as latest by 16 December): issues #131 (F12), #132 (E28), #133 (C11) and #134 (PQF3, a proposal, improved); the arXiv listing of 15 December (E35, U4, E7 and F20 claimed solved; a second claimed solution of A31, Lean verified; progress on C11, C1, C2, C5, C10, C16, A5, A24, B10 and B14; new entries C21, C22, C23, M22, M23, R5 and A58) and new versions of sources cited in E9, QF5, C13, C2, C10 and F9.
   // 16 December (superseded as latest by 17 December): issues #135-#140. A36 claimed solved by combining Ye's conditional theorem (issue #136) with OpenAI's claimed proof of Schanuel's conjecture, Lean verified on both halves linked by identical statements (maintainer, 16 December); C21 was already excluded in October (trureturing #14443). PO4 (a proposal) claimed solved and Lean verified (issue #138). Progress on E28 (#135), F12 (#137), N22 (#139) and A50 (#140, four layers impossible).
   // 17 December: issues #141-#150 (A59, A52, A60 claimed solved; A59 and A60 Lean verified; A43 and A57 progress; new N23 and E37; PN6, a proposal, Lean verified; M6 declined) and the arXiv listing of 17 December (E20 claimed solved, R4 improved, new N24 claimed solved and Lean verified; C11 corrected to Mao-Fang v2). Lean verified entries are closed to further proofs (maintainer, 17 December).
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-17");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["A59", "A43", "A52", "A57", "A60", "N23", "E37", "E20", "N24", "R4", "C11", "C12", "C1", "C2", "C3", "C7", "C10", "C16", "C20", "A5", "A24", "E6", "E7", "E9", "E10", "E11", "F3", "B10", "N3", "N4", "N5", "N12", "N17"]);
+  // 18 December: follow-ups to #142, #147 and #148 (smaller A59 witness, A60 verification log) and issues #151-#157: A59 positive results for q <= 20 (#151), N12 chronology (#152), C14 claimed solved and Lean verified (#153, after trureturing PR #30875 and an anonymous Zenodo preprint), A43 read for strip tripartitions (#155), A52 Lean verified (#156), A57 parametrization (#157); #154 (N22) declined.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-18");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["A59", "A60", "N12", "C14", "A43", "A52", "A57"]);
+  for (const id of ["C14", "A52"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean, `${id}: claimed solved, Lean verified`);
+  assert.ok(getProblem("A43").status === "open" && getProblem("A57").status === "improved" && getProblem("N12").status === "improved", "A43 open, A57 and N12 improved");
+  assert.ok(getProblem("C14").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("trureturing/pull/30875")), "C14: trureturing first claimed solution");
+  for (const [id, n] of [["A59", 151], ["C14", 153], ["A43", 155], ["A52", 156], ["A57", 157]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
+  const december17 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-17");
+  assert.deepEqual(december17.ids, ["A59", "A43", "A52", "A57", "A60", "N23", "E37", "E20", "N24", "R4", "C11", "C12", "C1", "C2", "C3", "C7", "C10", "C16", "C20", "A5", "A24", "E6", "E7", "E9", "E10", "E11", "F3", "B10", "N3", "N4", "N5", "N12", "N17"]);
   for (const id of ["A59", "A60", "N24"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean, `${id}: claimed solved, Lean verified`);
-  assert.ok(getProblem("A52").status === "claimed-solved" && !getProblem("A52").lean, "A52: claimed solved without the badge");
+  assert.ok(getProblem("A52").status === "claimed-solved", "A52: claimed solved (Lean verified since 18 December, issue #156)");
   assert.ok(getProblem("A43").status === "open" && getProblem("A57").status === "improved" && getProblem("R4").status === "improved", "A43 open, A57 and R4 improved");
   assert.ok(getProblem("N23").status === "claimed-solved" && !getProblem("N23").lean && getProblem("E37").status === "improved", "New entries N23 and E37");
   for (const [id, n] of [["A59", 142], ["A43", 143], ["A52", 144], ["A57", 146], ["A60", 147], ["N23", 141], ["E37", 150]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: AI-use statement of issue #${n}`);
@@ -316,7 +323,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
     assert.ok(getProblem(id).evidence.some((e) => e.kind === "preprint" && e.url.includes(source)), id);
   }
-  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A32", "A33", "A34", "A35", "A36", "A37", "A38", "A4", "A42", "A46", "A47", "A52", "A54", "A55", "A56", "A58", "A59", "A60", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C19", "C20", "C21", "C22", "C23", "C4", "E1", "E10", "E16", "E18", "E20", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "E35", "E36", "E7", "F12", "F17", "F18", "F20", "F21", "M1", "M12", "M18", "M2", "M22", "M23", "M5", "N1", "N13", "N19", "N2", "N20", "N21", "N23", "N24", "O12", "O13", "U4"]);
+  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A32", "A33", "A34", "A35", "A36", "A37", "A38", "A4", "A42", "A46", "A47", "A52", "A54", "A55", "A56", "A58", "A59", "A60", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "C12", "C14", "C19", "C20", "C21", "C22", "C23", "C4", "E1", "E10", "E16", "E18", "E20", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "E35", "E36", "E7", "F12", "F17", "F18", "F20", "F21", "M1", "M12", "M18", "M2", "M22", "M23", "M5", "N1", "N13", "N19", "N2", "N20", "N21", "N23", "N24", "O12", "O13", "U4"]);
   assert.equal(getProblem("C10").status, "improved", "a solved subcase must not close the broader programme");
   assert.equal(PROBLEMS.filter((p) => p.status === "solved").length, 0, "pending claims must not count as established solutions");
   const earlierE10 = getProblem("E10").evidence.find((e) => e.url.includes("2609.29539v1"));
@@ -567,7 +574,7 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
   assert.ok(home.includes('aria-label="See all 108 improved problems"'));
-  assert.ok(home.includes('aria-label="See all 78 claimed solved problems"'));
+  assert.ok(home.includes('aria-label="See all 79 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
   assert.ok(!home.includes("IDs M1–"), "category count must not fabricate contiguous IDs");
@@ -593,7 +600,8 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(render(views.ProblemView, { id: "missing" }).includes("Not found"));
   // Closure rule (maintainer, 17 December 2026): Lean verified entries are closed; other claimed-solved entries take only new approaches.
   assert.ok(render(views.ProblemView, { id: "A59" }).includes("Closed to further proofs"), "A59: Lean verified, closed");
-  assert.ok(render(views.ProblemView, { id: "A52" }).includes("Further submissions"), "A52: claimed solved without badge, new approaches only");
+  assert.ok(render(views.ProblemView, { id: "N23" }).includes("Further submissions"), "N23: claimed solved without badge, new approaches only");
+  assert.ok(render(views.ProblemView, { id: "A52" }).includes("Closed to further proofs") && render(views.ProblemView, { id: "C14" }).includes("Closed to further proofs"), "A52 and C14: Lean verified since 18 December, closed");
   assert.ok(!render(views.ProblemView, { id: "A43" }).includes("Further submissions"), "A43: open, no closure note");
   // Home: two entry boxes and the compact legend.
   assert.ok(home.includes("Known open problems") && home.includes('href="/new-problems"'));
