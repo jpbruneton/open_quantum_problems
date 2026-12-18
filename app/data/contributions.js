@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-17";
+export const CONTRIBUTIONS_UPDATED = "2026-12-18";
 
 export const CONTRIBUTORS = [
   {
@@ -100,7 +100,7 @@ export const CONTRIBUTORS = [
   {
     name: "Ximing Wang",
     login: "vexpaer",
-    about: "Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
+    about: "South China University of Technology, China. Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
     items: [
       {
         entry: "E9", issue: 125, date: "2026-12-11", role: "progress",
@@ -945,7 +945,7 @@ export const CONTRIBUTORS = [
       {
         entry: "A59", issue: 142, date: "2026-12-16", role: "claimed-solution",
         title: "A depth-one counterexample to the finite-size QAOA inequality",
-        summary: "For the pure ordered-tuple Gaussian spin glass at depth one, with q = 10^12 and n = 15,400,000, globally optimal limiting angles give a finite-size energy above 1.01 times the limiting value. The witness has q ≫ n; the case n ≥ q stays open.",
+        summary: "For the pure ordered-tuple Gaussian spin glass at depth one, with q = 10^12 and n = 15,400,000, globally optimal limiting angles give a finite-size energy above 1.01 times the limiting value. The witness has q ≫ n; the case n ≥ q stays open. A two-page addendum of 17 December certifies in Lean a smaller witness, q = 150,000 and n = 3,500, with a gain above 0.4%.",
         review: "The Lean definitions were matched term by term with Eqs. (56)–(57) of Khan et al.; a Monte Carlo simulation of the circuit with explicit couplings on all ordered tuples agrees with that formula for q > n; a 60-digit evaluation gives the ratio 1.0216 and every rational bound of the manuscript holds.",
         lean: "A59.counterexample, A59.refutation and A59.nuOne_limit formalized in Lean 4 with standard axioms according to the author; the circuit-to-formula step is on paper; build not rerun.",
         ai: "OpenAI Codex selected the problem at the user's request, searched the literature, developed the mathematical argument, wrote the Lean formalization and numerical checks, ran local verification, and drafted the manuscript and the submission.",
