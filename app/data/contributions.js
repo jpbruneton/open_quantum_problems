@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-17";
+export const CONTRIBUTIONS_UPDATED = "2026-12-18";
 
 export const CONTRIBUTORS = [
   {
@@ -100,7 +100,7 @@ export const CONTRIBUTORS = [
   {
     name: "Ximing Wang",
     login: "vexpaer",
-    about: "Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
+    about: "South China University of Technology, China. Manuscripts developed with AI agents under the author's direction, most of them with a Lean 4 formalization.",
     items: [
       {
         entry: "E9", issue: 125, date: "2026-12-11", role: "progress",
@@ -945,7 +945,7 @@ export const CONTRIBUTORS = [
       {
         entry: "A59", issue: 142, date: "2026-12-16", role: "claimed-solution",
         title: "A depth-one counterexample to the finite-size QAOA inequality",
-        summary: "For the pure ordered-tuple Gaussian spin glass at depth one, with q = 10^12 and n = 15,400,000, globally optimal limiting angles give a finite-size energy above 1.01 times the limiting value. The witness has q ≫ n; the case n ≥ q stays open.",
+        summary: "For the pure ordered-tuple Gaussian spin glass at depth one, with q = 10^12 and n = 15,400,000, globally optimal limiting angles give a finite-size energy above 1.01 times the limiting value. The witness has q ≫ n; the case n ≥ q stays open. A two-page addendum of 17 December certifies in Lean a smaller witness, q = 150,000 and n = 3,500, with a gain above 0.4%.",
         review: "The Lean definitions were matched term by term with Eqs. (56)–(57) of Khan et al.; a Monte Carlo simulation of the circuit with explicit couplings on all ordered tuples agrees with that formula for q > n; a 60-digit evaluation gives the ratio 1.0216 and every rational bound of the manuscript holds.",
         lean: "A59.counterexample, A59.refutation and A59.nuOne_limit formalized in Lean 4 with standard axioms according to the author; the circuit-to-formula step is on paper; build not rerun.",
         ai: "OpenAI Codex selected the problem at the user's request, searched the literature, developed the mathematical argument, wrote the Lean formalization and numerical checks, ran local verification, and drafted the manuscript and the submission.",
@@ -992,6 +992,36 @@ export const CONTRIBUTORS = [
         url: "https://github.com/Kuprel/oqm-a60-general/blob/df9d5d993db363c83a0f813be2e1c654da42c686/output/pdf/A60.pdf",
         reportDate: "2026-12-17",
       },
+      {
+        entry: "A43", issue: 155, date: "2026-12-18", role: "progress",
+        title: "A moving cut refutes the large-interface reading of clause (ii)",
+        summary: "A comb-shaped region A whose boundary equals both faces of the B–C interface is enclosed by 4m − 1 measured qubits, so S_∞(ρ_A) ≤ (d − 1)(4m − 1) on every outcome. This refutes the reading of clause (ii) the entry adopted on 17 December; the entry now reads (ii) for strip tripartitions, which the construction does not reach.",
+        review: "The moving-cut proof was followed by hand and the author's check_examples.py passes; an independent replay confirmed the geometry for m = 3 to 7, a max-flow computation shows that 4m − 1 is the smallest separator, and a 21-qubit statevector test confirmed the rank bound.",
+        lean: "The moving-cut theorem and the comb family are formalized in Lean 4 with standard axioms according to the author; build not rerun. The entry stays open, so no badge.",
+        ai: "OpenAI Codex checked the source and prior work, developed the counterexamples and the moving-cut argument, wrote the proofs, manuscripts and verification scripts, ran the builds and finite checks, and drafted the update; the submission has not been independently reviewed.",
+        url: "https://github.com/Kuprel/oqm-a43/blob/711129a0b361a8fb681a18bf98707d736aa284cd/output/pdf/A43-interface.pdf",
+        reportDate: "2026-12-18",
+      },
+      {
+        entry: "A52", issue: 156, date: "2026-12-17", role: "claimed-solution",
+        title: "Full Lean formalization of the two-duration learner",
+        summary: "The revision executes the circuit gate by gate, compiles the compensations from a fixed finite gate library with Pell-number phases, and bounds the classical work and the gate count by one polynomial on every history, so the whole claim of issue #144 is formalized.",
+        review: "The ten-page revision was read in full; the Pell-number phases, the rotation circuit and the clipped integer update were replayed exactly, and check_probe.py passes again. check_implementation.py needs the Lean build and was not run.",
+        lean: "A52.catalogue states the entry's claim word for word; classical work is counted in the author's explicit unary cost model and known gates are ideal; build not rerun. Lean verified.",
+        ai: "At the author's request, OpenAI Codex selected the problem, searched the literature, developed the arguments, wrote the paper and Lean proofs, implemented the numerical checks, ran verification and drafted the submission; Codex also prepared the revision, its expanded statement and its proof audits.",
+        url: "https://github.com/Kuprel/oqm-a52/tree/66caddd0878766ed1451a1f9b8652351f52c1ce5",
+        reportDate: "2026-12-18",
+      },
+      {
+        entry: "A57", issue: 157, date: "2026-12-18", role: "progress",
+        title: "An exact parametrization of the connected rank-two graphs",
+        summary: "Rank-two graphs are exactly the 0/1 zero-diagonal matrices diagonal in a split orthonormal frame with collinear squared rows, grouped into families of commuting graphs with a common average mixing matrix; a census through order 11 finds nine classes. A parametrization, not a structural classification.",
+        review: "The proofs were followed by hand; layers.py, census.py and crosscheck.py reproduce their records; an independent enumeration of all graphs on eight vertices found the same three rank-two classes, and the 16-vertex family was confirmed numerically.",
+        lean: "The parametrization, its inverse and the bijection are formalized in Lean 4 with standard axioms according to the author; build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel selected A57 and directed the work. OpenAI Codex searched the literature and prior submissions, read the cited work including Nistal's notes, developed the arguments, wrote and ran the Lean proofs and computational checks, and drafted and revised the manuscripts and the submission.",
+        url: "https://github.com/Kuprel/oqm-a57/tree/e30f299d8aee604ddbf1628981f56bc2295d3795",
+        reportDate: "2026-12-18",
+      },
     ],
   },
   {
@@ -1025,6 +1055,40 @@ export const CONTRIBUTORS = [
         ai: "The author designed an autonomous algorithmic research framework, selected the problem, directed the research and established the verification methodology; AI systems contributed substantially to discovery, proof construction, computational experimentation and manuscript preparation; the author assumes full responsibility.",
         url: "https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/12-locc-triples/paper/main.pdf",
         reportDate: "2026-12-17",
+      },
+    ],
+  },
+  {
+    name: "Sohaib Ali",
+    login: "SohaibAli9",
+    about: "Independent researcher; work carried out by AI agents under the author's supervision.",
+    items: [
+      {
+        entry: "A59", issue: 151, date: "2026-12-17", role: "progress",
+        title: "The depth-one finite-size QAOA inequality for q ≤ 20 and at large n",
+        summary: "At depth one, ν(1,n) < ν₁ strictly for every 3 ≤ q ≤ 20, every n and every global maximizer, by exact rational interval arithmetic; for every q ≥ 3 the maximizer is unique up to symmetries, c₁ < 0, and the inequality holds once n ≥ 622,080 q³. Consistent with Kuprel's counterexample, whose witnesses have q > 20 and n < q.",
+        review: "The manuscript was read in full and its analytic parts followed by hand; checks/verify.py passes; an independent 60-digit implementation of Eqs. (56)–(57), with its own global maximization, finds every ratio below 1 for q ≤ 20 on the tested n, and a Monte Carlo simulation of the circuit at n ≥ q agrees with the formula. The interval library was not audited line by line.",
+        lean: "No Lean formalization.",
+        ai: "The work was carried out by AI agents under Sohaib Ali's supervision: Gemini 4 Neon surveyed the catalogue and selected the problem; GPT-6.3 Astra derived the formulas and proofs and wrote the verification code and certificates; Claude Opus 5.5 ran two adversarial audits and prepared the manuscript, the release and the issue text. Ali directed the work, decided what to claim and takes responsibility for the result.",
+        url: "https://github.com/SohaibAli9/a59-qaoa-finite-size/blob/65e9c54d0ccd54327c8d2d8c6d982fff21c7a565/manuscript/paper.pdf",
+        reportDate: "2026-12-18",
+      },
+    ],
+  },
+  {
+    name: "Omer Karahuseyinoglu",
+    login: "blgymtr",
+    about: "",
+    items: [
+      {
+        entry: "C14", issue: 153, date: "2026-12-17", role: "claimed-solution",
+        title: "An elementary proof that quantum p-cost operators are nested",
+        summary: "Interval cuts for p < 1 and clipped ramps for 1 < p < p′, with a closed-cone separation step, prove Conjecture 9 of Bunth, Pitrik, Titkos and Virosztek for every separable Hilbert space and 0 < p ≤ p′ ≤ ∞. An independent route; trureturing and an anonymous Zenodo preprint claimed the result first, on 15 November 2026. The issue also corrected the entry: the source already settled the qutrit case and p′ = ∞.",
+        review: "The manuscript was read in full and every step followed; the scripts were rerun; an independent replay confirmed the exact six-term decomposition, both integral identities, cone membership by linear programming up to six eigenvalues and the operator identity on C⁴.",
+        lean: "Full inclusion, including p′ = ∞, formalized in Lean 4 by kimihiro64 in the author's repository, with the source's operators on any complex Hilbert space; build not rerun. Lean verified.",
+        ai: "Claude (Anthropic) read the literature, found the reduction and the two integral identities, wrote the checks and drafted the note and the issue; all steps were checked by the author. The Lean contribution states that OpenAI assistance was used to develop and check it.",
+        url: "https://github.com/blgymtr/quantum-wasserstein-nestedness/tree/47f33372d423d1155eabe6fab872c152aeafeb44",
+        reportDate: "2026-12-18",
       },
     ],
   },
