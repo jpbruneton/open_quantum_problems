@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-21";
+export const CONTRIBUTIONS_UPDATED = "2026-12-22";
 
 export const CONTRIBUTORS = [
   {
@@ -680,6 +680,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/zblore/boxworld-k-outcomes-lean/tree/94dd6a0166cb78cb90b654a3dce15ba71cbd2b4a",
         reportDate: "2026-12-21",
       },
+      {
+        entry: "N13", issue: 174, date: "2026-12-21", role: "progress",
+        title: "Quantum correlation sets are not semialgebraic with three settings and three outcomes",
+        summary: "For two parties with three settings and three outcomes each, no set between the finite-dimensional quantum set C_q and the commuting-operator set C_qc is semialgebraic, and neither is the closure C_qa; the same holds whenever two of any number of parties have at least three settings and three outcomes each. The method is that of Gao, Ji and Liu with three operators of spectrum {0, 1, 2} summing to γ in place of four projections; reflection and Coxeter functors show that every γ reached in C_qc is rational, while maximally entangled strategies reach γ = 3 − 1/m for every m. These scenarios have fewer settings than any covered by Gao, Ji and Liu; three binary settings, and two settings with three or more outcomes, stay open.",
+        review: "PROOF.md checked step by step: the test polynomial and the extraction of three operators of spectrum {0, 1, 2} summing to γ on a nonzero invariant subspace (any Hilbert space), the functors T and S and both ladder steps, the three-projection lemma and the descent showing γ rational, the realisation of 3 − 1/m on maximally entangled states, and the reductions to larger scenarios. Gao, Ji and Liu's v1 (Corollaries S15–S16) read for scope. Independent numerical replay of the ladder for m ≤ 15 (dimensions, multiplicities, backward step, synchronous tables with F = 0).",
+        lean: "Theorems A and B and the C_qa versions are formalized in Lean 4 for projective measurements and unit vectors, with sorry only in the statement file and standard axioms only; the author's CI builds it and runs the comparator against the statement file, but it was not rebuilt here. The passage from general measurements and density operators is cited, not formalized; the entry's Lean verified badge belongs to Gao, Ji and Liu's claim and is unchanged.",
+        ai: "Claude Code (Claude Opus 5.5) sketched the case, wrote the proof and the Lean, ran the literature search and drafted the README and the issue; Claude Fable 5.2 and GPT-6 Astra reviewed the proof and the Lean.",
+        url: "https://github.com/zblore/oqp34-lean/tree/d991cc4e8455b649a28aba074c483db08861b991",
+        reportDate: "2026-12-22",
+      },
     ],
   },
   {
@@ -1254,6 +1264,53 @@ export const CONTRIBUTORS = [
         ai: "OpenAI Codex assisted with developing and checking the proof, writing and testing the reproduction code, and preparing the manuscript.",
         url: "https://github.com/yangyangguang1991-tech/information-and-coding-01/tree/3023c57ac5b44a33748c8c9613dd8d73dd0e8a6f/entries/Q14",
         reportDate: "2026-12-21",
+      },
+    ],
+  },
+  {
+    name: "Rico Brinch Rødgaard",
+    login: "FSD-roedgaard",
+    about: "Signs as R. B. Rødgaard; directs the fsd-research programme, with OpenAI ChatGPT and Codex assistance.",
+    items: [
+      {
+        entry: "C24", issue: 175, date: "2026-12-21", role: "claimed-solution",
+        title: "A counterexample to the Lin–de Wolf pointwise decoding conjecture",
+        summary: "A five-bit code in four qubits, each bit readable with success exactly 3/4 on every input, on which every word measurement has worst input–bit error at least 1/2 − 1/(4√5) ≈ 0.3882 > 3/8, disproving Conjecture 1 of Lin and de Wolf; also the exact guaranteed bias region for n ≥ 5 and separate biases at most 1/2. The case p > 3/4 stays open.",
+        review: "The manuscript was read in full and the proofs of Theorems 2.1 and 3.1 followed by hand; the author's exact checks and negative controls were rerun; an independent semidefinite program over all 32-outcome measurements on the code gave worst error 0.3881966, matching 1/2 − 1/(4√5).",
+        lean: "No Lean formalization. Google DeepMind's formalization of Lin–de Wolf states the conjecture but not its negation.",
+        ai: "Rico Brinch Rødgaard directed the research and set objectives, constraints and verification standards. OpenAI ChatGPT and Codex contributed extensively, including mathematical exploration, central arguments and proofs, software, literature analysis, internal checks and drafting, and the development of the flagged encoding and its converse. The checks are internal; no independent academic validation is claimed.",
+        url: "https://github.com/FSD-roedgaard/fsd-research/blob/0374dd45f23959222b0469d307cbab23ee851732/papers/pointwise-qrac/main.pdf",
+        reportDate: "2026-12-22",
+      },
+      {
+        entry: "C25", issue: 177, date: "2026-12-21", role: "claimed-solution",
+        title: "Strict monotonicity of Lee–Lami candidate-list constants",
+        summary: "Proves 4 > C(N,2) > C(N,3) > … > C(N,N) = 1 for every N ≥ 3, the hierarchy conjectured by Lee and Lami (Appendix D, Remark 8), by an upper bound at each list size below their simplex bound at the preceding size; limit (1+√(1−α))² for k/N → α. The exact constants stay open.",
+        review: "The manuscript was read in full and each step followed (compression lemma, weighted trace identity, transfer inequality, separation, case k = 2); the author's exact and interval checks were rerun; independent numerical tests on 447 random mixed-state cases found no violation, and the separation was checked for N ≤ 1200.",
+        lean: "Four Lean files cover conditional scalar and bilinear steps only, with the operator inequalities as hypotheses; not rebuilt; no badge.",
+        ai: "Rico Brinch Rødgaard directed the research. OpenAI ChatGPT and Codex generated substantial parts of the mathematics and proofs, including the weighted comparison and separation argument, and produced code, computational checks, literature comparisons and manuscript drafts. All checks are internal; no independent academic validation; the author assumes responsibility for the content.",
+        url: "https://github.com/FSD-roedgaard/fsd-research/blob/eae163b3d3db884fabc7e0426cba7885360cd984/papers/candidate-list-discrimination/main.pdf",
+        reportDate: "2026-12-22",
+      },
+      {
+        entry: "E3", issue: 176, date: "2026-12-21", role: "progress",
+        title: "Sharp one-sided extension bounds with an unrestricted reference",
+        summary: "Without PPT or Bose constraints, extended dimension d and a reference of any finite dimension: r/(r+⌈k/s⌉) ≤ E_d(k) ≤ rs/(k+rs) with s = min(k,⌊d/2⌋), r = d−s, equality when s divides k, so kE_d(k) → ⌊d²/4⌋; an exact rational linear program at every level, E_4(3) = 8/15. Bounded references and PPT hierarchies stay open.",
+        review: "The manuscript was read in full; the three author checks were rerun and match the recorded output. Independent replays built the sector Choi states from Young symmetrizers and reproduced the spectral weights, the separable vertices and the exact distances in 13 sectors, the rectangular spectral claim in small cases and the upper-bound constant for d ≤ 10, k ≤ 30.",
+        lean: "No Lean formalization.",
+        ai: "Rico Brinch Rødgaard directed the programme and set the objectives and verification standards; OpenAI ChatGPT and Codex assisted extensively with mathematical development, proof construction and checking, programming, finite tests, literature review and drafting, and generated substantial parts of the mathematics. The checks are internal; no external validation is claimed.",
+        url: "https://github.com/FSD-roedgaard/fsd-research/blob/177e90c5dbcc0caba7d8e855aa05da54f013dbaa/papers/one-sided-extensions/main.pdf",
+        reportDate: "2026-12-22",
+      },
+      {
+        entry: "E12", issue: 178, date: "2026-12-21", role: "progress",
+        title: "Finite enlargement of overlapping repeated-type marginal requests",
+        summary: "From one common extension at levels j to levels k, error at most 1−∏(1−e_i) on every overlapping scope, attained on divisible levels for every monotone norm; G_4(3,4) = 2/15; a weak decision procedure polynomial in input length, binary levels and 1/g for fixed type data. Repeated requests only, not distinct local marginals.",
+        review: "The manuscript was read in full; both author checks were rerun and match the recorded output. An independent replay confirmed the 2/15 certificate by a sparse eigenvalue computation on the 5,120-dimensional space and the finite interpolation identity on a random input.",
+        lean: "No Lean formalization.",
+        ai: "Rico Brinch Rødgaard directed the project; OpenAI ChatGPT and Codex contributed substantially to the mathematics, proofs, software, tests, literature review and writing. The checks are internal; independent scrutiny is invited.",
+        url: "https://github.com/FSD-roedgaard/fsd-research/blob/eae163b3d3db884fabc7e0426cba7885360cd984/papers/finite-enlargement/main.pdf",
+        reportDate: "2026-12-22",
       },
     ],
   },
