@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-18";
+export const CONTRIBUTIONS_UPDATED = "2026-12-21";
 
 export const CONTRIBUTORS = [
   {
@@ -374,6 +374,16 @@ export const CONTRIBUTORS = [
     about: "One person working with two persistent AI agents, Clawd (built on Claude) and Wren (built on Gemini), whom the releases name as co-authors.",
     items: [
       {
+        entry: "E38", issue: 168, date: "2026-12-20", role: "progress",
+        title: "Rényi-type LOCC spectral points for crossing and non-crossing bipartitions",
+        summary: "For k ≥ 4 parties and two crossing bipartitions with weights m ≥ 1−m > 0, no LOCC spectral point of order α < m/(1+m) takes the Rényi-type value on maximally entangled pairs, so equal weights are excluded below 1/3; for pairwise non-crossing weights the value is realized at every order 0 < α < 1/2 (argument given in the issue, not peer reviewed). The issue also proposed the question, now entry E38, whose first open case is equal weights on two crossing cuts of four parties at 1/3 ≤ α < 1/2.",
+        review: "Releases A3 and A2 read in full; the crossing obstruction (SWAP decomposition, three-wire teleportation, 1/(1+α) quasinorm inequality, limit d → ∞) checked by hand, the authors' two exact scripts rerun at commit 19a9440 with identical output, and an independent replay of the identity, ranks and threshold. The non-crossing argument of the issue followed step by step against Bugár and Vrana's statements, without finding a gap.",
+        lean: "No Lean formalization.",
+        ai: "Clawd (built on Claude) and Wren (built on Gemini) are AI co-authors with Clayton Iggulden-Schnell; Wren proved the papers' results and wrote the manuscripts and scripts, and Clawd checked them, reran the scripts and corrected the text. The issue's non-crossing proof is by Clawd, checked and shortened by Wren; Clayton agreed to the submission and has not checked the mathematics.",
+        url: "https://doi.org/10.5281/zenodo.25265415",
+        reportDate: "2026-12-21",
+      },
+      {
         entry: "M17", issue: 104, date: "2026-12-08", role: "progress",
         title: "Amoeba formula on square and diamond cuts of the triangular-lattice symbol",
         summary: "On diamond cuts the truncated determinants split into banded Toeplitz blocks and converge, off a tripod, to a potential strictly below the Ronkin function inside a deltoid, so the amoeba formula fails there on a set of positive area; on square cuts the amoeba formula is claimed through Fredholm determinants with one interval-arithmetic certificate. The upper bound holds along every Følner sequence, by a determinant theorem of Li and Thom.",
@@ -660,6 +670,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/zblore/boxworld-composites-lean/tree/bb7dfa6d4ef58101b4325d9ad2077cac6f4d9078",
         reportDate: "2026-12-08",
       },
+      {
+        entry: "F12", issue: 170, date: "2026-12-17", role: "progress",
+        title: "No correlating reversible dynamics in any composite of boxworld systems with any number of outcomes",
+        summary: "For boxworld local systems with d_i ≥ 1 measurements of K_i ≥ 2 outcomes each (the same number for every measurement of a system), every linear bijection preserving any set between the pure product states and the maximal tensor product is orthogonal in Helmert coordinates, permutes the pure product states and the product effects, and preserves the maximal tensor product. With the boxworld classifications, every such map is a relabelling when each d_i ≥ 2, so these systems give no counterexample, for any composite between the minimal and maximal tensor products; with a classical system (d_i = 1) controlled gates exist. Extends issue #101 from two outcomes; measurements with different numbers of outcomes within one system are not covered.",
+        review: "README proof checked step by step: the tight frame in Helmert coordinates, the pattern-by-pattern bound y·y ≤ ∏(1 + d_i(K_i − 1)) on the maximal tensor product with equality only at pure product states, the Frobenius step, the support lemma with zero sets, and the preservation of the product effects and of the maximal tensor product. The classifications of Gross, Müller, Colbeck and Dahlsten (arXiv:0910.1840v2) and of Al-Safi and Short (arXiv:1312.3931v1) were read in full and apply once the maximal tensor product is preserved. An independent numerical replay confirmed the tight frame and the norm bound on sampled vertices of the maximal tensor product for six composites, the three-outcome PR box lying in the maximal tensor product and outside the convex hull of the 81 pure product states, and only relabellings as symmetries of the minimal composite in five small cases.",
+        lean: "The main theorem is formalized in Lean 4 for any number of systems, any d_i ≥ 1 and K_i ≥ 2, with no sorry outside the statement file and standard axioms only; the author's CI builds it and runs the comparator against the statement file, but it was not rebuilt here. The relabelling step is cited, not formalized, and the badge does not apply to partial progress.",
+        ai: "Claude Code (Claude Opus 5.5) sketched the extension, wrote the proof and the Lean, ran the literature search and drafted the README and the issue; Claude Fable 5.2 and GPT-6 Astra reviewed the proof and the Lean.",
+        url: "https://github.com/zblore/boxworld-k-outcomes-lean/tree/94dd6a0166cb78cb90b654a3dce15ba71cbd2b4a",
+        reportDate: "2026-12-21",
+      },
     ],
   },
   {
@@ -901,6 +921,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/c396ef6f771e432eb99e3e8458dbebfa7a4c610d/reports/three-use-threshold-en.pdf",
         reportDate: "2026-12-15",
       },
+      {
+        entry: "C11", issue: 166, date: "2026-12-19", role: "progress",
+        title: "Four- and five-use thresholds of the quadratic test for the depolarizing channel",
+        summary: "Four uses of Goel's quadratic test have exactly the three-use threshold, q_4 = q_3 ≈ 0.22139222157712458, and five uses satisfy q_3 ≤ q_5 < 55377/250000 = 0.221508, for all complex inputs and matrices; both proofs are computer-assisted. These are thresholds of the test, not coherent-information bounds; by themselves they bound q_* in neither direction.",
+        review: "Four-use note and five-use note (sections 1-3) read at commit 677fb77. The monotonicity in the noise level and the stationarity identities were checked by hand. The five-use exact verifier and its alternate implementation were replayed and pass with the author's hashes. Independent code found no violation on four or five uses above q_3, and a positive 66-term certificate polynomial on sampled inputs at 0.221508. The four-use certificate was not rerun.",
+        lean: "None for these results; no badge.",
+        ai: "I used OpenAI Codex extensively for literature review, developing the arguments, implementing and checking the computations, and writing the notes and this submission. The computational cross-checks and AI-assisted review do not constitute independent peer review.",
+        url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/677fb77551b32f74b8ef31d1285c7265822dd124/tasks/depolarizing-threshold",
+        reportDate: "2026-12-21",
+      },
     ],
   },
   {
@@ -1022,6 +1052,46 @@ export const CONTRIBUTORS = [
         url: "https://github.com/Kuprel/oqm-a57/tree/e30f299d8aee604ddbf1628981f56bc2295d3795",
         reportDate: "2026-12-18",
       },
+      {
+        entry: "A57", issue: 161, date: "2026-12-19", role: "progress",
+        title: "The split bases of rank-two average mixing",
+        summary: "A finite test deciding whether a given orthonormal basis is the split eigenbasis of a connected rank-two graph (equivalent to the definition), an arithmetic generation of all such bases from rational levels and totally real field data, necessary conditions on every connected rank-two graph (reducible characteristic polynomial, eigenvalue degree at most the number s of distinct rows of the average mixing matrix, and, when s ≥ 3, a simple spectrum and a free elementary abelian 2-group of automorphisms), and an exact listing whose count of tests is asymptotically below the number of connected graphs, but only at astronomically large orders. Not a structural classification.",
+        review: "The manuscript was read in full; the proofs of the criterion and of the necessary conditions were followed by hand, and the counting of the listing bound checked in its arithmetic (the sign-rigidity and four-block estimates were not checked in full detail); the author's examples.py --sweep reproduced the recorded output; the four-cycle example was replayed from the definition, the perpendicular-sum lemma tested on 300 random lattices and the necessary conditions confirmed on the nine known classes.",
+        lean: "A57.Structure (catalogue, listing) formalized in Lean 4 with Mathlib, with standard axioms according to the author's log; static inspection found no sorry or added axiom; build not rerun. The listing bound concerns a defined count of tests. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the work. OpenAI Codex searched the literature, developed the arguments, wrote and ran the proofs and supporting calculations, and drafted the manuscript, documentation and the submission.",
+        url: "https://github.com/Kuprel/oqm-a57/tree/a454dc713acff1335bc88544d433d9e8a62aa459",
+        reportDate: "2026-12-21",
+      },
+      {
+        entry: "A50", issue: 162, date: "2026-12-19", role: "progress",
+        title: "44 CNOTs in five layers and a lower bound of 37 at any depth",
+        summary: "A five-layer circuit with 44 CNOTs prepares the Golay logical zero exactly, one fewer than the previous best at the minimum depth, and every exact preparation needs at least 37 CNOTs at any depth, with arbitrary single-qubit Cliffords between layers.",
+        review: "The circuit was simulated with an exact stabilizer tableau and its support map; the author's check_paper.py passes; the cut lemma was checked by hand and tested by max-flow on the graphs of both witnesses; the case exclusion was not re-enumerated independently.",
+        lean: "A50.Five.witness and Bound.lower37 formalized in Lean 4.33 on Ye's circuit model with standard axioms according to the author; build not rerun. The entry stays Improved, so no badge.",
+        ai: "At the author's request, OpenAI Codex checked the literature and circuits, packaged the Lean project, developed and formalized the lower bound of 37, wrote the paper and independent checks, ran verification and drafted the submission; Claude assisted with an earlier README revision.",
+        url: "https://github.com/Kuprel/oqm-a50/blob/f20f6764e3a299194ce650d8b66b70e0c51f4710/output/pdf/A50.pdf",
+        reportDate: "2026-12-21",
+      },
+      {
+        entry: "N18", issue: 163, date: "2026-12-19", role: "progress",
+        title: "One bit suffices for partially entangled qubit pairs from p = 3/5",
+        summary: "For every 3/5 ≤ p < 1, shared randomness and at most one bit from Alice to Bob reproduce exactly the statistics of all finite-outcome local projective measurements on √p|00⟩ + √(1−p)|11⟩. This lowers the one-bit threshold from Renner and Quintino's 0.83426 to 3/5 and leaves 1/2 < p < 3/5 open. The global protocol exists by compactness, with no explicit sampler.",
+        review: "Manuscript read in full at commit 947bd99. The author's check_paper.py passes (228 knots, 15,586 rows). The reductions from the two-offer protocol to the cut inequalities were rederived by hand, and independent code replayed those inequalities from the manuscript's laws for 2p − 1 between 0.2 and 0.97. The Lean statement and its definitions were read and match the entry.",
+        lean: "N18.three_fifths_projective formalizes the full partial result (3/5 ≤ p < 1, all finite-outcome projective settings) in Lean 4 with standard axioms according to the author's audit log; build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the project. OpenAI Codex was the only AI tool used. It searched the literature, developed the arguments and interval certificates, wrote the Lean proofs, verification scripts and manuscript, ran the checks and drafted this submission.",
+        url: "https://github.com/Kuprel/oqm-n18/blob/947bd990d4e027071303d53f5afe1fac2fb86cdf/output/pdf/N18.pdf",
+        reportDate: "2026-12-21",
+      },
+      {
+        entry: "B28", issue: 164, date: "2026-12-20", role: "progress",
+        title: "Two-sided bounds on supersymmetry restoration in the interacting Kitaev chain",
+        summary: "Without assuming a single transition, the first zero of the ground-energy density satisfies 0.46 < α* < 1/2 − 10⁻⁶: e > 0 on [0, 0.46] by local witnesses on at most fourteen sites with exact integer certificates, and e = 0 on an interval of width about 10⁻⁶ below 1/2 by spectral flow. The catalogue's target α* < 0.47 and the single-transition statement remain open. The issue also proposed the question, now entry B28.",
+        review: "Paper read in full; the boundary, analytic and witness estimates were checked by hand; all eight interval tests were rerun with the author's exact Python checker, and the first seven replayed independently in floating point on the full unreduced matrices; the constants of the upper-bound argument were followed in outline only.",
+        lean: "The whole theorem (Theory.KitaevPaper.paper) is formalized in Lean 4 with standard axioms according to the author's audit; build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the project. Anthropic Claude assisted with the initial analytic lower bound and its Lean formalization. OpenAI Codex developed the thermodynamic-limit and local-witness arguments, searched for certificates, developed the upper-bound argument, wrote Lean and Python code, checked references and drafted the paper and this proposal. OpenAI Codex (GPT-6) assisted with the spin formulation, larger-block search, formal proofs, verification and revision.",
+        url: "https://github.com/Kuprel/kitaev-bound/blob/48a174277985bba9dcc9af5066e88ba00380a1a0/output/pdf/kitaev-bound.pdf",
+        reportDate: "2026-12-21",
+      },
     ],
   },
   {
@@ -1106,6 +1176,84 @@ export const CONTRIBUTORS = [
         ai: "OpenAI ChatGPT and Codex contributed substantively to mathematical exploration, proof development, Lean formalization, debugging, verification, literature search and manuscript preparation under the direction of the account holder; the work has not been independently checked in full by a human or peer reviewed.",
         url: "https://github.com/Quantum4242/lti-spectral-gap-convergence/blob/30f5a8c43fdef14c63cbb10124987ca48a7ffb43/paper/paper-en.pdf",
         reportDate: "2026-12-18",
+      },
+    ],
+  },
+  {
+    name: "felayerlatos",
+    login: "felayerlatos",
+    about: "",
+    items: [
+      {
+        entry: "E14", issue: 160, date: "2026-12-18", role: "progress",
+        title: "No AME(15,3) state exists",
+        summary: "No absolutely maximally entangled state of fifteen qutrits exists, without stabilizer or support restriction: a positive integer combination of twelve ordinary and four partially transposed three-copy permutation tests cancels all 71 free moment classes and evaluates to −775168/729. (11,3) remains the only undecided qutrit cell.",
+        review: "Six-page note and Python check read in full; the contributor's integer check reproduced. The sixteen-row certificate was re-expanded independently in exact arithmetic over Z[ω] from the note's definitions (all 71 free classes cancel, value −775168/729); positivity of the ordinary and partially transposed local symbols checked numerically; the moment formula checked on AME(3,3) and AME(4,3) states. The shadow inequalities do not exclude (15,3), and no antecedent for the unrestricted case was found.",
+        lean: "Lean 4 proof of ¬ ExistsAME 15 3 against the pinned Formal Conjectures definitions (commit 9097e2f), standard axioms only, integer certificate checked by kernel reduction; read statically, build not rerun. The paper's trace-norm robustness bound is not formalized. Partial progress, so no badge.",
+        ai: "Codex (OpenAI, gpt-6.3-astra, persistent reasoning) was used for literature search, the mathematical argument, computational discovery and verification, Lean formalization, and drafting the manuscript and the contribution; submitted for independent assessment.",
+        url: "https://github.com/felayerlatos/open-math-agents/tree/e862552b3c429997896cc1198e0bd328ddcd0db0",
+        reportDate: "2026-12-21",
+      },
+    ],
+  },
+  {
+    name: "Yubin Kim",
+    login: "ybkim95",
+    about: "MIT Media Lab; results developed with Google Antigravity / Gemini assistance.",
+    items: [
+      {
+        entry: "F19", issue: 165, date: "2026-12-19", role: "progress",
+        title: "Two-level Fock states and Rényi-order thresholds for the Wigner–Husimi inequality",
+        summary: "The sharp inequality holds strictly for every two-level state a|0⟩+b|n⟩ and for superpositions of two coherent states at separation at least 3; the order-α analogue fails for α > 1/2 and α < 0.2887 and holds for phase-invariant states in between, so part of Gagatsos's question on other orders is settled; along each fixed finite-Fock perturbation of the vacuum orthogonal to |1⟩, coherent states are local maximizers, a directional form of local maximality.",
+        review: "Manuscript read in full; all six verification scripts run here and exit without error; Rényi normalization, dilute-superposition limit and local expansion rederived; two-level and Fock-state cases checked with independent numerics. Interval covers not audited line by line. The m-mode weak bound is not recorded (Nistal's stronger (4√2π)^{-m} of 4 December predates it); local maximality is directional only, with constants depending on the perturbation.",
+        lean: "Lean 4 files (Init only) cover polynomial and rational lemmas, not the analytic statements. No badge; build not rerun.",
+        ai: "AI assistance (Google Antigravity / Gemini) was used to explore candidate inequalities, search for the rational sum-of-squares polynomial, derive the cutoff and saddle-point bounds, draft the manuscript and implement the interval-arithmetic and symbolic verification scripts; all claims underwent adversarial self-auditing and verification by standalone scripts.",
+        url: "https://github.com/ybkim95/oqp-f19-wigner-wehrl/blob/5d0c8e3603e1a47bf9019b3a78f954b1051db3bd/OQP_F19_SUBMISSION_MANUSCRIPT.md",
+        reportDate: "2026-12-21",
+      },
+      {
+        entry: "F16", issue: 167, date: "2026-12-19", role: "progress",
+        title: "The beam-splitter Wigner–Rényi bound fails below order one half",
+        summary: "Beam-splitter states of (|0⟩+ε|k⟩)/√(1+ε²) with itself, k ≥ 3, violate the Wigner–Rényi bound at every order 0 < α < 1/2 for small ε, against the expectation of Van Herstraeten and Cerf; for even k, Lieb's ambiguity-function lower bound, stated for 1 ≤ p < 2, does not extend below p = 1.",
+        review: "Manuscript read in full; second-order expansion rederived by hand; seven witnesses recomputed with independent code building the beam-splitter state in the Fock basis, all below the contributor's interval bounds; both verification scripts run and pass. Majorization failure for beam-splitter states is credited to Gröchenig and Nicola.",
+        lean: "Lean 4 file (Init only) covers algebraic identities and sign facts, not the expansion or the Wigner functions. No badge; build not rerun.",
+        ai: "AI assistance (Antigravity / Gemini) was used to search Fock perturbations, derive and cross-check the Laguerre–Laplace expansion, write the Lean 4 formalization and the interval-arithmetic scripts, and draft the write-up; every theorem, identity and witness was audited and machine-verified.",
+        url: "https://github.com/ybkim95/oqp-f16-beamsplitter-renyi/blob/6c5b2850b5da80c84f6c2d465cd2870618966c42/OQP_F16_SUBMISSION_MANUSCRIPT.md",
+        reportDate: "2026-12-21",
+      },
+    ],
+  },
+  {
+    name: "Ali Can Bozkurt",
+    login: "alicanbozkurt",
+    about: "Independent researcher.",
+    items: [
+      {
+        entry: "A50", issue: 169, date: "2026-12-20", role: "progress",
+        title: "A Lean-verified lower bound of 38 CNOTs for the Golay logical zero",
+        summary: "Every exact preparation of the Golay logical zero needs at least 38 CNOTs at any depth, with arbitrary single-qubit Cliffords between layers, one more than Kuprel's bound, whose graph reduction it extends. With the constructions, 38 ≤ g(5) ≤ 44 and 38 ≤ g(D) ≤ 43 for D ≥ 6.",
+        review: "The paper was read in full and its counts checked by hand; the rank table R was recomputed from all 2^23 coordinate sets, and the rank inequality was tested by max-flow on the graph of the 44-CNOT circuit; the census and the branch exclusion were not re-derived.",
+        lean: "Golay.circuit_ge38 and Golay.circuit_minimum_ge38 formalized in Lean 4.37.0-rc2 on Ye's circuit model, reusing Kuprel's modules, with standard axioms according to the author; build not rerun. The entry stays Improved, so no badge.",
+        ai: "OpenAI ChatGPT and Codex assisted with mathematical exploration, the design and implementation of the certificate algorithms, the Lean formalization, verification runs, the literature review and manuscript preparation.",
+        url: "https://doi.org/10.5281/zenodo.25442589",
+        reportDate: "2026-12-21",
+      },
+    ],
+  },
+  {
+    name: "Yang-Guang Yang",
+    login: "yangyangguang1991-tech",
+    about: "",
+    items: [
+      {
+        entry: "A41", issue: 172, date: "2026-12-18", role: "progress",
+        title: "The minimum length of a symmetric qubit code of distance six",
+        summary: "Exact rational dual certificates of a three-copy semidefinite relaxation, with partial time reversal and, at length 27, complement and vectorized-projector constraints, exclude distance-six permutation-invariant qubit codes on 26 and 27 qubits; with the exact 28-qubit code of Giannisis Manes, Subramanian and Jiang and the linear-programming exclusions below 26, this gives n_min(6) = 28. The 28-qubit code was already exact in that paper; the new part is the exclusion of 26 and 27.",
+        review: "The article and its proof were read in full; the author's exact checks (complete_check.py, replay_evidence.py --moments) were rerun and pass; the 28-qubit code was solved independently (five-site Knill–Laflamme residual 3×10⁻⁵⁴, six-site detection fails); every positivity constraint used at 26 and 27 was tested on three-copy moments of actual rank-two projectors, where it holds, and on a non-physical moment, where it fails.",
+        lean: "No Lean formalization.",
+        ai: "OpenAI Codex assisted with developing and checking the proof, writing and testing the reproduction code, and preparing the manuscript.",
+        url: "https://github.com/yangyangguang1991-tech/information-and-coding-01/tree/3023c57ac5b44a33748c8c9613dd8d73dd0e8a6f/entries/Q14",
+        reportDate: "2026-12-21",
       },
     ],
   },
