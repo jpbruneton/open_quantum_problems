@@ -265,6 +265,53 @@ Zayn Blore points out that Kenji Nakahira's "Two Operational Principles Single O
 
 We read the v2 source on 22 December. The main text, the framework assumptions and the postulates were read in full, and so was every step of the chain that F15 uses. Appendix C derives the basic consequences of purification: pure-state transitivity, steering, refinement realization and reversible dilation, the last two by citation of Chiribella, D'Ariano and Perinotti (2010) under CDP purification. Appendix E.1 proves homogeneity, and we followed each step. An infinite family of reversible channels on a system of informational dimension two gives a two-sided tangent $\Delta$. A reversible dilation of a measure-and-prepare channel turns it into a cone-preserving tangent $Y$ whose normalization is not constant. Reversible dilations then transfer $Y$ to every system and every direction, which gives one-parameter groups of cone automorphisms $e^{tX_a}$ with $e_A\circ X_a=a$. Finally, maximizing $|\det g|$ over the automorphisms that normalize an interior point $z$ forces $a(g_z(z))=\operatorname{tr}X_a/d_A$ for every $a$, so every interior point is sent to the same state. Appendix F.2 shows that the cones are simple, that Jordan frames multiply, and that the conditions $r_{AA}=r_A^2$ and $d_{AA}=d_A^2$ exclude every simple Euclidean Jordan algebra except the complex one. We checked the real, quaternionic, exceptional and spin-factor cases. Appendices D and K give Lemma E2 and the tensorator. No gap was found. The ES-purification variant (Appendix E.3), the criteria of E.2, the background of F.1, the FPS counterexample (Appendix G) and the discussion of infinite dimensions were read in outline only. Two imported results were checked in their statements only: reversible dilation (Theorem 15 of Chiribella, D'Ariano and Perinotti) and the main theorem of Barnum, Ududec and van de Wetering (arXiv:2306.00362v2), that homogeneity and pure transitivity imply self-duality; its hypotheses match their use. Nakahira states that he used ChatGPT to check logical consistency and clarity and verified all output himself. Blore states that Claude Code found the preprint, read Appendix E.1 and drafted the issue. No independent assessment of Theorem 1 was found. The residual names the cases the theorem does not cover: theories in which only some composites are tomographically local, purification with uniqueness on a single designated purifying system (Nakahira's counterexample has $I_3=0$ but is not quantum theory), frameworks without conditioned tests, and infinite dimensions. A bullet in F3 (operational reconstruction) is left to the maintainer. The contribution is a missing arXiv reference, so it does not appear on the Contributors page, which lists results sent outside arXiv; Blore is credited in the README.
 
+## Third pass, 22 December: issues #183 to #190
+
+Eight issues opened between 12:53 and 19:31 UTC, and BrightBurrow Labs answered on #181 after its closure. Seven are integrated as progress; #183 is held. No entry changes status, so the counts are unchanged. No contributor program was run in this session: the checks below were done by reading and, where stated, with independent code written here.
+
+| Source | Entry | Effect | Lean |
+| --- | --- | --- | --- |
+| Kuprel, oqm-n12 at 35a4959 (issue #189) | N12 | Progress: filtered realignment implies many-copy nonlocality; full-rank PPT family; PPT superactivation; reduction to undetected full-rank states | Theorems A, B, Propositions 6.1, 8.2 in Lean 4 (contraction form), not rebuilt; no badge |
+| Wenrui Ma, research-notes at 31e37fc (issue #188) | F19 | Progress: the inequality with factor 3/4 on span{\|0⟩,\|1⟩,\|2⟩}; residual target moved to four or more levels | None |
+| Petkov, permutation-invariant-qec at 2eb5628 (issue #185) | A41 | Progress: $45\le n_{\min}(8)\le49$ | LP certificates and the 28-qubit code; certificates at 43, 44 in Python only |
+| Petkov, werner-povm-locality at 3210b95 (issue #186) | N11 | Progress: two-sided POVM locality to 0.631964 | Reduction only |
+| Petkov, magic-state-distillation at 7b906da (issue #187) | A40 | Progress: finite-block band $4/(5n2^n)$; 6,322 shortened double-circulant codes excluded | Estimates and four codes; enumeration external |
+| Aharodni, mathematical-proofs at 4c274a0 (issue #190) | C11 | Progress: $q_5<0.221494076$; six-use local stability | None |
+| gexi, Zenodo 25518758 v1.0.7, Theorem 9 (issue #184) | E14 | Progress: AME$(N,2^m)$ for $N\le2q-2$ | None |
+| BrightBurrow Labs, Zenodo 25541256 v1.2.1 (comment on #181) | C11 | Context link updated; thresholds unchanged | Unchanged |
+
+### Issue #189, N12: filtered realignment (Kuprel)
+
+The fourteen-page manuscript was read in full. Theorem A: if some local filtering of a finite block of copies yields an operator that violates the realignment criterion, the state is many-copy Bell nonlocal with two-outcome measurements, and every round counts. The proof was followed step by step: random sign probes reproduce the realigned matrix exactly (Lemma 2.2); a Khintchine-type moment bound with dimension-free constants (Lemma 3.1) shows that a rarely answered local response carries little Fourier weight (Lemma 3.3); so the local value is at most $t^2(\mathrm{avg}+3\varepsilon)$ while the quantum value grows like $u^k$; filters are completed by a failure outcome, as in Barizien et al. Proposition 6.1 and Remark 6.2 were recomputed with independent code (`analyses/n12.py` in the session files): $\rho_t$ and $\rho_t^\Gamma$ are positive definite and $\|\mathcal R(\rho_t)\|_1$ exceeds one exactly from $t=(1+\sqrt7)/2$. Theorem B (erasure of a detected PPT state, locality on up to $N$ copies by Lemmas 7.1 and 7.3) and Proposition 8.2 were read; the author's statements of what is not new (distillable case, filter completion, Vértesi–Brunner full-rank PPT nonlocality) are reproduced in the entry. The Lean package (450 declarations, standard axioms according to the author's audit) was not rebuilt. Nothing in Palomar or the watched repositories predates it; Petkov's Hexagon paper of the same day, already in N12, uses kernel product vectors.
+
+### Issue #188, F19: three Fock levels (Wenrui Ma)
+
+The four-page note was read in full: reduction to pure states by convexity of the Wigner norm and concavity of the Husimi term; three coefficient charts; a variance correction from vertices to boxes; a lower bound on the Husimi excess from one angular Fourier coefficient; an analytic vacuum estimate for $\max(|b|,|c|)\le1/16$; one-sided Bernstein integration with an explicit Gaussian tail; 33,382 leaves. The certificate was not rerun. An independent grid computation over the subspace (40 random states and six Nelder–Mead searches) found $N/D$ at most about $0.7467$, attained near $|1\rangle$ ($|1\rangle$ itself gives $0.7463$ and $|2\rangle$ gives $0.7289$), consistent with the factor $3/4$. Neither Nistal's repository nor Kim's #165 treats three levels.
+
+### Issue #183, F19: near-coherent slope 2/π (Wenrui Ma), held
+
+The linked package states at its top that it is "NOT READY FOR SUBMISSION", an internal review draft whose author list and human verification are pending; the author-confirmation checklist of 3 December is unticked and asks the author to re-derive and sign off every proof chain. The issue itself calls it a working-draft claim. It is not listed until the author points to a version he stands behind.
+
+### Issues #185 to #187: Petkov
+
+A41 (#185): the paper was read in full. The two-copy linear program first becomes feasible at $n=43$ for $d=8$, the value already recorded from Giannisis Manes et al.; exact three-copy certificates (646 and 662 blocks) exclude 43 and 44; with their $49$-qubit code, $45\le n_{\min}(8)\le49$. The 42 LP certificates are in Lean; the 43 and 44 certificates need about 10 GB per run and were not rerun. A41 is claimed solved without a badge, so a new result at another distance is published.
+
+N11 (#186): the paper was read in full. A 122-vertex icosahedral polytope over $\mathbb Q(\sqrt5)$ with inradius $31251/31250$ reduces arbitrary POVMs to 7,971 orbits of extreme centred distributions; one correlated hidden variable (12,000 values) serves both parties. This raises the two-sided POVM bound from Correia's 0.588039 to 0.631964. The paper also compares with bounds posted in `OpenRSI-Foundation/physics-commons` (Huang, Titov, Chen), which this session could not open; they are not cited.
+
+A40 (#187): the paper was read in full: the isotropic Pauli weight bound (Lemma 1), the face-depth bound, the finite-block band $0<F-1\le4/(5n2^n)$ and the full-interval test of 6,322 shortened double-circulant codes. Sethi (arXiv:2610.37807), Campbell–Browne and Huang (physics-commons #4101), which the paper compares with, are not cited in A40 pending full readings.
+
+### Issue #190, C11: five uses (Aharodni)
+
+The English preprint of 21 December (ten pages, $q_5<0.221494976$) and the Russian note of 22 December ($q_5<0.221494076$, local six-use stability, radius $1/2025$ around products of a critical triple and a pure pair) were read; the programs were not rerun. The C11 text and residual now give the new bound.
+
+### Issue #184, E14: power-of-two dimensions (gexi)
+
+The proof of Theorem 9 (`constructions/even_frobenius_pairs/proof_CN.md`, archive v1.0.7) was read in full. Independent code written here (`analyses/ame_even.py`) built the codes and confirmed Hermitian self-duality and the MDS property on every column set for $q=4$ and $q=8$ ($N\le14$), and on 3,000 random column sets for $q=16$, $k=8,11,13$. No benchmark cell is affected.
+
+### Comment on #181 (BrightBurrow Labs)
+
+Version 1.2.1 (Zenodo 10.5281/zenodo.25541256) credits Aharodni's three-use threshold, says that Goel's Open Question 9.1 concerns qubits, qualifies the four-use comparison, fixes the Hexagon link and adds the citations we suggested; the thresholds are unchanged (checked by comparing the two PDFs). The C11 text links both versions.
+
 ## arXiv submissions of 18 to 21 December and watched repositories
 
 The arXiv submissions of 18 to 21 December, the replacements of 22 December and the watched repositories since 21 December are covered in [the second part of this report](2026-12-22-arxiv-listing-and-repositories.md).
