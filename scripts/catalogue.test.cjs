@@ -133,7 +133,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   for (const [id, n] of [["B28", 179], ["A57", 180], ["C11", 181]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
   assert.ok(getProblem("A57").progress.includes("withdrew that claim"), "A57: #161 classification claim withdrawn by its author (#180)");
   for (const id of ["C24", "C25", "N7", "M14", "B29"]) assert.ok(getProblem(id).status === "claimed-solved" && !getProblem(id).lean, `${id}: claimed solved, no Lean badge`);
-  for (const id of ["A24", "A30"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean, `${id}: claimed solved, Lean verified`);
+  for (const id of ["A24", "A30", "M2"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean, `${id}: claimed solved, Lean verified`);
   assert.ok(getProblem("A24").lean.url.includes("Imine20") && getProblem("A24").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2612.01599v1")), "A24: Lu-Ding main claimed solution with its Lean formalization");
   for (const id of ["E3", "E12", "O6", "O10", "E14", "E30"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
   assert.ok(getProblem("O6").evidence.some((e) => e.url.includes("VanGogh7777/c126-lean")), "O6: Gladden's earlier public proof");

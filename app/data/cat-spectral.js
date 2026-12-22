@@ -64,11 +64,12 @@ Caveats:
 
   { id: "M2", cat: "spectral", horizon: "sharp", status: "claimed-solved",
     reviewedAt: "2026-12-22",
+    lean: { url: "https://github.com/cadamcat/anderson-ac-lean4/tree/27247591f6ccabad193e530c2babcffe4fc7fd96", note: "Yao Xu formalizes OpenAI's main theorem in Lean 4 (v4.34.1, Mathlib d13f23b, OpenAI's Lean library at adc7f12; commit 2724759, 15 October 2026). AndersonAC.Blueprint.anderson_challenge states, from Mathlib definitions, that for every d ≥ 3 there is δ > 0 such that, for i.i.d. potentials uniform on any interval of width less than δ, the operator almost surely has an open interval in its spectrum on which every spectral measure is absolutely continuous, with nonzero weight; the statement file was read in full here against this entry. The author's verification record reports a complete build, only propext, Classical.choice and Quot.sound, and acceptance by Comparator against the statement file. This is an individual's third-party formalization, developed with AI coding assistants, with no human peer review of the formal proof. The build was not rerun here: the Mathlib cache was not reachable from this session." },
     claimStanding: [
       ["Claim", "Full solution, for every $d\\ge3$ (OpenAI Math Release manuscript, dated 23 September 2026)."],
       ["Publication", "GitHub release, not on arXiv; not peer reviewed."],
       ["Our reading", "Statement matched against the question on 17 October 2026; the proof was not checked here."],
-      ["Lean", "Main theorem formalized by a third party (Yao Xu, anderson-ac-lean4 at 2724759, October 2026, using OpenAI's Lean library); statement read here, build not rerun. Whether this earns the Lean verified badge is the maintainer's decision."],
+      ["Lean", "Main theorem formalized by a third party (Yao Xu, anderson-ac-lean4 at 2724759, October 2026, using OpenAI's Lean library); statement read here, build not rerun. Lean verified (maintainer, 22 December 2026)."],
       ["Independent assessment", "None found. Jakšić and Last give an alternative route for the final step only."],
     ],
     evidence: [
