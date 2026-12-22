@@ -81,7 +81,7 @@ export const REVIEW = {
 export const LITERATURE_UPDATES = [{
   date: "2026-12-22",
   label: "22 December 2026",
-  ids: ["N13", "C24", "E3", "C25", "E12", "N7", "A24", "A30", "M14", "O6", "O5", "O12", "C1", "C6", "A50", "E27", "A48", "A34", "N14", "A32", "E14", "N11", "E1", "E19", "N12", "E30", "A33", "E6", "M2", "U1", "B1", "O10", "B29"],
+  ids: ["N13", "C24", "E3", "C25", "E12", "N7", "A24", "A30", "M14", "O6", "O5", "O12", "C1", "C6", "A50", "E27", "A48", "A34", "N14", "A32", "E14", "N11", "E1", "E19", "N12", "E30", "A33", "E6", "M2", "U1", "B1", "O10", "B29", "B28", "A57", "C11", "N23", "F15"],
   reportUrl: "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-22-literature-update.md",
 }, {
   date: "2026-12-21",
