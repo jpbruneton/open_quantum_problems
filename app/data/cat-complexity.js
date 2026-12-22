@@ -751,11 +751,11 @@ Standard reference: Regev, “On lattices, learning with errors, random linear c
     ] },
 
   { id: "A23", cat: "complexity", horizon: "incremental", status: "claimed-solved",
-    reviewedAt: "2026-12-15",
+    reviewedAt: "2026-12-22",
     claimStanding: [
-      ["Claim", "Meets the question's second target: triangle finding needs $\\Omega(n^{13/12})$ bounded-error queries (Cornelissen, Gilani and Zhou, arXiv:2611.06751, v1, 4 November 2026, Theorem 1.1). The exact exponent stays open."],
-      ["Publication", "arXiv preprint, still at v1; not peer reviewed."],
-      ["Our reading", "Theorem 1.1 matched against the question on 16 November 2026; the proof was not checked here."],
+      ["Claim", "Both targets are claimed. Lower bound: triangle finding needs $\\Omega(n^{13/12})$ bounded-error queries (Cornelissen, Gilani and Zhou, arXiv:2611.06751, v1, 4 November 2026, Theorem 1.1). Upper bound: $\\tilde O(n^{5/4-1/7328})$ queries suffice (Cornelissen, Gilani, Le Gall, Patro and Zhou, arXiv:2612.35061, v1, 21 December 2026, Theorem 1.1). The exact exponent stays open."],
+      ["Publication", "Two arXiv preprints, each at v1; not peer reviewed."],
+      ["Our reading", "Lower bound: Theorem 1.1 matched against the question on 16 November 2026, proof not checked. Upper bound: read in full on 22 December 2026; the parameter balancing, the exponent $1/7328$ and Lemmas 2.1 and 3.1 were checked by hand and in exact arithmetic, the composition framework was taken as given."],
       ["Lean", "Not formalized."],
       ["Independent assessment", "None found."],
     ],
@@ -768,7 +768,8 @@ Standard reference: Magniez, Santha and Szegedy, “Quantum algorithms for the t
 - Belovs's learning graphs gave $O(n^{35/27})$.
 - Le Gall reached $\tilde O(n^{5/4})$ ([arXiv:1407.0085](https://arxiv.org/abs/1407.0085)), and Carette, Laurière and Magniez removed the logarithmic factors ([arXiv:1609.07786](https://arxiv.org/abs/1609.07786)).
 - Until November 2026, the only general lower bound was the trivial $\Omega(n)$ from unstructured search.
-- For the edge-weighted triangle-sum variant, Belovs and Rosmanis proved $\Omega(n^{9/7}/\sqrt{\log n})$, which also limits non-adaptive learning-graph algorithms for unweighted triangle finding to $\Omega(n^{9/7}/\sqrt{\log n})$ queries ([arXiv:1210.3279](https://arxiv.org/abs/1210.3279)).`,
+- For the edge-weighted triangle-sum variant, Belovs and Rosmanis proved $\Omega(n^{9/7}/\sqrt{\log n})$, which also limits non-adaptive learning-graph algorithms for unweighted triangle finding to $\Omega(n^{9/7}/\sqrt{\log n})$ queries ([arXiv:1210.3279](https://arxiv.org/abs/1210.3279)).
+- Cornelissen, Gilani, Le Gall, Patro and Zhou (21 December 2026, v1) give the first polynomial improvement of the upper bound: triangle finding needs only $\tilde O(n^{5/4-1/7328})$ queries, an exponent $9159/7328\approx1.249864$ ([arXiv:2612.35061](https://arxiv.org/abs/2612.35061v1), not peer reviewed). The algorithm reduces the search to two variants of graph collision, one in which the edges must also be queried and one in which all edges with two marked endpoints are listed, and solves the first with an adaptation of the $\tilde O(\eta^{92/139})$ graph-collision algorithm of Cornelissen et al.; Le Gall's sampling of centers bounds the average number of marked edges. Combined with the $\Omega(n^{5/4})$ bound of Gilani, Le Gall and Zhou for Boolean matrix product verification, it separates the two problems polynomially. This meets the statement's first target, an $O(n^{5/4-\varepsilon})$ algorithm. The exponent arithmetic and the balancing of the six costs were rechecked here in exact rationals; the adversary-composition lemmas imported from Cornelissen, Gilani and Patro were taken as stated. The paper mentions a public record of further improvements obtained separately with GPT Astra 6.3, which are unpublished and not assessed here, and the authors report concurrent work by Magniez.`,
     claim: r`**Cornelissen, Gilani and Zhou, [“A Quantum Lower Bound for Triangle Finding”](https://arxiv.org/abs/2611.06751v1)** (arXiv:2611.06751, v1, 4 November 2026).
 
 What it claims:
@@ -776,14 +777,22 @@ What it claims:
 - The same bound holds for triangle detection, and for detecting every fixed connected non-bipartite graph (Corollary 1.2).
 - The proof combines Zhandry's compressed oracle with Belovs's transfer approach. It compares graphs with a planted triangle to random graphs conditioned to be triangle-free, using conditional resampling.
 
+**Cornelissen, Gilani, Le Gall, Patro and Zhou, [“Improved Quantum Triangle Finding via Graph Collision”](https://arxiv.org/abs/2612.35061v1)** (arXiv:2612.35061, v1, 21 December 2026).
+
+What it claims:
+- The first polynomial improvement of the upper bound: a bounded-error quantum algorithm finds a triangle, or certifies that there is none, with $\tilde O(n^{5/4-1/7328})$ adjacency-matrix queries (Theorem 1.1). This meets the statement's first target, an $O(n^{5/4-\varepsilon})$ algorithm.
+- The search reduces to two variants of graph collision, one in which the edges must also be queried and one in which all edges with two marked endpoints are listed; the first is solved by adapting the graph-collision algorithm of Cornelissen et al. (exponent $92/139$), composed in the adversary-bound framework.
+
 Caveats:
-- A single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”.`,
-    residual: r`The exact exponent of $Q_\triangle(n)$ remains open between $13/12$ and $5/4$; any polynomial improvement of either bound counts. Time complexity, sparse-graph regimes and the weighted variant are distinct benchmarks.`,
+- Each claim rests on a single preprint, not peer reviewed and not yet independently assessed. Hence “Claimed solved” rather than “Solved”.`,
+    residual: r`The exact exponent of $Q_\triangle(n)$ remains open between $13/12$ and $5/4-1/7328\approx1.249864$, if both the Cornelissen–Gilani–Zhou lower bound and the Cornelissen–Gilani–Le Gall–Patro–Zhou upper bound hold; any further polynomial improvement of either bound counts. Time complexity, sparse-graph regimes and the weighted variant are distinct benchmarks.`,
     evidence: [
       { kind: "preprint", role: "claimed-solution", summary: "First superlinear quantum query lower bound, Ω(n^{13/12}), for triangle finding and detection in the adjacency-matrix model, also for every fixed connected non-bipartite subgraph; meets the Ω(n^{1+ε}) target. The exponent gap to 5/4 remains. Pending assessment.", url: "https://arxiv.org/abs/2611.06751v1", date: "2026-11-04", version: "v1" },
-      { kind: "preprint", role: "progress", summary: "Extended learning graphs remove the logarithmic overhead, giving the best general upper bound O(n^{5/4}).", url: "https://arxiv.org/abs/1609.07786v2", date: "2016-10-11", version: "v2" },
+      { kind: "preprint", role: "claimed-solution", summary: "First polynomial improvement of the upper bound: Õ(n^{5/4−1/7328}) queries (exponent 9159/7328 ≈ 1.249864), via two graph-collision variants (with edge queries; with listing of marked edges) and Le Gall's center sampling; meets the O(n^{5/4−ε}) target. Polynomial separation from Boolean matrix product verification. Read in full; exponent balancing rechecked here in exact rationals. Not peer reviewed.", url: "https://arxiv.org/abs/2612.35061v1", date: "2026-12-21", version: "v1" },
+      { kind: "preprint", role: "progress", summary: "Extended learning graphs remove the logarithmic overhead, giving the upper bound O(n^{5/4}) that stood until December 2026.", url: "https://arxiv.org/abs/1609.07786v2", date: "2016-10-11", version: "v2" },
     ],
     provenance: [
+      { summary: "Cornelissen, Gilani, Le Gall, Patro and Zhou state: “We used GPT Astra 6 to investigate whether the improved graph collision algorithm of Cornelissen et al. could lead to an improved quantum query algorithm for triangle finding. This led us to reduce triangle finding to the variant of graph collision introduced in Section 3.1 and to adapt their algorithm to this variant. Once we had the main idea of the proof, we used GPT Astra 6.2 to simplify the construction and refine the exposition. We used GPT Astra 6.3 for the final revisions to the manuscript.” They add that they maintain a public record of the successive bounds, including further improvements obtained separately using GPT Astra 6.3.", url: "https://arxiv.org/abs/2612.35061v1", version: "v1" },
       { summary: "The authors report that, starting from their own Ω(n√log n) proof, GPT 6 Astra developed the entire argument yielding the Ω(n^{13/12}) bound; GPT 6 Astra and Anthropic Opus 5.5 also helped with literature search, writing, and developing and checking proofs. The authors take responsibility for the content.", url: "https://arxiv.org/abs/2611.06751v1", version: "v1" },
     ],
     relations: [{ id: "A16", type: "related" }],
@@ -793,6 +802,7 @@ Caveats:
       { label: "Carette, Laurière & Magniez, 'Extended Learning Graphs for Triangle Finding', STACS 2017", url: "https://arxiv.org/abs/1609.07786" },
       { label: "Belovs & Rosmanis, 'On the Power of Non-Adaptive Learning Graphs', Comput. Complexity 23 (2014)", url: "https://arxiv.org/abs/1210.3279" },
       { label: "Cornelissen, Gilani & Zhou, 'A Quantum Lower Bound for Triangle Finding' (2026 preprint, v1)", url: "https://arxiv.org/abs/2611.06751v1" },
+      { label: "Cornelissen, Gilani, Le Gall, Patro & Zhou, 'Improved Quantum Triangle Finding via Graph Collision' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.35061v1" },
     ] },
 
   { id: "A24", cat: "complexity", horizon: "sharp", status: "claimed-solved",
@@ -874,7 +884,7 @@ The Lean theorem $\mathtt{TStateBounds.theorem\_1\_1}$ is stated from Mathlib de
     ] },
 
   { id: "A25", cat: "complexity", horizon: "incremental",
-    reviewedAt: "2026-11-08",
+    reviewedAt: "2026-12-22",
     title: "Optimal copy complexity of shadow tomography",
     statement: r`Given a known list of $M$ effects $0\le E_j\le I$ on $\mathbb C^d$ and copies of an unknown state $\rho$, can every $\mathrm{Tr}(\rho E_j)$ be estimated to additive error $\varepsilon$ with probability $2/3$ using $O(\log M/\varepsilon^2)$ copies, independently of $d$? Close the gap between the known lower bound and the best upper bound.`,
     definition: r`**Shadow tomography** asks for many expectation values of an unknown state with far fewer copies than full tomography. Aaronson's lower bound is $\Omega(\min\{d^2,\log M\}/\varepsilon^2)$; classical estimation of commuting effects achieves $O(\log M/\varepsilon^2)$.
@@ -882,10 +892,15 @@ The Lean theorem $\mathtt{TStateBounds.theorem\_1\_1}$ is stated from Mathlib de
 Standard reference: Aaronson, “Shadow tomography of quantum states”, STOC 2018, [arXiv:1711.01053](https://arxiv.org/abs/1711.01053).`,
     progress: r`- Bădescu and O'Donnell gave $\tilde O(\log^2 M\log d/\varepsilon^4)$ ([arXiv:2011.10908](https://arxiv.org/abs/2011.10908)).
 - Chen, Li and Liu attained the optimal logarithmic rate in a high-precision regime ([arXiv:2407.13874](https://arxiv.org/abs/2407.13874)).
-- Jeronimo, Huang and Liu (August 2026, revised) report dimension-free polylogarithmic copy complexity, $O(\log M\log(M/\delta)/\varepsilon^2)$, settling whether a dimension-free bound polylogarithmic in $M$ exists ([arXiv:2608.06345](https://arxiv.org/abs/2608.06345v3)).`,
-    residual: r`At constant failure probability the worst-case gap is between $\log M$ and $\log^2 M$. Computational efficiency is a separate target.`,
+- Jeronimo, Huang and Liu (August 2026, revised) report dimension-free polylogarithmic copy complexity, $O(\log M\log(M/\delta)/\varepsilon^2)$, settling whether a dimension-free bound polylogarithmic in $M$ exists ([arXiv:2608.06345](https://arxiv.org/abs/2608.06345v3)).
+- Dantong Li (18 December 2026, v1) gives polynomial-time shadow tomography with polylogarithmic copy complexity ([arXiv:2612.32995](https://arxiv.org/abs/2612.32995v1), not peer reviewed). For any list of $M$ Pauli strings on $n$ qubits, $O(\varepsilon^{-4}\log M\log(M/\delta))$ copies suffice, with at most two copies per measurement and $2n$ qubits; for observables given by block-encoded circuits, $O(\varepsilon^{-2}\log^4M\log(M/\delta))$ copies in batches of $O(\varepsilon^{-2}\log^4M)$, against the earlier polynomial-time bound $O(\varepsilon^{-2}\sqrt M)$. The method protects a single squared-loss observable during a weak joint measurement, chosen by online learning from earlier readings, and catches individual errors with Bell comparisons (Paulis) or threshold tests (general observables). The paper also shows that some Pauli lists need $\Omega(\varepsilon^{-4}\log(M/\delta))$ copies with adaptive pairs. The author reports a Lean 4 formalization of both theorems ([release v1.0.0, commit 89a3941](https://github.com/dtlics/shadow-tomography/tree/89a3941fb2)); its main Pauli statement was read here and matches Theorem 1, and the build was not rerun. Sample optimality is not claimed: the copy counts exceed the inefficient $O(\varepsilon^{-2}\log^2M)$ bound.`,
+    residual: r`At constant failure probability the worst-case gap is between $\log M$ and $\log^2 M$. Computational efficiency is a separate target: polynomial-time algorithms now reach polylogarithmic copy counts, $O(\varepsilon^{-2}\log^5M)$ at constant confidence for circuit observables and $O(\varepsilon^{-4}\log^2M)$ for Pauli lists (Li, December 2026); matching the inefficient $O(\varepsilon^{-2}\log^2M)$ bound efficiently remains open.`,
     evidence: [
+      { kind: "preprint", role: "progress", summary: "Polynomial-time shadow tomography with polylogarithmic copies: O(ε^-4 log M log(M/δ)) for Pauli lists with at most two copies per measurement and 2n qubits, O(ε^-2 log^4 M log(M/δ)) for block-encoded circuit observables; lower bound Ω(ε^-4 log(M/δ)) for some Pauli lists with adaptive pairs. Author's Lean 4 formalization reported (release v1.0.0, commit 89a3941), main statement read, not rebuilt. Not peer reviewed.", url: "https://arxiv.org/abs/2612.32995v1", date: "2026-12-18", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Dimension-free polylogarithmic shadow tomography from repeated pretty-good and recovery-label measurements; a log M factor separates it from the lower bound.", url: "https://arxiv.org/abs/2608.06345v3", date: "2026-09-30", version: "v3" },
+    ],
+    provenance: [
+      { summary: "Li's AI disclosure: “Building on several months of existing progress by the author, Gemini 4 Neon contributed numerous technical lemmas, which GPT-6.3 Astra quickly pieced together to complete the proof for Pauli observables. The author then distilled the core technical breakthrough into reusable insights, particularly the interpretation of uncertainty as a computational resource, which subsequently enabled the extension to general observables.” The author designed the paper's narrative and logical structure, used AI to draft the text and a custom AI revision skill to polish it, and states that the results have been verified in Lean 4.", url: "https://arxiv.org/abs/2612.32995v1", version: "v1" },
     ],
     relations: [{ id: "A17", type: "related" }],
     refs: [
@@ -893,6 +908,8 @@ Standard reference: Aaronson, “Shadow tomography of quantum states”, STOC 20
       { label: "Bădescu & O'Donnell, 'Improved quantum data analysis', STOC 2021", url: "https://arxiv.org/abs/2011.10908" },
       { label: "Chen, Li & Liu, 'Optimal high-precision shadow estimation' (2024)", url: "https://arxiv.org/abs/2407.13874" },
       { label: "Jeronimo, Huang & Liu, 'Dimension-Free Polylogarithmic Quantum Shadow Tomography' (2026 preprint, v3)", url: "https://arxiv.org/abs/2608.06345v3" },
+      { label: "Li, 'The One and the Many: Polynomial-Time Shadow Tomography' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.32995v1" },
+      { label: "Li, Lean 4 formalization of the shadow-tomography theorems (GitHub, release v1.0.0, commit 89a3941, 22 December 2026)", url: "https://github.com/dtlics/shadow-tomography/tree/89a3941fb2" },
     ] },
 
   { id: "A26", cat: "complexity", horizon: "incremental", status: "improved",
@@ -1883,7 +1900,7 @@ Caveats:
     cat: "complexity",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-12-18",
+    reviewedAt: "2026-12-22",
     claimStanding: [
       ["Claim", "Two claimed full positive answers. Daegeon Kang (with ChatGPT and Codex; GitHub manuscript v1.0, 29 November 2026, Theorem 1.1): depth $C_k\\log(N/\\varepsilon)$ for every fixed $k$, conditional on the Baer–Haah spectral gap. Zhi Li (arXiv:2612.28380v1, 17 December 2026, Theorem 2; most proofs discovered by GPT-6 Astra): the sharp depth $\\Theta(k+\\log(n/\\varepsilon))$ for $2\\le k\\le4^{(1-\\delta)n}$ with matching lower bounds, using the brickwork gap constants of Dong and Fan (arXiv:2609.40164v3). Li's claim is new in its explicit, optimal dependence on $k$ and in its lower bounds."],
       ["Publication", "Kang: GitHub manuscript only. Li: arXiv preprint, not peer reviewed. The gap inputs, Baer–Haah (arXiv:2607.20919v3) and Dong–Fan (arXiv:2609.40164v3), are unrefereed preprints."],
@@ -1904,7 +1921,8 @@ Schuster, Haferkamp and Huang reached logarithmic depth by gluing small random u
 - Laracuente (v3, 18 August 2026) proves that i.i.d. 1D brickwork gives *additive*-error $k$-designs in $O(5^{\log^\ast n}\log(nk/\varepsilon)\,k\log k)$ layers, by relative-entropy decay (Corollary 3.1) ([arXiv:2510.08537](https://arxiv.org/abs/2510.08537v3)).
 - Baer and Haah (v3, 1 November 2026) prove a spectral gap of the brickwork walk independent of $n$ and $t$, so i.i.d. brickwork reaches approximate $t$-designs in $O(nt)$ steps; relative error then follows in depth linear in $n$ ([arXiv:2607.20919](https://arxiv.org/abs/2607.20919v3)).
 - Liu and Helsen (August 2026) give structured 1D relative-error designs in depth $O(\log(n/\varepsilon)+k\log k)$, a $\log k$ factor from the lower bound ([arXiv:2608.18650](https://arxiv.org/abs/2608.18650v1)).
-- Dong and Fan (v3, 12 December 2026) determine the gap of two-layer Haar brickwork on an open chain in every representation: $1-\tfrac45\cos(\pi/n)$ for $n\ge4$, attained in the second moment, $1/2$ for $n=3$ and $1$ for $n=2$, so the largest nontrivial singular value stays below $4/5$ for every $n$. Uniform random-edge sampling has gap $\Delta_n/(n-1)$, where $\Delta_n$ is the two-layer gap ([arXiv:2609.40164](https://arxiv.org/abs/2609.40164v3), Theorem 1.1 and Corollary 8.2).`,
+- Dong and Fan (v3, 12 December 2026) determine the gap of two-layer Haar brickwork on an open chain in every representation: $1-\tfrac45\cos(\pi/n)$ for $n\ge4$, attained in the second moment, $1/2$ for $n=3$ and $1$ for $n=2$, so the largest nontrivial singular value stays below $4/5$ for every $n$. Uniform random-edge sampling has gap $\Delta_n/(n-1)$, where $\Delta_n$ is the two-layer gap ([arXiv:2609.40164](https://arxiv.org/abs/2609.40164v3), Theorem 1.1 and Corollary 8.2).
+- Thabet, Teng, Puig, Holmes and Angrisani (21 December 2026, v1) prove the $k=2$ case for qudits of any local dimension $q$, by a new and elementary route: the open-chain i.i.d. brickwork circuit with $2L+1$ layers is a relative-error 2-design in completely positive order with $\varepsilon\le(1+c\,r^L)^{n/2}-1$, where $r=2q/(q^2+1)$ and $c=(q+1)^2/(q-1)^2$, so depth $O(\log(n/\varepsilon))$ suffices, with explicit constants ([arXiv:2612.34759](https://arxiv.org/abs/2612.34759v1), not peer reviewed). In cumulative-parity coordinates the second-moment chain becomes a noisy-voter dynamics: each gate copies a neighbouring bit with probability $r$ or refreshes it, and the error is bounded by the number of surviving ancestors of the random copy graph. The paper reports a Lean 4 formalization of the open-chain theorem on the LeanHaar library, developed with Claude and Codex according to its README; its commit could not be pinned here and it was not rebuilt. The case $k=2$ for qubits is contained in Li's claimed solution, which the paper acknowledges. This catalogue checked the bound against the exact Markov-chain error for $q=2$ and $n\le10$: it holds and is loose.`,
     claim: r`**Daegeon Kang (coordinator), with ChatGPT and Codex, [“Relative-error unitary designs in logarithmic depth from independent Haar brickwork circuits”](https://github.com/d3741141-arch/a42-haar-brickwork-designs/blob/b461848c1be3c5a23b15c995673361112eb4d5e7/A42-manuscript.pdf)** (manuscript v1.0, 29 November 2026, commit b461848; submitted on 29 November 2026 in [issue #36](https://github.com/jpbruneton/open_quantum_problems/issues/36)), Theorem 1.1.
 
 What it claims:
@@ -1928,7 +1946,7 @@ What it claims:
 Caveats:
 - Not peer reviewed. The author states that most proofs were discovered by GPT-6 Astra. The result rests on Dong–Fan v3, itself an unrefereed preprint whose finite cases are computer-assisted; only v3 contains the Haar constants Li uses. The absolute constants are not explicit.
 - Read in full for this catalogue, with no gap found in the parts rederived (see Our reading); the irrep-dependent gap and the block-conversion recursion were followed but not rederived.`,
-    residual: r`Two independent claims answer the question positively: Kang's GitHub manuscript (29 November 2026), at depth $C_k\log(n/\varepsilon)$ for every fixed $k$, and Li's arXiv preprint (17 December 2026), at the sharp depth $\Theta(k+\log(n/\varepsilon))$ for $2\le k\le4^{(1-\delta)n}$ with matching lower bounds. What remains is an independent assessment of both proofs and of the spectral-gap inputs on which they rest: the Baer–Haah gap for Kang, and for Li the exact brickwork gap of Dong and Fan together with his new irrep-dependent gap. The constants are not explicit. The prefactor of $\log(n/\varepsilon)$ is also open: at $k=2$ Li's lower bound gives $\log(n/\varepsilon)/\log(5/2)$, while the numerics of Belkin, Allen and Clark fit $\log(n/\varepsilon)/\log(5/4)$. A proof at $k=2$ directly from the Markov chain on $\{I,S\}^n$, with $S$ the swap, would also be of interest.`,
+    residual: r`Two independent claims answer the question positively: Kang's GitHub manuscript (29 November 2026), at depth $C_k\log(n/\varepsilon)$ for every fixed $k$, and Li's arXiv preprint (17 December 2026), at the sharp depth $\Theta(k+\log(n/\varepsilon))$ for $2\le k\le4^{(1-\delta)n}$ with matching lower bounds. What remains is an independent assessment of both proofs and of the spectral-gap inputs on which they rest: the Baer–Haah gap for Kang, and for Li the exact brickwork gap of Dong and Fan together with his new irrep-dependent gap. The constants are not explicit. The prefactor of $\log(n/\varepsilon)$ is also open: at $k=2$ Li's lower bound gives $\log(n/\varepsilon)/\log(5/2)$, while the numerics of Belkin, Allen and Clark fit $\log(n/\varepsilon)/\log(5/4)$. A proof at $k=2$ directly from the Markov chain on $\{I,S\}^n$, with $S$ the swap, would also be of interest; Thabet, Teng, Puig, Holmes and Angrisani give one for qudits, through cumulative parities, with explicit constants that remain loose.`,
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
@@ -1940,6 +1958,12 @@ Caveats:
         summary: "Claimed proof that i.i.d. Haar brickwork on an open chain is an ε-relative-error k-design in completely positive order at depth Θ(k + log(n/ε)) for 2 ≤ k ≤ 4^{(1−δ)n} and all sufficiently large n (general formula for every k ≥ 2, saturating at Θ(4^n + log 1/ε)), with matching lower bounds; all-to-all circuits need Θ(n(k + log(n/ε))) gates. Uses the brickwork gap constants 16/25 and 1/5 of Dong–Fan (arXiv:2609.40164v3) and a new irrep-dependent gap; independent of Kang's route. Not peer reviewed.",
         url: "https://arxiv.org/abs/2612.28380v1",
         date: "2026-12-17",
+        version: "v1" },
+      { kind: "preprint",
+        role: "progress",
+        summary: "k = 2 only, qudits of any dimension q: open-chain i.i.d. brickwork with 2L+1 layers is a relative-error 2-design with ε ≤ (1 + c r^L)^{n/2} − 1, r = 2q/(q²+1), c = (q+1)²/(q−1)², hence depth O(log(n/ε)); cumulative-parity (noisy-voter) proof, a new approach. Lean 4 formalization of the open-chain theorem reported (commit not pinned, not rebuilt); no badge. Bound checked here against exact errors for q = 2, n ≤ 10. Not peer reviewed.",
+        url: "https://arxiv.org/abs/2612.34759v1",
+        date: "2026-12-21",
         version: "v1" },
       { kind: "preprint",
         role: "progress",
@@ -1996,6 +2020,9 @@ Caveats:
       { summary: "Dong and Fan state that they used ChatGPT (OpenAI) to assist with proof development, computational verification, literature searches and manuscript preparation, and that they are responsible for the mathematical content.",
         url: "https://arxiv.org/abs/2609.40164v3",
         version: "v3" },
+      { summary: "Thabet, Teng, Puig, Holmes and Angrisani state that AI tools (ChatGPT, Claude) assisted the derivation of the technical results, the literature search and the writing of the formalization code: “When provided with a comprehensive account of the authors' previous explorations, the AI completed key steps of the proof and suggested additional technical ingredients, including the use of the cumulative-parity basis.” The manuscript was written without AI except for minor assistance in wording; the authors bear all responsibility for the content.",
+        url: "https://arxiv.org/abs/2612.34759v1",
+        version: "v1" },
     ],
     relations: [
       { id: "A27", type: "related" },
@@ -2013,6 +2040,7 @@ Caveats:
       { label: "Hunter-Jones & Haferkamp, 'Ideal random quantum circuits pass the LXEB test' (2026 preprint, v1)", url: "https://arxiv.org/abs/2602.22692" },
       { label: "Li, 'Unstructured Random Circuits Form Unitary Designs Quickly' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.28380" },
       { label: "Dong & Fan, 'Spectral gaps and slow modes of Pauli rotations and random quantum circuits' (2026 preprint, v3)", url: "https://arxiv.org/abs/2609.40164" },
+      { label: "Thabet, Teng, Puig, Holmes & Angrisani, 'Brickwork circuits are approximate unitary 2-designs in logarithmic depth' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.34759v1" },
     ] },
 
   { id: "A43",
@@ -2162,7 +2190,7 @@ OPI-type problems appeared earlier as candidates for verifiable quantum advantag
   { id: "A45",
     cat: "complexity",
     horizon: "sharp",
-    reviewedAt: "2026-11-16",
+    reviewedAt: "2026-12-22",
     title: "The QAOA fixed-angle conjecture on 3-regular graphs",
     statement: r`(Wurtz–Love 2021; Wurtz–Lykov 2021.) For MaxCut on a $d$-regular graph $G$, let $F_G(\boldsymbol\beta,\boldsymbol\gamma)$ be the expected cut of depth-$p$ QAOA and $C_G=F_G/F_{\max}(G)$ its approximation ratio. Let $f^{\rm tree}_{p,d}(\boldsymbol\beta,\boldsymbol\gamma)$ be the expected fraction of cut edges on a $d$-regular graph of girth larger than $2p+1$, which depends only on the depth-$p$ tree neighbourhood of an edge; let $(\boldsymbol\beta^{\rm tree}_{p,d},\boldsymbol\gamma^{\rm tree}_{p,d})$ maximize it, with maximum $f^{{\rm tree},*}_{p,d}$. *Fixed-angle conjecture for $d=3$:* for every $p$ and every $3$-regular graph $G$, $C_G(\boldsymbol\beta^{\rm tree}_{p,3},\boldsymbol\gamma^{\rm tree}_{p,3})\ge f^{{\rm tree},*}_{p,3}$. Prove it for $p=3$, which would give a worst-case ratio of at least $0.7924$, or for all $p$; or find a $3$-regular counterexample. The weaker *large-loop conjecture* replaces the tree angles by the optimal angles of $G$.`,
     definition: r`**QAOA** at depth $p$ alternates $p$ cost and mixer layers with angles $\boldsymbol\gamma,\boldsymbol\beta$ (Farhi, Goldstone and Gutmann, [arXiv:1411.4028](https://arxiv.org/abs/1411.4028)). Each edge term of $F_G$ depends only on the radius-$p$ neighbourhood of the edge, so on graphs without short cycles the performance equals the tree value $f^{\rm tree}_{p,d}$. The conjecture says that short cycles can only help, even with angles tuned for the tree. Wurtz and Love proved the $p=2$ case for $3$-regular graphs and conjectured the hierarchy for all $p$ ([arXiv:2010.11209](https://arxiv.org/abs/2010.11209), Phys. Rev. A 103, 042612 (2021)); Wurtz and Lykov named and tested the fixed-angle conjecture ([arXiv:2107.00677](https://arxiv.org/abs/2107.00677)). If it holds, they note that QAOA would have a larger performance guarantee than the Goemans–Williamson algorithm on $3$-regular graphs for $p\ge11$. This name should not be confused with Quantum Max-Cut, a different Hamiltonian problem.
@@ -2172,8 +2200,9 @@ A separate conjecture of Basso, Farhi, Marwaha, Villalonga and Zhou says that QA
 - Wurtz and Love (2020; Phys. Rev. A 2021) prove a worst-case ratio of $0.7559$ at $p=2$ on $3$-regular graphs, attained by graphs without cycles of length at most $5$. They conjecture that at depth $p$ the worst case is attained by graphs without cycles of length at most $2p+1$, which would give $0.7924$ at $p=3$ ([arXiv:2010.11209](https://arxiv.org/abs/2010.11209v2)).
 - Wurtz and Lykov (2021) compute tree-optimal angles with tensor networks and give numerical evidence for the fixed-angle conjecture for $p<12$ ([arXiv:2107.00677](https://arxiv.org/abs/2107.00677v2)).
 - Binkowski (September 2026) proves the fixed-angle conjecture for $p=1$ and every $d$, and for $d\le2$ and every $p$. He refutes its general form at $p=2$, $d=9$: on $K_{9,9}$ the tree-optimal angles give a ratio below $f^{{\rm tree},*}_{2,9}$ by about $0.0029$, certified with interval arithmetic. $K_{9,9}$ is not a counterexample to the large-loop conjecture. He writes that this has no direct consequence for the $3$-regular case and that hope remains for low $p$ and low $d$ ([arXiv:2609.27703](https://arxiv.org/abs/2609.27703v2)).
-- Morone, Rawat and Sels (October 2026) show that a classical local algorithm (VIRAL) beats the QAOA values on large-girth $3$-regular graphs at every even depth $p\ge4$ for which QAOA values are known (up to $p=17$), and raise the lower bound on the limiting maximum cut fraction to $0.9127$, a sampling bound at $99.99999\%$ confidence; the known upper bound is $0.92386$ ([arXiv:2610.17236](https://arxiv.org/abs/2610.17236v1)). The conjecture is about a worst-case guarantee, not a quantum advantage.`,
-    residual: r`For $d=3$ the conjecture is proved only for $p\le2$. Open: $p=3$ (Wurtz–Love's conditional $0.7924$), every $p$, and the large-loop variant. For $4\le d\le8$ the fixed-angle conjecture is open already at $p=2$. A natural route for $p=3$ is to enumerate the possible depth-$3$ neighbourhoods in $3$-regular graphs and certify the inequality on each with interval arithmetic, as in the $p=2$ and $K_{9,9}$ computations; a certified search for a $3$-regular counterexample among graphs dense in short even cycles is the other direction.`,
+- Morone, Rawat and Sels (October 2026) show that a classical local algorithm (VIRAL) beats the QAOA values on large-girth $3$-regular graphs at every even depth $p\ge4$ for which QAOA values are known (up to $p=17$), and raise the lower bound on the limiting maximum cut fraction to $0.9127$, a sampling bound at $99.99999\%$ confidence; the known upper bound is $0.92386$ ([arXiv:2610.17236](https://arxiv.org/abs/2610.17236v1)). The conjecture is about a worst-case guarantee, not a quantum advantage.
+- Song, Zhang, Cao, Yi and Wang (21 December 2026, v1) claim the fixed-angle conjecture for $3$-regular graphs at $p=3$: for every maximizer $\theta^\star$ of the depth-$3$ cubic-tree cut probability, with maximum $\tau$ satisfying $0.792398<\tau<0.792399$, every cubic graph satisfies $F_3(G,\theta^\star)/X_G\ge\tau$, where $X_G$ is the maximum cut fraction, with equality exactly for bipartite graphs of girth at least $8$ ([arXiv:2612.34260](https://arxiv.org/abs/2612.34260v1), not peer reviewed). The proof is computer-assisted: exact integer evaluation of all $930\,449$ rooted depth-$3$ edge neighbourhoods of cubic graphs at a rational tree setting, corrected by a local count of uncut edges and a line-graph transfer with $123$ integer coefficients. The paper says that these coefficients and the error budgets are in verification data, but it links no code or data, so the certificate cannot be reproduced from public material. For this catalogue the main text and the appendices bearing on the fixed-angle theorem were read; an independent tree computation gives $t(\theta_0)=0.79239842876$ at the paper's angles, inside the stated interval, and exact statevector QAOA on thirteen cubic graphs, from $K_4$ to the dodecahedron, gives ratios above $\tau$. The paper also determines the worst-case gain from depth $2$ to depth $3$ on connected cubic graphs.`,
+    residual: r`For $d=3$ the conjecture is proved for $p\le2$ and claimed for $p=3$ (Song, Zhang, Cao, Yi and Wang, December 2026, computer-assisted; the verification data are not public, and no independent assessment is known). Open: an independent check or public certificate for $p=3$, every $p\ge4$, and the large-loop variant. For $4\le d\le8$ the fixed-angle conjecture is open already at $p=2$. A certified search for a $3$-regular counterexample at $p\ge4$ among graphs dense in short even cycles is the other direction.`,
     evidence: [
       { kind: "published",
         role: "progress",
@@ -2199,6 +2228,12 @@ A separate conjecture of Basso, Farhi, Marwaha, Villalonga and Zhou says that QA
         url: "https://arxiv.org/abs/2610.17236v1",
         date: "2026-10-12",
         version: "v1" },
+      { kind: "preprint",
+        role: "progress",
+        summary: "Fixed-angle conjecture claimed for d = 3 at p = 3, for every tree maximizer: ratio ≥ τ ∈ (0.792398, 0.792399), with equality exactly on bipartite graphs of girth ≥ 8. Computer-assisted over all 930,449 rooted depth-3 neighbourhoods; the verification data (123 coefficients, error budgets) are not linked. Tree value and 13 small cubic graphs rechecked here. Not peer reviewed.",
+        url: "https://arxiv.org/abs/2612.34260v1",
+        date: "2026-12-21",
+        version: "v1" },
     ],
     provenance: [
       { summary: "Binkowski discloses use of Claude Opus 5 and Claude Sonnet 5: Opus 5 suggested examining K_{d,d} and found identities used in the p = 1 and d ≤ 2 proofs; Sonnet 5 wrote an initial numerical proof that was flawed and was replaced by an interval-arithmetic version. The author reviewed and refactored the code and wrote the paper.",
@@ -2215,6 +2250,7 @@ A separate conjecture of Basso, Farhi, Marwaha, Villalonga and Zhou says that QA
       { label: "Binkowski, 'Refuting the QAOA fixed-angle conjecture' (2026 preprint)", url: "https://arxiv.org/abs/2609.27703" },
       { label: "Morone, Rawat & Sels, 'Whither quantum advantage? New classical lower bounds for Max-Cut on large-girth 3-regular graphs' (2026 preprint)",
         url: "https://arxiv.org/abs/2610.17236" },
+      { label: "Song, Zhang, Cao, Yi & Wang, 'Adding and removing a third QAOA layer for MaxCut on cubic graphs' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.34260v1" },
       { label: "Basso, Farhi, Marwaha, Villalonga & Zhou, 'The QAOA at High Depth for MaxCut on Large-Girth Regular Graphs and the SK Model', TQC 2022",
         url: "https://arxiv.org/abs/2110.14206" },
     ] },

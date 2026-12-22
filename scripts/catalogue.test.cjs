@@ -126,7 +126,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 21 December: issues #160-#173 (A41 claimed solved, negative, by Yuxuan Zhang's 59-qubit code; progress on A41, A50, A57, E14, N18, C11, F12, F19, F16; Jaime Nistal's unsubmitted F19 and F16 results; new B28, E38, E39; #171 (QF1) declined).
   // 22 December: issues #174-#178 (N13 progress; new C24, negative, and C25, both claimed solved; E3 and E12 progress) and the arXiv listing of 21 December with replacements, Palomar and Hexagon since 18 December: N7, M14 and new B29 claimed solved; A24 (Lu-Ding as main claimed solution) and A30 Lean verified; progress on O6 (with Gladden's earlier proof), O5, O12, C1, C6, A50, E27, A48, A34, N14, A32, E14, N11, E1, E19, N12, E30, A33, E6, M2, U1, B1 and O10 (xiaotai-yang/open-math-physics before Goel).
   assert.equal(LITERATURE_UPDATE.date, "2026-12-22");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["N13", "C24", "E3", "C25", "E12", "N7", "A24", "A30", "M14", "O6", "O5", "O12", "C1", "C6", "A50", "E27", "A48", "A34", "N14", "A32", "E14", "N11", "E1", "E19", "N12", "E30", "A33", "E6", "M2", "U1", "B1", "O10", "B29", "B28", "A57", "C11", "N23", "F15"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["N13", "C24", "E3", "C25", "E12", "N7", "A24", "A30", "M14", "O6", "O5", "O12", "C1", "C6", "A50", "E27", "A48", "A34", "N14", "A32", "E14", "N11", "E1", "E19", "N12", "E30", "A33", "E6", "M2", "U1", "B1", "O10", "B29", "B28", "A57", "C11", "N23", "F15", "C2", "C5", "C10", "C13", "C16", "C20", "E16", "E9", "A23", "A25", "A42", "A45", "B5", "B10", "B16", "F9", "F21", "QF5", "QG3"]);
   // 22 December, second pass: issues #179 (B28 window 0.4601-0.4992), #180 (A57 four questions), #181 (C11 qudit context) and the #141 follow-ups (N23 consolidated source, partial Lean).
   for (const id of ["B28", "A57", "C11"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
   assert.ok(getProblem("N23").status === "claimed-solved" && !getProblem("N23").lean, "N23: claimed solved, partial Lean, no badge");
@@ -192,7 +192,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.ok(getProblem("E28").progress.includes("issue #132") && getProblem("E28").status === "improved", "E28: two qutrits (issue #132), status unchanged");
   assert.ok(getProblem("C1").refs.some((r) => r.url.includes("2612.21033v1")) && getProblem("C1").refs.some((r) => r.url.includes("2612.22733v1")), "C1: two five-qubit Holevo nonadditivity channels");
   assert.ok(getProblem("E9").progress.includes("2610.00187v2") && !getProblem("E9").progress.includes("2610.00187v1"), "E9: Fang v2, isotropic states in every dimension");
-  assert.ok(getProblem("C13").progress.includes("2611.29650v2") && getProblem("C13").residual.includes("separate LOCC from separable"), "C13: Pirandola v2");
+  assert.ok(getProblem("C13").progress.includes("2611.29650v3") && getProblem("C13").residual.includes("separate LOCC from separable"), "C13: Pirandola v3");
   assert.ok(getProblem("E35").progress.includes("issue #120") && getProblem("E35").evidence.some((e) => e.url.includes("zenodo.25101118")), "E35: Xiang's real PPT state");
   assert.ok(getProblem("N22").residual.includes("v_3\\ge0.76") && getProblem("N22").progress.includes("issue #122"), "N22: v3 >= 19/25 (issue #122)");
   assert.ok(getProblem("E9").progress.includes("issue #125") && getProblem("E9").refs.some((r) => r.url.includes("1809.09592v2")), "E9: zero-error LOCC cost of isotropic states");
@@ -319,7 +319,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 30 November 2026: arXiv sweep of 26–27 November and new versions of cited sources.
   const november30 = LITERATURE_UPDATES.find((update) => update.date === "2026-11-30");
   for (const id of ["E16", "E1", "N15", "E22", "N3", "A44"]) assert.ok(november30.ids.includes(id), `${id}: 30 November update`);
-  assert.ok(getProblem("E16").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2611.37775v1")), "E16: second, NPT claimed example");
+  assert.ok(getProblem("E16").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2611.37775v2")), "E16: second, NPT claimed example");
   assert.equal(getProblem("E16").status, "claimed-solved", "E16: claims not independently assessed");
   assert.ok(getProblem("N15").evidence.some((e) => e.url.includes("2611.37893v1")) && getProblem("N15").status === "improved", "N15: setting cutoff is progress only");
   assert.ok(getProblem("E22").evidence.some((e) => e.url.includes("2608.05775v4")), "E22: Bogner v4");
@@ -495,7 +495,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.ok(getProblem("QF5").provenance.some((item) => item.summary.includes("Clawd")), "QF5: Multi-DAC AI-authorship disclosure");
   // 26 November 2026: a strictly sharper converse for amplitude damping; the capacity is still open.
   assert.equal(getProblem("C13").status, "improved", "C13: the sector converse narrows but does not close the gap");
-  assert.ok(getProblem("C13").evidence.some((e) => e.role === "progress" && e.url.includes("2611.29650v2")), "C13: sector converse");
+  assert.ok(getProblem("C13").evidence.some((e) => e.role === "progress" && e.url.includes("2611.29650v3")), "C13: sector converse");
   assert.ok(getProblem("A20").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("shivakintali.github.io/blob/55042dd")), "A20: Kintali simplification pinned to its commit");
   // 26 November 2026: E1 claimed solved by an explicit NPT Werner state undistillable for every number of copies (arXiv:2611.34921v1).
   assert.equal(getProblem("E1").status, "claimed-solved", "E1: unrefereed single-author preprint");
