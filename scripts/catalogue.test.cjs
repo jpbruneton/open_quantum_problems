@@ -125,8 +125,17 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 18 December: follow-ups to #142, #147 and #148 (smaller A59 witness, A60 verification log) and issues #151-#157: A59 positive results for q <= 20 (#151), N12 chronology (#152), C14 claimed solved and Lean verified (#153, after trureturing PR #30875 and an anonymous Zenodo preprint), A43 read for strip tripartitions (#155), A52 Lean verified (#156), A57 parametrization (#157); #154 (N22) declined.
   // 21 December: issues #160-#173 (A41 claimed solved, negative, by Yuxuan Zhang's 59-qubit code; progress on A41, A50, A57, E14, N18, C11, F12, F19, F16; Jaime Nistal's unsubmitted F19 and F16 results; new B28, E38, E39; #171 (QF1) declined).
   // 22 December: issues #174-#178 (N13 progress; new C24, negative, and C25, both claimed solved; E3 and E12 progress) and the arXiv listing of 21 December with replacements, Palomar and Hexagon since 18 December: N7, M14 and new B29 claimed solved; A24 (Lu-Ding as main claimed solution) and A30 Lean verified; progress on O6 (with Gladden's earlier proof), O5, O12, C1, C6, A50, E27, A48, A34, N14, A32, E14, N11, E1, E19, N12, E30, A33, E6, M2, U1, B1 and O10 (xiaotai-yang/open-math-physics before Goel).
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-22");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["N13", "C24", "E3", "C25", "E12", "N7", "A24", "A30", "M14", "O6", "O5", "O12", "C1", "C6", "A50", "E27", "A48", "A34", "N14", "A32", "E14", "N11", "E1", "E19", "N12", "E30", "A33", "E6", "M2", "U1", "B1", "O10", "B29", "B28", "A57", "C11", "N23", "F15", "C2", "C5", "C10", "C13", "C16", "C20", "E16", "E9", "A23", "A25", "A42", "A45", "B5", "B10", "B16", "F9", "F21", "QF5", "QG3", "F19", "A41", "A40"]);
+  // 23 December: issues #189 (revision), #191, #193-#199 and the arXiv listing of 23 December with replacements, Palomar and Hexagon: N16 claimed solved and Lean verified (#197, with Bo Chen's earlier result); A43 (#191) and G2 (#194, #195) improved; progress on N12 (Wildberger's earlier Lean bound), A57, B26 (Zhang-Cui first for K = 4), B28, E14 and twenty other entries; #200 and #201 held for audit.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-23");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["N16", "N12", "A43", "A57", "G2", "B26", "B28", "E14", "A41", "A53", "C1", "C3", "C6", "C11", "C12", "E6", "E9", "E11", "E28", "B11", "B14", "M4", "M5", "M6", "M13", "M19", "N6", "O10", "QG2", "R2"]);
+  assert.ok(getProblem("N16").status === "claimed-solved" && getProblem("N16").lean, "N16: claimed solved, Lean verified (#197)");
+  for (const id of ["A43", "G2"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
+  for (const [id, n] of [["N16", 197], ["A43", 191], ["A57", 193], ["G2", 194], ["G2", 195], ["B26", 196], ["B28", 198], ["E14", 199]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
+  for (const [id, n] of [["B26", 200], ["A40", 201]]) assert.ok(!getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: issue #${n} held`);
+  assert.ok(getProblem("N12").evidence.some((e) => e.url.includes("2612.05797v1")), "N12: Wildberger's earlier Lean bound");
+  for (const id of ["A43", "N7", "N16"]) assert.ok(!JSON.stringify(getProblem(id)).includes("gjf-web"), `${id}: Gu's repository not cited`);
+  const december22 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-22");
+  assert.deepEqual(december22.ids, ["N13", "C24", "E3", "C25", "E12", "N7", "A24", "A30", "M14", "O6", "O5", "O12", "C1", "C6", "A50", "E27", "A48", "A34", "N14", "A32", "E14", "N11", "E1", "E19", "N12", "E30", "A33", "E6", "M2", "U1", "B1", "O10", "B29", "B28", "A57", "C11", "N23", "F15", "C2", "C5", "C10", "C13", "C16", "C20", "E16", "E9", "A23", "A25", "A42", "A45", "B5", "B10", "B16", "F9", "F21", "QF5", "QG3", "F19", "A41", "A40"]);
   // 22 December, third pass: issues #184-#190 (E14 power-of-two family, A41 n_min(8) >= 45, N11 POVM 0.631964, A40 finite-block obstructions, F19 three Fock levels, N12 filtered realignment, C11 five-use 0.221494076); #183 (F19) held; no status change.
   for (const [id, n] of [["E14", 184], ["A41", 185], ["N11", 186], ["A40", 187], ["F19", 188], ["N12", 189], ["C11", 190]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
   for (const id of ["E14", "N11", "A40", "F19", "N12", "C11"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
@@ -158,14 +167,14 @@ test("targeted literature updates preserve untouched review dates and expose pen
   const december18 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-18");
   assert.deepEqual(december18.ids, ["A59", "A60", "N12", "C14", "A43", "A52", "A57", "U1", "C17", "U4", "A42", "N11", "A35", "A18", "A28", "C1", "C2", "C11", "C18", "E26", "E19", "E10", "QG6", "F9", "R1", "F22", "B27", "O10"]);
   for (const id of ["C14", "A52"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean, `${id}: claimed solved, Lean verified`);
-  assert.ok(getProblem("A43").status === "open" && getProblem("A57").status === "improved" && getProblem("N12").status === "improved", "A43 open, A57 and N12 improved");
+  assert.ok(getProblem("A43").status === "improved" && getProblem("A57").status === "improved" && getProblem("N12").status === "improved", "A43 (improved since 23 December), A57 and N12 improved");
   assert.ok(getProblem("C14").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("trureturing/pull/30875")), "C14: trureturing first claimed solution");
   for (const [id, n] of [["A59", 151], ["C14", 153], ["A43", 155], ["A52", 156], ["A57", 157]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
   const december17 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-17");
   assert.deepEqual(december17.ids, ["A59", "A43", "A52", "A57", "A60", "N23", "E37", "E20", "N24", "R4", "C11", "C12", "C1", "C2", "C3", "C7", "C10", "C16", "C20", "A5", "A24", "E6", "E7", "E9", "E10", "E11", "F3", "B10", "N3", "N4", "N5", "N12", "N17"]);
   for (const id of ["A59", "A60", "N24"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean, `${id}: claimed solved, Lean verified`);
   assert.ok(getProblem("A52").status === "claimed-solved", "A52: claimed solved (Lean verified since 18 December, issue #156)");
-  assert.ok(getProblem("A43").status === "open" && getProblem("A57").status === "improved" && getProblem("R4").status === "improved", "A43 open, A57 and R4 improved");
+  assert.ok(getProblem("A43").status === "improved" && getProblem("A57").status === "improved" && getProblem("R4").status === "improved", "A43 (improved since 23 December), A57 and R4 improved");
   assert.ok(getProblem("N23").status === "claimed-solved" && !getProblem("N23").lean && getProblem("E37").status === "improved", "New entries N23 and E37");
   for (const [id, n] of [["A59", 142], ["A43", 143], ["A52", 144], ["A57", 146], ["A60", 147], ["N23", 141], ["E37", 150]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: AI-use statement of issue #${n}`);
   const december16 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-16");
@@ -355,7 +364,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
     assert.equal(getProblem(id).status, id === "C5" ? "improved" : "claimed-solved", `${id}: distinguish partial progress from a full pending claim`);
     assert.ok(getProblem(id).evidence.some((e) => e.kind === "preprint" && e.url.includes(source)), id);
   }
-  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A32", "A33", "A34", "A35", "A36", "A37", "A38", "A4", "A41", "A42", "A46", "A47", "A52", "A54", "A55", "A56", "A58", "A59", "A60", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "B27", "B29", "C12", "C14", "C17", "C19", "C20", "C21", "C22", "C23", "C24", "C25", "C4", "E1", "E10", "E16", "E18", "E20", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "E35", "E36", "E7", "F12", "F15", "F17", "F18", "F20", "F21", "F22", "M1", "M12", "M14", "M18", "M2", "M22", "M23", "M5", "N1", "N13", "N19", "N2", "N20", "N21", "N23", "N24", "N7", "O12", "O13", "U4"]);
+  assert.deepEqual(PROBLEMS.filter((p) => p.status === "claimed-solved").map((p) => p.id).sort(), ["A11", "A20", "A23", "A24", "A28", "A30", "A31", "A32", "A33", "A34", "A35", "A36", "A37", "A38", "A4", "A41", "A42", "A46", "A47", "A52", "A54", "A55", "A56", "A58", "A59", "A60", "A7", "B1", "B14", "B16", "B17", "B18", "B23", "B27", "B29", "C12", "C14", "C17", "C19", "C20", "C21", "C22", "C23", "C24", "C25", "C4", "E1", "E10", "E16", "E18", "E20", "E21", "E23", "E24", "E26", "E29", "E31", "E32", "E33", "E35", "E36", "E7", "F12", "F15", "F17", "F18", "F20", "F21", "F22", "M1", "M12", "M14", "M18", "M2", "M22", "M23", "M5", "N1", "N13", "N16", "N19", "N2", "N20", "N21", "N23", "N24", "N7", "O12", "O13", "U4"]);
   assert.equal(getProblem("C10").status, "improved", "a solved subcase must not close the broader programme");
   assert.equal(PROBLEMS.filter((p) => p.status === "solved").length, 0, "pending claims must not count as established solutions");
   const earlierE10 = getProblem("E10").evidence.find((e) => e.url.includes("2609.29539v1"));
@@ -363,7 +372,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.match(earlierE10.summary, /historical claim/);
   for (const id of ["A3", "B5", "E5", "N3"]) assert.equal(getProblem(id).status, "improved", id);
   // Partial OpenAI claims must not be promoted beyond their stated scope.
-  for (const id of ["B2", "B13", "N4", "N16", "QF5"]) assert.equal(getProblem(id).status, "improved", id);
+  for (const id of ["B2", "B13", "N4", "QF5"]) assert.equal(getProblem(id).status, "improved", id);
   assert.equal(getProblem("B14").status, "claimed-solved", "the restored spherical Laughlin problem has full pending claims");
   for (const [id, path] of [["M1", "Uniform-excess-charge"], ["M2", "Absolutely-Continuous-Spectrum"], ["M5", "The-periodic-spin-one-Haldane-gap"], ["B1", "A-two-dimensional-area-law"], ["B13", "A-density-uniform-condensate-bound"], ["E16", "Entanglement-with-zero-distillable-secret-key"], ["C12", "Entanglement-with-zero-distillable-secret-key"], ["N2", "The-maximum-number-of-mutually-unbiased-bases"]]) {
     const source = getProblem(id).evidence.find((e) => e.url.includes(path));
@@ -605,8 +614,8 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 106 improved problems"'));
-  assert.ok(home.includes('aria-label="See all 89 claimed solved problems"'));
+  assert.ok(home.includes('aria-label="See all 107 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 90 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
   assert.ok(!home.includes("IDs M1–"), "category count must not fabricate contiguous IDs");
@@ -634,7 +643,7 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(render(views.ProblemView, { id: "A59" }).includes("Closed to further proofs"), "A59: Lean verified, closed");
   assert.ok(render(views.ProblemView, { id: "N23" }).includes("Further submissions"), "N23: claimed solved without badge, new approaches only");
   assert.ok(render(views.ProblemView, { id: "A52" }).includes("Closed to further proofs") && render(views.ProblemView, { id: "C14" }).includes("Closed to further proofs"), "A52 and C14: Lean verified since 18 December, closed");
-  assert.ok(!render(views.ProblemView, { id: "A43" }).includes("Further submissions"), "A43: open, no closure note");
+  assert.ok(!render(views.ProblemView, { id: "A43" }).includes("Further submissions"), "A43: improved, no closure note");
   // Home: two entry boxes and the compact legend.
   assert.ok(home.includes("Known open problems") && home.includes('href="/new-problems"'));
   assert.doesNotMatch(home, /says how far it has gone|Zero entries are Solved/);
@@ -779,7 +788,7 @@ test("Lean verified is reserved for claimed solved entries", () => {
       assert.ok(!html.includes(">Lean verified</span>"), `${p.id}: partial progress must not display Lean verified`);
     }
   }
-  assert.equal(getProblem("N16").status, "improved");
+  assert.equal(getProblem("N16").status, "claimed-solved");
   assert.ok(getProblem("N16").evidence.some((e) => e.lean));
 });
 
