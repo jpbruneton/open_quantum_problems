@@ -132,6 +132,9 @@ test("targeted literature updates preserve untouched review dates and expose pen
   for (const id of ["E14", "N11", "A40", "F19", "N12", "C11"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
   assert.ok(getProblem("A41").status === "claimed-solved" && !getProblem("A41").lean, "A41: claimed solved, no Lean badge");
   assert.ok(!getProblem("F19").provenance.some((item) => item.url.includes("/issues/183")), "F19: issue #183 held");
+  // 23 December: revision of issue #189 (commit 3934bb9): undetected entangled states exist, so the N12 residual no longer calls them open.
+  assert.ok(!getProblem("N12").residual.includes("whether such entangled states exist is open") && getProblem("N12").residual.includes("Undetected entangled states exist"), "N12: residual follows the #189 revision");
+  assert.ok(!JSON.stringify(getProblem("N12")).includes("35a4959") && getProblem("N12").refs.some((r) => r.url.includes("zenodo.24610879")), "N12: revised commit and Pullagurla's earlier one-copy bound");
   // 22 December, second pass: issues #179 (B28 window 0.4601-0.4992), #180 (A57 four questions), #181 (C11 qudit context) and the #141 follow-ups (N23 consolidated source, partial Lean).
   for (const id of ["B28", "A57", "C11"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
   assert.ok(getProblem("N23").status === "claimed-solved" && !getProblem("N23").lean, "N23: claimed solved, partial Lean, no badge");
