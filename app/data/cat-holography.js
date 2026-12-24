@@ -64,16 +64,20 @@ export const HOLOGRAPHY = [
     ] },
 
   { id: "H3", cat: "holography", horizon: "programme", status: "improved",
-    reviewedAt: "2026-11-09",
+    reviewedAt: "2026-12-24",
+    provenance: [
+      { summary: "Li, Han, Li, Li and Liu state that they developed the key insights and strategies, building on their prior work, and that \"Generative AI tools assisted with completing the proof details and aspects of the presentation\"; they take full responsibility for the content.", url: "https://arxiv.org/abs/2612.39543v1", version: "v1" },
+    ],
     relations: [{ id: "A27", type: "related" }, { id: "H6", type: "related" }],
     title: "Linear growth of complexity for a fixed Hamiltonian",
     statement: r`For a fixed local (or SYK-type) chaotic Hamiltonian $H$ on $n$ qubits and a typical product state, prove a linear lower bound $\mathcal C\big(e^{-iHt}|\psi_0\rangle\big)\ge ct$ on circuit complexity up to $t\sim e^{\Omega(n)}$, unconditionally or under an explicitly stated complexity-theoretic assumption. Any superpolynomial bound for a fixed Hamiltonian is known to imply a separation of the type $\mathrm{PSPACE}\not\subseteq\mathrm{BQP}$.`,
     definition: r`**The second law of complexity** (Brown–Susskind) asserts that the circuit complexity of a chaotic system grows linearly for an exponentially long time before saturating. It underlies the “complexity equals volume” and “complexity equals action” proposals for the growth of black-hole interiors. Susskind, “Computational complexity and black hole horizons” (2014), [arXiv:1402.5674](https://arxiv.org/abs/1402.5674); Brown, Susskind (2017), [arXiv:1701.01107](https://arxiv.org/abs/1701.01107).`,
-    progress: r`- Haferkamp, Faist, Kothakonda, Eisert and Yunger Halpern (2022) prove linear growth of the exact circuit complexity for random circuits with Haar-random gates; this does not cover a fixed Hamiltonian. Li (September 2026) proves an almost linear $\Omega(T/\log T)$ lower bound on the constant-error (approximate) circuit complexity of all-to-all random two-qubit circuits, for $T$ up to $4^n-1$ gates and with no other dependence on $n$, again not for a fixed Hamiltonian.
+    progress: r`- Haferkamp, Faist, Kothakonda, Eisert and Yunger Halpern (2022) prove linear growth of the exact circuit complexity for random circuits with Haar-random gates; this does not cover a fixed Hamiltonian. Li (September 2026) proves an almost linear $\Omega(T/\log T)$ lower bound on the constant-error (approximate) circuit complexity of all-to-all random two-qubit circuits, for $T$ up to $4^n-1$ gates and with no other dependence on $n$, again not for a fixed Hamiltonian. Li, Han, Li, Li and Liu (December 2026) claim to remove the logarithm for a specially designed ensemble: for every $0<\alpha<2$ they give circuits of $G=\lfloor d^{\alpha n}\rfloor$ one- and two-qudit gates and depth $O(G/n)$ whose constant-error circuit complexity is $\Theta(G)$ with probability $1-d^{-\Omega(nG)}$ ([arXiv:2612.39543](https://arxiv.org/abs/2612.39543v1), v1, not peer reviewed). The gates are correlated by design, so this concerns neither independent Haar-random gates nor a fixed Hamiltonian.
 - Lee, Pilatowsky-Cameo and Choi (September 2026) prove, for generic time-independent local Hamiltonians and typical high-temperature product states, exponential late-time subsystem complexity and sustained growth over exponentially many times, with no generic polynomial fast-forwarding. They do not prove linearity, and recall the known complexity-theoretic barrier: exponential-time Hamiltonian evolution lies in PSPACE, so a superpolynomial circuit lower bound for a fixed Hamiltonian would imply $\mathrm{PSPACE}\not\subseteq\mathrm{BQP}$.
 - On the gravity side, many bulk quantities grow linearly (Belin et al. 2021), so the holographic dual of complexity is not unique.`,
     residual: r`A sharp lower-bound conjecture requires a family $H_n$ with fixed local energy normalization, a gate set, an approximation error and allowed ancillary resources, a distribution replacing “typical”, and an explicit time window and success probability. Neither “chaotic” nor “generic” fixes these data. Conditional and unconditional bounds have different logical strength; a theorem under a chosen assumption does not establish the unconditional claim. The current entry is a complexity-growth programme. Identifying a boundary quantity dual to bulk volume is a separate conceptual question. Related: A27, H6.`,
     evidence: [
+      { kind: "preprint", role: "progress", summary: "Unitary t-designs in relative error with optimal gate count and depth for every t ≥ n^γ; consequence: an explicit correlated random-circuit ensemble with G = d^{αn} gates (0 < α < 2) has constant-error complexity Θ(G) with overwhelming probability. Not a fixed Hamiltonian. Read in full; the inverse-moment and Casimir-transfer proofs were not checked line by line. Not peer reviewed.", url: "https://arxiv.org/abs/2612.39543v1", date: "2026-12-23", version: "v1" },
       { kind: "preprint", role: "progress", summary: "Sustained (not linear) growth of circuit complexity for generic local Hamiltonians over exponentially many times; exponential late-time complexity; linearity is not proved, and the known complexity-theoretic barrier for a fixed Hamiltonian is recalled.", url: "https://arxiv.org/abs/2609.26885v2", date: "2026-09-28", version: "v2" },
     ],
     refs: [
@@ -84,6 +88,7 @@ export const HOLOGRAPHY = [
       { label: "Belin, Myers, Ruan, Sárosi, Speranza (2021)", url: "https://arxiv.org/abs/2111.02429" },
       { label: "Lee, Pilatowsky-Cameo, Choi, 'Sustained growth of quantum circuit complexity in many-body Hamiltonian dynamics' (2026)", url: "https://arxiv.org/abs/2609.26885" },
       { label: "Li, 'One gate at a time: complexity growth in random quantum circuits' (2026)", url: "https://arxiv.org/abs/2609.17457" },
+      { label: "Li, Han, Li, Li & Liu, 'High-order unitary designs with optimal gate count and depth' (2026 preprint, v1)", url: "https://arxiv.org/abs/2612.39543v1" },
     ] },
 
   { id: "H4", cat: "holography", horizon: "conceptual", status: "improved",

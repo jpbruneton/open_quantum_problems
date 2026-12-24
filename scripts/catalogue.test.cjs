@@ -126,8 +126,15 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 21 December: issues #160-#173 (A41 claimed solved, negative, by Yuxuan Zhang's 59-qubit code; progress on A41, A50, A57, E14, N18, C11, F12, F19, F16; Jaime Nistal's unsubmitted F19 and F16 results; new B28, E38, E39; #171 (QF1) declined).
   // 22 December: issues #174-#178 (N13 progress; new C24, negative, and C25, both claimed solved; E3 and E12 progress) and the arXiv listing of 21 December with replacements, Palomar and Hexagon since 18 December: N7, M14 and new B29 claimed solved; A24 (Lu-Ding as main claimed solution) and A30 Lean verified; progress on O6 (with Gladden's earlier proof), O5, O12, C1, C6, A50, E27, A48, A34, N14, A32, E14, N11, E1, E19, N12, E30, A33, E6, M2, U1, B1 and O10 (xiaotai-yang/open-math-physics before Goel).
   // 23 December: issues #189 (revision), #191, #193-#199 and the arXiv listing of 23 December with replacements, Palomar and Hexagon: N16 claimed solved and Lean verified (#197, with Bo Chen's earlier result); A43 (#191) and G2 (#194, #195) improved; progress on N12 (Wildberger's earlier Lean bound), A57, B26 (Zhang-Cui first for K = 4), B28, E14 and twenty other entries; then issues #200 (B26 through 22 orbitals and 12 particles) and #201 (A40 one-output M3 codes through 27 inputs), both progress.
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-23");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["N16", "N12", "A43", "A57", "G2", "B26", "B28", "E14", "A40", "A41", "A53", "C1", "C3", "C6", "C11", "C12", "E6", "E9", "E11", "E28", "B11", "B14", "M4", "M5", "M6", "M13", "M19", "N6", "O10", "QG2", "R2"]);
+  // 24 December: issues #202-#209 and the arXiv listing of 24 December with replacements, Palomar and Hexagon: progress on N18, N12, B28, C11, QF5 (claimed, improved), A36, F18; #206 (N1) declined; proposal PO1 claimed solved (Chen, Ding and Lu, not h = 0), no badge; progress on 21 other entries. #183 and #210 not integrated.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-24");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["N18", "N12", "B28", "C11", "QF5", "A36", "F18", "O10", "E6", "C3", "A42", "F3", "F14", "H3", "M20", "A26", "E13", "M2", "C6", "M19", "B1", "E14", "U1", "C5", "N2", "N4", "A53", "A40"]);
+  for (const [id, n] of [["N18", 202], ["N12", 203], ["B28", 204], ["C11", 205], ["QF5", 207], ["A36", 208], ["F18", 209]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
+  for (const id of ["N18", "N12", "B28", "C11", "QF5", "M20", "O10"]) assert.ok(getProblem(id).status === "improved" && !getProblem(id).lean, `${id}: still improved, no badge`);
+  assert.ok(!JSON.stringify(getProblem("N1")).includes("/issues/206"), "N1: issue #206 declined");
+  assert.ok(!JSON.stringify(getProblem("E6")).includes("2612.39274"), "E6: 2612.39274 set aside");
+  const december23 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-23");
+  assert.deepEqual(december23.ids, ["N16", "N12", "A43", "A57", "G2", "B26", "B28", "E14", "A40", "A41", "A53", "C1", "C3", "C6", "C11", "C12", "E6", "E9", "E11", "E28", "B11", "B14", "M4", "M5", "M6", "M13", "M19", "N6", "O10", "QG2", "R2"]);
   assert.ok(getProblem("N16").status === "claimed-solved" && getProblem("N16").lean, "N16: claimed solved, Lean verified (#197)");
   for (const id of ["A43", "G2"]) assert.equal(getProblem(id).status, "improved", `${id}: improved`);
   for (const [id, n] of [["N16", 197], ["A43", 191], ["A57", 193], ["G2", 194], ["G2", 195], ["B26", 196], ["B28", 198], ["E14", 199], ["B26", 200], ["A40", 201]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
@@ -677,6 +684,8 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.equal(pm2.status, "claimed-solved", "PM2: Yuan's 1/120000 claim");
   assert.ok(!pm2.lean && pm2.claimStanding.some(([k, v]) => k === "Lean" && v.includes("hypotheses")), "PM2: no Lean badge");
   assert.ok(pm2.assessment.summary.includes("issue #123") && pm2.assessment.summary.includes("eb3ee0a"), "PM2: note and J/6200 manuscript");
+  const po1 = PRIORITY_RECORDS.find((it) => it.key === "PO1");
+  assert.ok(po1.status === "claimed-solved" && !po1.lean && JSON.stringify(po1.claimStanding).includes("2612.38475v1"), "PO1: claimed solved for h > 0 (24 December), partial Lean, no badge");
   const po4 = PRIORITY_RECORDS.find((it) => it.key === "PO4");
   // 16 December 2026: PO4 claimed solved and Lean verified (issue #138, square-root law for qubit batteries).
   assert.equal(po4.status, "claimed-solved", "PO4: F(k) = Θ(√k), issue #138");

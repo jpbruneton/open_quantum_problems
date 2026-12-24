@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-23";
+export const CONTRIBUTIONS_UPDATED = "2026-12-24";
 
 export const CONTRIBUTORS = [
   {
@@ -465,7 +465,7 @@ export const CONTRIBUTORS = [
         title: "Uniform mixing on cycles under Schanuel's conjecture",
         summary: "If Schanuel's conjecture holds, the cycle C_n admits instantaneous uniform mixing exactly for n = 3 and n = 4; even cycles are excluded unconditionally. Combined with OpenAI's claimed proof of Schanuel's conjecture (11 December 2026), this settles the Ahmadi–Belk–Tamon–Wendler conjecture, if both claims hold.",
         review: "The reduction (cyclotomic basis, common irreducible factor, Ostrowski-type argument, cosine-difference lemma, extremum on the cycle) was read in full, and the 1,378 cyclotomic directions were recomputed independently. The case C_21 had already been excluded unconditionally in a Lean proof of 8 October 2026; the catalogue now records it.",
-        lean: "Nine theorems in Lean 4 with standard axioms (Palomar run), with Schanuel's conjecture as an explicit hypothesis matching OpenAI's formalized statement; Lean verified on that basis, the two developments not being compiled together. Build not rerun.",
+        lean: "Nine theorems in Lean 4 with standard axioms (Palomar run), with Schanuel's conjecture as an explicit hypothesis matching OpenAI's formalized statement; Lean verified on that basis, the two developments not being compiled together at the time; Perassi has since joined them (reported 24 December, not rerun here). Build not rerun.",
         ai: "Gemini 4 Neon was used under the author's direction for proof structuring, Lean 4 formalization, static verification scripts, manuscript drafting and an independent adversarial pre-submission audit.",
         url: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/blob/108a44b9bf3faa1dc761f56cda30cee7a407e4f9/paper/main.pdf",
         reportDate: "2026-12-16",
@@ -690,6 +690,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/zblore/oqp34-lean/tree/d991cc4e8455b649a28aba074c483db08861b991",
         reportDate: "2026-12-22",
       },
+      {
+        entry: "F18", issue: 209, date: "2026-12-24", role: "progress",
+        title: "Spin coherent states do not minimize Wigner negativity at 71 of the 100 spins up to 50",
+        summary: "An explicit second-order criterion, with signs fixed by interval arithmetic, shows that spin coherent states are not local minimizers of the Wigner negative volume among pure states at 71 of the 100 spins j ≤ 50, the smallest being j = 7/2. This refutes there the minimality conjecture of Davis, Hennigar, Mann and Ghose. At the other 29 spins they are strict local minimizers up to rotation.",
+        review: "Criterion checked by hand, including the moving nodal circles and the poles; all 100 verdicts and the two explicit states (j = 7/2 and j = 4) reproduced with independent interval code; part of the author's code rerun with identical output.",
+        lean: "No Lean formalization of this result; the entry's Lean verified badge concerns its main statement and is unchanged.",
+        ai: "Claude Code (Anthropic, Claude Opus 5.5 and 5.6) derived the criterion and its proof, wrote and ran the code, searched the literature and drafted this issue. Astra (OpenAI, gpt-6-astra) reviewed the proof and reproduced the verdicts with its own code. I chose the problem and approved the text. No human specialist has checked the proof.",
+        url: "https://github.com/zblore/spin-wigner-stability/blob/a5dcdc2e81926a1ec39dd0a77e4d5e3518cfc5d5/PROOF.md",
+        reportDate: "2026-12-24",
+      },
     ],
   },
   {
@@ -870,6 +880,16 @@ export const CONTRIBUTORS = [
         url: "https://doi.org/10.5281/zenodo.25181826",
         reportDate: "2026-12-14",
       },
+      {
+        entry: "QF5", issue: 207, date: "2026-12-24", role: "progress",
+        title: "Claimed continuum limit for a chiral SU(3)×SU(2)×U(1) lattice gauge theory on the four-torus",
+        summary: "For three chiral generations of 10 ⊕ 5̄, one Higgs doublet and a top Yukawa coupling on the unit four-torus, block-averaged expectations at fixed resolution are claimed to converge as the lattice spacing tends to zero, for sufficiently weak couplings in an unquantified interval, with tuning unique inside a prescribed window. The limiting hypercharge coupling is zero. Reflection positivity, infinite volume and point fields are not claimed.",
+        review: "The complete source of the 644-page manuscript (v1.1.1) was read, divided among seven AI readers, most sections by only one of them; no error was found. This is a reading, not a verification: several technical estimates, some of which feed the main induction step, were read but not reconstructed.",
+        lean: "No Lean formalization.",
+        ai: "ChatGPT Astra 6.3 was used to outline, organize, coordinate, and reassemble the manuscript. Claude Opus 5.6 was used to reorganise and reword the text, to search for references, and to draft the historical note.",
+        url: "https://doi.org/10.5281/zenodo.25587301",
+        reportDate: "2026-12-24",
+      },
     ],
   },
   {
@@ -950,6 +970,16 @@ export const CONTRIBUTORS = [
         ai: "I used OpenAI Codex extensively in developing the arguments, searching for coefficients, implementing and checking the computations, and preparing the manuscript and this submission. These results have not been independently peer reviewed.",
         url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/4c274a00cbff486153410f8b9acdffe37af3249f/tasks/depolarizing-threshold/audit/update-20261222",
         reportDate: "2026-12-22",
+      },
+      {
+        entry: "C11", issue: 205, date: "2026-12-23", role: "progress",
+        title: "Five-use bound below 0.22149396 and exact threshold for Pauli degree at most two",
+        summary: "For Goel's quadratic test on the qubit depolarizing channel, q₅ < 0.22149396; for every pure five-qubit input and operators of Pauli weight at most two, the threshold is exactly the one-use value ¾(1 − 1/√2), with equality only on inputs that factor across a bipartition. Thresholds of the test, not bounds on the capacity threshold.",
+        review: "Degree-two proof read in full and its replay rerun; the pair-projector argument checked by hand. One program omits a Gram matrix in a norm term, so the published constant 1/240000 is not established by it; with the term restored, the same method gives 1/250000 in exact arithmetic, and the threshold and equality cases are unaffected. The five-use certificate passes with the author's Python contraction; the C++ angular cover was not rerun.",
+        lean: "No Lean formalization of these results.",
+        ai: "I used OpenAI Codex extensively for literature searches, proof development, numerical search, exact verification programs, the manuscripts and this submission. The computational cross-checks share parts of the implementation. These notes have not received independent peer review.",
+        url: "https://github.com/qqhgdkktu/mathematical-proofs/blob/88b6496e9f0546fea8b73e61b38323d95dc5ab95/tasks/depolarizing-threshold/audit/degree-two/PROOF.md",
+        reportDate: "2026-12-24",
       },
     ],
   },
@@ -1201,6 +1231,36 @@ export const CONTRIBUTORS = [
         ai: "Brett Kuprel directed the project. The arguments, software, Lean proofs and notes were produced with AI coding assistants; the project files do not record which assistant wrote which part. Anthropic Claude reran the checks, compared the results with earlier work and wrote the submission. No human has reviewed the written parts or the Lean statements.",
         url: "https://github.com/Kuprel/oqm-a40/tree/1b65c81a379e75028c715576d2a20f499412c42a",
         reportDate: "2026-12-23",
+      },
+      {
+        entry: "N18", issue: 202, date: "2026-12-23", role: "progress",
+        title: "One bit simulates all local projective measurements from p = 0.5035",
+        summary: "One classical bit suffices for all finite-outcome local projective measurements on √p|00⟩ + √(1−p)|11⟩ for every 0.5035 ≤ p ≤ 1, by an existence argument that gives no explicit protocol. The range 1/2 < p < 0.5035 stays open.",
+        review: "Paper read in full; the Lean statement and its definitions read and matched with the entry on this range; the author's static check of the public files passes; an independent floating-point test of the cut inequality on a coarse grid at p = 0.5035, 0.515 and 0.53 found no violation. The generated files (1.7 GB) were not examined.",
+        lean: "one_bit_from_5035 formalized in Lean 4. For p ≥ 0.59 the author's audit reports only the three standard axioms; below 0.59 the proof also relies on 16,331 native_decide computations, which trust Lean's compiler and GCC. The author states that no single from-scratch rebuild was done; not rebuilt here. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the project. OpenAI Codex and Anthropic's Claude searched the literature, developed the arguments and certificates, wrote the Lean proofs and checking programs, and ran the checks. Claude wrote the 0.5035 paper and drafted this submission.",
+        url: "https://github.com/Kuprel/oqm-n18-computational/blob/6d3c320f843d58418d929c8990c54d9e02237fd8/output/pdf/N18-5035.pdf",
+        reportDate: "2026-12-24",
+      },
+      {
+        entry: "N12", issue: 203, date: "2026-12-23", role: "progress",
+        title: "Every entangled Tiles state with white noise is many-copy Bell nonlocal",
+        summary: "The Tiles bound entangled state mixed with white noise of weight e is entangled exactly for e < e₀ ≈ 0.135188, where e₀ is a coordinate of an exact zero of 29 equations, and every entangled member is many-copy Bell nonlocal. The approximate threshold was known numerically (Johnston's 2014 lecture notes detect entanglement up to about 0.1351; Lu et al. place the threshold at 1 − e ≈ 0.8649); the exact characterization and its proof are Kuprel's.",
+        review: "Section 9.7 and all changes since the previous commit read; the author's checker passes; independent code reproduces e₀ from both sides, by optimizing one-copy filters and by fitting separable decompositions. The passage from the 29 equations to the three matrix identities was redone by hand and checked to 59 digits with independent code.",
+        lean: "Proposition 9.15 formalized in Lean 4 with interval arithmetic in the kernel, without native_decide; statements read, build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the project. Anthropic Claude found the threshold numerically, developed the proof, wrote the Lean proof and the scripts, and wrote Section 9.7 and this submission.",
+        url: "https://github.com/Kuprel/oqm-n12/blob/ee77490c0a9a9b4aed3fb3ea122fc3dbaec55ff0/output/pdf/N12.pdf",
+        reportDate: "2026-12-24",
+      },
+      {
+        entry: "B28", issue: 204, date: "2026-12-23", role: "progress",
+        title: "One uniform gap on all of [500/1031, 1/2]",
+        summary: "One positive constant bounds the excitation gap from below for every coupling α in [500/1031, 1/2] and every ring of at least three sites, with a two-dimensional ground space; the ground-state energy is exponentially small in the length on [500/1031, 1/2). The target α* < 0.47 and the single-transition statement stay open.",
+        review: "Section 5 and Appendices C and D read in full and the argument followed by hand; the author's two exact checkers without Lean rerun and pass (2,208 and 5,195 matrix inequalities and all tables); independent exact diagonalization on rings of 3 to 20 sites agrees with the two ground states, the open gap and the decay of the energy.",
+        lean: "Theorems 5, 8 and C formalized in Lean 4 with standard axioms according to the author's audit log; statements read and matched, build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the research, formalization and verification. Anthropic Claude Opus 5.6 developed the proofs of zero density and of the uniform gap on [500/1031, 1/2] and their Lean formalization and assisted with this submission. Anthropic Claude Fable 5.2 assisted with the initial analytic lower bound and its formalization. OpenAI Codex and GPT-6 assisted with the thermodynamic limit, local witnesses, earlier spectral-flow and gap proofs, certificate searches, Lean and integer checks, literature review, figures and earlier versions of the manuscript.",
+        url: "https://github.com/Kuprel/oqm-b28/blob/4f404b761e94af66343ca150dfd28f7da8f4abc5/output/pdf/kitaev-bound.pdf",
+        reportDate: "2026-12-24",
       },
     ],
   },
