@@ -79,6 +79,11 @@ export const REVIEW = {
 
 // A targeted literature update does not reset the full-review date of every entry.
 export const LITERATURE_UPDATES = [{
+  date: "2026-12-26",
+  label: "26 December 2026",
+  ids: ["N14", "N18", "G6", "N15", "M14", "E18", "E32", "E36", "N23", "C24", "F17", "O12", "A61", "A62", "E14", "N22", "N12", "B26", "A40", "N13", "N11", "N5", "E6", "E13", "E16", "E17", "E19", "E25", "E37", "C1", "M1", "M2", "M6", "M13", "M17", "B10", "B14", "B16", "QF1", "QF8", "A6", "A11", "A12", "A42", "A53", "U1", "F3", "F4", "QG6"],
+  reportUrl: "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-26-literature-update.md",
+}, {
   date: "2026-12-24",
   label: "24 December 2026",
   ids: ["N18", "N12", "B28", "C11", "QF5", "A36", "F18", "O10", "E6", "C3", "A42", "F3", "F14", "H3", "M20", "A26", "E13", "M2", "C6", "M19", "B1", "E14", "U1", "C5", "N2", "N4", "A53", "A40"],

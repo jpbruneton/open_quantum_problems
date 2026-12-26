@@ -398,13 +398,14 @@ Machado et al. map probabilistic cellular automata to continuous-time Langevin d
     cat: "open-systems",
     horizon: "sharp",
     status: "claimed-solved",
-    reviewedAt: "2026-12-22",
+    reviewedAt: "2026-12-26",
+    lean: { url: "https://github.com/Kuprel/oqm-o12/tree/159ef72b85a033955505732594344b16b974a61c/lean", note: "The counterexample is formalized twice. The Omega Institute's own Lean file (trureturing pull request #17892, 16 October 2026) proves the refutation, with the effect stated as a pair of temperatures on one side of the bath; it was read in full here. Kuprel (issue #221) gives a separate third-party proof in Lean 4.37.1 with Mathlib (commit 159ef72, 25 December 2026): O12.counterexample and O12.tripletConjecture_false state that all four triplets violate Eq. (3) and that, in every mode expansion, |b₂| has a maximum at some 0 < β < β_b; further theorems derive the expansion from the master equation and show that the refutation holds for a local, global or stationary reading of the maximum. The statements and definitions were read against the entry. Static inspection found no sorry, no added axiom and no native_decide in the proof files; Kuprel's record reports a clean build, a kernel replay and standard axioms only. Palomar checked Kuprel's first version (commit 414d09f), which already contains the two theorems named above. Kuprel's proof was written with AI agents. No build was rerun here." },
     claimStanding: [
-      ["Claim", "Counterexample, so the conjecture would be false at finite bath temperature: an explicit four-level system whose four triplets all violate the three-level conditions but which shows the Markovian Mpemba effect (The Omega Institute, trureturing pull request #17892, merged 16 October 2026)."],
-      ["Publication", "GitHub pull request only; no article or preprint found; not peer reviewed."],
+      ["Claim", "Counterexample, so the conjecture would be false at finite bath temperature: an explicit four-level system whose four triplets all violate the three-level conditions but which shows the Markovian Mpemba effect (The Omega Institute, trureturing pull request #17892, merged 16 October 2026). An independent four-level counterexample at less extreme parameters was given by S. Petkov (Hexagon 2611.00660, 19 November 2026)."],
+      ["Publication", "GitHub pull request, and Petkov's Hexagon preprint for the independent example; not peer reviewed."],
       ["Our reading", "Issue #17871 and pull request #17892 read in full on 23 November 2026, and the transcription of the conjecture compared with the main text of the source; the source's v2 (17 December 2026) was read in full, supplement included, on 21 December 2026: conjecture and Eq. (3) unchanged, the claimed counterexample not discussed."],
-      ["Computation", "The counterexample was recomputed here in exact rational arithmetic, with eigenvalues to 120 digits, and reproduced. This is a check of the example, not an expert assessment."],
-      ["Lean", "A Lean formalization of the refutation is reported in the pull request; the Lean file was not read and the build was not rerun here."],
+      ["Computation", "The counterexample was recomputed here in exact rational arithmetic, with eigenvalues to 120 digits, and reproduced; Petkov's three examples were recomputed to 80 digits. This is a check of the examples, not an expert assessment."],
+      ["Lean", "The refutation is formalized by The Omega Institute (16 October 2026; file read in full here on 26 December 2026) and, separately, by Kuprel (issue #221, commit 159ef72, 25 December 2026). Petkov's examples have their own Lean proofs (17 December 2026). No build was rerun here."],
       ["Independent assessment", "None found."],
     ],
     title: "Triplet reduction for the Markovian Mpemba effect",
@@ -420,19 +421,36 @@ The conjecture is stated by Avitan, Factor and Gelbwaser-Klimovsky in the sectio
 What it claims:
 - The conjecture is false at finite bath temperature. The counterexample has four levels, energies $E=(0,1,2,64)\log16$ and $\beta_b=1$, so that the Boltzmann weights are $w=(1,\tfrac1{16},\tfrac1{256},r)$ with $r=16^{-64}$. With $g=(0,1,\tfrac23,\tfrac8{15})$ and $\mu=w\cdot g/\sum_iw_i$, the downward rates are $a_{12}=\tfrac{47}{48}-\mu-\tfrac{112}{25}r$, $a_{13}=\tfrac32-\tfrac32\mu-\tfrac{128}{25}r$, $a_{14}=\tfrac{31}{20}-\tfrac{15}8\mu$, $a_{23}=1$, $a_{24}=\tfrac35$, $a_{34}=\tfrac1{10}$, and the upward rates follow from detailed balance.
 - All four triplets violate the three-level conditions (Eq. (3) of Avitan et al.), yet the overlap of the thermal initial state with the slowest mode has an interior maximum on the hot side, so the system shows the Markovian Mpemba effect.
-- The pull request reports a Lean formalization of the refutation.
+- The refutation is formalized in Lean in the pull request.
 
 Caveats:
-- The claim is neither peer reviewed nor posted as a manuscript, and the repository is a public collection of automated resolutions of arXiv conjectures. Hence “Claimed solved” rather than “Solved”, and no “Lean verified” badge: the Lean file could not be read for this catalogue.
-- An exact recomputation made for this catalogue (rational arithmetic; eigenvalues to 120 digits) reproduces the counterexample: the twelve rates are positive, the slow mode is $f=g-\mu$ with eigenvalue $-1$ (the other nonzero eigenvalues are $-2.1355$ and $-2.4519$), the four triplets violate the conditions in both branches, and the overlap takes the values $0.4890371$ and $0.4892978$ at $16^{-\beta_{\rm in}}=1023/1024$ and $127/128$ while it vanishes at $\beta_b$. This check is not an independent expert assessment.
-- The transcription of the conjecture and of Eq. (3) in the issue was compared with the main text of the source (v1). Version 2 of the source (17 December 2026), read in full with its supplement on 21 December, states the conjecture and Eq. (3) unchanged and adds the assumption that levels are not nearly degenerate, which the counterexample meets.`,
-    residual: r`If the claim holds, the triplet reduction fails at finite temperature already for $N=4$, and the three-level conditions cannot by themselves exclude the effect in larger systems. What remains is assessment of the counterexample by the authors of the conjecture or in a refereed publication, and the broader question of which $N$-level systems show the effect. The counterexample uses an extreme energy scale ($r=16^{-64}$), far outside the energy windows ($\beta_bE_i\le5$) of the sampling studies above; whether counterexamples exist with moderate parameters is open. The zero-temperature theorem (strong violation by every triplet) is unaffected.`,
+- The claim is neither peer reviewed nor posted as a manuscript, and the repository is a public collection of automated resolutions of arXiv conjectures. Hence “Claimed solved” rather than “Solved”.
+- An exact recomputation made for this catalogue (rational arithmetic; eigenvalues to 120 digits) reproduces the counterexample: the twelve rates are positive, the slow mode is $f=g-\mu$ with eigenvalue $-1$ (the other nonzero eigenvalues are $-2.1355$ and $-2.4519$), the four triplets violate the conditions in both branches, and the overlap takes the values $0.4890371$ and $0.4892979$ at $16^{-\beta_{\rm in}}=1023/1024$ and $127/128$ while it vanishes at $\beta_b$. This check is not an independent expert assessment.
+- The transcription of the conjecture and of Eq. (3) in the issue was compared with the main text of the source (v1). Version 2 of the source (17 December 2026), read in full with its supplement on 21 December, states the conjecture and Eq. (3) unchanged and adds the assumption that levels are not nearly degenerate, which the counterexample meets.
+
+**Samuil Petkov, “A four-state Markovian Mpemba effect in which every triplet test fails”** ([Hexagon 2611.00660v1](https://hexagonmath.org/abs/2611.00660v1), 19 November 2026; not peer reviewed) refutes the conjecture independently, with three other four-level systems. The second has energies $(0,\tfrac1{30},0.434,5)$, $\beta_b=3$ and initial inverse temperatures $0.06$ and $\tfrac16$. Every triplet fails its condition by at least $1.08\times10^{-3}$ of its largest rate, and $|b_2|$ is $1.22\%$ larger at the colder of the two initial temperatures. The third has rational Boltzmann factors and is certified in exact arithmetic. Petkov also proves that no direct effect occurs when the slow left eigenvector is monotone in the energy. The preprint was read in full, and all three examples were recomputed here to 80 digits; they agree with the stated values. The author's Lean proofs ([repository at 4638978](https://github.com/SamPetkov/mpemba-four-state/tree/4638978a16eae23d28af9d8b85bddec8dd6d419d)) were not rebuilt.
+
+Kuprel ([issue #221](https://github.com/jpbruneton/open_quantum_problems/issues/221), 25 December 2026) gives a separate Lean 4 proof of The Omega Institute's counterexample ([repository at 159ef72](https://github.com/Kuprel/oqm-o12/tree/159ef72b85a033955505732594344b16b974a61c)). It proves the maximum of $|b_2|$ in every mode expansion. The rise is small: $|b_2|$ exceeds its value at infinite initial temperature by about $0.07\%$, at an initial temperature about $370$ times that of the bath.`,
+    residual: r`If the claims hold, the triplet reduction fails at finite temperature already for $N=4$, and the three-level conditions cannot by themselves exclude the effect in larger systems. What remains is assessment of the counterexamples by the authors of the conjecture or in a refereed publication, and the broader question of which $N$-level systems show the effect. The first counterexample uses an extreme energy scale ($r=16^{-64}$). Petkov's second example has $\beta_bE_4=15$ and larger margins, and an unproved numerical search in the same preprint reaches $\beta_bE_4=6$. Whether counterexamples exist inside the energy windows ($\beta_bE_i\le5$) of the sampling studies above is open. The zero-temperature theorem (strong violation by every triplet) is unaffected.`,
     evidence: [
       { kind: "preprint",
         role: "claimed-solution",
         summary: "Claimed refutation of the finite-temperature triplet conjecture by an explicit four-level system whose four triplets violate the three-level conditions while the Mpemba effect occurs. GitHub pull request with a reported Lean formalization; no article or preprint; not peer reviewed.",
         url: "https://github.com/the-omega-institute/trureturing/pull/17892",
         date: "2026-10-16" },
+      { kind: "preprint",
+        role: "claimed-solution",
+        lean: true,
+        summary: "Independent refutation by three other four-level systems, one with energies (0, 1/30, 0.434, 5), bath inverse temperature 3, triplet margins ≥ 1.08×10⁻³ and amplitude gap 1.22 %; no direct effect when the slow left eigenvector is monotone in energy. Read in full, examples recomputed; author's Lean proofs not rebuilt; not peer reviewed.",
+        url: "https://hexagonmath.org/abs/2611.00660v1",
+        date: "2026-11-19",
+        version: "v1" },
+      { kind: "preprint",
+        role: "claimed-solution",
+        lean: true,
+        summary: "Separate Lean 4 proof of The Omega Institute's counterexample, with |b₂| shown to have an interior maximum in every mode expansion. Third-party; statements read, example recomputed, build not rerun. Issue #221.",
+        url: "https://github.com/Kuprel/oqm-o12/tree/159ef72b85a033955505732594344b16b974a61c",
+        date: "2026-12-25" },
       { kind: "preprint",
         role: "progress",
         summary: "Three-level necessary conditions on rates; proof at zero bath temperature that strong violation by every triplet excludes the Mpemba effect in N-level systems; finite-temperature conjecture supported by sampling up to 7 levels (v2: about 3×10^8 four-level samples, β_b E_i in [0,1], with the caveat that counterexamples may exist); bosonic spectra with s ≤ 2 excluded.",
@@ -448,11 +466,15 @@ Caveats:
     ],
     provenance: [
       { summary: "The claimed refutation comes from the trureturing repository of The Omega Institute, a public collection of automated resolutions of conjectures from arXiv papers, with Lean files. How the mathematics was produced, and by whom, was not established for this catalogue.", url: "https://github.com/the-omega-institute/trureturing/pull/17892" },
+      { summary: "Kuprel states that Brett Kuprel directed the formalization and that Anthropic's Claude, running as Claude Code agents, wrote the Lean statement, the proofs, the review and the audit (claude-opus-5-6) and the port and documents (claude-opus-5-5); no human expert has reviewed them.", url: "https://github.com/jpbruneton/open_quantum_problems/issues/221" },
+      { summary: "Petkov discloses that OpenAI GPT-5.6 Sol (ChatGPT and Codex) was used to find and audit the first counterexample and its exact verification, and for drafting, and that Anthropic Claude Opus 5.5 (Claude Code) was used to write the note, find and certify the second example, write the mechanism section and produce the rational variant. The author reviewed and takes responsibility for every statement and proof. The Hexagon record gives the authorship mode as mixed.", url: "https://hexagonmath.org/abs/2611.00660v1", version: "v1" },
     ],
     relations: [],
     refs: [
       { label: "The Omega Institute, trureturing repository, pull request #17892 'Settle Avitan–Factor–Gelbwaser-Klimovsky 2026' (GitHub, merged 16 October 2026)", url: "https://github.com/the-omega-institute/trureturing/pull/17892" },
       { label: "The Omega Institute, trureturing repository, issue #17871 (preregistration of the refutation, 16 October 2026)", url: "https://github.com/the-omega-institute/trureturing/issues/17871" },
+      { label: "Petkov, 'A four-state Markovian Mpemba effect in which every triplet test fails' (Hexagon preprint 2611.00660, v1, 19 November 2026; not peer reviewed)", url: "https://hexagonmath.org/abs/2611.00660v1" },
+      { label: "Brett Kuprel, Lean 4 proof that the triplet conjecture is false (GitHub, 25 December 2026, commit 159ef72)", url: "https://github.com/Kuprel/oqm-o12/tree/159ef72b85a033955505732594344b16b974a61c" },
       { label: "Avitan, Factor & Gelbwaser-Klimovsky, 'Necessary conditions for the Markovian Mpemba effect' (2026 preprint, v2)", url: "https://arxiv.org/abs/2603.04567v2" },
       { label: "Gelbwaser-Klimovsky, 'Efficient protocol for the Markovian Mpemba effect in N-level systems' (2026 preprint, v2)", url: "https://arxiv.org/abs/2609.09988v2" },
       { label: "Lu & Raz, 'Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse', PNAS 114, 5083 (2017)", url: "https://arxiv.org/abs/1609.05271" },

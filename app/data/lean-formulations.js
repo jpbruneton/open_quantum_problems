@@ -70,6 +70,7 @@ export const LEAN_FORMULATIONS = {
   N14: [
     { label: "PSI · part B for projective measurements on maximally entangled states", url: `${psi}/oqp27-cglmp-inequalities/lean/Challenge.lean` },
     { label: "Mishra and Senthilkumar · part B for complete von Neumann measurements, including the assumptions used above 20 outcomes", url: "https://github.com/anshM123/IQOQI-OQP-27/blob/d5213b7b1c9975b8cc0f16d55e3baa9c4ba451a0/formal-conjectures-27/STATEMENT_FOR_REVIEW.md" },
+    { label: "Huang · part B for all POVMs and any number of settings", url: "https://github.com/AkihiM/bell-rigidity-lean/tree/8e91430fb1510d697a6ee74c5413941aa0c989e6" },
   ],
   N16: [
     { label: "PSI · vacuum Bell correlations for two fixed bounded regions at sufficiently large separation", url: `${psi}/oqp12-vacuum-bell-correlations/lean/Challenge.lean` },
