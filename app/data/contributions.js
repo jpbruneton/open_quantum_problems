@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-26";
+export const CONTRIBUTIONS_UPDATED = "2026-12-27";
 
 export const CONTRIBUTORS = [
   {
@@ -973,13 +973,13 @@ export const CONTRIBUTORS = [
       },
       {
         entry: "C11", issue: 205, date: "2026-12-23", role: "progress",
-        title: "Five-use bound below 0.22149396 and exact threshold for Pauli degree at most two",
-        summary: "For Goel's quadratic test on the qubit depolarizing channel, q₅ < 0.22149396; for every pure five-qubit input and operators of Pauli weight at most two, the threshold is exactly the one-use value ¾(1 − 1/√2), with equality only on inputs that factor across a bipartition. Thresholds of the test, not bounds on the capacity threshold.",
-        review: "Degree-two proof read in full and its replay rerun; the pair-projector argument checked by hand. One program omits a Gram matrix in a norm term, so the published constant 1/240000 is not established by it; with the term restored, the same method gives 1/250000 in exact arithmetic, and the threshold and equality cases are unaffected. The five-use certificate passes with the author's Python contraction; the C++ angular cover was not rerun.",
+        title: "Five-use bound below 0.22149396 and exact threshold for Pauli degree at most two; three-word optimality of the W-state threshold and a five-use bound below 0.221493956",
+        summary: "For Goel's quadratic test on the qubit depolarizing channel, q₅ < 0.22149396; for every pure five-qubit input and operators of Pauli weight at most two, the threshold is exactly the one-use value ¾(1 − 1/√2), with equality only on inputs that factor across a bipartition. Thresholds of the test, not bounds on the capacity threshold. Update of 26 December: For Goel's quadratic test on the qubit depolarizing channel and every length from three to eight, inputs with at most three nonzero amplitudes in one product basis cannot exceed the W-state value q_W ≈ 0.2213899495612, whatever the amplitudes and output matrix; at q_W a nonscalar equality occurs only for the W state with pure spectators, so reaching q₃ takes four terms. The same update lowers the five-use bound to q₅ < 0.221493956 and corrects the degree-two stability constant to 1/250000.",
+        review: "Degree-two proof read in full and its replay rerun; the pair-projector argument checked by hand. One program omits a Gram matrix in a norm term, so the published constant 1/240000 is not established by it; with the term restored, the same method gives 1/250000 in exact arithmetic, and the threshold and equality cases are unaffected. The five-use certificate passes with the author's Python contraction; the C++ angular cover was not rerun. For the update of 26 December: The three-word note was read in full and its reduction to labelled Gram determinants checked by hand; the exact determinant certificate, the new five-use certificate (with the author's Python contraction in place of the C++ kernel) and the corrected degree-two replay were rerun; q_W was recomputed with independent code, and the nine 12/25 matrices were confirmed positive definite by an independent minor test.",
         lean: "No Lean formalization of these results.",
-        ai: "I used OpenAI Codex extensively for literature searches, proof development, numerical search, exact verification programs, the manuscripts and this submission. The computational cross-checks share parts of the implementation. These notes have not received independent peer review.",
+        ai: "I used OpenAI Codex extensively for literature searches, proof development, numerical search, exact verification programs, the manuscripts and this submission. The computational cross-checks share parts of the implementation. These notes have not received independent peer review. For the update of 26 December: I used OpenAI Codex extensively for proofs, implementation, checks and writing. This update has no external peer review or Lean formalization.",
         url: "https://github.com/qqhgdkktu/mathematical-proofs/blob/88b6496e9f0546fea8b73e61b38323d95dc5ab95/tasks/depolarizing-threshold/audit/degree-two/PROOF.md",
-        reportDate: "2026-12-24",
+        reportDate: "2026-12-27",
       },
     ],
   },
@@ -1443,6 +1443,16 @@ export const CONTRIBUTORS = [
         ai: "OpenAI ChatGPT and Codex contributed substantively to mathematical exploration, proof development, Lean formalization, debugging, verification, literature search and manuscript preparation under the direction of the account holder; the work has not been independently checked in full by a human or peer reviewed.",
         url: "https://github.com/Quantum4242/lti-spectral-gap-convergence/blob/30f5a8c43fdef14c63cbb10124987ca48a7ffb43/paper/paper-en.pdf",
         reportDate: "2026-12-18",
+      },
+      {
+        entry: "A60", issue: 225, date: "2026-12-26", role: "progress",
+        title: "Uniform average mixing on every cycle",
+        summary: "Every cycle C_n with n ≥ 3 has uniform average mixing: one probability law on at most ⌊n/2⌋ + 1 positive observation times makes every transition probability exactly 1/n, for all starting vertices. This answers for cycles Viren's question on other graph families; the path classification of A60 is unchanged, and the least number of times is open.",
+        review: "The manuscript and the 54-page supplement were read in full; the reduction to gap correlations, the relation criterion, the passage to positive times and the support bound were followed by hand; the author's exact certificates pass; independent code found laws with exactly ⌊n/2⌋ + 1 positive times for fifteen orders up to 30; the Lean statements and their definitions were inspected statically.",
+        lean: "CyclePilotAllCycles.finiteUniform_all_bounded formalizes the full theorem of the issue in Lean 4, with standard axioms according to the author's recorded replay; build not rerun. A60 stays Lean verified on Kuprel's path formalization; this item gets no badge of its own.",
+        ai: "OpenAI ChatGPT (including the Dot assistant) and Codex contributed substantially to the research exploration, derivation of proofs, literature checks, exact arithmetic computations, Lean formalization, verification and manuscript preparation; the work has not been fully checked by independent human experts or peer reviewed.",
+        url: "https://github.com/Quantum4242/cycle-uniform-mixing/blob/b67a943691a2526a4a4fc7a35a07e3ef25ad9aa5/artifacts/paper-en.pdf",
+        reportDate: "2026-12-27",
       },
     ],
   },
