@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-27";
+export const CONTRIBUTIONS_UPDATED = "2026-12-29";
 
 export const CONTRIBUTORS = [
   {
@@ -1532,6 +1532,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/yangyangguang1991-tech/information-and-coding-01/tree/3023c57ac5b44a33748c8c9613dd8d73dd0e8a6f/entries/Q14",
         reportDate: "2026-12-21",
       },
+      {
+        entry: "N15", issue: 227, date: "2026-11-07", role: "progress",
+        title: "An exact verification of the (6,3,2,2) facet list whose argument bounds every facet by five settings",
+        summary: "An independent exact check that the (6,3,2,2) local polytope has seven facet classes, positivity included, as found by Jesus and Zambrini Cruzeiro. Rows are split into extreme rays of their sign chambers, and valid inequalities become nonnegative dependences in a four-dimensional quotient whose extreme members have at most five terms. The argument is written for six settings and states only that case; on OQM's reading it uses that number nowhere and gives the five-setting cutoff and the seven classes for every (N,3,2,2). The general statement was first made by Zhang on 19 November 2026.",
+        review: "FACETS.md at commit 131796d was read in full and its argument checked, including its independence of the number of settings; the release date (7 November 2026, immutable release) was confirmed; the author's exact search classification.py was rerun (2,431 tables, 98 orbits, seven facets). arXiv:2612.25647v1, also cited in the issue, was read in full and its Table 2 counts were rechecked, with independent code for v ≤ 6.",
+        lean: "No Lean formalization.",
+        ai: "OpenAI ChatGPT and Codex assisted with mathematical exploration, checking and verification programs, literature review, drafting, editing and proof review; ChatGPT also assisted with the submission.",
+        url: "https://github.com/yangyangguang1991-tech/bell-quantum-suprema/blob/131796d29c44803b6f1c0616b4a250368eec93e9/catalogues/six-by-three/FACETS.md",
+        reportDate: "2026-12-29",
+      },
     ],
   },
   {
@@ -1653,9 +1663,9 @@ export const CONTRIBUTORS = [
     ],
   },
   {
-    name: "GeXi-hub",
+    name: "Xi Ge",
     login: "GeXi-hub",
-    about: "Signs as gexi.",
+    about: "Signs as Xi Ge (earlier archives as gexi).",
     items: [
       {
         entry: "E14", issue: 184, date: "2026-12-22", role: "progress",
@@ -1666,6 +1676,16 @@ export const CONTRIBUTORS = [
         ai: "ChatGPT assisted with organizing research records, drafting and checking mathematical arguments, developing and running verification programs, literature searches, and archive preparation.",
         url: "https://doi.org/10.5281/zenodo.25518758",
         reportDate: "2026-12-22",
+      },
+      {
+        entry: "E14", issue: 229, date: "2026-12-27", role: "progress",
+        title: "An explicit AME(15,24) state",
+        summary: "Ternary graph-state branches paired with three branches of a graph state over F_8 give a pure state of fifteen 24-level systems whose seven-party reductions are all maximally mixed: on each cut one of the two encodings cancels the cross terms. The cell (15,24) is not reached by products (AME(15,3) does not exist) nor by Pandya's coupling, which would need AME(16,8).",
+        review: "Proof followed; rank conditions recomputed on all 6435 cuts with independent exact code (same counts); the reduction formula tested numerically on small analogues; the author's verifier rerun.",
+        lean: "No Lean formalization is claimed.",
+        ai: "ChatGPT assisted with organizing research records, developing and running verification programs, literature searches, and archive preparation.",
+        url: "https://doi.org/10.5281/zenodo.25692246",
+        reportDate: "2026-12-29",
       },
     ],
   },
@@ -1778,6 +1798,40 @@ export const CONTRIBUTORS = [
         ai: "Josep Escrig directed the research project. OpenAI ChatGPT and Codex assisted with the preparation of the manuscript, the organization of computational materials, the development of verification scripts, the execution and comparison of computational checks, and the preparation of the submission.",
         url: "https://github.com/JosepEscrig/OneBit_Entanglement/tree/c26e1b0864df77aae85d2b1250a5f874770bff4d",
         reportDate: "2026-12-26",
+      },
+    ],
+  },
+  {
+    name: "Kenan Mete Teker",
+    login: "Kennanmete",
+    about: "Chose the problem and directed the work, carried out with Claude (Anthropic).",
+    items: [
+      {
+        entry: "F16", issue: 228, date: "2026-12-27", role: "progress",
+        title: "Certified bounds on the largest Wigner entropy deficit with few photons",
+        summary: "Two-sided certified bounds on the largest deficit 1 + ln π − h(W) of Wigner-positive states, mixed states included, supported on at most N photons: 2.213482e-4 ≤ Δ₂ ≤ 2.216e-4, 8.37584e-4 ≤ Δ₃ ≤ 8.5e-4 and 1.49123e-3 ≤ Δ₄ ≤ 0.05. Upper bounds by a cellwise quadratic majorant of q ln q and exact rational semidefinite certificates on a covering tree of regions; lower bounds by explicit rational states with sum-of-squares positivity certificates.",
+        review: "The note and checkers were read and the method checked by hand; the polynomial form of the Wigner function was recomputed from the defining integral; the three lower-bound checkers were rerun; the upper-bound certificates for N = 2 (both, 1467 and 1530 regions) and N = 4 (2265 regions) were run in full, the second N = 2 and the N = 4 certificates with the separately written Arb checker; for N = 3 that checker accepted a random 10% of the 53 964 regions and confirmed full tree coverage, but the full run was not repeated.",
+        lean: "No Lean formalization.",
+        ai: "I used Claude (Anthropic) for the proofs, the computations and code, the writing and the literature search. I chose the problem and directed the work.",
+        url: "https://github.com/Kennanmete/wigner-entropy-few-photons/tree/6ca3aa1ec82cea275dc80076e505fbf871547ca9",
+        reportDate: "2026-12-29",
+      },
+    ],
+  },
+  {
+    name: "Luqman Osman",
+    login: "frostlinex",
+    about: "Directed AI-assisted research (GPT-6.3 Astra for the construction, proof and programs; Claude models for two audits and the paper) and takes responsibility for it.",
+    items: [
+      {
+        entry: "C11", issue: 231, date: "2026-12-28", role: "progress",
+        title: "Depolarizing capacity positive at total Pauli error 0.221448132226962043",
+        summary: "Claimed q* > 0.221448132226962043, above Goel's 0.22139222: zero capacity would force a power inequality with exponent s = 0.00885275 on every tensor power of the channel, which a three-qubit seed violates in its Gaussian limit. Existence proof; no block length or rate.",
+        review: "Paper and its ten proof files read in full. The binary entropy inequality, the bound E ≤ q²B and the three-line bookkeeping were checked by hand; the seed moments and the root were recomputed independently; the exact and interval verifier was rerun and passes (margin 4.22e-8). The large-deviation and contour enclosures and the Gaussian transfer were read, not re-derived line by line.",
+        lean: "Partial: seed integer inequalities, some scalar identities and the last step of the Gaussian argument; the theorem is not formalized. Build not rerun.",
+        ai: "AI systems did most of the research and writing. GPT-6.3 Astra found the construction and wrote the proof and programs. Claude models carried out two audits and helped prepare the paper. The author directed the work and takes responsibility for it. Not peer reviewed.",
+        url: "https://doi.org/10.5281/zenodo.25725724",
+        reportDate: "2026-12-29",
       },
     ],
   },

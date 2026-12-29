@@ -42,6 +42,7 @@ export const LEAN_FORMULATIONS = {
   ],
   E22: [
     { label: "Bogner · logarithmic entanglement lower bound for inner-product routing", url: "https://github.com/kevinbogner/f-routing-lean/blob/e1ff65953f6c99c65cb5f67f7fa99cae97fb89b9/FRouting/EntanglementFormationMain.lean" },
+    { label: "Bogner · Ω(√n) entanglement of formation for inner-product routing at mean diamond error 0.1; OpenAI's tensor-geometry theorem proved in the build", url: "https://github.com/kevinbogner/sqrt-CDS/blob/37edfaced1acb1d52d74996767aa7fc4be917118/Statement.lean" },
   ],
   E26: [
     { label: "Formal Conjectures · Krenn–Gu equations over complex weights for all even vertex counts of at least six", url: `${formalConjectures}/Paper/MonochromaticQuantumGraph.lean` },
