@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-29";
+export const CONTRIBUTIONS_UPDATED = "2026-12-30";
 
 export const CONTRIBUTORS = [
   {
@@ -981,6 +981,16 @@ export const CONTRIBUTORS = [
         url: "https://github.com/qqhgdkktu/mathematical-proofs/blob/88b6496e9f0546fea8b73e61b38323d95dc5ab95/tasks/depolarizing-threshold/audit/degree-two/PROOF.md",
         reportDate: "2026-12-27",
       },
+      {
+        entry: "C11", issue: 237, date: "2026-12-29", role: "progress",
+        title: "Restrictions on transmitting one qubit through the depolarizing channel at every length",
+        summary: "Permutation-averaged blocks of the qubit depolarizing channel are antidegradable for every partition exactly when q ≥ 0.2430696215572238, so symmetric-subspace codes and permutation-invariant decoders have entanglement fidelity at most 3/4 there; decoder measurements with PPT effects, or Bell measurements on pairs, and average inputs diagonal in a product basis give fidelity at most about 0.758 at q ≥ 0.2436518 (Bell pairs: q ≥ 0.22534444); a common linear environment estimator for Pauli and paired Bell measurements has cost exponential in the number of pairs. Restricted code and decoder classes; no bound on the capacity threshold.",
+        review: "The three preprints were read in full (LaTeX sources at c907d7a). The pair threshold was confirmed with an independent semidefinite program for the two-receiver extension; the reduction to pairs and triples and the fidelity inequality were checked by hand; the one-site estimator and its two-qubit PPT comparison were checked numerically; the author's three checkers were rerun and pass. The triple construction, the block and Bell-pair sectors and the lower bounds for common lifts were read, not re-derived. The threshold 0.2436518 and the product-basis restriction have an antecedent for private information in Huai-Ming Yu and Qingyun Qian's Physics Commons result of 19 December (PC-90192).",
+        lean: "No Lean formalization of these results.",
+        ai: "I used OpenAI Codex extensively for literature searches, proof development, computations, verification scripts, writing, translation and preparation of this submission. Separate Codex passes reviewed the arguments. I do not claim personal verification of every proof or computation. No independent human review, peer review or formal verification is claimed.",
+        url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/c907d7a9e04c8095cb83652a39595bbc8dc4f4ca/tasks/depolarizing-threshold",
+        reportDate: "2026-12-30",
+      },
     ],
   },
   {
@@ -1339,6 +1349,16 @@ export const CONTRIBUTORS = [
         reportDate: "2026-12-26",
         linkLabel: "Read the Lean proof",
       },
+      {
+        entry: "B28", issue: 242, date: "2026-12-30", role: "progress",
+        title: "An exact zero of the energy density below 0.47",
+        summary: "The ground-energy density vanishes at the coupling 50000/106383 = 0.47 − 1/10638300, so the first zero satisfies 0.460135 < α* ≤ 50000/106383 < 0.47, the catalogue's quantitative target. Trial states built from an exact solution of a word-series equation have total ring energy bounded at every length. The single-transition statement stays open.",
+        review: "The ten-page note read in full; the Newton and inverse-bound arithmetic checked by hand and with the author's exact checker; the expansion and hashes of the 3,101 Lean modules checked; independent code reproduces the ring spectrum in the note's word frame and gives bounded trial energies up to 16 sites from the author's starting series (consistency checks, not proofs). The residual and matrix estimates rest on the Lean build, not rerun.",
+        lean: "Theory.B28.quantitative states the target on the catalogue's Majorana model and Theory.KitaevCut.Inset.StrictPoint.bracket the two-sided bound; standard axioms according to the author's audit log; statements read and matched, build not rerun. The entry stays Improved, so no badge.",
+        ai: "Brett Kuprel directed the project. OpenAI Codex (GPT-6) assisted with developing the new proof arguments, certificate searches, computations, verification, Lean formalization, literature searches, writing and preparation of this submission. The original preprint records earlier contributions by OpenAI Codex and Anthropic Claude.",
+        url: "https://github.com/Kuprel/oqm-b28/blob/3ba2cd4dd6e493a5f1f14e29332dd8dd09bfdfee/output/pdf/B28-below.pdf",
+        reportDate: "2026-12-30",
+      },
     ],
   },
   {
@@ -1541,6 +1561,16 @@ export const CONTRIBUTORS = [
         ai: "OpenAI ChatGPT and Codex assisted with mathematical exploration, checking and verification programs, literature review, drafting, editing and proof review; ChatGPT also assisted with the submission.",
         url: "https://github.com/yangyangguang1991-tech/bell-quantum-suprema/blob/131796d29c44803b6f1c0616b4a250368eec93e9/catalogues/six-by-three/FACETS.md",
         reportDate: "2026-12-29",
+      },
+      {
+        entry: "N6", issue: 241, date: "2026-11-07", role: "progress",
+        title: "Exact quantum values with dimension-free certificates for four Bell catalogues",
+        summary: "Exact quantum values, with upper bounds valid for commuting operators and matching explicit strategies, for 304 of the 317 positions of the Śliwa (3,2,2), (6,3,2,2), York (4,4,2,2) and Ito–Imai–Avis A1–A89 catalogues, 291 distinct inequalities. The author's contribution map credits most values to earlier numerical or analytic work; the new parts are rigorous matching bounds and the closure of six inequalities that earlier numerical tables had left with a gap (A65, A67, A80, I4422^20, J4422^34, J4422^97). Thirteen positions stay open.",
+        review: "The repositories' documentation and contribution maps were read; the seven (6,3,2,2) verifiers were rerun and pass; three (4,4,2,2) certificates (Y012, Y028, Y081) were extracted from the release and replayed with independent code (operator identity in random representations, Gram positivity, strategy values); an independent see-saw reproduced the earlier numerical values. The full multi-gigabyte certificate set was not rerun.",
+        lean: "No Lean formalization.",
+        ai: "OpenAI ChatGPT and Codex assisted with mathematical exploration, certificate development and verification programs, literature review, exposition and proof checking; ChatGPT also assisted with preparing the submission. No independent external peer review or full Lean formalization is claimed.",
+        url: "https://github.com/yangyangguang1991-tech/bell-quantum-suprema/tree/131796d29c44803b6f1c0616b4a250368eec93e9",
+        reportDate: "2026-12-30",
       },
     ],
   },
@@ -1832,6 +1862,57 @@ export const CONTRIBUTORS = [
         ai: "AI systems did most of the research and writing. GPT-6.3 Astra found the construction and wrote the proof and programs. Claude models carried out two audits and helped prepare the paper. The author directed the work and takes responsibility for it. Not peer reviewed.",
         url: "https://doi.org/10.5281/zenodo.25725724",
         reportDate: "2026-12-29",
+      },
+    ],
+  },
+  {
+    name: "Kirill Romashov",
+    login: "rkvrkvrkv",
+    about: "Initiated and directed the research; ChatGPT and its coding agents contributed extensively, as the author states.",
+    items: [
+      {
+        entry: "N8", issue: 232, date: "2026-12-29", role: "progress",
+        title: "A computer-assisted enclosure of the CHSH threshold for single-copy singlet extraction",
+        summary: "A claimed enclosure 2.07261682935828 < β* < 2.07266125466431 of the largest CHSH score at which local extraction from one copy can still be limited to overlap 1/2 with a maximally entangled pair (Kaniewski's conventions), improving the earlier interval [2.0505, 2.1058] of Valcarce et al. and Kaniewski; the whole extraction curve is confined to a band of vertical width below 2.94e-5. The lower end is an explicit 14-dimensional input, the upper end a random law on local channel fields satisfying Kaniewski's operator inequality. The author notes that the two analytic reductions still need independent review.",
+        review: "Working paper v9.1 (38 pages, commit 2932ce7) read in full; the score and positivity of the 14-dimensional witness were recomputed with independent code; the author's curve, density, sampled upper-assembly and lower interval checks were rerun and pass; a numerical search over local channels found no overlap above 1/2 for the witness while finding one for a nearby trial input. The exact Bernstein proof of the upper certificate was not rerun, and the analytic reductions (Appendix L and the reduction to qubit angles, which relies on earlier working papers) were not verified line by line.",
+        lean: "No Lean formalization.",
+        ai: "Kirill Romashov initiated and directed this research. ChatGPT and its coding agents contributed extensively to mathematical ideas, derivations, computation, certificates, literature search, internal review and writing. No external peer review or priority determination is claimed.",
+        url: "https://github.com/rkvrkvrkv/a397519-binary-knight/blob/2932ce7304a96827aa4ee99f2db2d6337cfdc2f8/notes/2026-12-29-bell/chsh/CHSH-Threshold-v9.1.pdf",
+        reportDate: "2026-12-30",
+      },
+    ],
+  },
+  {
+    name: "Victor Amin",
+    login: "vamin",
+    about: "Directs a multi-agent AI discovery system of the author's own design; sets the research goals and proof standards.",
+    items: [
+      {
+        entry: "M20", issue: 233, date: "2026-12-29", role: "progress",
+        title: "Kohn–Sham potentials for strictly bound molecules, integer and fractional electron numbers",
+        summary: "For clamped point nuclei with E_N < E_{N−1}, every pure or mixed ground-state density is continuous, everywhere positive and exactly represented by a noninteracting ground state in the closable class C_2, unique up to a constant; v2.0 adds a fixed-mean (fractional) version and a stretched H₃ mixture whose representing potentials lie outside L^{3/2}+L^∞, the global Kato class and C_1.",
+        review: "README, STATEMENT, SCOPE, CHANGELOG, the Lean definitions and all nine statements of Challenge.lean read and compared with the text; static scan of the 1,678 Lean files at c6e21ad (no sorry outside Challenge.lean, standard axioms only); four proof pages read in full, the trimer page in part, the positivity proof for N ≥ 3 not checked; Lean not rebuilt.",
+        lean: "All nine statements formalized in Lean 4.36.0 with Mathlib, according to the author; statements compared, build not rerun.",
+        ai: "The written proofs and Lean formalizations were generated entirely by AI models (Astra 6.3, Sol 6.2 and Claude Opus 5.6) using a multi-agent discovery system developed by the author, who set the research goals and proof standards, directed the work and determined the scope; AI models that did not write the corresponding proofs reviewed the arguments and compared the written statements with the Lean theorems; AI also assisted with literature research and preparation of the submission.",
+        url: "https://github.com/exact-orbitals/ks-molecules/tree/c6e21ada83b876769a2de361dc63a2053eec0c06",
+        reportDate: "2026-12-30",
+      },
+    ],
+  },
+  {
+    name: "Amos Jay Maley",
+    login: "somamaley-ux",
+    about: "Author of the five Zenodo preprints listed below (ORCID 0009-0002-5499-0620), written with ChatGPT 6.3 assistance as stated in each.",
+    items: [
+      {
+        entry: "N5", issue: 240, date: "2026-12-29", role: "progress",
+        title: "The I3322 maximum is 1/4 up to local dimension ten",
+        summary: "A cumulative series of five computer-assisted preprints (issues #239, #234, #235, #236, #240: dimensions 5–6, 7, 8, 9 and 10) proving that the I3322 maximum is 1/4 for local dimension at most ten, so that a larger value certifies Schmidt number at least eleven, and, in the dimension-eight preprint, in every dimension when one party's first two measurements are projective with at most three two-dimensional Jordan blocks. The records for dimensions seven to ten were public before Falconi's third version was announced; that version goes further (dimension eleven, threshold twelve). Dimensions five and six were already covered by Falconi's second version.",
+        review: "The main texts of the five preprints were read in full and their appendices at statement level; the five verification packages were rerun (5–6; 7; 10, which replays 9 and 8) and pass; a numerical see-saw found nothing above 1/4 in dimensions up to 10; priority was compared with Falconi's versions 2 and 3. The appendix estimates were not re-derived line by line.",
+        lean: "No Lean formalization.",
+        ai: "ChatGPT 6.3 assisted with the development of the operator inequalities and stationary comparisons, the search for and testing of exact certificates and counterexamples, the design of the exact-arithmetic checks, the review of case coverage, and the writing and typesetting of the five preprints.",
+        url: "https://doi.org/10.5281/zenodo.25768838",
+        reportDate: "2026-12-30",
       },
     ],
   },
