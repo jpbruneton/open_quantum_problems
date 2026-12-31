@@ -54,7 +54,7 @@ export const LEAN_FORMULATIONS = {
   N1: [
     { label: "Formal Conjectures · existence of a SIC-POVM in every positive dimension", url: `${formalConjectures}/OpenQuantumProblems/23.lean` },
     { label: "Māris Ozols · existence in every positive dimension, formulated with rank-one projectors", url: "https://github.com/marozols/SIC-existence/blob/91e3a438beb8dd4f580fd56195479981f0db49bd/MainResults.lean" },
-    { label: "Hertaspace · the Formal Conjectures existence statement in a separate proof repository", url: "https://github.com/Hertaspace/sic-povm-lean/blob/0f4ec7ea0970657d11dbbf8a1917e95de820aac1/SICLean/Solution.lean" },
+    { label: "Hertaspace · the Formal Conjectures existence statement in a separate proof repository (release v1.1)", url: "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean" },
   ],
   N2: [
     { label: "Formal Conjectures · maximum number of mutually unbiased bases in dimension six", url: `${formalConjectures}/OpenQuantumProblems/13.lean` },
