@@ -149,6 +149,8 @@ Contributors are invited, if they wish, to say how they want to appear on the [C
 - Kirill Romashov ([rkvrkvrkv](https://github.com/rkvrkvrkv)): computer-assisted enclosure of the CHSH threshold for single-copy singlet extraction, N8 ([#232](https://github.com/jpbruneton/open_quantum_problems/issues/232)).
 - Victor Amin ([vamin](https://github.com/vamin)): Kohn–Sham representability for strictly bound molecules, with integer and fractional electron numbers, M20 ([#233](https://github.com/jpbruneton/open_quantum_problems/issues/233)).
 - Amos Jay Maley ([somamaley-ux](https://github.com/somamaley-ux)): computer-assisted proofs that the I3322 maximum is 1/4 up to local dimension ten, N5 ([#234](https://github.com/jpbruneton/open_quantum_problems/issues/234), [#235](https://github.com/jpbruneton/open_quantum_problems/issues/235), [#236](https://github.com/jpbruneton/open_quantum_problems/issues/236), [#239](https://github.com/jpbruneton/open_quantum_problems/issues/239), [#240](https://github.com/jpbruneton/open_quantum_problems/issues/240)).
+- Zhaoting Ye ([LingyeNBird](https://github.com/LingyeNBird)): Lean proofs of the qubit frustration-freeness cutoffs, the exact qutrit chain cutoff 14 and the qutrit square bound 18, proposal PU2 ([#243](https://github.com/jpbruneton/open_quantum_problems/issues/243)).
+- [trzstony](https://github.com/trzstony): Zhao and Yu's proof of Yang's even bound for growing cuts, B26 ([#244](https://github.com/jpbruneton/open_quantum_problems/issues/244)).
 
 ### Data layout
 

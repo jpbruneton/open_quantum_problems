@@ -131,26 +131,34 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 27 December: issue #225 (A60 progress: uniform average mixing on every cycle, Quantum4242; status and badge unchanged) and the 26 December update of issue #205 (C11: three-word optimality, q5 < 0.221493956, degree-two constant 1/250000).
   // 29 December: issues #227 (N15, Yang's earlier argument, with Zhang's general proof first), #228 (F16 certified few-photon bounds), #229 (E14 AME(15,24)) and #231 (C11 lower bound 0.2214481322), #230 (E28) declined; Palomar, Hexagon, Physics Commons and the watched repositories since 26 December: E22 claimed solved and Lean verified (Bogner, sqrt-CDS, build not rerun); M15 claimed solved, negative, no badge; B4 improved; progress on 22 other entries.
   // 30 December: issues #232 (N8, Romashov), #242 (B28, Kuprel: the first zero lies below 0.47, Lean, no badge, status unchanged), #233 (M20, Amin), #234-#236, #239, #240 (N5, Maley, I3322 in dimensions 5-10), #237 (C11, Aharodni) and #241 (N6, Yang), all progress; the arXiv listing of 30 December with replacements (math.CO screened from today), Palomar, Hexagon, Physics Commons and the watched repositories: E39 claimed solved (negative, Sen-Lami-Rubboli) and C18 claimed solved (Yi Yu, Theorem M), no badge; M15 re-anchored on Jiang-Liu's nine-proton counterexample; progress on 26 other entries, with earlier F19 results now credited.
-  assert.equal(LITERATURE_UPDATE.date, "2026-12-30");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["E39", "C18", "N6", "N5", "N8", "C11", "M20", "M15", "N4", "A36", "M1", "F19", "E19", "B29", "F22", "A60", "N7", "E9", "E23", "E27", "C1", "C16", "C25", "B21", "A57", "A11", "F3", "F16", "O10", "B28"]);
+  // 31 December: issues #243 (proposal PU2, Ye: qubit cutoffs 4 and 3 in Lean, exact qutrit chain cutoff 14, qutrit squares at least 18; Wakaura's and Stone's earlier results credited) and #244 (B26, Zhao and Yu: growing even cuts with the middle half-degree at most quadratic in the smallest), both progress; B26 brought up to date with Nie's later versions and Zhang-Cui's later notes.
+  assert.equal(LITERATURE_UPDATE.date, "2026-12-31");
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["B26"]);
+  assert.ok(getProblem("B26").provenance.some((x) => x.url?.endsWith("/issues/244")) && getProblem("B26").status === "improved", "B26: #244 recorded as progress");
+  {
+    const pu2 = loadApp("app/data/proposals.js").PROPOSALS.flatMap((g) => g.items).find((x) => x.key === "PU2");
+    assert.ok(pu2.why.includes("/issues/243") && pu2.why.includes("deeptell-inc/ff-cutoff-square-lattice") && pu2.why.includes("blakestone-x/math") && !pu2.status, "PU2: #243 recorded as progress with Wakaura and Stone credited");
+  }
+  assert.equal(LITERATURE_UPDATES[1].date, "2026-12-30");
+  assert.deepEqual(LITERATURE_UPDATES[1].ids, ["E39", "C18", "N6", "N5", "N8", "C11", "M20", "M15", "N4", "A36", "M1", "F19", "E19", "B29", "F22", "A60", "N7", "E9", "E23", "E27", "C1", "C16", "C25", "B21", "A57", "A11", "F3", "F16", "O10", "B28"]);
   for (const [id, n] of [["N8", 232], ["M20", 233], ["N5", 240], ["C11", 237], ["N6", 241], ["B28", 242]]) assert.ok(JSON.stringify(getProblem(id)).includes(`/issues/${n}`), `${id}: issue #${n} recorded`);
   assert.ok(getProblem("E39").status === "claimed-solved" && !getProblem("E39").lean, "E39: claimed solved, no badge");
   assert.ok(getProblem("C18").status === "claimed-solved" && !getProblem("C18").lean, "C18: claimed solved, no badge");
   assert.ok(getProblem("M15").evidence.some((e) => e.role === "claimed-solution" && e.url.includes("2612.01926")), "M15: Jiang-Liu nine-proton counterexample");
   assert.equal(getProblem("M20").status, "improved", "M20: #233 recorded as progress");
   assert.ok(!JSON.stringify(PROBLEMS).includes("/issues/238"), "#238 withdrawn by its author, not cited");
-  assert.equal(LITERATURE_UPDATES[1].date, "2026-12-29");
-  assert.deepEqual(LITERATURE_UPDATES[1].ids, ["E22", "M15", "B4", "C11", "N15", "E14", "F16", "N17", "B26", "A60", "E19", "E35", "C12", "C23", "A48", "B1", "B14", "B27", "C5", "C16", "E1", "M5", "M19", "N24", "O10", "M4", "M2", "N6", "N5", "N1", "O6", "A29", "E20", "E31", "G6"]);
+  assert.equal(LITERATURE_UPDATES[2].date, "2026-12-29");
+  assert.deepEqual(LITERATURE_UPDATES[2].ids, ["E22", "M15", "B4", "C11", "N15", "E14", "F16", "N17", "B26", "A60", "E19", "E35", "C12", "C23", "A48", "B1", "B14", "B27", "C5", "C16", "E1", "M5", "M19", "N24", "O10", "M4", "M2", "N6", "N5", "N1", "O6", "A29", "E20", "E31", "G6"]);
   for (const [id, n] of [["N15", 227], ["F16", 228], ["E14", 229], ["C11", 231]]) assert.ok(getProblem(id).provenance.some((item) => item.url?.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
   assert.ok(getProblem("E22").status === "claimed-solved" && getProblem("E22").lean?.url.includes("37edfaced1acb1d52d74996767aa7fc4be917118") && /build was not rerun here/.test(getProblem("E22").lean.note), "E22: claimed solved, Lean verified, build not rerun");
   assert.ok(getProblem("M15").status === "claimed-solved" && !getProblem("M15").lean, "M15: claimed solved, no badge");
   assert.equal(getProblem("B4").status, "improved");
   assert.ok(!JSON.stringify(getProblem("E28")).includes("/issues/230"), "E28: #230 declined");
-  assert.equal(LITERATURE_UPDATES[2].date, "2026-12-27");
-  assert.deepEqual(LITERATURE_UPDATES[2].ids, ["A60", "C11", "N15"]);
+  assert.equal(LITERATURE_UPDATES[3].date, "2026-12-27");
+  assert.deepEqual(LITERATURE_UPDATES[3].ids, ["A60", "C11", "N15"]);
   assert.ok(getProblem("A60").status === "claimed-solved" && getProblem("A60").lean && getProblem("A60").provenance.some((x) => x.url?.endsWith("/issues/225")), "A60: #225 recorded, status and badge unchanged");
-  assert.equal(LITERATURE_UPDATES[3].date, "2026-12-26");
-  assert.deepEqual(LITERATURE_UPDATES[3].ids, ["N14", "N18", "G6", "N15", "M14", "E18", "E32", "E36", "N23", "C24", "F17", "O12", "A61", "A62", "E14", "N22", "N12", "B26", "A40", "N13", "N11", "N5", "E6", "E13", "E16", "E17", "E19", "E25", "E37", "C1", "M1", "M2", "M6", "M13", "M17", "B10", "B14", "B16", "QF1", "QF8", "A6", "A11", "A12", "A42", "A53", "U1", "F3", "F4", "QG6"]);
+  assert.equal(LITERATURE_UPDATES[4].date, "2026-12-26");
+  assert.deepEqual(LITERATURE_UPDATES[4].ids, ["N14", "N18", "G6", "N15", "M14", "E18", "E32", "E36", "N23", "C24", "F17", "O12", "A61", "A62", "E14", "N22", "N12", "B26", "A40", "N13", "N11", "N5", "E6", "E13", "E16", "E17", "E19", "E25", "E37", "C1", "M1", "M2", "M6", "M13", "M17", "B10", "B14", "B16", "QF1", "QF8", "A6", "A11", "A12", "A42", "A53", "U1", "F3", "F4", "QG6"]);
   for (const [id, n] of [["M14", 211], ["E32", 212], ["N23", 213], ["E36", 214], ["E14", 216], ["N14", 217], ["N18", 222], ["N22", 218], ["N11", 223], ["N15", 224], ["C24", 219], ["F17", 220], ["O12", 221]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
   for (const [id, commit] of [["M14", "ebb9968ecf611255464786fae9cdf7214ed09093"], ["E32", "42f9915771facbd82915d371811617c074f6347f"], ["N23", "8afda7aab96b4b56b974c49845e38ffeff469715"], ["E36", "21715e91cc8955c40a0bb4e71c49a7ef3a774a6a"], ["C24", "d1830acbfd0310c01cd5891875596ade60c889b3"], ["F17", "907e12dd67613e6b8870f5d15fe4cb883dc07109"], ["O12", "159ef72b85a033955505732594344b16b974a61c"]]) {
     const p = getProblem(id);
@@ -182,7 +190,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   for (const [id, n] of [["N16", 197], ["A43", 191], ["A57", 193], ["G2", 194], ["G2", 195], ["B26", 196], ["B28", 198], ["E14", 199], ["B26", 200], ["A40", 201]]) assert.ok(getProblem(id).provenance.some((item) => item.url.includes(`/issues/${n}`)), `${id}: provenance of issue #${n}`);
   for (const id of ["B26", "A40"]) assert.equal(getProblem(id).status, "improved", `${id}: still improved after #200/#201`);
   assert.ok(getProblem("A40").evidence.some((e) => e.url.includes("DTitovAI")) && !JSON.stringify(getProblem("A40")).includes("issues/534"), "A40: Titov cited, Hernandez #534 (needs-changes) not cited");
-  assert.ok(getProblem("B26").residual.includes("(5,14,24)") && !getProblem("B26").residual.includes("(5,10,16)"), "B26: residual follows #200");
+  assert.ok(getProblem("B26").residual.includes("(7,22,30)") && !getProblem("B26").residual.includes("(5,14,24)") && !getProblem("B26").residual.includes("(5,10,16)"), "B26: residual follows #200 and the 31 December update (Nie v6.0, Zhang-Cui)");
   assert.ok(getProblem("N12").evidence.some((e) => e.url.includes("2612.05797v1")), "N12: Wildberger's earlier Lean bound");
   for (const id of ["A43", "N7", "N16"]) assert.ok(!JSON.stringify(getProblem(id)).includes("gjf-web"), `${id}: Gu's repository not cited`);
   const december22 = LITERATURE_UPDATES.find((update) => update.date === "2026-12-22");

@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-30";
+export const CONTRIBUTIONS_UPDATED = "2026-12-31";
 
 export const CONTRIBUTORS = [
   {
@@ -1913,6 +1913,23 @@ export const CONTRIBUTORS = [
         ai: "ChatGPT 6.3 assisted with the development of the operator inequalities and stationary comparisons, the search for and testing of exact certificates and counterexamples, the design of the exact-arithmetic checks, the review of case coverage, and the writing and typesetting of the five preprints.",
         url: "https://doi.org/10.5281/zenodo.25768838",
         reportDate: "2026-12-30",
+      },
+    ],
+  },
+  {
+    name: "trzstony",
+    login: "trzstony",
+    about: "Submitted the preprint of Tianrun Zhao and Nengkun Yu listed below.",
+    items: [
+      {
+        entry: "B26", issue: 244, date: "2026-12-30", role: "progress",
+        title: "Yang's even bound for growing cuts with a quadratic middle half-degree",
+        summary: "For even K, N, M with sorted half-degrees r ≤ s ≤ t: for every C there is a threshold R(C), not explicit, such that Yang's value holds when r ≥ R(C) and s ≤ C r², with paired maximizers; this covers every sufficiently large proportional even cut. Odd cuts and individual small cases are not treated.",
+        review: "The 33-page manuscript (Zhao and Yu, v1 at commit ae3e058, checksums verified) was read in full. The reduction to the normalization of B26 was checked, the exact identities between Yang's values were recomputed and two auxiliary bounds were tested numerically in small cases; the analytic estimates of Sections 4, 5 and 7 were followed in outline only. No earlier result in this range was found.",
+        lean: "No Lean formalization.",
+        ai: "OpenAI models were used extensively for literature searches, mathematical discovery, proof development, drafting and error analysis (ChatGPT Pro and Codex, in the Danus and Pharos workflows); Codex reconstructed the proof, checked the translation to B26 and prepared the LaTeX; sixteen AI reviews, which can share errors; no formal certificate or human referee report.",
+        url: "https://github.com/trzstony/yang-even-cuts/blob/ae3e05813f4f85a5acfa89bbccd01700586a9d64/Yang-B26.pdf",
+        reportDate: "2026-12-31",
       },
     ],
   },

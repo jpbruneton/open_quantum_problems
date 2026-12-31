@@ -1063,3 +1063,9 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 | Delsarte et Goethals, « Unrestricted codes with the Golay parameters are unique », Discrete Math. 12 (1975), 211–224 | revue, non lu | E14 | Soutiendrait l'étape « support au moins 761 dans toute base produit » de la note FS-01 de Ware (wareshubham/AME-11-3) sur AME(11,3) ; ligne d'E14 écrite sans cette étape. Non citée. | |
 | Haycraft, SSRN 7607180 (référence vue sur Crossref) | SSRN renvoie 403, aucune copie libre trouvée ; seul le résumé Crossref a été vu | M20 | Soutiendrait « la densité du contre-exemple d'OpenAI est représentable par une fonction ordinaire hors de L^{3/2}+L^∞ ». Non citée. | |
 | Winda, revue *J. Linear Topol. Algebra* 14 (2025), doi:10.71483/JLTA.2025.1217080 (Crossref ne connaît pas ce DOI) | page bloquée (403, anti-robot), non lu | E35 | Une application 2-positive indécomposable M3→M4, qui contredirait l'affirmation M_PPT(3,4) = 2 de Runze Zhang (a22886/PPT-Schmidt-bound). Non citée. | |
+
+## TODO mainteneur, 31 décembre 2026 : PU2 (issue #243), article de Wakaura non public
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+|---|---|---|---|---|
+| H. Wakaura, « Frustration-freeness cutoff on the square lattice: The value for qubits and a lower bound for qutrits » (article accompagnant le dépôt `deeptell-inc/ff-cutoff-square-lattice`, commit `f61f668b63f743c8f79659582464dbd7f1aa0e52`, 10–11 décembre 2026) | introuvable (ni arXiv, ni Zenodo, ni Hexagon, ni Physics Commons) ; seuls le dépôt de données, les certificats et les noms des énoncés Lean ont été lus | PU2 | preuve du seuil 4 pour les carrés ouverts de qubits et des bornes inférieures qutrit 14 (chaînes) et 17 (carrés), dont l'annexe C (bornes supérieures conditionnelles) ; le dépôt est cité comme dépôt de données, pas l'article | |
