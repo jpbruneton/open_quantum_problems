@@ -3,6 +3,35 @@
 
 export const NEW_RESEARCH_NOTES = [
   {
+    title: "A low-temperature sign bound for the high-field coefficients of the square-lattice Ising model",
+    meta: "Research note · square lattice · 1 January 2027",
+    updated: "2027-01-01",
+    pdf: "/research/ising-square-positivity.pdf?v=2027-01-01",
+    dossier: "https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/ising-square-positivity",
+    summary: "A single connected cluster of reversed spins contributes positively to the pressure. Can the other terms in the logarithm reverse its sign? The note gives a temperature range for every order n by counting ways to cut a connected cluster into two pieces.",
+    result: "For u = exp(−4K) and n u ≤ 2⁻¹⁶, the coefficient of exp(−2nH) differs from its single-cluster contribution by less than one tenth of that contribution. The proof also gives a complex sector without zeros. Both ranges shrink with n. A separate integer check on the supplied 36 polynomials certifies 630 simple roots in (1/4, 1) and strict interlacing. Positivity at every order throughout the ordered phase remains open. AI-assisted work, awaiting independent review.",
+    refs: [
+      { label: "Zhang, Positivity of the high-field expansion of the Ising model on the Bethe lattice (2026)", url: "https://zenodo.org/records/25534819", note: "Theorem 1 treats the Bethe lattice. Section 5.4 gives square-lattice checks through order 28." },
+      { label: "Butera & Pernici, Ising low-temperature polynomials and hard-sphere gases on cubic lattices of general dimension (2015)", arxiv: "https://arxiv.org/abs/1510.06172v1", note: "Coefficient conventions, endpoint identities and the range of powers." },
+      { label: "Meissner et al., Ising Model with a Magnetic Field (2023)", doi: "https://doi.org/10.1007/s10955-023-03161-z", note: "A related field expansion in different variables." },
+      { label: "Li, Li, Qi & Sun, An exact solution to the three-dimensional Ising model: the arithmetic construction (2026), Appendix E", arxiv: "https://arxiv.org/abs/2612.31314v1", note: "Reduction of the magnetic coefficients to the square lattice." },
+    ],
+  },
+  {
+    title: "Sharp stability of the cubic Ising pressure from high-field data",
+    meta: "Research note · simple cubic lattice · 1 January 2027",
+    updated: "2027-01-01",
+    pdf: "/research/ising-cubic-pressure.pdf?v=2027-01-01",
+    dossier: "https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/ising-cubic-pressure",
+    summary: "How far can an analytic approximation to the pressure of a cubic Ising magnet miss at zero field if it fits high-field data? The note compares a physical magnet with any approximation satisfying the magnetization bounds of Li, Li, Qi and Sun.",
+    result: "For error at most δ on a fixed fugacity disk of radius r, the largest zero-field discrepancy over couplings and admissible approximations is asymptotic to log(1/r) log(2) / log(1/δ). With m − 1 exact coefficients it is asymptotic to log(2)/m. The earlier polynomial estimator also gives a certified finite bound of 0.963/m. AI-assisted work, awaiting independent review.",
+    refs: [
+      { label: "Li, Li, Qi & Sun, An exact solution to the three-dimensional Ising model: the arithmetic construction (2026)", arxiv: "https://arxiv.org/abs/2612.31314v1", note: "Theorem 6.4 gives the earlier stability estimate. Appendix A supplies the finite-box method." },
+      { label: "Shmalo, The cubic Ising pressure: determinants, weakly coupled planes and a certified expansion (2026)", url: "https://zenodo.org/records/25201154", note: "Section 4.2 gives the Chebyshev bound." },
+      { label: "Titov, A uniform zero-field pressure bracket and a positive polynomial series that detects the Ising transition (2026)", url: "https://github.com/DTitovAI/physics-commons-research/blob/a7541ad0efada1688746e6901b6338c34056e8db/pc-625-windows/proof.md", note: "Sections 3 and 5 give the field bound and the leading bias." },
+    ],
+  },
+  {
     title: "A shared bit for three children: two quantum networks with intermediate latents",
     meta: "Research note · equality of closures for a common binary output, partial answer · 12 December 2026",
     updated: "2026-12-12",

@@ -13,6 +13,8 @@ All new exploratory research, intermediate calculations, and prior-art audits be
 
 ## Entries
 
+- [A low-temperature sign bound for the high-field coefficients of the square-lattice Ising model](entries/ising-square-positivity/README.md)
+- [Sharp stability of the cubic Ising pressure from high-field data](entries/ising-cubic-pressure/README.md)
 - [Kirkwood–Dirac positivity for finite abelian groups](entries/kd-z3x3/README.md)
 - [The five mutually unbiased bases of a ququart: at least seven bits of entropy](entries/complete-mub-entropy-ququart/README.md)
 - [Real three-qubit states need at most three CZ gates](entries/real-three-qubit-states-three-cz/README.md)

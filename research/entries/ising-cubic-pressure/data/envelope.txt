@@ -1,0 +1,2 @@
+Sine minorant verified on all 9 subintervals.
+Integrated saving, rounded down in units of 10^-12: 37765787907

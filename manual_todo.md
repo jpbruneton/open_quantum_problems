@@ -1,5 +1,14 @@
 # Références à trouver à la main
 
+## Ising carré, note du 1er janvier 2027
+
+| Référence à obtenir | Fiche | Point à vérifier |
+| --- | --- | --- |
+| C. K. Majumdar, [Numerical determination of the critical isotherm of the ferromagnetic Ising model](https://doi.org/10.1103/PhysRevB.10.2857), Phys. Rev. B 10, 2857 (1974) | ising-square-positivity | Antécédent numérique signalé par Zhang. Relever les ordres et les réseaux traités. |
+| J. D. Bessis, J. M. Drouffe et P. Moussa, [Positivity constraints for the Ising ferromagnetic model](https://doi.org/10.1088/0305-4470/9/12/015), J. Phys. A 9, 2105 (1976) | ising-square-positivity | Distinguer les tests de positivité sur les réseaux réguliers et le résultat discuté par Zhang pour l’arbre. Vérifier la portée en ordre et en température. |
+| D. S. Gaunt, [Behaviour of the Mayer cluster sums, bₙ, for the Ising lattice-gas](https://doi.org/10.1088/0305-4470/11/10/017), J. Phys. A 11, 1991 (1978) | ising-square-positivity | Résumé lu, PDF payant. Le décompte de n−1 zéros physiques était déjà signalé. Vérifier les ordres, l'entrelacement et les éventuelles bornes de signe. |
+| D. S. Gaunt, [Scaling theory for the zeros of the Mayer cluster sums for the Ising lattice-gas](https://doi.org/10.1016/0097-8485%2890%2980035-Z), Computers & Chemistry 14, 295–298 (1990) | ising-square-positivity | Résumé consulté. Distinguer les conclusions numériques et les hypothèses d'échelle des résultats rigoureux avant diffusion. |
+
 ## Fiches nouvelles du 20 novembre 2026 : manuscrit non public
 
 | Référence à obtenir | Fiche | Point à vérifier |

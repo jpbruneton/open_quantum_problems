@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{15374D}
+\definecolor{teal}{HTML}{006869}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sech}{sech}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\newcommand{\banner}[2]{\markright{\color{navy}\small OPEN QUANTUM PROBLEMS\quad / \quad #1}
+{\color{teal}\small\bfseries RESEARCH NOTE\quad / \quad 1 JANUARY 2027}\par
+\vspace{4pt}{\color{navy}\LARGE\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{4pt}
+{\small Research led by Jean-Philippe Bruneton \quad $\cdot$ \quad AI-assisted research note}\par\vspace{4pt}
+{\color{teal}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\secname}[1]{\section*{\color{navy}#1}}
+\linespread{1.10}
+\begin{document}
+
+\banner{Square-lattice Ising coefficients}{A low-temperature sign bound for the high-field coefficients of the square-lattice Ising model}
+
+\textbf{Abstract.} In a strong magnetic field most spins point in the same direction. Grouping the reversed spins into connected clusters gives positive weights, but the pressure involves a logarithm and the resulting terms can cancel. We bound these cancellations at every order on the square lattice. At order $n$ and reduced coupling $K$, the connected clusters alone give the coefficient to within a tenth of their total weight whenever $n e^{-4K}\le2^{-16}$. The proof counts how many ways two clusters can touch and how many cuts undo the contact. It also gives a complex sector free of zeros. A separate exact calculation tests 36 coefficient polynomials.
+
+\secname{1. Introduction}
+How large a group of reversed spins can we study before the exclusion between smaller groups changes the sign of a pressure coefficient? On the square lattice a compact group breaks relatively few bonds. At low temperature this gives it an advantage over several smaller groups. To turn this observation into a sign estimate, we need to control how many smaller groups can contribute. We do so by moving two groups into contact and bounding the number of ways to separate them again.
+
+Take spins $\sigma_i=\pm1$ with exponent $K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+H\sum_i\sigma_i$, counting each nearest-neighbour bond once. The reduced coupling $K$ and field $H$ are positive. Put $u=e^{-4K}$ and $z=e^{-2H}$. The pressure, the infinite-volume log partition function per site, has high-field expansion
+\[
+ p=2K+H+\sum_{n\ge1} b_n(u)z^n .
+\]
+In a box with exterior spins fixed up, a set $S$ of reversed spins has weight $z^{|S|}u^{p(S)}$ relative to the all-up state. Here $p(S)=|\partial S|/2$ is half the number of bonds leaving $S$. Let $\mathcal A_n$ consist of connected sets of $n$ sites up to translation. Nearest neighbours define connectivity. We keep distinct orientations and write
+\[
+ A_n(u)=\sum_{A\in\mathcal A_n} u^{p(A)} .
+\]
+For two sites the horizontal and vertical pairs give $A_2=2u^3$. Two isolated spins cannot coincide or be neighbours. The five forbidden displacements, divided by two for the ordering, give $b_2=2u^3-5u^4/2$. The theorem controls the analogue of this correction for every $n$.
+
+\newpage
+\secname{2. Sign, zeros and earlier results}
+\begin{theorem}
+For every $n\ge1$ and $0<u\le2^{-16}/n$,
+\[
+ \boxed{\quad |b_n(u)-A_n(u)|<A_n(u)/10,\qquad b_n(u)>0 .\quad}
+\]
+Moreover $b_n(u)/A_n(u)\to1$ along any sequence with $n\to\infty$ and $nu\to0$. For complex $u$, writing $p_0=\lceil 2\sqrt n\rceil$, we have
+\[
+ b_n(u)\ne0\qquad\text{if}\qquad
+ 0<|u|\le2^{-16}/n,\quad |\arg u|\le 2\pi/(21p_0).
+\]
+\end{theorem}
+Thus at fixed $K$ the estimate controls orders up to $\lfloor e^{4K}/65536\rfloor$. The question of positivity at every order for a fixed temperature in the ordered phase remains open.
+
+\textbf{Related work.} The coefficient $b_n$ is $L_n^{(1/2)}$ in the convention of Butera and Pernici \cite[Eq.~(2)]{bp}. They relate the highest power $u^{2n}$ to the gas with nearest-neighbour exclusion and identify the lowest power by maximizing the number of internal bonds \cite[Appendices A0 and A1]{bp}. We compare the sum over connected sets with the entire coefficient, including the intervening powers.
+
+Meissner et al.\ \cite[Eq.~(16)]{meissner} group the magnetic expansion of the partition function per site in a different variable. Taking a logarithm is essential for the sign question here. Li et al.\ \cite[Appendix E]{li} recover the square lattice by decoupling planes in the cubic model. In their notation $G_n^{(2)}(u,u)=-n b_n(u)$. Their coefficientwise reduction also identifies the thermodynamic series for positive field.
+
+Zhang \cite[Theorem 1]{zhang} proves positivity at and below the critical temperature on the Bethe lattice. His contour argument uses the tree recursion. For the square lattice he verifies positivity through order 28 on $0<u\le0.1716$ and asks for a proof at every order \cite[Sec.~5.4]{zhang}. The numerical history of the zeros is reviewed in his introduction. Theorem 1 covers unbounded orders on a shrinking interval. Section 6 reports a separate finite result on a wider interval.
+
+\textbf{Geometry.} A connected set of width $w$ and height $h$, counted in sites, has half-perimeter at least $w+h$ by projection. Hence $p(A)\ge p_0$ when $|A|=n$. Start with a rectangle of sides $\lfloor p_0/2\rfloor,\lceil p_0/2\rceil$. Its excess area over $n$ is smaller than the shorter side by minimality of $p_0$. Removing that many sites from one end of an outer row preserves the half-perimeter. In particular $A_n(u)\ge u^{p_0}$ for positive $u$.
+
+\newpage
+\secname{3. Trees and contact positions}
+Two clusters are incompatible if they overlap or are adjacent. Let $D(A,B)$ count translations of $B$ incompatible with a fixed $A$. At fixed $n$, put $P=\sum_i p(A_i)$ for a list of clusters of total area $n$. Then
+\[
+ |b_n-A_n|\le \sum_{k=2}^n\frac1{k!}\sum_{T}
+ \sum_{|A_1|+\cdots+|A_k|=n}
+ u^P\prod_{ij\in T}D(A_i,A_j),                                      \tag{1}
+\]
+where $T$ runs over trees on the labels $1,\ldots,k$ and each $A_i$ ranges over translation classes. We first use real $u>0$. The same majorant at $|u|$ bounds the absolute correction for complex $u$.
+
+To see this, decompose a flipped set into its components. Sum over labelled placements with the factor $1/k!$ and multiply by $1-\mathbf1_{\rm incompatible}$ for each pair, allowing repetitions before multiplication. Expanding these factors gives graphs. Factoring graphs into connected components shows that the logarithm retains exactly the connected graphs with sign $(-1)^{|E|}$.
+
+For fixed placements, order the incompatibility edges and group connected spanning subgraphs by their Kruskal tree. For a given tree the optional edges are those larger than every edge on their tree path. Each subset is allowed, so the signed sum in a group has modulus at most one. For each tree the relative displacements on its edges are independent. At fixed order the diameter is bounded, so the number of placements of a common translate divided by box volume tends to one. This proves (1), including for any restriction on $P$.
+
+Put $B_0=8p_0\le20\sqrt n$. The last bound follows by rounding for $n\ge4$ and checking $n=1,2,3$ directly.
+
+\textbf{The contact average.} First restrict (1) to $P<B_0$. Take a leaf $B$ with parent $A$. The displacement set for overlap is $S=A-B$ and its outer vertex boundary $T_0$ is exactly the set of contacts without overlap. If $W,H'$ are the dimensions of $S$, both projections are integer intervals since $S$ is connected. Each length is the sum of the corresponding lengths of $A$ and $B$ minus one, so $W+H'\le p(A)+p(B)-2$. Each row, and separately each column, provides two distinct exterior points. Hence
+\[
+ \frac{D(A,B)}{|T_0|}=1+\frac{|S|}{|T_0|}
+ \le 1+\frac{\min(W,H')}{2}
+ \le 1+\frac{p(A)+p(B)-2}{4}\le 3B_0/8.
+\]
+Here $p(A)+p(B)\ge4$. Bound the leaf factor by $(3B_0/8)\sum_{t\in T_0}1$. Each term produces $\Gamma=A\cup(B+t)$ of unchanged total area. If $r$ edges join the parts, $p(A)+p(B)=p(\Gamma)+r$. Replacing $A$ by $\Gamma$ only increases every remaining incident displacement count.
+
+\newpage
+\secname{4. Counting cuts}
+\textbf{Inverting a merger.} Given $\Gamma$, a preimage $(A,B,t)$ is fixed by an ordered partition of $\Gamma$ into two connected parts. With $r$ joining edges, remove $r-1$ of them. The last is a bridge. In the graph induced by $\Gamma$ with $s$ edges removed there are at most $6(p(\Gamma)+s)$ bridges. For a horizontal bridge inspect the square above it, and for a vertical one inspect the square to its right. At least one of the other three edges is missing. A missing lateral edge gives a missing incidence at a vertex of $\Gamma$. Each of the $2p(\Gamma)+2s$ missing incidences accounts for at most two bridges. With both lateral edges present the opposite edge must have been deleted, accounting for at most two bridges per deletion.
+
+The last cut fixes the components up to their order. There are at most $2n$ edges before deletion. Thus at fixed $r$ the number of preimages is at most
+$12(p(\Gamma)+r-1)\binom{2n}{r-1}$. Each carries an extra $u^r$. With $x=2nu\le2^{-15}$ the sum is at most
+\[
+ 12u\left(\frac{p(\Gamma)}{1-x}+\frac{x}{(1-x)^2}\right)
+ \le 13u p(\Gamma).
+\]
+\begin{center}
+\setlength{\unitlength}{1pt}
+\newcommand{\cellA}{\color{navy}\framebox(20,20){\small $A$}}
+\newcommand{\cellB}{\color{teal}\framebox(20,20){\small $B$}}
+\begin{picture}(320,74)
+\put(40,34){\cellA}\put(60,34){\cellA}\put(80,34){\cellB}\put(100,34){\cellB}
+\put(220,24){\cellA}\put(240,24){\cellA}\put(220,44){\cellB}\put(240,44){\cellB}
+\put(0,3){\makebox(160,15){$r=1,\quad p(\Gamma)=5$}}
+\put(160,3){\makebox(160,15){$r=2,\quad p(\Gamma)=4$}}
+\end{picture}
+
+{\small Two horizontal pairs have total half-perimeter six. Placing them end to end saves one unit. Stacking them saves two. The extra weight in the inverse count is respectively $u$ or $u^2$.}
+\end{center}
+
+\textbf{Iteration.} The remaining perimeter sum is still below $B_0$. Let $W(T)$ denote the inner sum of (1) with this restriction and let $T'$ be the tree after removing the leaf. Group the terms by the merged cluster and all untouched clusters. Enlarging the incident displacement sets and summing over the ordered cuts gives
+\[
+ W(T)\le(3B_0/8)(13uB_0) W(T')\le 1950nu\,W(T').
+\]
+Here the restriction on the original list may discard some cuts, so counting all of them is an upper bound. Iteration leaves a single cluster of size $n$ and weight sum at most $A_n$. The number of labelled trees is $k^{k-2}$ and $k!\ge \exp(\int_1^k\log x\,dx)=e(k/e)^k$. Summing over $k\ge2$ gives the relative bound
+\[
+ \sum_{k\ge2}\frac{k^{k-2}}{k!}(1950nu)^{k-1}
+ \le \frac{Y}{1-Y},\qquad Y=1950e\,nu .
+\]
+
+\newpage
+\secname{5. Large perimeters and the zero-free sector} The contact estimate is useful while $P$ is small. For $P\ge8p_0$ we count boundaries directly. The number of individual shapes of half-perimeter $p$ and area at most $n$ is at most $64^p(72n)^{p/2-1}$. Orient the boundary with occupied cells on the left. The balanced graph splits into $s\le p/2$ circuits. Starting each at its lexicographically least vertex and sorting by origin, encode directions and breaks in $2p$ steps with at most $64^p$ words. Fix the first origin by translation. The other $a=s-1$ origins are a multiset in at most $(p+1)(2p+1)\le3p^2$ positions for $p\ge4$. For $a>0$ the count is bounded by $[e(3p^2+a)/a]^a$, increasing in $a$. At $a=p/2-1\ge p/4$ its base is below $36p\le72n$. For $s=1$ the first origin suffices. The oriented boundary recovers the occupied cells, including holes.
+
+For $n_i=|A_i|$ and $p_i=p(A_i)$, we have $D(A_i,A_j)\le5n_i n_j$ by counting pairs of sites at distance zero or one. Summing the products over trees by the Pr\"ufer code gives a bound $5^{k-1}n^{k-2}\prod_i n_i$. Use $n_i\le p_i^2/4\le2^{p_i}$, $k\le P/2$ and at most $2^P$ ordered perimeter lists. Use these perimeter bounds on the tree product before summing over shapes, so no additional sum over sizes is needed. The shape counts supply $n^{P/2-k}$. Dropping $1/k!$, the result per $P$ is at most $(8192\sqrt n\,u)^P$, since $64\sqrt{72}\cdot4\sqrt5<8192$.
+
+This estimate includes $k=1$ with tree product one, hence also bounds the large-perimeter part of $A_n$.
+Dividing by $A_n\ge u^{p_0}$ bounds the relative tail by
+\[
+ \sum_{P\ge8p_0}(8192\sqrt n\,u^{7/8})^P
+ \le\sum_{P\ge16}(n^{-3/8}/2)^P\le 2^{-15}.
+\]
+Together with $Y\le5850/65536$ this gives a relative error below $0.1$. Both bounds vanish in the stated limit.
+
+For complex $u$ let $v=|u|$, $\theta=\arg u$ and rotate both polynomials by $e^{-9ip_0\theta/2}$. The terms of $A_n$ with $p_0\le p(A)<8p_0$ now have arguments of modulus at most $7p_0|\theta|/2\le\pi/3$. They contribute at least half their absolute weight to the real part. With $\epsilon=2^{-15}$ the remaining terms have total modulus at most $\epsilon A_n(v)$. The real part of the rotated $b_n$ is therefore at least
+\[
+ \big[(1-\epsilon)/2-\epsilon-1/10\big]A_n(v)>0 .
+\]
+This completes the proof without using a coefficient table.
+
+\newpage
+\secname{6. Finite checks and scope}
+
+\textbf{Reversing the construction.} The \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-square-positivity/checks/verify.py}{integer checker} grows every shape up to eight sites by adjoining one neighbour at a time and normalizing translations. For each ordered pair it enumerates all contact vectors and counts preimages by union and cut size. At area eight it finds 2,725 shapes and 45,020 ordered cuts. This tests the counting argument at small sizes.
+
+\textbf{Coefficient checks.} The project computed $n b_n$ through order 36 by modular finite-rectangle transfer and interpolation. An independent \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-square-positivity/checks/rectangles.py}{rectangle calculation} using integer arithmetic \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-square-positivity/data/rectangles.txt}{reproduces orders 1--20}. All 840 entries through order 28 agree with \href{https://github.com/Ailun-Zhang/3d-ising-hard-spheres/blob/4f431249aee588ab05a960cecfdca9485db8f649/data/bethe_lattice/square_lattice_polynomials.json}{Zhang's data} after multiplying row $n$ by $n$. The checker uses a recorded digest for this comparison. It also verifies the derivative at $u=1$ from \cite[Eq.~(21)]{bp} and divisibility by $(1-u)^n$ after the moment transform of \cite[Sec.~4.3]{li}, whose proof applies unchanged in two dimensions.
+
+\textbf{Root certificate.} For $n=2,\ldots,36$, remove $u^{\lceil2\sqrt n\rceil}$ from row $n$ of the \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-square-positivity/data/coefficients.json}{integer table} and call the remaining polynomial $Q$ of degree $d$. The checker verifies positivity of every coefficient of
+$4^d(1+t)^dQ(t/[4(1+t)])$ and $Q(1/4)>0$. It locates $n-1$ sign changes between $1/4$ and 1 by interlacing with the preceding row and bisection on a grid of step $2^{-40}$.
+
+To exhaust the degree, rescale to $C(z)=1000^d Q(157z/1000)$ and put $C^*(z)=z^d C(1/z)$. Recurse on $D=(c_d C-c_0 C^*)/z$, dividing out common integer factors. The tests give $|c_d|\ne|c_0|$ at every step. A unit-circle root would propagate to a nonzero constant. On the unit circle $|C|=|C^*|$, so Rouch\'e's theorem gives the number of interior roots as $1+N(D)$ for $|c_d|>|c_0|$ and $d-1-N(D)$ otherwise. It equals $d-(n-1)$ in every row. Thus all 630 indicated real roots are simple. The \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-square-positivity/data/verify.txt}{verification record} gives the outermost intervals at order 36. These results concern the supplied polynomials.
+
+\textbf{Provenance.} Fable and Astra supplied the project table. Codex developed the contact argument and the checks under the project lead's direction. The finite check assumes the input table. Independent review and priority remain open.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\bibitem{bp} P. Butera and M. Pernici, \emph{Ising low-temperature polynomials and hard-sphere gases on cubic lattices of general dimension}, \href{https://arxiv.org/abs/1510.06172v1}{arXiv:1510.06172v1} (2015).
+\bibitem{zhang} A. Zhang, \emph{Positivity of the high-field expansion of the Ising model on the Bethe lattice}, \href{https://zenodo.org/records/25534819}{Zenodo 25534819} (2026).
+\bibitem{meissner} K. A. Meissner, D. Ircha, W. Olszewski, J. Ruta and A. S{\l}apek,
+\emph{Ising Model with a Magnetic Field}, J. Stat. Phys. 190, 152 (2023),
+\href{https://doi.org/10.1007/s10955-023-03161-z}{doi:10.1007/s10955-023-03161-z}.
+\bibitem{li} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
+\emph{An exact solution to the three-dimensional Ising model: the arithmetic construction},
+\href{https://arxiv.org/abs/2612.31314v1}{arXiv:2612.31314v1} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

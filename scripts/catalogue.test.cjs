@@ -980,6 +980,27 @@ test("OQM Contributors page renders every contribution with valid entries and li
   assert.ok(render(views.AboutView).includes('Using and citing the catalogue'));
 });
 
+test("the two Ising research notes expose their sources, certificates and matching PDFs", () => {
+  const { NEW_RESEARCH_NOTES } = loadApp("app/data/research-notes.js");
+  const html = render(views.NewResearchView);
+  for (const slug of ["ising-square-positivity", "ising-cubic-pressure"]) {
+    const note = NEW_RESEARCH_NOTES.find(n => n.pdf.split("?")[0] === `/research/${slug}.pdf`);
+    assert.ok(note && html.includes(note.title), slug);
+    assert.ok(html.includes(note.dossier) && html.includes(note.pdf), slug);
+    const bundle = path.join(root, "research", "entries", slug);
+    assert.deepEqual(fs.readFileSync(path.join(bundle, "manuscript", slug + ".pdf")),
+      fs.readFileSync(path.join(root, "public", "research", slug + ".pdf")));
+    for (const script of fs.readdirSync(path.join(bundle, "checks")).filter(f => f.endsWith(".py"))) {
+      assert.ok(fs.existsSync(path.join(bundle, "data", script.replace(/\.py$/, ".txt"))), script);
+    }
+    for (const ref of note.refs) {
+      const source = ref.url || ref.arxiv || ref.doi;
+      validUrl(source, ref.label);
+      assert.ok(html.includes(`href="${source}"`), source);
+    }
+  }
+});
+
 test("robots, sitemap and llms.txt expose every public page and keep the draft trends page out", () => {
   const { ALL_PROBLEMS, CATEGORIES, LITERATURE_UPDATES } = loadApp("app/data/problems.js");
   const { PRIORITY_RECORDS } = loadApp("app/data/proposals.js");

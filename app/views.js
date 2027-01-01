@@ -1096,7 +1096,7 @@ function NewResearchView() {
                   <ul>
                     {note.refs.map((ref) => (
                       <li key={ref.label}>
-                        <span className="research-ref-label">{ref.label}</span>
+                        <span className="research-ref-label">{ref.url ? <a href={ref.url} target="_blank" rel="noreferrer">{ref.label}</a> : ref.label}</span>
                         {ref.doi && <>{" · "}<a href={ref.doi} target="_blank" rel="noreferrer">doi:{ref.doi.replace("https://doi.org/", "")}</a></>}
                         {ref.arxiv && <>{" · "}<a href={ref.arxiv} target="_blank" rel="noreferrer">arXiv:{ref.arxiv.replace("https://arxiv.org/abs/", "").replace(/v\d+$/, "")}</a></>}
                       </li>

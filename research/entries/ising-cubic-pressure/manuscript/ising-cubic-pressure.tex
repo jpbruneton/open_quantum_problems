@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{15374D}
+\definecolor{teal}{HTML}{006869}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sech}{sech}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\newcommand{\banner}[2]{\markright{\color{navy}\small OPEN QUANTUM PROBLEMS\quad / \quad #1}
+{\color{teal}\small\bfseries RESEARCH NOTE\quad / \quad 1 JANUARY 2027}\par
+\vspace{4pt}{\color{navy}\LARGE\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{4pt}
+{\small Research led by Jean-Philippe Bruneton \quad $\cdot$ \quad AI-assisted research note}\par\vspace{4pt}
+{\color{teal}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\secname}[1]{\section*{\color{navy}#1}}
+\linespread{1.10}
+\begin{document}
+
+\banner{Cubic Ising pressure}{Sharp stability of the cubic Ising pressure from high-field data}
+
+\textbf{Abstract.} A strong magnetic field makes the pressure of an Ising magnet accessible through a convergent expansion. How much can a small error there change the prediction at zero field, where the pressure can have a cusp? We determine the sharp uniform error for the simple cubic ferromagnet compared with the admissible approximations of Li, Li, Qi and Sun. For error at most $\delta$ on a fixed fugacity disk of radius $r<1$, the worst zero-field discrepancy is asymptotic to
+$\log(1/r)\log 2\,/\,\log(1/\delta)$. With the first $m-1$ coefficients fixed exactly it is asymptotic to $(\log 2)/m$. We also certify a finite bound of $0.963/m$ for the earlier polynomial estimator.
+
+\secname{1. Introduction}
+In a ferromagnet, neighbouring spins prefer to agree. A large positive field selects the up direction and makes reversed spins rare. Counting small groups of reversed spins gives the first coefficients of the pressure. At zero field both orientations compete. Recovering the pressure there requires control of all the terms one has yet to compute.
+
+We ask how far an analytic approximation can depart from the true pressure while preserving the elementary magnetization bounds and fitting the available data. The answer depends logarithmically on the precision of high-field data. Each additional exact coefficient has the same leading effect as increasing the precision by a fixed factor.
+
+Take spins $\sigma_i=\pm1$ on the simple cubic lattice with dimensionless exponent
+$K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+h\sum_i\sigma_i$, counting each nearest-neighbour bond once. Let $K\ge0$ be finite. By spin reversal we can use $h\ge0$. Write $p$ for the infinite-volume log partition function per spin and set
+\[
+ y=e^{-4K},\qquad z=e^{-2h},\qquad f_y(z)=p(K,h)-3K-h.
+\]
+We use natural logarithms. The all-up state supplies $3K+h$. The high-field expansion starts at $z=0$, and zero field corresponds to $z=1$.
+
+Following \cite[Eq.~(6.15)]{li}, call $F$ \emph{admissible} if it is holomorphic on $|z|<1$, $F(0)=0$, and its magnetization $M_F(z)=1-2zF'(z)$ satisfies
+\[
+ \Re M_F(z)\ge0\quad (|z|<1),\qquad 0\le M_F(s)\le1\quad (0<s<1).
+\]
+The radial limit $F(1)$ exists since $0\le F'(s)\le1/(2s)$ near one. The physical $f_y$ is admissible by the Lee--Yang representation \cite[Secs.~5--7]{li}.
+
+\newpage
+\secname{2. Sharp uniform stability}
+For $0<r<1$ let $\|G\|_r=\sup_{|z|\le r}|G(z)|$. In each supremum below take $0<y\le1$ and admissible $F$. Define
+\begin{align*}
+ D_r(\delta)&=\sup\{|F(1)-f_y(1)|:\ \|F-f_y\|_r\le\delta\},\\
+ E_m&=\sup\{|F(1)-f_y(1)|:\ F-f_y=O(z^m)\text{ at }0\}.
+\end{align*}
+\begin{theorem}\label{main}
+For any fixed $0<r<1$, with $m$ running over positive integers,
+\[
+ \boxed{\quad\lim_{\delta\downarrow0}\frac{\log(1/\delta)}{\log(1/r)}D_r(\delta)
+ =\lim_{m\to\infty}mE_m=\log 2.\quad}
+\]
+\end{theorem}
+For example, on the disk $r=1/10$ the leading error for accuracy $10^{-k}$ is $(\log 2)/k$. This statement concerns the limit $k\to\infty$. Section 6 gives a bound valid at finite precision.
+
+The physical reference can vary with the accuracy. The competing function need only be admissible. For instance, $H_m(z)=m^{-1}\log(1+z^m)$ has magnetization $(1-z^m)/(1+z^m)$ and vanishing coefficients below degree $m$. It differs from zero by $(\log 2)/m$ at one. Section 4 makes this example work against a physical reference at finite coupling.
+
+\textbf{Related work.} Li et al.\ \cite[Theorems 5.3, 6.1 and Corollary 7.2]{li} transform the high-field coefficients into positive moments. Their direct truncation after $m-1$ terms has error at most $\sech^{2m}(h)/\sqrt{m-1}$ for $m\ge2$, with the power sharp at zero field in the ordered phase. Their Theorem 6.4 bounds the zero-field error by $O(\log\log(1/\delta)/\log(1/\delta))$ for the layer residual $\delta$. For $r<1/32$, their contraction argument gives $\|F-f_y\|_r\le\eta+2\varepsilon$, where $\varepsilon$ measures the layer fixed-point defect and $\eta$ the error in its scalar output. Thus Theorem~\ref{main} applies with $\delta=\eta+2\varepsilon$. Conversely one may use the exact fixed point as the auxiliary layer, making $\varepsilon=0$ and $\eta=\|F-f_y\|_r$.
+
+Shmalo \cite[Sec.~4.2, after Eq.~(5)]{sh} obtains a $1/m$ interval from $m-1$ moments. Titov \cite[Secs.~3, 5]{ti} gives the field dependence and proves that the upper endpoint has leading bias $m_+(K)\log(2)/m$, uniformly in $K$, where $m_+$ is the spontaneous magnetization. Our question concerns the largest discrepancy over \emph{all} admissible continuations, including those with inexact data.
+
+\textbf{Physical input.} We use the uniform convergence proved in the opening of \cite[Sec.~5]{ti}. As $h\downarrow0$, $M_{f_y}(e^{-2h})$ converges uniformly in $y$ to the continuous function $m_+(K)$, extended by one at $y=0$. Indeed the positive-field Fourier series is continuous in $y$ by coefficient stabilization, magnetization is monotone in field, and continuity of the limiting spontaneous magnetization gives uniformity by Dini's theorem.
+
+\newpage
+\secname{3. The upper bound}
+Write $f=f_y$. For exact coefficients set $N=m$. For disk data fix $0<b<r$ and put $N=\log(1/\delta)/\log(1/b)$. We let $N$ tend to infinity. The field scale that matters is $h=x/N$. We first show that larger fields give a uniformly small tail.
+
+For $a>0$ define the disk-valued function
+\[
+ S_a(G)=\frac{M_G-a}{M_G+a}.
+\]
+The real part of $M_G$ is strictly positive by the minimum principle and $M_G(0)=1$. Set $D=S_a(F)-S_a(f)$. For exact agreement Schwarz's lemma gives $|D(z)|\le2|z|^N$. For disk data Cauchy's estimate gives
+$\|M_F-M_f\|_b\le2b\delta/(r-b)$ and hence $\|D\|_b\le4b\delta/[a(r-b)]$. The three-circles theorem, with the outer radius tending to one, gives
+\[
+ |D(z)|\le 2(C_a\delta)^{\log|z|/\log b},\qquad
+ C_a=\max\{1,2b/[a(r-b)]\},\quad b\le |z|<1.                 \tag{1}
+\]
+Thus at $z=e^{-2w/N}$ on the right half-plane, the limiting bound for each fixed $w$ is $2e^{-2\Re w}$. For real $x>0$ and $a=1$, the inverse transformation has derivative at most two on $[-1,0]$. The magnetization difference at $e^{-2x/N}$ is therefore bounded by $4C_1e^{-2x}$ on the range of (1), and by $4e^{-2x}$ in the exact case.
+
+\textbf{The limiting comparison.} Along any sequence of pairs, pass to a subsequence with $y$ convergent in $[0,1]$. By the physical input, $M_f(e^{-2x/N})$ tends to a constant $c\in[0,1]$ for every $x>0$. By normality of bounded holomorphic functions, pass to a further subsequence on which the transforms with $a=1$ of both rescaled magnetizations converge locally uniformly for $\Re w>0$. The reference limit is constant by the identity theorem. On the positive real axis both transforms lie in $[-1,0]$, so the limiting transforms cannot take the value one anywhere, by the maximum principle. Inversion gives a holomorphic limiting competitor $M(w)$ with $\Re M\ge0$ and $0\le M(x)\le1$.
+
+If $c=0$, the preceding real bound yields $M(x)\le4e^{-2x}$. A nonnegative harmonic function on the half-plane satisfies $\Re M(x)\ge\Re M(1)/x$ for $x\ge1$ by Harnack's inequality (map $1$ to the disk centre). Hence $M(1)=0$ and $M$ vanishes identically.
+
+\newpage
+If $c>0$, take $a=c$. The reference transform now tends to zero, so
+\[
+ T(w)=\frac{M(w)-c}{M(w)+c},\qquad |T(w)|\le\min(1,2e^{-2\Re w}).
+\]
+In fact $|T(w)|\le e^{-2\Re w}$. To see this, $e^{2w}T(w)$ is bounded by two and on the line $\Re w=\epsilon>0$ by $e^{2\epsilon}$. Apply the three-lines theorem between $\epsilon$ and $R$, send $R$ to infinity and then $\epsilon$ to zero. Consequently
+\[
+ c\tanh x\le M(x)\le c\coth x,\qquad
+ |M(x)-c|\le 1-\tanh x.                                      \tag{2}
+\]
+For the last inequality the smaller of $M(x)$ and $c$ is at least the larger times $\tanh x$, and both are at most one. This also covers $c=0$.
+
+Integrating the field derivative, the scaled difference $N(F(1)-f(1))$ is the integral of $M_f(e^{-2x/N})-M_F(e^{-2x/N})$ from zero to infinity. For disk data stop at $x=N\log(1/b)/2$, leaving the term $N(F(b)-f(b))$ of modulus at most $N\delta$. Extend the truncated integrand by zero. Dominated convergence and (2) bound the absolute limiting integral by
+$\int_0^\infty(1-\tanh x)\,dx=\log 2$.
+Applying this argument to sequences approaching each supremum within $N^{-2}$ proves the upper bounds, after letting $b\uparrow r$ for disk data.
+
+\secname{4. Matching examples}
+As $y\downarrow0$, $f_y$ tends to zero on compact subdisks and at one \cite[Appendix C.2]{li}. Indeed its fixed coefficients vanish and are bounded in modulus by $1/j$ at order $j$. For the endpoint, retain a spanning tree of the finite cube. Each disagreement costs a factor $\sqrt y$, so the normalized partition sum at zero field is at most $2(1+\sqrt y)^{V-1}$ on $V$ sites.
+
+For disk data set $m=\lceil\log(1/\delta)/\log(1/r)\rceil$. Then $\|H_m\|_r\le r^m/[m(1-r^m)]<\delta$ for small $\delta$. Taking $y\downarrow0$ gives $D_r(\delta)\ge(\log 2)/m$.
+
+For exact data write $f_y=-\sum_{j\ge1}g_jz^j/j$. At fixed $m\ge2$, $g_1=-y^3$ and $g_j=O(y^5)$ for $2\le j<m$. In a plus box a flipped set of size $j$ has half-boundary at least $3j^{2/3}$ \cite[Lemma G.1]{li}. Products retain this bound by subadditivity of the power, so the integer exponent is at least five for $j\ge2$.
+
+\newpage
+Put $\lambda=2\sum_{j=1}^{m-1}|g_j|$ and take $y$ small enough that $\lambda<1$. Set
+\[
+ F=(1-\lambda)H_m-\sum_{j=1}^{m-1}g_jz^j/j,\qquad
+ M_F=(1-\lambda)M_{H_m}+\lambda+2\sum_{j=1}^{m-1}g_jz^j .
+\]
+The polynomial correction in $M_F$ has modulus at most $\lambda$ and is nonpositive on $(0,1)$ since $\sum_{j=2}^{m-1}|g_j|<y^3$. Thus $F$ is admissible, agrees through order $m-1$ and tends at one to $(\log 2)/m$. For $m=1$ take $H_1$ directly. This proves $E_m\ge(\log 2)/m$ and completes Theorem~\ref{main}.
+
+\secname{5. An explicit finite-order interval}
+The limit theorem gives no threshold for its asymptotic constant. We give a separate computable bound. For $h\ge0$, $z=e^{-2h}$, use the filter of \cite{sh,ti}
+\[
+ B_m(h)=\frac{1-z^{2m}+2\sum_{j=1}^{m-1}g_j(z^j-z^{2m-j})}{(1+z^m)^2},
+ \qquad U_m(h)=\int_h^\infty(1-B_m(v))\,dv .
+\]
+\begin{theorem}
+For every admissible $G$ with coefficients $[z^j]G=-g_j/j$ for $1\le j<m$,
+\[
+ 0\le U_m(h)-G(e^{-2h})\le\frac{\min\{0.963,1-\tanh(mh)\}}m.
+\]
+In particular $E_m\le0.963/m$. Add $3K+h$ to both endpoints to recover the physical pressure interval.
+\end{theorem}
+The positive real part of $M_G$ gives an even probability measure $\rho$ on the circle with moments $g_j$ through order $m-1$. Indeed the nonnegative densities $\Re M_G(R e^{i\theta})/(2\pi)$ have mass one and cosine moments $-j[z^j]G\,R^j$. The coefficients are real by reflection. Take a weak limit as $R\uparrow1$. Summing the Fourier series gives
+\[
+ M_G(e^{-2v})=\int P_v(\theta)\,d\rho,\qquad
+ P_v(\theta)=\frac{\sinh(2v)}{\cosh(2v)-\cos\theta}\quad(v>0).
+\]
+
+\newpage
+\secname{6. Comparing two field scales}
+The filter suppresses the high Fourier modes by cancelling the denominator of $P_v$. With $w=e^{-2v}$ the geometric sum gives
+\[
+ P_v(\theta)\left(1-\frac{1+\cos(m\theta)}{1+\cosh(2mv)}\right)
+ =\frac{1-w^2}{(1+w^m)^2}\left|\sum_{j=0}^{m-1}w^j e^{ij\theta}\right|^2 .
+\]
+The coefficient of $e^{ij\theta}$ for $0\le j<m$ is $(w^j-w^{2m-j})/(1+w^m)^2$. Integrating against $\rho$ gives $B_m(v)$. Both $U_m$ and $G(e^{-2h})$ vanish at infinite field. Consequently their difference is the integral from $h$ to infinity of
+\[
+ M_G(e^{-2v})-B_m(v)=\sech^2(mv)\int P_v(\theta)\cos^2(m\theta/2)\,d\rho.
+ \tag{3}
+\]
+This recovers the earlier bound by integrating $\sech^2(mv)$. Continuity gives the endpoint $h=0$. The error is maximal there.
+
+\textbf{Unwrapping the circle.} Define $L_s(x)=s/(s^2+x^2)$ for $s>0$. Let $\nu$ on the real line be $m$ times the sum over $j\in\mathbb Z$ of the images of $\rho$ by $x=m(\theta/2+\pi j)$. Then
+\[
+ \int L_s\,d\nu=M_G(e^{-2s/m})\le1,\qquad
+ \int P_{t/m}(\theta)\cos^2(m\theta/2)\,d\rho=\int L_t(x)\cos^2 x\,d\nu .
+\]
+Indeed $m\sum_j L_s(m(\theta/2+\pi j))$ has Fourier coefficients $e^{-2|n|s/m}$ by the integral of the Cauchy kernel, so it equals $P_{s/m}$. Here $\int_{\mathbb R}L_s(x)e^{-i\xi x}\,dx=\pi e^{-s|\xi|}$ by residues. The cosine squared is unchanged by the shifts. All the sums of kernels converge absolutely.
+
+The usual estimate replaces $\cos^2 x$ by one. We majorize the product by two Cauchy kernels whose integrals are separately bounded by one. Their weights can sum to less than one because the cosine decreases away from the origin.
+
+\textbf{Finite precision.} Once Theorem 2 is proved, it also gives a numerical bound for disk data at every $m\ge1$.
+\[
+ D_r(\delta)\le\frac{0.963}{m}
+       +\delta\,\frac{r^{1-m}-1}{1-r}.
+\]
+Indeed the two errors relative to their respective upper endpoints both lie in $[0,0.963/m]$. The coefficient of $[z^j]G$ in the zero-field endpoint is
+\[
+ j\int_0^1\frac{w^{j-1}-w^{2m-j-1}}{(1+w^m)^2}\,dw\in[0,1]
+ \quad(1\le j<m).
+\]
+Cauchy's estimate bounds each coefficient discrepancy by $\delta r^{-j}$. Summing gives the additional term. This argument alone gives the logarithmic rate. The limiting comparison in Section 3 determines the sharp constant.
+
+\newpage
+\secname{7. A rational majorant}
+For $0<t<2$ define
+\[
+ b=2,\qquad a=t\sqrt{\frac{4-t^2}{4+3t^2}},\qquad
+ C=\frac{(t^2-a^2)(b^2-t^2)}{t^2(9+t^2)},\qquad
+ q(u)=\frac{Cu(9-u)}{(u+a^2)(u+b^2)} .
+\]
+Here $0<a<t<b$ and $a^2\le1$ by $4-t^2+t^4>0$.
+\begin{lemma}
+For all real $x$, $\sin^2 x\ge q(x^2)$.
+\end{lemma}
+\begin{proof}
+For $u=x^2\ge9$ the right side is nonpositive. Otherwise $9C/(a^2 b^2)=9/(9+t^2)\le1$, so it suffices to show
+\[
+ \sin^2\sqrt u\ \ge\ \frac{u(1-u/9)}{(1+u)(1+u/4)}\qquad(0\le u\le9).
+\]
+Put $S(u)=\sum_{j=0}^5(-u)^j/(2j+1)!$. The remaining alternating series begins with a positive term and decreases in magnitude, so $\sin\sqrt u/\sqrt u\ge S(u)$, with the continuous value at zero. Both $S$ and
+\[
+ \big[(1+u)(1+u/4)S(u)^2-1+u/9\big]/u
+\]
+are positive. The numerator is divisible by $u$. On each unit interval from $0$ to $9$, all Bernstein coefficients of both polynomials are strictly positive. Section 8 describes the finite rational check. Squaring proves the lemma.
+\end{proof}
+Since $q(-t^2)=1$, partial fractions cancel the original pole and give
+\[
+ L_t(x)(1-q(x^2))=A L_a(x)+B L_b(x),
+ \quad A=\frac{tCa(9+a^2)}{(t^2-a^2)(b^2-a^2)},\quad
+ B=\frac{tCb(9+b^2)}{(b^2-t^2)(b^2-a^2)}.
+\]
+Both coefficients are positive. Simplifying their sum gives
+\[
+ d(t)=1-A-B=\frac{(1-a/t)(2-t)(9-2a-at-2t)}{(9+t^2)(a+2)} .
+\]
+Thus $\int L_t\cos^2 x\,d\nu\le1-\max(0,d(t))$. Extend $d$ by zero outside $(0,2)$. In (3) substitute $t=mv$ to deduce
+\[
+ m(U_m(0)-G(1))\le 1-\int_0^2\max(0,d(t))\sech^2 t\,dt .
+\]
+The integral exceeds $0.037$, as verified next. This proves Theorem 2 since both continuations lie in the same interval.
+
+\newpage
+\secname{8. Verification and scope}
+\textbf{Polynomial check.} On $[i,i+1]$ expand each polynomial of degree $D$ from the lemma as $\sum_j c_j(u-i)^j$. Its Bernstein coefficients are
+$\sum_{j=0}^r c_j\binom rj/\binom Dj$ for $0\le r\le D$. The basis functions are nonnegative and sum to one. The \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/checks/envelope.py}{envelope checker} tests all these numbers as fractions.
+
+\textbf{Integral check.} Split $[0,2]$ into 1000 intervals $[l,r]$ of length $1/500$. The ratio $a/t$ is decreasing. Take $R$ equal to its value at $l$ rounded strictly upwards on a grid of step $10^{-8}$ by integer square root, and put $a_*=rR$. A lower bound on the positive part of $d$ is
+\[
+ \frac{(1-R)_+(2-r)(9-2a_*-a_*r-2r)_+}{(9+r^2)(a_*+2)},\qquad s_+=\max(0,s).
+\]
+Divide by the square of $\sum_{j=0}^6 r^{2j}/(2j)! + r^{14}/[14!(1-4/240)]$, an upper bound on $\cosh r$ by a geometric tail. Multiply by the interval length and round each contribution down to a multiple of $10^{-12}$. Their sum is $0.037765787907$.
+
+\textbf{Example.} The \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/checks/cubic.py}{box enumeration} uses exterior plus spins and the second differences of \cite[Appendix A]{li}. At $e^{-4K}=1/2$, $h=0$ and $m=8$ it gives
+\[
+ 0.121443 < p(K,0)-3K < 0.241819 .
+\]
+For a second test take $y=10^{-4}$ with the same $m$. The box calculation verifies the sign and size conditions on the polynomial correction in Section 4. Using $f_y(1)\le\log(1+\sqrt y)$ gives $F(1)-f_y(1)>0.076$.
+
+In the first example the lower endpoint rises by $0.037/8$ before rounding. See the \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/data/envelope.txt}{rational certificate} and \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/data/cubic.txt}{box results}. The finite constant need not be optimal.
+
+\textbf{Scope.} Theorem~\ref{main} is analytic. The scripts check the separate finite estimate and examples. The lower examples allow nonphysical competitors, so the theorem gives no lower bound for comparing two physical magnets. Codex developed the proofs and checks under the project lead's direction. Independent review and priority remain open.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{li} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
+\emph{An exact solution to the three-dimensional Ising model: the arithmetic construction},
+\href{https://arxiv.org/abs/2612.31314v1}{arXiv:2612.31314v1} (2026).
+\bibitem{sh} Y. Shmalo, \emph{The cubic Ising pressure: determinants, weakly coupled planes and a certified expansion}, \href{https://zenodo.org/records/25201154}{Zenodo 25201154} (2026).
+\bibitem{ti} D. Titov, \emph{A uniform zero-field pressure bracket and a positive polynomial series that detects the Ising transition}, \href{https://github.com/DTitovAI/physics-commons-research/blob/a7541ad0efada1688746e6901b6338c34056e8db/pc-625-windows/proof.md}{PC-625, commit a7541ad0} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

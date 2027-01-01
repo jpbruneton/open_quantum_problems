@@ -1,0 +1,2 @@
+Cutoff 12: rows 1 to 12 agree exactly (168 entries).
+Cutoff 20: rows 1 to 20 agree exactly (440 entries).

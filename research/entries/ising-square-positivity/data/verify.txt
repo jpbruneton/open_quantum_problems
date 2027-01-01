@@ -1,0 +1,15 @@
+Orders 1-28 match the recorded digest of Zhang's scaled rows.
+Independent-spin derivatives and moment divisibility through order 36.
+Relative error cap 0.0980434519345905
+area, shapes, ordered splits, maximum cut size
+2 2 4 1
+3 6 24 1
+4 19 120 2
+5 63 552 2
+6 216 2440 3
+7 760 10552 3
+8 2725 45020 4
+630 simple roots in (1/4,1) with strict interlacing.
+All remaining roots satisfy |u| < 157/1000.
+n=36, min : [283191500972/1099511627776, 283191500973/1099511627776]
+n=36, max : [1098831389220/1099511627776, 1098831389221/1099511627776]
