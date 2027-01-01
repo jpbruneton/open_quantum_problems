@@ -53,8 +53,8 @@ function validUrl(value, label) {
 }
 
 test("all 111 original IDs remain addressable; 12 additions and 10 archives are counted correctly", () => {
-  assert.equal(ALL_PROBLEMS.length, 286);
-  assert.equal(PROBLEMS.length, 276);
+  assert.equal(ALL_PROBLEMS.length, 284);
+  assert.equal(PROBLEMS.length, 274);
   assert.equal(ARCHIVED_PROBLEMS.length, 10);
   assert.equal(new Set(ALL_PROBLEMS.map((p) => p.id)).size, ALL_PROBLEMS.length);
   for (const [prefix, n] of Object.entries(originalSeries)) {
@@ -134,16 +134,15 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 31 December: issues #243 (proposal PU2, Ye: qubit cutoffs 4 and 3 in Lean, exact qutrit chain cutoff 14, qutrit squares at least 18; Wakaura's and Stone's earlier results credited) and #244 (B26, Zhao and Yu: growing even cuts with the middle half-degree at most quadratic in the smallest), both progress; B26 brought up to date with Nie's later versions and Zhang-Cui's later notes.
   // 1 January 2027: OpenAI Math Release of 31 December (vacuum-collapse series, family 390): G3 classical context (weak and strong censorship fail on an open set of asymptotically flat vacuum data), H2 adjacent progress (Lean-only smooth Cauchy-horizon crossing near AdS, no black hole claimed); singularity survey: G10 (OpenAI family 260, classical spacetime Penrose inequality claimed; Yao's two-vacuum scope counterexample) and G3 (OpenAI family 264, near-Kerr square-integrable inextendibility); no status change.
   assert.equal(LITERATURE_UPDATE.date, "2027-01-01");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["G3", "G9", "G10", "G11", "G12", "G13", "G14", "H2"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["G3", "G9", "G10", "G13", "G14", "H2"]);
   for (const [id, source, kind] of [["G13", "2605.05326v1", "preprint"], ["G14", "2509.03587v3", "published"]]) {
     const entry = getProblem(id);
     assert.equal(entry.status, "open");
     assert.equal(entry.horizon, "programme");
     assert.equal(entry.reviewedAt, LITERATURE_UPDATE.date);
     assert.ok(entry.evidence.some(e => e.url.endsWith(source) && e.kind === kind), id);
-    assert.ok(entry.relations.some(r => r.id === "G11"), id);
   }
-  for (const [id, status, source] of [["G9", "open", "/pc91569/proof.md"], ["G11", "improved", "bf15a196ed8b8aa60bece12bc5a01ac302a772c0"], ["G12", "open", "2612.20685v1"]]) {
+  for (const [id, status, source] of [["G9", "open", "/pc91569/proof.md"]]) {
     const entry = getProblem(id);
     assert.equal(entry.status, status);
     assert.equal(entry.reviewedAt, LITERATURE_UPDATE.date);
@@ -154,6 +153,8 @@ test("targeted literature updates preserve untouched review dates and expose pen
   assert.ok(getProblem("G3").refs.some((r) => r.url.includes("Square-Integrable-Connection-Near-a-Fixed-Kerr")), "G3: OpenAI near-Kerr censorship context");
   assert.ok(getProblem("H2").evidence.some((e) => e.url.includes("a2bbc6fd79ca59f967fa6599169d1e688ca75185")) && getProblem("H2").status === "open", "H2: OpenAI AdS statement as progress, status unchanged");
   assert.ok(getProblem("G3").refs.some((r) => r.url.includes("Vacuum-gravitational-collapse-I")) && getProblem("G3").status === "improved", "G3: OpenAI vacuum-collapse context");
+  // G11 and G12 of the morning of 1 January were moved the same day to the proposals PG3 and PG4 (formulations of this catalogue, maintainer's decision); G13 and G14 keep their IDs.
+  assert.ok(!getProblem("G11") && !getProblem("G12"), "G11 and G12 moved to proposals PG3 and PG4");
   assert.equal(LITERATURE_UPDATES[1].date, "2026-12-31");
   // 31 December, second part: issues #245 (G2 claimed solved, Gibson), #252 (G2, Ramirez Atienza), #246-#247 (N15, N17, N6, Yang), #248 (E14, Ge-Zang-Tian), #250 (B26, Zhao-Yu v3, with Nie v7.0-v8.0 and Zhang-Cui), #251 (M17, Maley), #253 (C24, Malkoochi, with Stone); the arXiv listing of 31 December and the sweep: PM3 claimed solved conditional on M5 (Teufel), N1 Khodaiemehr v2 (no badge), H1, M4, C6, E13, N5, C25, F19, A57, U1, B8, B10.
   assert.deepEqual(LITERATURE_UPDATES[1].ids, ["B26", "G2", "H1", "E14", "E13", "N1", "N15", "N17", "N6", "N5", "C24", "C6", "C25", "M17", "M5", "M4", "U1", "F19", "A57", "B8", "B10"]);
@@ -698,15 +699,16 @@ test("every active and archived detail view renders with valid links and Astra &
 
 test("home, all categories, filtered lists and missing-page views render", () => {
   const home = render(views.Home);
-  assert.ok(home.includes("276") && home.includes("Active entries"));
+  assert.ok(home.includes("274") && home.includes("Active entries"));
   assert.ok(home.includes(`Read the ${LITERATURE_UPDATE.label} report`));
-  for (const id of ["G11", "G12", "G13", "G14"]) assert.ok(home.includes(`href="/p/${id}"`), id);
+  for (const id of ["G13", "G14"]) assert.ok(home.includes(`href="/p/${id}"`), id);
+  for (const key of ["PG3", "PG4"]) assert.ok(home.includes(`href="/np/${key}"`), key);
   assert.ok(!home.includes("#review") && !home.includes("Powered by"));
   assert.ok(home.includes('href="/improved"'));
   assert.ok(home.includes('href="/claimed-solved"'));
   assert.ok(home.includes('href="/lean-verified"'));
   assert.ok(home.includes('See open sharp problems'));
-  assert.ok(home.includes('aria-label="See all 107 improved problems"'));
+  assert.ok(home.includes('aria-label="See all 106 improved problems"'));
   assert.ok(home.includes('aria-label="See all 97 claimed solved problems"'));
   assert.ok(home.includes('href="https://quantumlectures.org/en"'));
   assert.ok(home.includes('href="https://learnthermo.org/"'));
@@ -762,7 +764,7 @@ test("home, all categories, filtered lists and missing-page views render", () =>
       assert.ok(newProblems.includes(it.title.replace(/&/g, "&amp;")) || newProblems.includes(it.key), `${it.key}: not rendered`);
     }
   }
-  assert.equal(PROPOSAL_COUNT, 52);
+  assert.equal(PROPOSAL_COUNT, 54);
   // 14 December 2026: PM2 claimed solved (issue #123, numerical inputs are Lean hypotheses, no badge); PO4 improved (issue #124).
   const pm2 = PRIORITY_RECORDS.find((it) => it.key === "PM2");
   assert.equal(pm2.status, "claimed-solved", "PM2: Yuan's 1/120000 claim");
@@ -794,7 +796,8 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   const decisions = [...report.matchAll(/<a name="([a-z0-9]+)"><\/a>\*\*([A-Z0-9]+)\*\* \| (Keep|Withdraw)/g)];
   const withdrawn = new Set(WITHDRAWN_PROPOSALS.map(it => it.key));
   const reviewed = [...PRIORITY_RECORDS, ...SECONDARY_PROPOSALS, ...WITHDRAWN_PROPOSALS.filter(it => !it.statement), ...PROMOTED_PROPOSALS];
-  const original = reviewed.filter(it => it.batch !== PROPOSALS_EVIDENCE_REVIEW.date);
+  const original = reviewed.filter(it => it.batch !== PROPOSALS_EVIDENCE_REVIEW.date && it.batch !== "2027-01-01");
+  assert.deepEqual(reviewed.filter(it => it.batch === "2027-01-01").map(it => [it.key, it.status || "open"]), [["PG3", "improved"], ["PG4", "open"]]);
   assert.deepEqual(decisions.map(m => m[2]).sort(), original.map(it => it.key).sort());
   const current = fs.readFileSync(path.join(root, "docs/reviews/2026-11-27-proposal-review.md"), "utf8");
   const anchors = [...current.matchAll(/<a name="([a-z0-9]+)"><\/a>/g)].map(m => m[1]);
@@ -833,7 +836,7 @@ test("home, all categories, filtered lists and missing-page views render", () =>
     const m = it.key.match(idPattern);
     assert.ok(m && m[1] === "P" && m[2] === codeOf[group.cat], `${it.key}: identifier must be P + ${codeOf[group.cat]} + number`);
     // Batches before 16 November 2026 keep their old P-number; the carte v2 batch never had one.
-    if ([PROPOSALS_META_CARTE_V2, PROPOSALS_EVIDENCE_REVIEW].includes(proposalBatch(it))) assert.equal(it.formerly, undefined, `${it.key}: later batches have no former key`);
+    if ([PROPOSALS_META_CARTE_V2, PROPOSALS_EVIDENCE_REVIEW].includes(proposalBatch(it)) || it.batch === "2027-01-01") assert.equal(it.formerly, undefined, `${it.key}: later batches have no former key`);
     else assert.match(it.formerly, /^P\d+$/, `${it.key}: formerly`);
   }
   for (const it of SECONDARY_PROPOSALS) {

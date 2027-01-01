@@ -233,8 +233,8 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full, except releases of major AI laboratories, whose statements and stated limits were read.
             <ul>
-              <li>1 January · New questions on <a href="/p/G11">trapped surfaces</a> and <a href="/p/G13">strong subadditivity of generalized entropy</a>.</li>
-              <li>1 January · Can <a href="/p/G12">light escape a near-extremal black hole</a>? Does <a href="/p/G14">quantum back-reaction change critical collapse</a>?</li>
+              <li>1 January · New questions on <a href="/p/G13">strong subadditivity of generalized entropy</a> and <a href="/p/G14">quantum back-reaction in critical collapse</a>.</li>
+              <li>1 January · New proposals: <a href="/np/PG3">do trapped surfaces force incompleteness in semiclassical gravity</a>? Can <a href="/np/PG4">light escape a near-extremal black hole</a>?</li>
               <li>1 January · Updates on <a href="/p/G3">Kerr–de Sitter horizons</a>, <a href="/p/G9">energy inequalities</a>, <a href="/p/G10">the quantum Penrose inequality</a> and <a href="/p/H2">AdS instability</a>.</li>
               <li>31 December · “Claimed solved” for <a href="/p/G2">late-time convergence after collapse</a>. New bounds for <a href="/p/B26">eigenvalues of fermionic reduced density matrices</a>.</li>
               <li>30 December · “Claimed solved” for <a href="/p/E39">full additivity of regularized relative entropy of entanglement</a> and <a href="/p/C18">Gaussian maximizers</a>.</li>

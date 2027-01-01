@@ -2,6 +2,7 @@ import { NEW_AREA_PROPOSALS, NEW_AREAS_BATCH } from "./proposals-new-areas";
 import { CARTE_V2_PROPOSALS, CARTE_V2_BATCH, carteV2 } from "./proposals-carte-v2";
 
 import { NOV27_PROPOSALS } from "./proposals-nov27";
+import { JAN2027_PROPOSALS, JAN2027_BATCH } from "./proposals-jan2027";
 
 const r = String.raw;
 
@@ -47,7 +48,16 @@ export const PROPOSALS_EVIDENCE_REVIEW = {
   reportUrl: "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-11-27-proposal-review.md",
 };
 
+// Batch of 1 January 2027: two semiclassical-gravity questions formulated here from gaps
+// left open by the cited papers. Items carry batch: JAN2027_BATCH.
+export const PROPOSALS_META_JAN2027 = {
+  date: JAN2027_BATCH,
+  label: "1 January 2027",
+  reportUrl: "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2027-01-01-literature-update.md",
+};
+
 export function proposalBatch(it) {
+  if (it.batch === JAN2027_BATCH) return PROPOSALS_META_JAN2027;
   if (it.batch === PROPOSALS_EVIDENCE_REVIEW.date) return PROPOSALS_EVIDENCE_REVIEW;
   if (it.batch === NEW_AREAS_BATCH) return PROPOSALS_META_NEW_AREAS;
   if (it.batch === CARTE_V2_BATCH) return PROPOSALS_META_CARTE_V2;
@@ -531,6 +541,9 @@ for (const group of PRIORITY_GROUPS) {
   group.items.push(...carteV2(group.cat));
   for (const item of NOV27_PROPOSALS.filter(it => it.cat === group.cat)) {
     group.items.push({ ...item, batch: PROPOSALS_EVIDENCE_REVIEW.date });
+  }
+  for (const item of JAN2027_PROPOSALS.filter(it => it.cat === group.cat)) {
+    group.items.push({ ...item, batch: JAN2027_BATCH });
   }
 }
 for (const it of CARTE_V2_PROPOSALS) {
