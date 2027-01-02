@@ -34,6 +34,7 @@ import { SEMICLASSICAL_GRAVITY } from "./cat-semiclassical-gravity";
 import { HOLOGRAPHY } from "./cat-holography";
 import { QUANTUM_GRAVITY } from "./cat-quantum-gravity";
 import { RENORMALIZATION } from "./cat-renormalization";
+import { LATTICE_SPIN_MODELS } from "./cat-lattice-spin-models";
 import { CROSSREFS } from "./crossrefs";
 import { LEAN_FORMULATIONS } from "./lean-formulations";
 
@@ -66,6 +67,8 @@ export const CATEGORIES = [
     blurb: "UV finiteness, S-matrix bootstrap, weak-gravity and AdS-stability conjectures, asymptotic safety, tests of quantum gravity, the no-boundary state and de Sitter." },
   { slug: "renormalization", code: "R", name: "Renormalization group & critical phenomena",
     blurb: "Irreversibility of RG flows, scale versus conformal invariance, gradient flows and the 3D Ising scaling limit." },
+  { slug: "lattice-spin-models", code: "LS", name: "Lattice spin models",
+    blurb: "Ising, Potts and O(N) models on lattices: mass gaps, interfaces, the order of transitions, Lee–Yang zeros and correlation inequalities." },
 ];
 
 export const REVIEW = {
@@ -81,7 +84,7 @@ export const REVIEW = {
 export const LITERATURE_UPDATES = [{
   date: "2027-01-01",
   label: "1 January 2027",
-  ids: ["G3", "G9", "G10", "G13", "G14", "H2"],
+  ids: ["A45", "M15", "F19", "B26", "G3", "G9", "G10", "G13", "G14", "H2", "G15", "G16", "G17", "G18", "LS1", "LS2", "LS3", "LS4", "LS5", "LS6", "LS7"],
   reportUrl: "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2027-01-01-literature-update.md",
 }, {
   date: "2026-12-31",
@@ -330,6 +333,7 @@ export const ALL_PROBLEMS = [
   ...HOLOGRAPHY,
   ...QUANTUM_GRAVITY,
   ...RENORMALIZATION,
+  ...LATTICE_SPIN_MODELS,
 ].map((p) => ({
   status: "open",
   submissions: [],
@@ -346,6 +350,13 @@ export const ALL_PROBLEMS = [
 // Archived IDs remain addressable, but do not inflate open-problem counts.
 export const PROBLEMS = ALL_PROBLEMS.filter((p) => !p.archive);
 export const ARCHIVED_PROBLEMS = ALL_PROBLEMS.filter((p) => p.archive);
+
+// Entries moved to the New problems page keep their old /p/ URLs as permanent redirects.
+// Their identifiers stay reserved and are not reused.
+export const MOVED_TO_PROPOSALS = [
+  { id: "G11", key: "PG3", date: "2027-01-01" },
+  { id: "G12", key: "PG4", date: "2027-01-01" },
+];
 
 export function problemsByCat(catSlug) {
   return PROBLEMS.filter((p) => p.cat === catSlug);

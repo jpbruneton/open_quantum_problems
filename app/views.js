@@ -233,11 +233,11 @@ function Home() {
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full, except releases of major AI laboratories, whose statements and stated limits were read.
             <ul>
-              <li>1 January · New questions on <a href="/p/G13">strong subadditivity of generalized entropy</a> and <a href="/p/G14">quantum back-reaction in critical collapse</a>.</li>
-              <li>1 January · New proposals: <a href="/np/PG3">do trapped surfaces force incompleteness in semiclassical gravity</a>? Can <a href="/np/PG4">light escape a near-extremal black hole</a>?</li>
+              <li>1 January, from issues #254–#258 · “Claimed solved” for <a href="/p/A45">the fixed-angle QAOA conjecture</a> (a counterexample). Gaps in <a href="/p/M15">bound electron numbers</a>. A new constant for <a href="/p/F19">the Wigner–Husimi inequality</a>.</li>
+              <li>1 January · New spin-model entries. “Claimed solved”: <a href="/p/LS1">Polyakov's mass gap for O(N) spins</a>, <a href="/p/LS5">random-cluster interfaces and SLE</a>, <a href="/p/LS6">the natural boundary of the Ising susceptibility</a>. Open: <a href="/p/LS2">roughening</a>, <a href="/p/LS3">Potts transitions</a>, <a href="/p/LS4">Lee–Yang zeros</a>, <a href="/p/LS7">Griffiths' inequality</a>.</li>
+              <li>1 January · New gravity questions: <a href="/p/G13">strong subadditivity of generalized entropy</a>, <a href="/p/G14">back-reaction in critical collapse</a>, <a href="/p/G15">Hadamard states for gravitons</a>, <a href="/p/G16">geometric modular flow</a>, smeared null energy (<a href="/p/G17">G17</a>, <a href="/p/G18">G18</a>).</li>
+              <li>1 January · New proposals: <a href="/np/PG3">do trapped surfaces force incompleteness in semiclassical gravity</a>? Can <a href="/np/PG4">light escape a near-extremal black hole</a>? <a href="/np/PLS1">Power-law order in the quantum XXZ model</a>; <a href="/np/PLS2">the transverse mass of O(N) spins</a>.</li>
               <li>1 January · Updates on <a href="/p/G3">Kerr–de Sitter horizons</a>, <a href="/p/G9">energy inequalities</a>, <a href="/p/G10">the quantum Penrose inequality</a> and <a href="/p/H2">AdS instability</a>.</li>
-              <li>31 December · “Claimed solved” for <a href="/p/G2">late-time convergence after collapse</a>. New bounds for <a href="/p/B26">eigenvalues of fermionic reduced density matrices</a>.</li>
-              <li>30 December · “Claimed solved” for <a href="/p/E39">full additivity of regularized relative entropy of entanglement</a> and <a href="/p/C18">Gaussian maximizers</a>.</li>
             </ul>
             <a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the {LITERATURE_UPDATE.label} report</a>.
           </div>

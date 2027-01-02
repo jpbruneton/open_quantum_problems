@@ -534,6 +534,8 @@ A separation needs one distribution realizable in one graph and a dimension-inde
       assessment: { verdict: "under-review", confidence: "low", summary: r`The question is posed in [Centeno–Wolfe, §VI](https://arxiv.org/html/2412.10238v3). The general comparison remains open: for outputs at $B,C,D$ with more than two values, for independent outputs such as three separate bits, and, even for a common binary output, for the exactly realizable finite-dimensional sets as opposed to their closures. A [site research note](https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/intermediate-latents-shared-bit) of 12 December 2026 settles two narrower points of different strength. Exact realization: the network with three pairwise intermediates realizes the witness $P_{\mathrm{CHSH}=2\sqrt2}(a,b|x,y)\delta_{b=c=d}$ exactly, so this witness does not separate the two networks. Closure: for a common binary output $b=c=d$ the two sets of distributions have the same closure, which does not show that every such distribution of one network is exactly realizable in the other. The proof uses a threshold code over $\mathbb F_4$ and a spherical-design quadrature; it is not refereed. The note was produced by the AI system Astra and checked and rewritten by Opus 5.5.` } },
   ]},
   ...NEW_AREA_PROPOSALS,
+  // Added 2 January 2027: group for the lattice spin models category.
+  { cat: "lattice-spin-models", name: "Lattice spin models", items: [] },
 ];
 
 // The carte v2 items join the group of their catalogue category.

@@ -65,7 +65,7 @@ The physical reference can vary with the accuracy. The competing function need o
 
 \textbf{Related work.} Li et al.\ \cite[Theorems 5.3, 6.1 and Corollary 7.2]{li} transform the high-field coefficients into positive moments. Their direct truncation after $m-1$ terms has error at most $\sech^{2m}(h)/\sqrt{m-1}$ for $m\ge2$, with the power sharp at zero field in the ordered phase. Their Theorem 6.4 bounds the zero-field error by $O(\log\log(1/\delta)/\log(1/\delta))$ for the layer residual $\delta$. For $r<1/32$, their contraction argument gives $\|F-f_y\|_r\le\eta+2\varepsilon$, where $\varepsilon$ measures the layer fixed-point defect and $\eta$ the error in its scalar output. Thus Theorem~\ref{main} applies with $\delta=\eta+2\varepsilon$. Conversely one may use the exact fixed point as the auxiliary layer, making $\varepsilon=0$ and $\eta=\|F-f_y\|_r$.
 
-Shmalo \cite[Sec.~4.2, after Eq.~(5)]{sh} obtains a $1/m$ interval from $m-1$ moments. Titov \cite[Secs.~3, 5]{ti} gives the field dependence and proves that the upper endpoint has leading bias $m_+(K)\log(2)/m$, uniformly in $K$, where $m_+$ is the spontaneous magnetization. Our question concerns the largest discrepancy over \emph{all} admissible continuations, including those with inexact data.
+Shmalo \cite[Sec.~4.2, after Eq.~(5)]{sh} obtains a $1/m$ interval at zero field from $m-1$ moments. Hou \cite[Sec.~2, quadrature proposition]{ho} proves the field-dependent bound $0\le P_m^+(h)-p(h)\le(1-\tanh(m|h|))/m$ for the same estimator $P_m^+$, on finite ferromagnetic graphs and their local limits. For a model whose magnetization varies regularly at zero field, Hou \cite[Sec.~``Pressure at the same coefficient budget'']{hor} also identifies the leading error of this estimator, which is $M(0^+)\log(2)/m$ at zero field when the spontaneous magnetization $M(0^+)$ is positive. Titov \cite[Secs.~3, 5]{ti} gives the same field-dependent bound on the cubic lattice and proves the leading bias $m_+(K)\log(2)/m$ of the upper endpoint uniformly in $K$, where $m_+$ is the spontaneous magnetization. Theorem~\ref{finite} below is Hou's bound with the constant $1$ lowered to $0.963$ at every order. Theorem~\ref{main} concerns the largest discrepancy over \emph{all} admissible continuations, including those with inexact data. Its upper bound rests on the integral $\int_0^\infty(1-\tanh x)\,dx=\log 2$ behind these leading errors.
 
 \textbf{Physical input.} We use the uniform convergence proved in the opening of \cite[Sec.~5]{ti}. As $h\downarrow0$, $M_{f_y}(e^{-2h})$ converges uniformly in $y$ to the continuous function $m_+(K)$, extended by one at $y=0$. Indeed the positive-field Fourier series is continuous in $y$ by coefficient stabilization, magnetization is monotone in field, and continuity of the limiting spontaneous magnetization gives uniformity by Dini's theorem.
 
@@ -121,18 +121,19 @@ Put $\lambda=2\sum_{j=1}^{m-1}|g_j|$ and take $y$ small enough that $\lambda<1$.
 The polynomial correction in $M_F$ has modulus at most $\lambda$ and is nonpositive on $(0,1)$ since $\sum_{j=2}^{m-1}|g_j|<y^3$. Thus $F$ is admissible, agrees through order $m-1$ and tends at one to $(\log 2)/m$. For $m=1$ take $H_1$ directly. This proves $E_m\ge(\log 2)/m$ and completes Theorem~\ref{main}.
 
 \secname{5. An explicit finite-order interval}
-The limit theorem gives no threshold for its asymptotic constant. We give a separate computable bound. For $h\ge0$, $z=e^{-2h}$, use the filter of \cite{sh,ti}
+The limit theorem gives no threshold for its asymptotic constant. We give a separate computable bound. For $h\ge0$, $z=e^{-2h}$, use the filter of \cite{sh,ho,ti}
 \[
  B_m(h)=\frac{1-z^{2m}+2\sum_{j=1}^{m-1}g_j(z^j-z^{2m-j})}{(1+z^m)^2},
  \qquad U_m(h)=\int_h^\infty(1-B_m(v))\,dv .
 \]
-\begin{theorem}
+\begin{theorem}\label{finite}
 For every admissible $G$ with coefficients $[z^j]G=-g_j/j$ for $1\le j<m$,
 \[
  0\le U_m(h)-G(e^{-2h})\le\frac{\min\{0.963,1-\tanh(mh)\}}m.
 \]
 In particular $E_m\le0.963/m$. Add $3K+h$ to both endpoints to recover the physical pressure interval.
 \end{theorem}
+The bound $(1-\tanh(mh))/m$ is due to Hou \cite{ho}, and on the cubic lattice also to Titov \cite{ti}. The constant $0.963$ is the new part.
 The positive real part of $M_G$ gives an even probability measure $\rho$ on the circle with moments $g_j$ through order $m-1$. Indeed the nonnegative densities $\Re M_G(R e^{i\theta})/(2\pi)$ have mass one and cosine moments $-j[z^j]G\,R^j$. The coefficients are real by reflection. Take a weak limit as $R\uparrow1$. Summing the Fourier series gives
 \[
  M_G(e^{-2v})=\int P_v(\theta)\,d\rho,\qquad
@@ -232,14 +233,16 @@ For a second test take $y=10^{-4}$ with the same $m$. The box calculation verifi
 
 In the first example the lower endpoint rises by $0.037/8$ before rounding. See the \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/data/envelope.txt}{rational certificate} and \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/data/cubic.txt}{box results}. The finite constant need not be optimal.
 
-\textbf{Scope.} Theorem~\ref{main} is analytic. The scripts check the separate finite estimate and examples. The lower examples allow nonphysical competitors, so the theorem gives no lower bound for comparing two physical magnets. Codex developed the proofs and checks under the project lead's direction. Independent review and priority remain open.
+\textbf{Scope.} Theorem~\ref{main} is analytic. The scripts check the separate finite estimate and examples. The lower examples allow nonphysical competitors, so the theorem gives no lower bound for comparing two physical magnets. Codex developed the proofs and checks under the project lead's direction. Independent review remains open. Among the works cited here, \cite{hor,ti} give the leading error of one estimator and none states a bound over the admissible class. Priority beyond these works is unverified.
 
 \begingroup\small
-\begin{thebibliography}{3}
+\begin{thebibliography}{5}
 \bibitem{li} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
 \emph{An exact solution to the three-dimensional Ising model: the arithmetic construction},
 \href{https://arxiv.org/abs/2612.31314v1}{arXiv:2612.31314v1} (2026).
 \bibitem{sh} Y. Shmalo, \emph{The cubic Ising pressure: determinants, weakly coupled planes and a certified expansion}, \href{https://zenodo.org/records/25201154}{Zenodo 25201154} (2026).
+\bibitem{ho} X.-J. Hou, with advice from Y.-H. Wu, \emph{Local expansions and positive-temperature order for the Ising model on lattices and carpets}, candidate proof dated 19 December 2026, \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/moments.tex}{Ising-in-a-field, commit c03c196}.
+\bibitem{hor} X.-J. Hou, with advice from Y.-H. Wu, \emph{How many terms recover a critical Ising correlation? A limit law for the order of the field expansion}, candidate proof dated 21 December 2026, \href{https://github.com/certainpineapple/Ising-in-a-field/blob/6505e811114cedecfc654cb9fefcfc3911cbeb72/papers/recovery/pressure.tex}{Ising-in-a-field, commit 6505e81}.
 \bibitem{ti} D. Titov, \emph{A uniform zero-field pressure bracket and a positive polynomial series that detects the Ising transition}, \href{https://github.com/DTitovAI/physics-commons-research/blob/a7541ad0efada1688746e6901b6338c34056e8db/pc-625-windows/proof.md}{PC-625, commit a7541ad0} (2026).
 \end{thebibliography}
 \endgroup

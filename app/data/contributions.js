@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2026-12-31";
+export const CONTRIBUTIONS_UPDATED = "2027-01-01";
 
 export const CONTRIBUTORS = [
   {
@@ -1710,6 +1710,17 @@ export const CONTRIBUTORS = [
         url: "https://github.com/ohohohohohohohohoh/research-notes/blob/31e37fcc7bd90036f4987f4db187b149d0198ad8/drafts/phase_space/f19_three_levels/qutrit-note.pdf",
         reportDate: "2026-12-22",
       },
+      {
+        entry: "F19", issue: 254, date: "2027-01-01", role: "progress",
+        title: "A universal Wigner–Husimi factor below 1.117210",
+        summary: "Every single-mode state, pure or mixed, satisfies ‖W‖₁ < 1.117210·(8π)⁻¹(∫√Q)². The argument has the structure of Zhang and Cui's proof with two better constants: the heat-flow step uses the sharp planar Gagliardo–Nirenberg inequality with an interval-certified lower bound on the mass of the Townes soliton, and a bound for even Bargmann functions is proved by circle inequalities and a certificate of 5,090 parameter cells in exact integer arithmetic. Earlier steps in the archive of the same repository, committed on 24 December, give 1.13074, 1.117981 and 1.117420. The sharp constant 1 stays open.",
+        review: "The chain of notes behind the bound was read in full at commit 8965e0a (the new note, its verifier, the three input notes and the two parity notes they use); the integration identities, the heat constant and the final optimization were rederived, the radial moments and coefficient formulas recomputed symbolically, the three cell certificates and the Townes certificate rerun (all pass, with the stated output), and the bound for even functions tested numerically up to level 12 (no violation). The interval integrator was not audited line by line, the rest of the archive (about 390 files) was not read, and the earlier factors are dated from the commit without separate verification of their proofs. Weinstein's and Kwong's theorems are used as stated and were not read. The use of even slices is already in Ximing Wang's unsubmitted working notes of 27 November, which the notes do not cite; the entry says so.",
+        lean: "No Lean formalization.",
+        ai: "OpenAI Codex/ChatGPT was used substantively for mathematical exploration and derivation, construction of the arithmetic certificate and checker, internal checks, replay, source publication and preparation of the issue. The certificate replay is an internal AI-assisted check; no independent human sign-off of the full proof chain is claimed.",
+        url: "https://github.com/ohohohohohohohohoh/research-notes/blob/8965e0a3be47fbbaefb344facd90303a21b23ac3/drafts/phase_space/f19_global/README.md",
+        linkLabel: "Read the working notes",
+        reportDate: "2027-01-01",
+      },
     ],
   },
   {
@@ -1964,6 +1975,16 @@ export const CONTRIBUTORS = [
         url: "https://doi.org/10.5281/zenodo.25835109",
         reportDate: "2026-12-31",
       },
+      {
+        entry: "A45", issue: 255, date: "2027-01-01", role: "claimed-solution",
+        title: "A cubic counterexample to the QAOA fixed-angle conjecture at depth four",
+        summary: "An explicit bipartite 3-regular graph on 88 vertices (eleven disjoint octagons joined by a perfect matching) on which depth-4 QAOA at every tree-optimal angle tuple falls below the tree value by an amount between 2.662289e-5 and 2.662293e-5; a signed correction formula for disjoint cycles of length twice the depth; a computer-assisted proof that the depth-4 tree maximizer is unique up to symmetries; the fixed-angle inequality on every cubic graph of girth at least nine, from an estimate of Tiwari credited in the paper. The large-loop conjecture is left open.",
+        review: "The paper (13 pages) was read in full, with the archive's README files and main programs. The graph (3-regular, bipartite, girth 8, exactly eleven 8-cycles) and the deficit were recomputed independently on all 132 edges: 2.66229e-5 at the reference angles, inside the claimed interval. A numerical search from 60 random starts found no tree maximizer other than symmetric images of the reference angles, and the author's portable checks pass. The two global searches that certify the location of every tree maximizer were not rerun, and the interval enclosures were read but not re-derived. No earlier cubic counterexample was found.",
+        lean: "No Lean formalization.",
+        ai: "Amos J. Maley directed the investigation. AI systems from OpenAI contributed to the mathematical arguments and counterexample construction, wrote and ran the verification programs, checked the calculations in separate implementations, reviewed sources and prepared the manuscript. These computational and AI-assisted checks do not constitute independent human peer review.",
+        url: "https://doi.org/10.5281/zenodo.25867937",
+        reportDate: "2027-01-01",
+      },
     ],
   },
   {
@@ -1990,6 +2011,17 @@ export const CONTRIBUTORS = [
         ai: "OpenAI models were used extensively for literature searches, mathematical discovery, proof development, drafting, error analysis and submission preparation (ChatGPT Pro and Codex, in the Danus and Pharos workflows); separate Codex sessions running gpt-6-astra proposed and checked intermediate arguments; Codex reconstructed the proof, checked the translation to B26 and prepared the LaTeX; AI reviewers examined the manuscript and the revised estimates, reviews that can share errors; no formal certificate or human referee report.",
         url: "https://github.com/trzstony/yang-even-cuts/blob/7be675b06143cc85b78b6fe3c7e8639c76059c31/Yang-B26.pdf",
         reportDate: "2026-12-31",
+      },
+      {
+        entry: "B26", issue: 256, date: "2027-01-01", role: "progress",
+        title: "Lean 4 formalization of Yang's even bound for a large smallest half-degree",
+        summary: "A Lean 4 formalization of version 3 of Zhao and Yu's manuscript (issue #250): Theorem 1.1, with an existential absolute threshold, the equality characterization by a common frame and attainment, in all six orders of the half-degrees, and Corollary 1.2 for every positive trace-one matrix, with the reduced density matrix defined as a partial trace in the normalization of B26. No new mathematical claim; the result stays partial progress on B26.",
+        review: "The main statements and the definitions they depend on were read at commit 0b534e7 and compared with the manuscript and with the statement of B26; they match. A static scan of the 1,264 modules found no sorry, added axiom or native_decide, and the manuscript in the tree is identical to version 3. The authors' logs report a clean build with the three standard axioms; the build was not rerun, and the proof modules were not read. By the authors' own list, the formal proof of Section 5.2 takes alternate routes at a few steps. The authors acknowledge in the issue that version 7.0 of Nie's preprint stated the unrestricted theorem earlier.",
+        lean: "Lean 4.36.0 with Mathlib v4.36.0, 1,264 modules: Theorem 1.1 and Corollary 1.2 of version 3 (v3Sharp_yang_triple, sharp_yang_v3_wedge_all_permutations, sharp_yang_v3_B26). Statements read, build not rerun. The formalized theorem is partial progress on B26: no badge.",
+        ai: "The AI-use statement of issue #250 remains applicable. OpenAI ChatGPT/Codex assistance was used to develop the Lean definitions and proofs, discover and repair proof-level issues, compile and audit the project, document the manuscript correspondence and prepare the verification release; these are Lean kernel checks, not an independent human referee report.",
+        url: "https://github.com/trzstony/yang-even-cuts/tree/0b534e790d9dc489aa6033bc50550a6a40dba359/lean",
+        linkLabel: "Open the Lean source",
+        reportDate: "2027-01-01",
       },
     ],
   },
@@ -2025,6 +2057,23 @@ export const CONTRIBUTORS = [
         url: "https://github.com/AbhinavMalkoochi/oqp-c24-pointwise-qrac/tree/cd3aabe306dfbc89cf0e84e3d9941f48d5d450ca",
         linkLabel: "Open the repository",
         reportDate: "2026-12-31",
+      },
+    ],
+  },
+  {
+    name: "whiteteebhf",
+    login: "whiteteebhf",
+    about: "Submitted the Hexagon preprint of Taylor Leach listed below and states taking responsibility for the submission.",
+    items: [
+      {
+        entry: "M15", issue: 258, date: "2027-01-01", role: "progress",
+        title: "Gaps in the sequence of bound electron numbers for nine and twelve protons",
+        summary: "Nine unit-charge protons at explicit integer coordinates in bohr (shortest distance about 83.9) with ground states at 14 and 16 electrons and none at 15: E₁₄ < E₁₃, E₁₅ = E₁₄ with no eigenvector at the threshold, E₁₆ < E₁₄. Twelve protons give the same at 19, 20 and 21. This implies a convexity violation on the anion side at an explicit scale; the certified margins for nine protons are about 0.74 and 1.28 meV. An appendix reproves by interval arithmetic that the hydride ion has a single bound state. M15 was already claimed solved; this is a new result, recorded as progress.",
+        review: "The paper (34 pages) was read in full. The point-charge energies, the trial upper bounds, the escape constants and every row of the two localization ledgers (10,686 and 270,098 rows) were recomputed independently and agree with the published certificates and reserves; the localization estimates of Sections 5–12 were re-derived by hand, with no gap found. The hydride integrals were replayed with the author's program and cross-checked independently only at low precision; the author's second verifier suite was not run. The nine-proton result tolerates an error of a factor ten, not a hundred, in the certified closeness of the trial function to the hydride ground state. No earlier integer-charge gap was found. This is a second AI-assisted audit, not a human check.",
+        lean: "Lean 4.37.1 without Mathlib: integer geometry, reserve arithmetic and a deduction conditional on the analytic estimates, taken as hypotheses (structure AnalyticBridge); the Hamiltonian is not formalized. Inspected statically, not built. Progress item: no badge.",
+        ai: "The manuscript was drafted with substantial AI assistance orchestrated in T3 Code, an agentic development environment. GPT-6.3 Astra and Claude Fable 5.2 assisted with candidate search, proof development and drafting, Lean formalization, and verification code. Gemini 4 Neon coordinated the workflow and assessed the results. A second model family audited the analytic argument line by line and independently reconstructed all finite interval checks. No independent human peer review has taken place yet. The Hexagon record declares the text primarily AI-generated and that none of the contribution has been checked and understood by any human.",
+        url: "https://hexagonmath.org/abs/2701.00688v1",
+        reportDate: "2027-01-01",
       },
     ],
   },

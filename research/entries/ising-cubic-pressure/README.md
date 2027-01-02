@@ -6,13 +6,16 @@ For a physical simple cubic ferromagnet and an admissible analytic approximation
 
 Theorem 1 takes the supremum over all finite ferromagnetic couplings and all such approximations. For discrepancy at most δ on a fixed closed fugacity disk of radius 0 < r < 1, the worst endpoint error is asymptotic to log(1/r) log(2) / log(1/δ). With the first m − 1 Taylor coefficients fixed it is asymptotic to log(2)/m. The lower examples allow nonphysical competitors and vary the reference coupling. The proof uses a rescaled analytic limit and explicit matching examples.
 
-Theorem 2 gives the earlier filtered estimator a finite error bound of min(0.963, 1 − tanh(m |h|))/m. Section 6 also bounds the error for disk data at finite precision. These guarantees leave the cost of obtaining the input moments unchanged.
+Theorem 2 gives the earlier filtered estimator a finite error bound of min(0.963, 1 − tanh(m |h|))/m. The field-dependent term is Hou's bound of 19 December 2026; the constant 0.963 is the new part. Section 6 also bounds the error for disk data at finite precision. These guarantees leave the cost of obtaining the input moments unchanged.
 
 ## Attribution and scope
 
 - [Li, Li, Qi and Sun, v1](https://arxiv.org/abs/2612.31314v1) define admissibility in equation (6.15), derive the layer residual bound in Theorem 6.4 and give the finite-box method in Appendix A. Theorem 1 removes the log log factor in the zero-field stability estimate.
-- [Shmalo, section 4.2](https://zenodo.org/records/25201154) gives the polynomial filter and the 1/m width.
-- [Titov, sections 3 and 5](https://github.com/DTitovAI/physics-commons-research/blob/a7541ad0efada1688746e6901b6338c34056e8db/pc-625-windows/proof.md) gives the field-dependent bound and asymptotic bias. Section 5 establishes the uniform magnetization limit used here. The stability theorem concerns a supremum over admissible approximations. Priority for these results remains unverified.
+- [Shmalo, section 4.2](https://zenodo.org/records/25201154) (14 December 2026) gives the polynomial filter and the 1/m width at zero field.
+- [Hou, ‘Local expansions and positive-temperature order for the Ising model on lattices and carpets’, section 2](https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/moments.tex) (candidate proof dated 19 December 2026, prepared by Xiang-Jian Hou with advice from Ying-Hai Wu) proves the field-dependent bound (1 − tanh(m |h|))/m for the same estimator, on finite ferromagnetic graphs and their local limits. Theorem 2 is this bound with the constant 1 lowered to 0.963.
+- [Hou, ‘How many terms recover a critical Ising correlation?’, section ‘Pressure at the same coefficient budget’](https://github.com/certainpineapple/Ising-in-a-field/blob/6505e811114cedecfc654cb9fefcfc3911cbeb72/papers/recovery/pressure.tex) (candidate proof dated 21 December 2026) gives the leading error of that estimator for a magnetization that varies regularly at zero field. At zero field with positive spontaneous magnetization M(0+) it is M(0+) log(2)/m.
+- [Titov, sections 3 and 5](https://github.com/DTitovAI/physics-commons-research/blob/a7541ad0efada1688746e6901b6338c34056e8db/pc-625-windows/proof.md) (28 December 2026) gives the same field-dependent bound on the cubic lattice and the asymptotic bias uniformly in the coupling. Section 5 establishes the uniform magnetization limit used here.
+- Theorem 1 concerns a supremum over all admissible approximations. Hou and Titov give the leading error of one estimator, and the integral behind their constant log 2 also gives the upper bound of Theorem 1. Neither states a bound over the admissible class, and the disk-data rate appears in none of these works. Both of Hou's manuscripts were read in full at the pinned commits. Priority beyond these works remains unverified.
 
 ## Reproduce
 

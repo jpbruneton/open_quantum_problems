@@ -1078,3 +1078,47 @@ Fichiers nonlocality (fin), open-systems, qft, quantum-gravity, renormalization,
 | Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
 |---|---|---|---|---|
 | H. Wakaura, « Frustration-freeness cutoff on the square lattice: The value for qubits and a lower bound for qutrits » (article accompagnant le dépôt `deeptell-inc/ff-cutoff-square-lattice`, commit `f61f668b63f743c8f79659582464dbd7f1aa0e52`, 10–11 décembre 2026) | introuvable (ni arXiv, ni Zenodo, ni Hexagon, ni Physics Commons) ; seuls le dépôt de données, les certificats et les noms des énoncés Lean ont été lus | PU2 | preuve du seuil 4 pour les carrés ouverts de qubits et des bornes inférieures qutrit 14 (chaînes) et 17 (carrés), dont l'annexe C (bornes supérieures conditionnelles) ; le dépôt est cité comme dépôt de données, pas l'article | |
+
+## TODO mainteneur, 1er janvier 2027 : F19 (issue #254), constante de Gagliardo–Nirenberg
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+|---|---|---|---|---|
+| Weinstein, Commun. Math. Phys. 87 (1983) (constante optimale de Gagliardo–Nirenberg = 2/‖Q‖²) et Kwong, Arch. Ration. Mech. Anal. 105 (1989) (unicité de l'état fondamental) ; titres, pages et DOI à vérifier sur la source | non lus dans la session | F19 | Puce de Wenrui Ma (issue #254) : soutiendraient la constante de chaleur k = ‖Q‖²/(4π) tirée de la masse du soliton de Townes ; décrits en mots dans la fiche, non cités. | |
+
+## TODO mainteneur, 1er janvier 2027 : PG4 (proposition), références payantes non lues
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+|---|---|---|---|---|
+| L. H. Ford, T. A. Roman, « 'Cosmic flashing' in four dimensions », Phys. Rev. D 46, 1328–1339 (1992), doi:10.1103/PhysRevD.46.1328 (référence vérifiée sur Crossref) | payant, pas de version arXiv, seul le résumé a été vu | PG4 | Antécédent du scénario : flux d'énergie négative envoyés dans un trou noir chargé extrême ou presque extrême, et contrainte des inégalités quantiques sur la durée pendant laquelle une singularité nue serait observable. Non citée. | |
+| S. E. Gralla, « Erratum: Can black holes evaporate past extremality? [Phys. Rev. D 113, 064012 (2026)] », Phys. Rev. D 114, 089901 (2026), doi:10.1103/y959-6g4w (référence vérifiée sur Crossref) | payant, non lu | PG4 | Correction publiée correspondant à la v2 d'arXiv:2510.18839 (retrait des affirmations sur les singularités de genre temps). PG4 cite la v2 d'arXiv, lue en entier ; l'erratum n'est pas cité. | |
+
+## TODO mainteneur, 1er janvier 2027 : LS1 à LS7, PLS1 et PLS2 (modèles de type Ising), références non lues
+
+Aucune de ces références n'est citée ni liée dans les fiches ; celles qui y sont nommées le sont en mots seulement. Titres, pages et identifiants à vérifier sur la source.
+
+| Référence | Accès | Fiche | Ce qu'elle soutiendrait | Déposée |
+|---|---|---|---|---|
+| A. M. Polyakov, Phys. Lett. B 59, 79 (1975) | payant, non lu | LS1 | Origine de la conjecture : décroissance exponentielle à toute température pour O(N), N ≥ 3, en dimension 2. La fiche attribue l'énoncé aux sources lues. | |
+| B. Simon, « Fifteen problems in mathematical physics » (`https://www.math.caltech.edu/SimonPapers/R27.pdf`, téléchargement échoué deux fois) | non obtenu | LS1, LS7 | Formulation de Simon de la conjecture de Polyakov (LS1) et du problème 5C, seconde inégalité de Griffiths pour les rotateurs (LS7). | |
+| Aru, Garban, Sepúlveda, arXiv:2212.06767, sections 3 à 6 | libre, lu en partie seulement | LS1 | Contexte sur la percolation des lignes de niveau et la conjecture de Polyakov. | |
+| Garban, de Montgolfier, « Small perturbations of the 2d classical Heisenberg model », arXiv:2610.16824 | libre, non lu | LS1, PLS1 | Phase de Berezinskii–Kosterlitz–Thouless du modèle de Heisenberg classique à plan facile pour tout λ ∈ (−1,1) ; permettrait de nommer l'analogue classique le plus proche dans PLS1. | |
+| van Beijeren, Commun. Math. Phys. 40 (1975) ; Dobrushin, Theory Probab. Appl. 17 (1972) ; Weeks, Gilmer, Leamy, Phys. Rev. Lett. 31 (1973) ; Fröhlich, Spencer, Commun. Math. Phys. 81 (1981) | payants ou non obtenus, non lus | LS2 (Fröhlich–Spencer aussi PLS1) | Interface rigide à basse température (Dobrushin), borne T_R ≥ T_c(2D) (van Beijeren), origine de la conjecture de rugosité (Weeks et al.), transition rugueuse des modèles SOS et phase BKT du modèle XY classique (Fröhlich–Spencer). | |
+| D'Alimonte, Gassmann, arXiv:2604.18558 ; Duminil-Copin, Goswami, Raoufi, arXiv:1808.00439 | libres, non lus | LS2 | Travaux relevés pendant l'audit de LS2 comme contexte possible (interface d'Ising 3D, décroissance des corrélations tronquées) ; contenu à établir à la lecture. | |
+| Kotecký, Shlosman, Commun. Math. Phys. 83 (1982) ; Laanait, Messager, Miracle-Solé, Ruiz, Shlosman, Commun. Math. Phys. 140 (1991) | payants, non lus | LS3 | Transition du premier ordre du modèle de Potts pour q grand en toute dimension d ≥ 2. | |
+| Pei, Zenodo 10.5281/zenodo.25513787 (v4) ; Graham, Hexagon 2612.03145 | non lus (la fiche cite les versions lues) | LS3 | Versions antérieures ou parallèles des bornes citées dans LS3. | |
+| Biskup, Borgs, Chayes, Kotecký, article compagnon (J. Statist. Phys.) sur la vérification de Pirogov–Sinaï des hypothèses A et B | payant, non lu | LS4 | « Densité des zéros démontrée pour des modèles de type Ising à basse température » ; la fiche décrit seulement la théorie générale sous deux hypothèses. | |
+| Lee, Yang, Phys. Rev. 87, 410 (1952) ; Fisher, Phys. Rev. Lett. 40, 1610 (1978) ; Cardy, Phys. Rev. Lett. 54, 1354 (1985) ; Kortman, Griffiths, Phys. Rev. Lett. 27, 1439 (1971) | payants, non lus | LS4 | Théorème du cercle, singularité de bord de Yang–Lee et ses exposants (−1/6 en dimension 2, 1/2 au-dessus de 6) ; la fiche les donne sur l'autorité de Chio, He, Ji et Roeder. | |
+| Isakov, Commun. Math. Phys. 95 (1984) ; Friedli, Pfister, Commun. Math. Phys. 245 (2004) | payants, non lus | LS4 | Singularité essentielle au point de coexistence (absence de prolongement analytique en h = 0 à basse température). | |
+| Ott, arXiv:1905.12928 | libre, non lu | LS4, PLS2 | Décroissance et analyticité du modèle d'Ising en champ ; cité par Lees–Taggi. | |
+| Purohit, preuve liée à Physics Commons PC-90754 (issue #11171) | dépôt non lu en entier | LS4 | Affirmation sur la densité des zéros de Lee–Yang ; laissée hors de la fiche. | |
+| Li, Li, Qi, Sun, article compagnon arXiv:2612.02396 et dépôt Lean `DavetheSlayer/3d-ising-formalization-evidence` (tête b0303953…) | libres, non lus en entier | LS4, R4 | Portée exacte de la formalisation Lean annoncée dans arXiv:2612.31314 ; le dépôt n'est pas lié. | |
+| Rohde, Schramm, arXiv:math/0106036 ; arXiv:2610.07454 ; Hansen, Manolescu, arXiv:2611.00425 | libres, non lus | LS5 | Propriétés de base de SLE (Rohde–Schramm) et travaux de 2026 sur les interfaces du modèle de percolation de Fortuin–Kasteleyn vus par leur titre seulement. | |
+| Nickel, J. Phys. A 32, 3889 (1999) et 33, 1693 (2000) ; Guttmann, Enting, Phys. Rev. Lett. 76, 344 (1996) | payants, non lus | LS6 | Origine de la conjecture de frontière naturelle de la susceptibilité ; la fiche l'attribue par Orrick et al. et Tracy–Widom, lus. | |
+| Chan, Guttmann, Nickel, Perk, arXiv:1012.5272 | libre, non lu | LS6 | Développements en série de la susceptibilité et état de la conjecture en 2010. | |
+| Lin, Zenodo 24684773 et 24684820, et dépôt `ising-bulk-natural-boundary` | Zenodo et dépôt non lus | LS6 | Dépôts antérieurs de Lin (chronologie de la revendication) ; la fiche date la revendication par le PDF du dépôt lu et par Hexagon. | |
+| Helminen, Hexagon 2612.06285 et 2612.06779 (et ses deux autres articles Hexagon sur la susceptibilité) ; Shen | non lus | LS6 | Résultats partiels voisins ; seuls 2612.06296v5 et 2612.06831v2, lus en entier, sont cités. | |
+| Campbell, Commun. Math. Phys. 218 (2001) 99–111 et erratum 225 (2002) 451–452 | payants, non lus | LS7 | Preuve annoncée puis corrigée de l'inégalité pour N = 3, 4 ; l'affirmation de Tomar selon laquelle le lemme 1 échoue pour N = 3 sur trois sites ne peut pas être vérifiée sans l'article. Nommé en mots, sans lien. | |
+| Dunlop, Commun. Math. Phys. 49 (1976) ; Sylvester, Commun. Math. Phys. 73 (1980) ; Herbst, arXiv:2209.11850 | payants ou non lus | LS7 | Inégalités de corrélation connues pour N = 2, 3, 4 et contre-exemples de Sylvester ; la fiche les donne d'après Abdesselam. | |
+| Tomar, supplément de Hexagon 2611.01234 et Zenodo 24641019, 24641021 | non lus | LS7 | Compléments du papier de Tomar (petits graphes, N = 3, 4), non liés dans la fiche. Les preuves des issues Physics Commons #143, #259, #371, #774, #840, #3924, #8832, #12246 ont été lues en entier le 2 janvier 2027 et sont liées dans LS7. | |
+| Fröhlich, Rodriguez, J. Math. Phys. 53, 095218 (2012) et J. Stat. Phys. 166 (2017) 828–840 | payants, non lus | PLS2 | Taux de décroissance au moins linéaire en h pour N ≤ 3 par le théorème de Lee–Yang ; la proposition le donne « tel que rappelé par Quitmann ». Les deux sources lues n'attribuent pas la borne au même article. | |
+| Koma, Tasaki, Phys. Rev. Lett. 68, 3248 (1992) ; Benassi, Fröhlich, Ueltschi, Ann. Henri Poincaré (2017) ; Ueltschi, J. Math. Phys. 54 (2013) | payants ou non lus | PLS1 | Borne supérieure polynomiale sur les corrélations en dimension 2 et dictionnaire entre le paramètre u et Δ ; donnés d'après Björnberg–Ryan. | |
