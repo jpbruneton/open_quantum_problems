@@ -4,7 +4,7 @@ import { ARCHIVED_PROBLEMS, CATEGORIES, HORIZONS, LITERATURE_UPDATE, PROBLEMS, S
 import { PROPOSALS } from "./data/proposals";
 import { NEW_RESEARCH_NOTES } from "./data/research-notes";
 import { SITE_URL, plainText } from "./seo";
-import { entryLastModified } from "./sitemap";
+import { entryLastModified, proposalLastModified } from "./sitemap";
 
 const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const url = (path) => `${SITE_URL}${path}`;
@@ -64,11 +64,19 @@ export function llmsTxt() {
     "",
     "## Optional",
     "",
-    ...ARCHIVED_PROBLEMS.map((p) => `- [${p.id} · ${plainText(p.title, 160)}](${url(`/p/${p.id}`)}): archived (${p.archive.kind}) into ${p.archive.targets.join(", ")}.`),
-    ...PROPOSALS.flatMap((g) => g.items.map((it) => `- [${it.key} · ${plainText(it.title, 160)}](${url(`/np/${it.key}`)}): AI-suggested candidate question (${g.name}), not a catalogue entry.`)),
+    ...ARCHIVED_PROBLEMS.map((p) => `- [${p.id} · ${plainText(p.title, 160)}](${url(`/p/${p.id}`)}): archived (${p.archive.kind})${p.archive.targets.length ? ` into ${p.archive.targets.join(", ")}` : ""}.`),
+    ...PROPOSALS.flatMap((g) => g.items.map((it) => proposalLine(it, g.name))),
   );
   return lines.join("\n") + "\n";
 }
+
+const claimPanel = (p) => (p.claimStanding || []).map(([label, text]) => `- ${label}: ${text}`).join("\n");
+const leanNotice = (p) => (p.lean ? [p.lean.note, p.lean.url].filter(Boolean).join(" ") : "");
+
+const proposalLine = (it, area) => {
+  const status = it.status ? `${STATUSES[it.status]?.label || it.status}${it.conditionalOn ? `, conditional on ${it.conditionalOn}` : ""}` : "Proposed";
+  return `- [${it.key} · ${plainText(it.title, 160)}](${url(`/np/${it.key}`)}): ${status}. AI-suggested question (${area}), not a catalogue entry. Last updated: ${proposalLastModified(it)}.`;
+};
 
 function section(title, text) {
   return text ? ["", `### ${title}`, "", String(text).trim()] : [];
@@ -82,6 +90,9 @@ function entryText(p) {
     `URL: ${url(`/p/${p.id}`)}`,
     `Area: ${getCategory(p.cat)?.name}. Status: ${STATUSES[p.status]?.label || p.status}. Horizon: ${HORIZONS[p.horizon]?.label || p.horizon}. Last updated: ${entryLastModified(p)}.`,
     ...section("Statement", p.statement),
+    ...section("Why this status", p.statusNote),
+    ...section("Where the claim stands", claimPanel(p)),
+    ...section("Lean formalization", leanNotice(p)),
     ...section("Definition", p.definition),
     ...section("Progress", p.progress),
     ...section(["claimed-solved", "solved"].includes(p.status) ? "Claimed solution" : "Claimed result for a restricted subproblem", p.claim),

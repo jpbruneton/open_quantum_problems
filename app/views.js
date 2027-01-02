@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { MathText } from "./components/Math";
+import { MathText, truncate } from "./components/Math";
 import ProblemFilter from "./components/ProblemFilter";
 import {
   CATEGORIES,
@@ -32,7 +32,7 @@ function HorizonBadge({ h }) {
     </span>
   );
 }
-const LEAN_TITLE = "Reserved for claimed solved entries: the main theorem of the full claimed solution is formalized in Lean, according to its authors or in a complete third-party formalization by a major AI laboratory; the Lean build was not rerun here.";
+const LEAN_TITLE = "Reserved for claimed solved entries: the main theorem of the full claimed solution is formalized in Lean, by its authors or by another identified person or project, with the formalization linked from the entry; the Lean build was not rerun here.";
 function isLeanVerified(p) {
   return p.status === "claimed-solved" && Boolean(p.lean);
 }
@@ -199,7 +199,7 @@ function Home() {
                   <div className="n">{nClaimedSolved}</div><div className="l">Claimed solved <span aria-hidden="true">→</span></div>
                 </a>
                 {leanVerified.length > 0 && (
-                  <a className="stat stat-link stat-lean" href="/lean-verified" aria-label={`See all ${leanVerified.length} Lean verified problems`} title={`Claimed solutions whose main theorem is formalized in Lean, by the authors or by a major AI laboratory: ${leanVerified.map((p) => p.id).join(", ")}`}>
+                  <a className="stat stat-link stat-lean" href="/lean-verified" aria-label={`See all ${leanVerified.length} Lean verified problems`} title={`Claimed solutions whose main theorem is formalized in Lean, by the authors or by another identified project: ${leanVerified.map((p) => p.id).join(", ")}`}>
                     <div className="n">{leanVerified.length}</div><div className="l">Lean verified <span aria-hidden="true">→</span></div>
                   </a>
                 )}
@@ -225,13 +225,13 @@ function Home() {
             <a className="box box-contrib" href="/contributors">
               <div className="box-kicker">New Research · by external contributors</div>
               <h2>Contributed results</h2>
-              <p>{nContribItems} results sent by {CONTRIBUTORS.length} external contributors through GitHub, each read in full and checked before entering the catalogue, with the contributors' own AI-use statements.</p>
+              <p>{nContribItems} results sent by {CONTRIBUTORS.length} external contributors through GitHub, each read and checked before entering the catalogue, with what was checked and the contributors' own AI-use statements.</p>
               <span className="box-cta">See the contributions <span aria-hidden="true">→</span></span>
             </a>
           </div>
 
           <div className="review-note">
-            <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full, except releases of major AI laboratories, whose statements and stated limits were read.
+            <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Each entry and its dated review say which sources were read, what was checked and what remains unverified.
             <h4>New entries</h4>
             <ul>
               <li><a href="/p/E40">E40</a>, secret key from bound entanglement with untrusted devices; <a href="/p/LS1">LS1</a>–<a href="/p/LS7">LS7</a>, lattice spin models; <a href="/p/G13">G13</a>, <a href="/p/G14">G14</a> and <a href="/p/G15">G15</a>–<a href="/p/G18">G18</a>, semiclassical gravity.</li>
@@ -239,7 +239,7 @@ function Home() {
             </ul>
             <h4>New results</h4>
             <ul>
-              <li>“Claimed solved”: <a href="/p/E4">deciding which operations are LOCC</a> and <a href="/p/A45">the QAOA fixed-angle conjecture</a> (false at depth four, with a second counterexample to its weaker form), and the proposal <a href="/np/PM1">PM1</a> on delocalization in the 3D Anderson model. “Lean verified”: <a href="/p/A32">A32</a> and <a href="/p/M15">M15</a>.</li>
+              <li>“Claimed solved”: <a href="/p/E4">approximating the distance to LOCC operations</a> (exact questions are claimed undecidable) and <a href="/p/A45">the QAOA fixed-angle conjecture</a> (false at depth four, with a second counterexample to its weaker form), and the proposal <a href="/np/PM1">PM1</a> on delocalization in the 3D Anderson model. “Lean verified”: <a href="/p/A32">A32</a> and <a href="/p/M15">M15</a>.</li>
               <li>Progress on <a href="/p/A28">learning Hamiltonians from thermal states</a>, <a href="/p/B6">charge transport in spin chains</a>, <a href="/p/F3">reconstructing quantum theory</a>, <a href="/p/F19">the Wigner–Husimi inequality</a>, <a href="/p/M19">the Lieb–Oxford constant</a>, <a href="/p/M7">gaps of AKLT models</a> and <a href="/p/E1">undistillable Werner states</a>.</li>
               <li>Earlier sources now credited on <a href="/p/E20">locking entanglement</a> and <a href="/p/E13">the quantum entropy cone</a>; a correction on <a href="/p/M12">two-dimensional Anderson localization</a>.</li>
             </ul>
@@ -616,7 +616,11 @@ function ProposalView({ pkey }) {
   const idx = ALL_PROPOSALS.indexOf(it);
   const prev = ALL_PROPOSALS[idx - 1];
   const next = idx >= 0 ? ALL_PROPOSALS[idx + 1] : undefined;
-  const baseline = it.baseline ? it.baseline.split(/;\s+/).map((s) => s.trim().replace(/\.$/, "").replace(/(?<!\[)arXiv:((?:\d{4}\.\d{4,5}|[a-z-]+\/\d{7})(?:v\d+)?)/g, "[arXiv:$1](https://arxiv.org/abs/$1)")).filter(Boolean) : [];
+  // arXiv numbers become links, except inside a link that is already written out.
+  const linkArxiv = (s) => s.split(/(\[[^\]]+\]\([^\s]+\))/).map((part, i) => (i % 2 ? part : part.replace(/arXiv:((?:\d{4}\.\d{4,5}|[a-z-]+\/\d{7})(?:v\d+)?)/g, "[arXiv:$1](https://arxiv.org/abs/$1)"))).join("");
+  const baseline = it.baseline ? it.baseline.split(/;\s+/).map((s) => linkArxiv(s.trim().replace(/\.$/, ""))).filter(Boolean) : [];
+  const batch = proposalBatch(it);
+  const decision = batch.date > PROPOSALS_EVIDENCE_REVIEW.date ? batch : PROPOSALS_EVIDENCE_REVIEW;
   return (
     <>
       <Header crumbs={[{ label: "New problems suggested by AI", to: "new-problems" }, { label: it.key }]} />
@@ -682,8 +686,8 @@ function ProposalView({ pkey }) {
           {!it.withdrawal && it.caveat && (<><h4>Caveats</h4><div className="context"><Paras text={it.caveat} /></div></>)}
           {it.ai && (<><h4>Reported AI use</h4><div className="context"><Paras text={it.ai} /></div></>)}
 
-          <p className="review-meta"><a href={PROPOSALS_EVIDENCE_REVIEW.reportUrl + "#" + it.key.toLowerCase()}>Selection decision and sources · 27 November 2026</a></p>
-          <p className="disclaimer">Suggested by AI on {proposalBatch(it).label} ({it.catName}). Outside the catalogue and its counts. <a href={proposalBatch(it).reportUrl} target="_blank" rel="noreferrer">Full proposal with verification marks →</a></p>
+          <p className="review-meta"><a href={decision === batch ? batch.reportUrl : PROPOSALS_EVIDENCE_REVIEW.reportUrl + "#" + it.key.toLowerCase()}>Selection decision and sources · {decision.label}</a></p>
+          <p className="disclaimer">Suggested by AI on {batch.label} ({it.catName}). Outside the catalogue and its counts. <a href={batch.reportUrl} target="_blank" rel="noreferrer">Full proposal with verification marks →</a></p>
 
           <nav className="proposal-pager" aria-label="Other proposals">
             {prev ? <a href={`/np/${prev.key}`}>← {prev.key} · {prev.title}</a> : <span />}
@@ -742,6 +746,7 @@ function NewProblemsView() {
                             {it.status ? <StatusBadge s={it.status} /> : <span className="badge st-proposed" title="Candidate question, not a catalogue entry"><span className="dot" style={{ background: "var(--muted-2)" }} />Proposed</span>}
                             {isLeanVerified(it) && <div style={{ marginTop: 6 }}><LeanBadge status={it.status} lean={it.lean} /></div>}
                             {it.assessment && <div style={{ marginTop: 6 }}><VerdictBadge a={it.assessment} status={it.status} /></div>}
+                            {it.conditionalOn && <div style={{ marginTop: 6, fontSize: 12, color: "var(--muted)" }}>Conditional on <a href={`/p/${it.conditionalOn}`}>{it.conditionalOn}</a></div>}
                           </td>
                         </tr>
                       </Fragment>
@@ -1041,15 +1046,15 @@ function AboutView() {
           <p>Open Problems in Quantum Mechanics is an independent catalogue maintained by Jean-Philippe Bruneton (Université Paris Cité, Physics Department). It is distinct from the <a href="https://oqp.iqoqi.oeaw.ac.at/open-quantum-problems" target="_blank" rel="noreferrer">Open Quantum Problems list of IQOQI Vienna</a>, the historical list started by Reinhard Werner, which is listed among <a href="/similar">similar projects</a> and cross-referenced on the entries the two catalogues share.</p>
 
           <h3>How the catalogue is made</h3>
-          <p>The catalogue is built and updated with frontier AI models (Opus 5.5, Fable, Astra), under the maintainer's direction. The models sweep arXiv and other announcements, read the cited papers in full, check titles, authors, versions and links, compare each claimed result with the exact question, its quantifiers and its assumptions, and draft the entries. A source that cannot be read in full is not cited.</p>
-          <p>The catalogue also receives external contributions through <a href="https://github.com/jpbruneton/open_quantum_problems/issues" target="_blank" rel="noreferrer">GitHub issues and pull requests</a>. They go through the same process: the manuscript is read in full, its proofs and computations are checked, and its sources are verified before any change to the catalogue.</p>
+          <p>The catalogue is built and updated with frontier AI models (Opus 5.5, Fable, Astra), under the maintainer's direction. The models sweep arXiv and other announcements, read the cited papers, check titles, authors, versions and links, compare each claimed result with the exact question, its quantifiers and its assumptions, and draft the entries. The aim is to read every cited paper in full. The exceptions are releases of major AI laboratories and some software deposits, for which the statements, hypotheses and stated limits are read. Reading in full does not mean that every proof was checked: each entry and its dated review describe which arguments or computations were verified, and what was only read.</p>
+          <p>The catalogue also receives external contributions through <a href="https://github.com/jpbruneton/open_quantum_problems/issues" target="_blank" rel="noreferrer">GitHub issues and pull requests</a>. They go through the same process: the manuscript is read, its main arguments and computations are checked as far as the dated review states, and its sources are verified before any change to the catalogue.</p>
           <p>The maintainer decides every status change, every new entry and every external contribution. Each update is recorded in a dated, public <a href="https://github.com/jpbruneton/open_quantum_problems/tree/main/docs/reviews" target="_blank" rel="noreferrer">review report</a> that lists its sources, scope and exclusions, and the code and data are on <a href="https://github.com/jpbruneton/open_quantum_problems" target="_blank" rel="noreferrer">GitHub</a>. This review is a careful technical reading; it is not refereeing by independent experts.</p>
 
           <h3>The maintainer's own research</h3>
           <p>The <a href="/new-research">New Research</a> page lists notes produced in this project with AI models, under the maintainer's direction. An entry that relies on such a note names it as a research note of this site and records how it was produced. These notes follow the same status rules as external claims: a full resolution announced in one of them makes the entry “Claimed solved”.</p>
 
           <h3>Statuses</h3>
-          <p>“Open” means that no full resolution is known; “Improved” records significant partial progress. “Claimed solved” means that a complete solution has been announced and is awaiting independent assessment. The “Lean verified” badge marks claimed solutions whose full statement is formalized in Lean, by the authors or another project, with the formalization linked from the entry; these builds are not rerun here. Formalizations of supporting lemmas or special cases are described in the evidence without the badge. Authors' statements of AI use are recorded on each entry; the absence of such a statement is not evidence that no AI was used.</p>
+          <p>“Open” means that no full resolution is known; “Improved” records significant partial progress. “Claimed solved” means that a complete solution has been announced and is awaiting independent assessment. The “Lean verified” badge marks claimed solutions whose full statement is formalized in Lean, by the authors or by another identified person or project, with the formalization linked from the entry; these builds are not rerun here. Formalizations of supporting lemmas or special cases are described in the evidence without the badge. Authors' statements of AI use are recorded on each entry; the absence of such a statement is not evidence that no AI was used.</p>
 
           <h3>Using and citing the catalogue</h3>
           <p>The catalogue is a research map: precisely stated problems, entry points into the literature, and the current state of claimed progress. Results should be cited from their primary sources, the papers, preprints or formalizations that each entry links to, with attention to their version and peer-review status. The catalogue is selective rather than exhaustive.</p>
@@ -1140,7 +1145,7 @@ function ContributorsView() {
             Results that contributors sent through GitHub issues and pull requests, with manuscripts posted on GitHub or Zenodo rather than arXiv: {items.length} contributions by {CONTRIBUTORS.length} contributors, {nClaimed} of them claimed full solutions. Each one now appears in the catalogue entry it concerns.
           </p>
           <div className="science-caution">
-            <b>How these results are listed.</b> Every manuscript was read in full, and its proofs, certificates or computations were checked independently before the catalogue changed; each card summarizes those checks and links to the dated report. None of these works is peer reviewed. A claimed full resolution makes the entry “Claimed solved”, never “Solved”, and the “Lean verified” badge requires a full formalization published by the authors or another project and linked from the entry; its Lean build is not rerun here. Most contributors used AI systems, and each card quotes their own statement of that use; a missing statement is not evidence that no AI was used.
+            <b>How these results are listed.</b> Every manuscript was read before the catalogue changed. The depth of checking varies: some steps were rederived or recomputed independently, some programs were only rerun, and some arguments were followed in outline. Each card says which, and links to the dated report. The list covers results entered in the catalogue; those that concern a proposal are credited on its page. None of these works is peer reviewed. A claimed full resolution makes the entry “Claimed solved”, never “Solved”, and the “Lean verified” badge requires a full formalization published by the authors or another project and linked from the entry; its Lean build is not rerun here. Most contributors used AI systems, and each card quotes their own statement of that use; a missing statement is not evidence that no AI was used.
           </div>
           <p className="contributors-how">
             To propose a result, use the <a href="https://github.com/jpbruneton/open_quantum_problems/issues/new?template=contribution.yml" target="_blank" rel="noreferrer">contribution form</a> (see <a href="https://github.com/jpbruneton/open_quantum_problems/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a>). Contributors are also credited as co-authors of the commit that integrates their work.
@@ -1209,18 +1214,6 @@ function Footer() {
       </div>
     </footer>
   );
-}
-
-function truncate(s, n) {
-  if (s.length <= n) return s;
-  // avoid cutting inside a $...$ span
-  let cut = s.slice(0, n);
-  const dollars = (cut.match(/\$/g) || []).length;
-  if (dollars % 2 !== 0) {
-    const next = s.indexOf("$", n);
-    if (next !== -1) cut = s.slice(0, next + 1);
-  }
-  return cut + "…";
 }
 
 export { Home, CategoryView, SharpView, ImprovedView, ClaimedSolvedView, FilteredProblemsView, ProblemView, NewProblemsView, ProposalView, TrendsView, NotFound, SimilarProjectsView, NewResearchView, ContributorsView, AboutView, truncate, ALL_PROPOSALS };

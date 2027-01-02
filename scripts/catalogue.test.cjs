@@ -135,7 +135,7 @@ test("targeted literature updates preserve untouched review dates and expose pen
   // 1 January 2027: OpenAI Math Release of 31 December (vacuum-collapse series, family 390): G3 classical context (weak and strong censorship fail on an open set of asymptotically flat vacuum data), H2 adjacent progress (Lean-only smooth Cauchy-horizon crossing near AdS, no black hole claimed); singularity survey: G10 (OpenAI family 260, classical spacetime Penrose inequality claimed; Yao's two-vacuum scope counterexample) and G3 (OpenAI family 264, near-Kerr square-integrable inextendibility); no status change.
   // 2 January 2027: the arXiv listing of 1 January with replacements and the sweep: A32 (Kuprel) and M15 (atomic counterexample) Lean verified, builds not rerun; B27 partial Lean (boxes of Z^D), no badge; progress or new versions on E4, A36, A42, A49, B8, B9, E14, E31, M17 and proposals PN3 and SE1.
   assert.equal(LITERATURE_UPDATE.date, "2027-01-02");
-  assert.deepEqual(LITERATURE_UPDATE.ids, ["A32", "M15", "E4", "A28", "B6", "F3", "E9", "A36", "A42", "A49", "B8", "B9", "B27", "E14", "E31", "M17", "A43", "N22", "E40", "G3", "G6", "G10", "H2", "A45", "M12", "M19", "E20", "E13", "B16", "E1", "E2", "E19", "F22", "A41", "C6", "N15", "M7"]);
+  assert.deepEqual(LITERATURE_UPDATE.ids, ["A32", "M15", "E4", "A28", "B6", "F3", "E9", "A36", "A42", "A49", "B8", "B9", "B27", "E14", "E31", "M17", "A43", "N22", "E40", "G3", "G6", "G10", "H2", "A45", "M12", "M19", "E20", "E13", "B16", "E1", "E2", "E19", "F22", "A41", "C6", "N15", "M7", "LS4", "M2"]);
   for (const id of ["A32", "M15"]) assert.ok(getProblem(id).status === "claimed-solved" && getProblem(id).lean?.url && /not re(run|built)/.test(getProblem(id).lean.note), `${id}: Lean verified, build not rerun`);
   assert.ok(!getProblem("A45").lean && JSON.stringify(getProblem("A45")).includes("/issues/262") && JSON.stringify(getProblem("A45")).includes("zenodo.25882504"), "A45: large-loop disproof recorded (#262), no badge");
   assert.ok(getProblem("E20").evidence.filter((e) => e.role === "claimed-solution").length === 3 && getProblem("E20").evidence[0].url.includes("locking-distillable-entanglement"), "E20: earlier manuscripts credited first");
@@ -179,6 +179,8 @@ test("targeted literature updates preserve untouched review dates and expose pen
     for (const it of data.MOVED_TO_PROPOSALS) assert.ok(!getProblem(it.id) && PRIORITY_RECORDS.some((p) => p.key === it.key && !p.withdrawal), `${it.id}: redirect target ${it.key} exists`);
     const route = fs.readFileSync(path.join(root, "app/p/[id]/page.js"), "utf8");
     assert.ok(route.includes("MOVED_TO_PROPOSALS") && route.includes("permanentRedirect(`/np/${m.key}`)"), "/p/G11 and /p/G12 redirect to /np/PG3 and /np/PG4");
+    const config = fs.readFileSync(path.join(root, "next.config.mjs"), "utf8");
+    for (const it of data.MOVED_TO_PROPOSALS) assert.ok(config.includes(`source: "/p/${it.id}", destination: "/np/${it.key}", permanent: true`), `${it.id}: HTTP redirect`);
   }
   assert.equal(LITERATURE_UPDATES[2].date, "2026-12-31");
   // 31 December, second part: issues #245 (G2 claimed solved, Gibson), #252 (G2, Ramirez Atienza), #246-#247 (N15, N17, N6, Yang), #248 (E14, Ge-Zang-Tian), #250 (B26, Zhao-Yu v3, with Nie v7.0-v8.0 and Zhang-Cui), #251 (M17, Maley), #253 (C24, Malkoochi, with Stone); the arXiv listing of 31 December and the sweep: PM3 claimed solved conditional on M5 (Teufel), N1 Khodaiemehr v2 (no badge), H1, M4, C6, E13, N5, C25, F19, A57, U1, B8, B10.
@@ -887,6 +889,23 @@ test("home, all categories, filtered lists and missing-page views render", () =>
   assert.ok(render(views.CategoryView, { slug: "missing" }).includes("Not found"));
 });
 
+test("inline markup renders when links and bold passages contain formulas", () => {
+  const { MathText } = loadApp("app/components/Math.js");
+  const html = (text) => render(MathText, { text });
+  const link = html("see [bound on $x_1$](https://example.org/a(1)b) and **for $d\\ge3$ only**");
+  assert.match(link, /<a href="https:\/\/example\.org\/a\(1\)b"[^>]*>bound on <span>/);
+  assert.match(link, /<b>for <span>.*<\/span> only<\/b>/);
+  assert.equal(html("costs 5$ today"), "costs 5$ today");
+  const visible = (s) => s.replace(/<annotation[^>]*>[^<]*<\/annotation>/g, "").replace(/<[^>]+>/g, "");
+  const { PRIORITY_RECORDS } = loadApp("app/data/proposals.js");
+  const pages = [...ALL_PROBLEMS.map((p) => [p.id, render(views.ProblemView, { id: p.id })]), ...PRIORITY_RECORDS.map((it) => [it.key, render(views.ProposalView, { pkey: it.key })])];
+  for (const [id, page] of pages) {
+    const text = visible(page);
+    assert.ok(!text.includes("](http"), `${id}: raw link`);
+    assert.ok(!text.includes("**"), `${id}: raw bold`);
+  }
+});
+
 test("statement previews never cut an inline formula", () => {
   for (const p of PROBLEMS) {
     const preview = views.truncate(p.statement, 150);
@@ -1091,6 +1110,8 @@ test("robots, sitemap and llms.txt expose every public page and keep the draft t
   assert.ok(index.startsWith("# Open Quantum Problems\n\n> "));
   for (const p of ALL_PROBLEMS) assert.ok(index.includes(`${site}/p/${p.id})`), p.id);
   for (const p of ALL_PROBLEMS.filter((q) => !q.archive)) assert.ok(full.includes(`## ${p.id} · `), p.id);
+  assert.ok(!index.includes("into ."), "archive without a target");
+  for (const p of ALL_PROBLEMS.filter((q) => !q.archive && q.claimStanding)) assert.ok(full.includes("Where the claim stands"), p.id);
   for (const text of [index, full]) assert.ok(!text.includes("/trends"), "draft trends page must stay out of llms.txt");
 });
 

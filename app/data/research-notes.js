@@ -23,7 +23,7 @@ export const NEW_RESEARCH_NOTES = [
     updated: "2027-01-02",
     pdf: "/research/ising-cubic-pressure.pdf?v=2027-01-02",
     dossier: "https://github.com/jpbruneton/open_quantum_problems/tree/main/research/entries/ising-cubic-pressure",
-    summary: "How far can an analytic approximation to the pressure of a cubic Ising magnet miss at zero field if it fits high-field data? The note compares a physical magnet with any approximation satisfying the magnetization bounds of Li, Li, Qi and Sun.",
+    summary: "How far can an analytic approximation to the pressure of a cubic Ising magnet miss at zero field if it fits high-field data? The note compares a physical magnet with any approximation satisfying the magnetization bounds of Li, Li, Qi and Sun. Such an approximation need not be the pressure of a physical magnet, so the lower bound does not describe a pair of magnets.",
     result: "Earlier filters give the rate. The sharp worst-case constant is log 2, approached only as the coupling diverges. With m − 1 exact coefficients the largest error is asymptotic to log(2)/m. With error δ on a fixed fugacity disk of radius r it is asymptotic to log(1/r) log(2) / log(1/δ). With exact coefficients the pressure error is o(1/m) at criticality and decays exponentially at each higher temperature. The earlier estimator also admits a finite bound of 0.963/m. Priority unverified. AI-assisted work, awaiting independent review.",
     refs: [
       { label: "Lee & Yang, Statistical Theory of Equations of State and Phase Transitions. II. Lattice Gas and Ising Model (1952)", doi: "https://doi.org/10.1103/PhysRev.87.410", note: "Theorem 3 places the zeros on the unit circle." },

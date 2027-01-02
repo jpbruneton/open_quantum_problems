@@ -65,7 +65,7 @@ A second sweep and five dedicated readings led to these changes. No status chang
 - **B16 (three-dimensional quantum memory).** Douglas and Mghirbi's obstruction for periodic commuting Pauli checks, Wen's later version, and Zhou's two-dimensional constructions for special baths. None contradicts the claimed solution.
 - **PE3 (proposal).** Positive key for two families of $2\otimes4$ states, from the same repository. Whether every entangled $2\otimes4$ state has positive key stays open.
 
-Not integrated: A42 (Hexagon 2612.12553, 147 pages, read in part) and M2 (Wen's main papers, not obtained). Zenodo refused the session's network during these readings, so several records are listed in `manual_todo.md`.
+Not integrated: A42 (Hexagon 2612.12553, 147 pages, read in part) and M2 (Wen's main papers, not obtained then; the main one was integrated later the same day, see below). Zenodo refused the session's network during these readings, so several records are listed in `manual_todo.md`.
 
 ## End of the second sweep
 
@@ -93,7 +93,17 @@ Goel ([v1](https://github.com/david44hello/paper_anderson-gaussian-random-waves-
 - **Not checked.** The other steps were read, with no gap found, but not reconstructed. They import estimates from OpenAI's near-edge paper and from an unrefereed draft of Yang and Yin of 16 December, whose authors say that their verification is not finished. That version was read in part; the draft of 25 December, now at the same address, was read in full and still contains the imported statements.
 - **Lean.** Goel's partial formalization does not cover the theorem; it was not rebuilt. No badge.
 - **Priority.** For Gaussian potentials, Barez and Long (https://hexagonmath.org/abs/2612.00538v1) claimed the corresponding result on 6 December. For the uniform law in the interior of the band, Goel's is the first claim found.
-- **Left out.** Two later works, Wen (Hexagon 2701.01377) and Hokanson (Hexagon 2612.05938, random signs), are not cited in PM1 because they have not been read in full.
+- **Later works.** Hokanson (Hexagon 2612.05938v1, 22 December) claims the same conclusion on $\mathbb Z^3$ for independent random signs, a different law. The TeX source was read in full, with no gap found in the steps checked; the statement in the Lean file matches the theorem, and the build was not rerun. M2 already cited it. Wen (Hexagon 2701.01377) claims a larger interval for the uniform law; version 3.8.0 of the paper and its 266-page supplement were read in full later the same day, with no error found in the parts that bear on PM1 and M2. Two side statements are incomplete: the pointwise theorem of section SP25 has no proof, and section SP16 refers to sections that do not exist. It is now cited in PM1, as a later proof that adapts the OpenAI estimates and credits Goel for the interior of the band, and in M2, as progress on diffusion and on the position of the mobility edges. M2 keeps open the unfiltered start from one site and the uniqueness of the transition.
+
+## Internal review of the recent changes
+
+A second reading of the changes since 1 January (by Astra) asked for corrections to wording and display. Each point was checked before the change; no status was changed.
+
+- **LS4, missed result.** Wang ([Hexagon 2612.07776v1](https://hexagonmath.org/abs/2612.07776v1), 25 December) proves continuity of the first edge for the simple cubic lattice, including at the critical temperature, and notes that the finite identities hold for the square lattice. The 27 pages were read in full and the edge argument was redone by hand. It is recorded as progress; density, regularity and other gaps remain open, and so does the entry.
+- **Statements made precise.** G2 (massless field, static star in its ground state, limit taken after the large-radius renormalization), G13 (regions that share part of an edge), G15 (globally hyperbolic Kerr regions), G17 and G18 (compactly supported smearing functions), LS5 (for $0<q<1$ the claim covers smooth domains only), PLS1 and PLS2 (wording of the targets).
+- **Home page.** The E4 link now says that distances to LOCC are approximated, since exact questions are claimed undecidable. PM3 is shown as conditional on M5 in the list of proposals.
+- **What "read" means.** The home, About and Contributors pages no longer say that everything cited was read in full and checked; they refer to the dated reviews for the extent of each check. PU2 says that only the record of Ye's version 3 was consulted.
+- **Display and exports.** Links and bold passages that contain formulas are rendered; the old addresses of G11 and G12 redirect properly; `llms-full.txt` includes the state of each claim and the Lean notes; proposal dates in the sitemap and the counts in the README are up to date.
 
 ## Device-independent key from bound entanglement (E40)
 

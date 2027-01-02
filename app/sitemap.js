@@ -1,5 +1,5 @@
 import { ALL_PROBLEMS, CATEGORIES, CORRECTION_LOGS, LITERATURE_UPDATE, LITERATURE_UPDATES } from "./data/problems";
-import { PRIORITY_RECORDS, PROPOSALS_EVIDENCE_REVIEW } from "./data/proposals";
+import { PRIORITY_RECORDS, PROPOSALS_EVIDENCE_REVIEW, proposalBatch } from "./data/proposals";
 import { NEW_RESEARCH_NOTES } from "./data/research-notes";
 import { CONTRIBUTIONS_UPDATED } from "./data/contributions";
 import { SITE_URL } from "./seo";
@@ -12,7 +12,10 @@ export function entryLastModified(p) {
   return latest([p.reviewedAt, ...logs]);
 }
 
-// Every proposal detail links to its individual decision in the current review.
+// A proposal page changes when it is created, covered by the 27 November review or reviewed again.
+export function proposalLastModified(it) {
+  return latest([PROPOSALS_EVIDENCE_REVIEW.date, proposalBatch(it).date, it.reviewedAt]);
+}
 
 // One URL per page; former proposal identifiers are left out (their canonical is the current key).
 // The draft /trends page is unlisted and marked noindex until it is published.
@@ -24,7 +27,7 @@ export default function sitemap() {
     ["/contributors", CONTRIBUTIONS_UPDATED],
     ...CATEGORIES.map((c) => [`/c/${c.slug}`, latest(ALL_PROBLEMS.filter((p) => p.cat === c.slug).map(entryLastModified))]),
     ...ALL_PROBLEMS.map((p) => [`/p/${p.id}`, entryLastModified(p)]),
-    ...PRIORITY_RECORDS.map((it) => [`/np/${it.key}`, PROPOSALS_EVIDENCE_REVIEW.date]),
+    ...PRIORITY_RECORDS.map((it) => [`/np/${it.key}`, proposalLastModified(it)]),
     ...NEW_RESEARCH_NOTES.map((n) => [n.pdf.split("?")[0], n.updated]),
   ];
   return entries.map(([path, lastModified]) => ({ url: `${SITE_URL}${path}`, lastModified: lastModified || site }));
