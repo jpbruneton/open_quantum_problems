@@ -10,27 +10,29 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \DeclareMathOperator{\sech}{sech}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{2em}
 \pagestyle{myheadings}
 \newcommand{\banner}[2]{\markright{\color{navy}\small OPEN QUANTUM PROBLEMS\quad / \quad #1}
-{\color{teal}\small\bfseries RESEARCH NOTE\quad / \quad 1 JANUARY 2027}\par
+{\color{teal}\small\bfseries RESEARCH NOTE\quad / \quad 1 JANUARY 2027\quad / \quad REVISED 2 JANUARY 2027}\par
 \vspace{4pt}{\color{navy}\LARGE\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{4pt}
 {\small Research led by Jean-Philippe Bruneton \quad $\cdot$ \quad AI-assisted research note}\par\vspace{4pt}
 {\color{teal}\hrule height 1pt}\vspace{7pt}}
 \newcommand{\secname}[1]{\section*{\color{navy}#1}}
-\linespread{1.10}
+\linespread{1.01}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
 \begin{document}
 
 \banner{Cubic Ising pressure}{Sharp stability of the cubic Ising pressure from high-field data}
 
-\textbf{Abstract.} A strong magnetic field makes the pressure of an Ising magnet accessible through a convergent expansion. How much can a small error there change the prediction at zero field, where the pressure can have a cusp? We determine the sharp uniform error for the simple cubic ferromagnet compared with the admissible approximations of Li, Li, Qi and Sun. For error at most $\delta$ on a fixed fugacity disk of radius $r<1$, the worst zero-field discrepancy is asymptotic to
-$\log(1/r)\log 2\,/\,\log(1/\delta)$. With the first $m-1$ coefficients fixed exactly it is asymptotic to $(\log 2)/m$. We also certify a finite bound of $0.963/m$ for the earlier polynomial estimator.
+\textbf{Abstract.} A strong magnetic field makes the pressure of an Ising magnet accessible through a convergent expansion. How much can errors in that expansion change the pressure inferred at zero field, where the pressure can have a cusp? For the simple cubic ferromagnet we determine the sharp constant in the worst error over all couplings and all analytic approximations satisfying the magnetization bounds of Li, Li, Qi and Sun. Earlier polynomial filters give the rate. With $m-1$ exact coefficients the worst error is asymptotic to $(\log 2)/m$. For error at most $\delta$ on a fixed fugacity disk of radius $0<r<1$, it is asymptotic to $\log(1/r)\log 2\,/\,\log(1/\delta)$. Approaching either constant requires the coupling to diverge. At fixed temperature above the critical temperature the error decays exponentially in the number of exact coefficients. We also certify a finite bound of $0.963/m$ for the earlier estimator.
 
 \secname{1. Introduction}
 In a ferromagnet, neighbouring spins prefer to agree. A large positive field selects the up direction and makes reversed spins rare. Counting small groups of reversed spins gives the first coefficients of the pressure. At zero field both orientations compete. Recovering the pressure there requires control of all the terms one has yet to compute.
 
-We ask how far an analytic approximation can depart from the true pressure while preserving the elementary magnetization bounds and fitting the available data. The answer depends logarithmically on the precision of high-field data. Each additional exact coefficient has the same leading effect as increasing the precision by a fixed factor.
+We ask how far an analytic approximation can depart from the true pressure while preserving the elementary magnetization bounds and fitting the available data. In the worst case, gaining one exact coefficient has the same leading effect as increasing the precision by a fixed factor. The worst case occurs in the limit of vanishing temperature. Keeping the temperature fixed changes the answer.
 
 Take spins $\sigma_i=\pm1$ on the simple cubic lattice with dimensionless exponent
 $K\sum_{\langle i,j\rangle}\sigma_i\sigma_j+h\sum_i\sigma_i$, counting each nearest-neighbour bond once. Let $K\ge0$ be finite. By spin reversal we can use $h\ge0$. Write $p$ for the infinite-volume log partition function per spin and set
@@ -43,9 +45,8 @@ Following \cite[Eq.~(6.15)]{li}, call $F$ \emph{admissible} if it is holomorphic
 \[
  \Re M_F(z)\ge0\quad (|z|<1),\qquad 0\le M_F(s)\le1\quad (0<s<1).
 \]
-The radial limit $F(1)$ exists since $0\le F'(s)\le1/(2s)$ near one. The physical $f_y$ is admissible by the Lee--Yang representation \cite[Secs.~5--7]{li}.
+The radial limit $F(1)$ exists since $0\le F'(s)\le1/(2s)$ near one. The physical $f_y$ is admissible by the circle theorem of Lee and Yang \cite[Theorem~3]{ly} and its pressure representation \cite[Secs.~5--7]{li}.
 
-\newpage
 \secname{2. Sharp uniform stability}
 For $0<r<1$ let $\|G\|_r=\sup_{|z|\le r}|G(z)|$. In each supremum below take $0<y\le1$ and admissible $F$. Define
 \begin{align*}
@@ -61,15 +62,31 @@ For any fixed $0<r<1$, with $m$ running over positive integers,
 \end{theorem}
 For example, on the disk $r=1/10$ the leading error for accuracy $10^{-k}$ is $(\log 2)/k$. This statement concerns the limit $k\to\infty$. Section 6 gives a bound valid at finite precision.
 
-The physical reference can vary with the accuracy. The competing function need only be admissible. For instance, $H_m(z)=m^{-1}\log(1+z^m)$ has magnetization $(1-z^m)/(1+z^m)$ and vanishing coefficients below degree $m$. It differs from zero by $(\log 2)/m$ at one. Section 4 makes this example work against a physical reference at finite coupling.
+The physical reference can vary with the accuracy. The competing function need only be admissible. For instance, $H_m(z)=m^{-1}\log(1+z^m)$ has magnetization $(1-z^m)/(1+z^m)$ and vanishing coefficients below degree $m$. It differs from zero by $(\log 2)/m$ at one. Section 4 adapts this example to physical references with finite couplings tending to infinity.
 
-\textbf{Related work.} Li et al.\ \cite[Theorems 5.3, 6.1 and Corollary 7.2]{li} transform the high-field coefficients into positive moments. Their direct truncation after $m-1$ terms has error at most $\sech^{2m}(h)/\sqrt{m-1}$ for $m\ge2$, with the power sharp at zero field in the ordered phase. Their Theorem 6.4 bounds the zero-field error by $O(\log\log(1/\delta)/\log(1/\delta))$ for the layer residual $\delta$. For $r<1/32$, their contraction argument gives $\|F-f_y\|_r\le\eta+2\varepsilon$, where $\varepsilon$ measures the layer fixed-point defect and $\eta$ the error in its scalar output. Thus Theorem~\ref{main} applies with $\delta=\eta+2\varepsilon$. Conversely one may use the exact fixed point as the auxiliary layer, making $\varepsilon=0$ and $\eta=\|F-f_y\|_r$.
+\textbf{Fixed coupling.} Write $D_r(\delta\mid K)$ and $E_m(K)$ for the same suprema with $K$ held fixed, and $L_\delta=\log(1/\delta)/\log(1/r)$. Let $K_c$ be the critical coupling and $c=m_+(K)$ the spontaneous magnetization, i.e.\ the limit from positive field. Section 3 gives
+\[
+ \max\left\{\limsup_{m\to\infty}mE_m(K),\
+ \limsup_{\delta\downarrow0}L_\delta D_r(\delta\mid K)\right\}
+ \le B(c)<\log 2,
+\]
+where $B(0)=0$ and, for $0<c<1$,
+\[
+ B(c)=\max\left\{c\log 2,\
+ (1-c)\operatorname{arctanh}c+c\log\frac{1+c}{2c}\right\}.
+\]
+Thus for $K\le K_c$ the two errors are $o(1/m)$ and $o(1/L_\delta)$, respectively. For $K<K_c$ (above the critical temperature), Section 9 gives exponential decay in $m$ and a power bound in $\delta$. We make no optimality claim for the fixed-coupling bounds.
 
-Shmalo \cite[Sec.~4.2, after Eq.~(5)]{sh} obtains a $1/m$ interval at zero field from $m-1$ moments. Hou \cite[Sec.~2, quadrature proposition]{ho} proves the field-dependent bound $0\le P_m^+(h)-p(h)\le(1-\tanh(m|h|))/m$ for the same estimator $P_m^+$, on finite ferromagnetic graphs and their local limits. For a model whose magnetization varies regularly at zero field, Hou \cite[Sec.~``Pressure at the same coefficient budget'']{hor} also identifies the leading error of this estimator, which is $M(0^+)\log(2)/m$ at zero field when the spontaneous magnetization $M(0^+)$ is positive. Titov \cite[Secs.~3, 5]{ti} gives the same field-dependent bound on the cubic lattice and proves the leading bias $m_+(K)\log(2)/m$ of the upper endpoint uniformly in $K$, where $m_+$ is the spontaneous magnetization. Theorem~\ref{finite} below is Hou's bound with the constant $1$ lowered to $0.963$ at every order. Theorem~\ref{main} concerns the largest discrepancy over \emph{all} admissible continuations, including those with inexact data. Its upper bound rests on the integral $\int_0^\infty(1-\tanh x)\,dx=\log 2$ behind these leading errors.
+\textbf{Related work.} Moussa \cite[Eqs.~(26)--(32), (38)]{mo} already expressed the Ising pressure through positive moments of the Lee--Yang measure and related them to the high-field coefficients. Li et al.\ \cite[Theorems 5.3, 6.1 and Corollary 7.2]{li} give a direct truncation after $m-1$ terms with error at most $\sech^{2m}(h)/\sqrt{m-1}$ for $m\ge2$, with the power sharp at zero field in the ordered phase. Their Theorem 6.4 bounds the zero-field error by $O(\log\log(1/\delta)/\log(1/\delta))$ for the layer residual $\delta$. For $r<1/32$, their contraction argument gives $\|F-f_y\|_r\le\eta+2\varepsilon$, where $\varepsilon$ measures the layer fixed-point defect and $\eta$ the error in its scalar output. Thus Theorem~\ref{main} applies with $\delta=\eta+2\varepsilon$. Conversely one may use the exact fixed point as the auxiliary layer, making $\varepsilon=0$ and $\eta=\|F-f_y\|_r$.
 
-\textbf{Physical input.} We use the uniform convergence proved in the opening of \cite[Sec.~5]{ti}. As $h\downarrow0$, $M_{f_y}(e^{-2h})$ converges uniformly in $y$ to the continuous function $m_+(K)$, extended by one at $y=0$. Indeed the positive-field Fourier series is continuous in $y$ by coefficient stabilization, magnetization is monotone in field, and continuity of the limiting spontaneous magnetization gives uniformity by Dini's theorem.
+Shmalo \cite[Sec.~4.2, after Eq.~(5)]{sh} obtains a $1/m$ interval at zero field from $m-1$ moments. Hou \cite[Sec.~2, quadrature proposition]{ho} proves the field-dependent bound $0\le P_m^+(h)-p(h)\le(1-\tanh(m|h|))/m$ for the same estimator $P_m^+$, on finite ferromagnetic graphs and their local limits. For a model whose magnetization varies regularly at zero field, Hou \cite[Sec.~``Pressure at the same coefficient budget'']{hor} also identifies the leading error of this estimator, which is $M(0^+)\log(2)/m$ at zero field when the spontaneous magnetization $M(0^+)$ is positive. Titov \cite[Secs.~3, 5]{ti} gives the same field-dependent bound on the cubic lattice and proves the leading bias $m_+(K)\log(2)/m$ of the upper endpoint uniformly in $K$, where $m_+$ is the spontaneous magnetization. Titov's equation (11) already gives a bracket of width $O(m^{-2})$ for fixed $K<K_c$, using monotonicity of the physical magnetization in the field. Admissibility alone imposes no such monotonicity. For instance $G(z)=\epsilon(z-z^2/2)$ with $0<\epsilon<1/4$ has $M_G(z)=1-2\epsilon z(1-z)$ and satisfies both bounds.
 
-\newpage
+At fixed $K>K_c$, Ma and Wu \cite[Sec.~11.2, Eqs.~(89)--(90)]{mw} give a corrected lower bound for the physical zero-field pressure from $N$ exact moments. Its error is $O_K(N^{-3/2})$ within an interval of width of order $N^{-1/2}$. The correction uses the decreasing ratios of physical moments $a_j$ (Section 9) to $4^{-j}\binom{2j}{j}$. For the admissible $G$ above the ratios are $1-6\epsilon j/((j+1)(j+2))$, increasing for $j\ge2$. Ma \cite[Theorem~1.1]{ma} also studies the cost of computing the physical observables on compact intervals in the ordered phase. Here the high-field data are inputs.
+
+Theorem~\ref{finite} below is Hou's bound with the constant $1$ lowered to $0.963$ at every order. The earlier $1/m$ bound already removes the extra $\log\log$ in the disk estimate by Cauchy's inequality (Section 6). Theorem~\ref{main} determines the sharp constant for the largest discrepancy over \emph{all} admissible continuations, including those with inexact data. Its upper bound rests on the integral $\int_0^\infty(1-\tanh x)\,dx=\log 2$ behind these leading errors.
+
+\textbf{Physical input.} We use the uniform convergence proved in the opening of \cite[Sec.~5]{ti}. As $h\downarrow0$, $M_{f_y}(e^{-2h})$ converges uniformly in $y$ to the continuous function $m_+(K)$, extended by one at $y=0$. The key input is continuity of the spontaneous magnetization, including $m_+(K_c)=0$, by Aizenman, Duminil-Copin and Sidoravicius \cite[Corollary~1.5]{ads} for the reflection-positive nearest-neighbour model in dimension three. The positive-field Fourier series is continuous in $y$ by coefficient stabilization, magnetization is monotone in field, and the continuous limit gives uniformity by Dini's theorem.
+
 \secname{3. The upper bound}
 Write $f=f_y$. For exact coefficients set $N=m$. For disk data fix $0<b<r$ and put $N=\log(1/\delta)/\log(1/b)$. We let $N$ tend to infinity. The field scale that matters is $h=x/N$. We first show that larger fields give a uniformly small tail.
 
@@ -89,7 +106,6 @@ Thus at $z=e^{-2w/N}$ on the right half-plane, the limiting bound for each fixed
 
 If $c=0$, the preceding real bound yields $M(x)\le4e^{-2x}$. A nonnegative harmonic function on the half-plane satisfies $\Re M(x)\ge\Re M(1)/x$ for $x\ge1$ by Harnack's inequality (map $1$ to the disk centre). Hence $M(1)=0$ and $M$ vanishes identically.
 
-\newpage
 If $c>0$, take $a=c$. The reference transform now tends to zero, so
 \[
  T(w)=\frac{M(w)-c}{M(w)+c},\qquad |T(w)|\le\min(1,2e^{-2\Re w}).
@@ -105,6 +121,16 @@ Integrating the field derivative, the scaled difference $N(F(1)-f(1))$ is the in
 $\int_0^\infty(1-\tanh x)\,dx=\log 2$.
 Applying this argument to sequences approaching each supremum within $N^{-2}$ proves the upper bounds, after letting $b\uparrow r$ for disk data.
 
+\textbf{When can the bound be sharp?} Keep the sign in the limiting integral. The lower bound on $M$ in (2) gives $\int_0^\infty(c-M(x))\,dx\le c\log 2$. For the other sign, when $0<c<1$,
+\begin{align*}
+ \int_0^\infty(M(x)-c)\,dx
+ &\le \int_0^\infty\min\{1-c,\,c(\coth x-1)\}\,dx\\
+ &=(1-c)\operatorname{arctanh}c+c\log\frac{1+c}{2c}=:J(c).
+\end{align*}
+The two terms cross at $x=\operatorname{arctanh}c$. The continuous extension has $J(0)=J(1)=0$ and $J'(c)=\log(\sqrt{1-c^2}/(2c))$ in the interior. Its maximum, at $1/\sqrt5$, is $\log((1+\sqrt5)/2)<\log 2$. For $c=0$ the limiting integral vanishes.
+
+Conditioning a spin on its six neighbours bounds its mean by $\tanh(6K+h)$. Hence $c\le\tanh(6K)<1$ at every finite coupling. This proves the fixed-coupling assertion, since for disk data $L_\delta/N=\log(1/b)/\log(1/r)\to1$ as $b\uparrow r$. The same argument applies on every subsequence on which $K$ converges to a finite limit. Thus any sequence attaining the asymptotic constant in Theorem~\ref{main} must have $K\to\infty$.
+
 \secname{4. Matching examples}
 As $y\downarrow0$, $f_y$ tends to zero on compact subdisks and at one \cite[Appendix C.2]{li}. Indeed its fixed coefficients vanish and are bounded in modulus by $1/j$ at order $j$. For the endpoint, retain a spanning tree of the finite cube. Each disagreement costs a factor $\sqrt y$, so the normalized partition sum at zero field is at most $2(1+\sqrt y)^{V-1}$ on $V$ sites.
 
@@ -112,7 +138,6 @@ For disk data set $m=\lceil\log(1/\delta)/\log(1/r)\rceil$. Then $\|H_m\|_r\le r
 
 For exact data write $f_y=-\sum_{j\ge1}g_jz^j/j$. At fixed $m\ge2$, $g_1=-y^3$ and $g_j=O(y^5)$ for $2\le j<m$. In a plus box a flipped set of size $j$ has half-boundary at least $3j^{2/3}$ \cite[Lemma G.1]{li}. Products retain this bound by subadditivity of the power, so the integer exponent is at least five for $j\ge2$.
 
-\newpage
 Put $\lambda=2\sum_{j=1}^{m-1}|g_j|$ and take $y$ small enough that $\lambda<1$. Set
 \[
  F=(1-\lambda)H_m-\sum_{j=1}^{m-1}g_jz^j/j,\qquad
@@ -133,14 +158,13 @@ For every admissible $G$ with coefficients $[z^j]G=-g_j/j$ for $1\le j<m$,
 \]
 In particular $E_m\le0.963/m$. Add $3K+h$ to both endpoints to recover the physical pressure interval.
 \end{theorem}
-The bound $(1-\tanh(mh))/m$ is due to Hou \cite{ho}, and on the cubic lattice also to Titov \cite{ti}. The constant $0.963$ is the new part.
+The bound $(1-\tanh(mh))/m$ is due to Hou \cite{ho}, and on the cubic lattice also to Titov \cite{ti}. The improvement here is the constant $0.963$.
 The positive real part of $M_G$ gives an even probability measure $\rho$ on the circle with moments $g_j$ through order $m-1$. Indeed the nonnegative densities $\Re M_G(R e^{i\theta})/(2\pi)$ have mass one and cosine moments $-j[z^j]G\,R^j$. The coefficients are real by reflection. Take a weak limit as $R\uparrow1$. Summing the Fourier series gives
 \[
  M_G(e^{-2v})=\int P_v(\theta)\,d\rho,\qquad
  P_v(\theta)=\frac{\sinh(2v)}{\cosh(2v)-\cos\theta}\quad(v>0).
 \]
 
-\newpage
 \secname{6. Comparing two field scales}
 The filter suppresses the high Fourier modes by cancelling the denominator of $P_v$. With $w=e^{-2v}$ the geometric sum gives
 \[
@@ -173,9 +197,8 @@ Indeed the two errors relative to their respective upper endpoints both lie in $
  j\int_0^1\frac{w^{j-1}-w^{2m-j-1}}{(1+w^m)^2}\,dw\in[0,1]
  \quad(1\le j<m).
 \]
-Cauchy's estimate bounds each coefficient discrepancy by $\delta r^{-j}$. Summing gives the additional term. This argument alone gives the logarithmic rate. The limiting comparison in Section 3 determines the sharp constant.
+Cauchy's estimate bounds each coefficient discrepancy by $\delta r^{-j}$. Summing gives the additional term. Even with $1$ in place of $0.963$, taking $m=\lfloor L_\delta/2\rfloor$ for small $\delta$ gives the logarithmic rate. The limiting comparison in Section 3 determines the sharp constant.
 
-\newpage
 \secname{7. A rational majorant}
 For $0<t<2$ define
 \[
@@ -214,8 +237,7 @@ Thus $\int L_t\cos^2 x\,d\nu\le1-\max(0,d(t))$. Extend $d$ by zero outside $(0,2
 \]
 The integral exceeds $0.037$, as verified next. This proves Theorem 2 since both continuations lie in the same interval.
 
-\newpage
-\secname{8. Verification and scope}
+\secname{8. Verification and examples}
 \textbf{Polynomial check.} On $[i,i+1]$ expand each polynomial of degree $D$ from the lemma as $\sum_j c_j(u-i)^j$. Its Bernstein coefficients are
 $\sum_{j=0}^r c_j\binom rj/\binom Dj$ for $0\le r\le D$. The basis functions are nonnegative and sum to one. The \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/checks/envelope.py}{envelope checker} tests all these numbers as fractions.
 
@@ -233,10 +255,75 @@ For a second test take $y=10^{-4}$ with the same $m$. The box calculation verifi
 
 In the first example the lower endpoint rises by $0.037/8$ before rounding. See the \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/data/envelope.txt}{rational certificate} and \href{https://github.com/jpbruneton/open_quantum_problems/blob/main/research/entries/ising-cubic-pressure/data/cubic.txt}{box results}. The finite constant need not be optimal.
 
-\textbf{Scope.} Theorem~\ref{main} is analytic. The scripts check the separate finite estimate and examples. The lower examples allow nonphysical competitors, so the theorem gives no lower bound for comparing two physical magnets. Codex developed the proofs and checks under the project lead's direction. Independent review remains open. Among the works cited here, \cite{hor,ti} give the leading error of one estimator and none states a bound over the admissible class. Priority beyond these works is unverified.
+\secname{9. Exponential accuracy above the critical temperature}
+In the high-temperature phase the physical zeros stay away from zero field. Only the reference pressure needs this gap. A Chebyshev polynomial bounded on the physical support detects how much mass an admissible approximation can put inside the gap.
+
+Fix $K<K_c$. Let $\alpha_1$ be the radius of analyticity of the physical pressure at $h=0$ in the complex field plane. For $0<\alpha<\min\{\alpha_1,\pi/2\}$ put
+\[
+ q=\cos^2\alpha,\qquad d=\frac{1-\sin\alpha}{1+\sin\alpha},\qquad
+ \beta=\frac{\log(1/d)}{\log(1/(dr))}.
+\]
+Then, with constants allowed to depend on $K,\alpha,r$,
+\[
+ E_m(K)=O(d^m),\qquad D_r(\delta\mid K)=O(\delta^\beta).
+\]
+
+\textbf{Positive moments.} Write $\rho_G$ for the probability measure in Section 5. With $X=\cos^2(\theta/2)$, define $a_j(G)=\int X^j\,d\rho_G$. In Moussa's notation \cite[Eqs.~(30)--(32)]{mo}, $a_j(f_y)=2\mu_j$ since his measure on $[0,\pi]$ has mass $1/2$. For $0\le z<1$ put $w=4z/(1+z)^2$. Integrating the Fourier series in Section 5, as in \cite[Sec.~5]{li}, gives
+\begin{align*}
+ G(z)&=\int\log|1-ze^{i\theta}|\,d\rho_G
+      =\log(1+z)+\tfrac12\int\log(1-wX)\,d\rho_G,\\
+ M_G(z)&=\sqrt{1-w}\int\frac{d\rho_G}{1-wX}.
+\end{align*}
+Monotone convergence and the finite radial limit give
+\[
+ G(1)=\log 2-\tfrac12\sum_{j\ge1}a_j(G)/j .
+\]
+The moments decrease and $a_j(G)\le j^{-1/2}$ for $j\ge1$. Indeed take $w=1-1/j$. On $[0,1]$ the function $X^j(1-wX)$ increases to $1/j$, and the integral of $(1-wX)^{-1}$ is at most $\sqrt j$ since $M_G(z)\le1$.
+
+\textbf{The physical gap.} H\"ubner \cite[proof of Theorem~6, p.~9]{hu} already identifies the support endpoint for the physical moments in deriving the rate for even spin correlations. We give the support bound to make clear where the physical input enters. Jiang and Newman \cite[Theorem~1 and Corollary~1]{jn} give $\alpha_1>0$ and exclude zeros with $|h|<\alpha_1$ in every finite cube with free boundary. By \cite{ly} the fugacity zeros lie on the circle. Taking $\theta\in[-\pi,\pi]$, a zero at $e^{i\theta}$ corresponds to $h=-i\theta/2$. Thus $X\le q$ on each normalized zero measure. In a cube of $V$ sites and $e$ bonds the pressure per spin minus $Ke/V+h$ is the integral of $\log|1-ze^{i\theta}|$ against that measure for real $0<z<1$, by factorization. Each weak limit gives the same formula for $f=f_y$ by convergence of the pressure. The even measure is unique since the Taylor coefficients fix every cosine moment. Thus $\rho_f$ is supported on $X\le q$.
+
+\textbf{Chebyshev expansion.} Set $S=2X/q-1$ and let $T_j$ be the Chebyshev polynomial with $T_j(\cos v)=\cos(jv)$. Write $A_j(G)=\int T_j(S)\,d\rho_G$. Since $q=4d/(1+d)^2$, for $X<1$ we have
+\[
+ \tfrac12\log(1-X)=\tfrac12\log\frac{1-2dS+d^2}{(1+d)^2}
+ =-\log(1+d)-\sum_{j\ge1}\frac{d^j}{j}T_j(S).
+\]
+For $X\le q$ this follows by factoring the numerator with $S=\cos v$. For $X>q$ write $S=\cosh u$, where $0<u<\log(1/d)$ if $X<1$. The factors are $1-de^{\pm u}$ and $T_j(S)=\cosh(ju)$. On this part of the interval,
+\[
+ 0\le d^jT_j(S)\le(de^u)^j\le X^j,\qquad
+ X=de^u\left(\frac{1+e^{-u}}{1+d}\right)^2 .
+\]
+Hence $\int d^j|T_j(S)|\,d\rho_G\le d^j+j^{-1/2}$. There is no atom at $X=1$ by the moment bound. Absolute summability after division by $j$ gives
+\[
+ G(1)=\log\frac{2}{1+d}-\sum_{j\ge1}\frac{d^j A_j(G)}j .
+\]
+
+\textbf{Controlling the tail.} Put $e_j=|A_j(F)-A_j(f)|$. For $G=F$ or $f$ and $j>n\ge1$, the two sequences $(de^{\pm u})^j$ decrease on $X>q$. Consequently
+\[
+ \int_{X>q}d^jT_j(S)\,d\rho_G
+ \le d^n\int_{X>q}T_n(S)\,d\rho_G
+ \le d^n(2+e_n).
+\]
+Indeed $|A_n(f)|\le1$ and removing the part $X\le q$ increases the integral by at most one. On $X\le q$ we have $|T_j(S)|\le1$. Sum up to $J=\lceil d^{-2n}\rceil$ using these estimates, then use $d^j+j^{-1/2}$ beyond $J$. Since $\log J=O(n)$ and $J^{-1/2}\le d^n$, this yields
+\[
+ |F(1)-f(1)|\le\sum_{j=1}^n d^j e_j/j+O\big(n d^n(1+e_n)\big).
+\]
+
+The polynomial $d^jT_j(S)$ is an even trigonometric polynomial of degree $j$ in $\theta$, bounded by one everywhere on the circle. Its cosine coefficients have modulus at most two. The cosine moment of order $k\ge1$ is $-k[z^k]G$. For exact data, $e_j=0$ up to $n=m-1$, giving $O(m d^{m-1})$. For disk data Cauchy's estimate gives
+\[
+ d^j e_j\le2\delta\sum_{k=1}^j k r^{-k}\le\frac{2j\delta r^{-j}}{1-r}.
+\]
+Take $n=\lfloor\log(1/\delta)/\log(1/(dr))\rfloor$. Then $\delta r^{-n}\le d^n$ and $d^n\le\delta^\beta/d$. The sum through $n$ is $O(\delta r^{-n})$ and the tail is $O(n^2d^n)$. Finally, applying both estimates with a slightly larger admissible $\alpha$ decreases $d$ and increases $\beta$, absorbing the polynomial factors for the original $\alpha$.
+
+\textbf{Scope.} The scripts check the finite estimate and examples. The lower examples in Theorem~\ref{main} allow nonphysical competitors, so the sharp constant need not apply to a comparison between two physical magnets. The estimator bias in \cite{hor,ti} and the worst error over all admissible continuations are different quantities. Priority for the results here remains unverified. Codex developed the proofs and checks under the project lead's direction. Independent review remains open.
 
 \begingroup\small
-\begin{thebibliography}{5}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{ly} T. D. Lee and C. N. Yang, \emph{Statistical Theory of Equations of State and Phase Transitions. II. Lattice Gas and Ising Model}, \href{https://doi.org/10.1103/PhysRev.87.410}{Phys. Rev. \textbf{87}, 410--419 (1952)}.
+\bibitem{mo} P. Moussa, \emph{Probl\`eme diophantien des moments et mod\`ele d'Ising}, \href{https://www.numdam.org/item/AIHPA_1983__38_4_309_0/}{Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{38}, 309--348 (1983)}.
+\bibitem{ads} M. Aizenman, H. Duminil-Copin and V. Sidoravicius, \emph{Random Currents and Continuity of Ising Model's Spontaneous Magnetization}, \href{https://arxiv.org/abs/1311.1937v3}{arXiv:1311.1937v3} (2014).
+\bibitem{jn} J. Jiang and C. M. Newman, \emph{Thermodynamic limit of the first Lee--Yang zero}, \href{https://arxiv.org/abs/2210.03602v2}{arXiv:2210.03602v2} (2022).
 \bibitem{li} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
 \emph{An exact solution to the three-dimensional Ising model: the arithmetic construction},
 \href{https://arxiv.org/abs/2612.31314v1}{arXiv:2612.31314v1} (2026).
@@ -244,6 +331,9 @@ In the first example the lower endpoint rises by $0.037/8$ before rounding. See 
 \bibitem{ho} X.-J. Hou, with advice from Y.-H. Wu, \emph{Local expansions and positive-temperature order for the Ising model on lattices and carpets}, candidate proof dated 19 December 2026, \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/moments.tex}{Ising-in-a-field, commit c03c196}.
 \bibitem{hor} X.-J. Hou, with advice from Y.-H. Wu, \emph{How many terms recover a critical Ising correlation? A limit law for the order of the field expansion}, candidate proof dated 21 December 2026, \href{https://github.com/certainpineapple/Ising-in-a-field/blob/6505e811114cedecfc654cb9fefcfc3911cbeb72/papers/recovery/pressure.tex}{Ising-in-a-field, commit 6505e81}.
 \bibitem{ti} D. Titov, \emph{A uniform zero-field pressure bracket and a positive polynomial series that detects the Ising transition}, \href{https://github.com/DTitovAI/physics-commons-research/blob/a7541ad0efada1688746e6901b6338c34056e8db/pc-625-windows/proof.md}{PC-625, commit a7541ad0} (2026).
+\bibitem{hu} K. H\"ubner, \emph{Uniform absolute convergence of high-field expansions for cubic Ising spin correlations}, \href{https://hexagonmath.org/2612.05622v1}{Hexagon 2612.05622v1} (21 December 2026).
+\bibitem{ma} Q. Ma, \emph{Computing Ising Pressure and Magnetization Down to Zero Field in Three Dimensions}, \href{https://zenodo.org/records/25677312}{Zenodo 25677312}, v1 (27 December 2026).
+\bibitem{mw} Q. Ma and C. Wu, \emph{A Unified Exact Solution of the Three-Dimensional Ising Equation of State}, \href{https://zenodo.org/records/25797279}{Zenodo 25797279}, v1 (30 December 2026).
 \end{thebibliography}
 \endgroup
 \end{document}

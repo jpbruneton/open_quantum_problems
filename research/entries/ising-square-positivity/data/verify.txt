@@ -9,6 +9,7 @@ area, shapes, ordered splits, maximum cut size
 6 216 2440 3
 7 760 10552 3
 8 2725 45020 4
+n=9, 9910 shapes, first 10% relative error in (0.03989720, 0.03989721).
 630 simple roots in (1/4,1) with strict interlacing.
 All remaining roots satisfy |u| < 157/1000.
 n=36, min : [283191500972/1099511627776, 283191500973/1099511627776]

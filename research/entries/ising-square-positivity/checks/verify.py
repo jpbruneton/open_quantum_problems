@@ -21,12 +21,35 @@ def norm(a):
 def p(a):
     return sum((x+i,y+j) not in a for x,y in a for i,j in steps)//2
 
+def grow(shapes):
+    return {norm(a|{(i+x,j+y)}) for a in shapes for x,y in a
+            for i,j in steps if (i+x,j+y) not in a}
+
+def order_nine(shapes):
+    # A counts connected sets up to translation by half-perimeter.
+    # The supplied row stores 9 b_9. Divide out u^6 from both polynomials.
+    A = Counter(map(p, shapes))
+    assert A == {6: 1, 7: 72, 8: 656, 9: 2708, 10: 6473}
+    assert data[9][:6] == [0]*6
+    scaled = [9*A[j] for j in range(6,len(data[9]))]
+    lower = [10*b-9*a for b,a in zip(data[9][6:],scaled)]
+    upper = [11*a-10*b for b,a in zip(data[9][6:],scaled)]
+    # Positive Bernstein coefficients give the two strict inequalities
+    # throughout [0,left] after division. At right the lower one fails.
+    left, right = F(3989720,10**8), F(3989721,10**8)
+    for poly in (lower, upper):
+        d = len(poly)-1
+        for k in range(d+1):
+            assert sum(poly[i]*left**i*comb(k,i)/comb(d,i)
+                       for i in range(k+1)) > 0
+    assert sum(c*right**i for i,c in enumerate(lower)) < 0
+    print("n=9, 9910 shapes, first 10% relative error in (0.03989720, 0.03989721).")
+
 def contacts(limit=8):
     levels = [set(),{frozenset([(0,0)])}]
     print("area, shapes, ordered splits, maximum cut size")
     for n in range(2,limit+1):
-        levels.append({norm(a|{(i+x,j+y)}) for a in levels[-1] for x,y in a
-                       for i,j in steps if (i+x,j+y) not in a})
+        levels.append(grow(levels[-1]))
         split = Counter()
         for i in range(1,n):
             for a,b in product(levels[i],levels[n-i]):
@@ -43,6 +66,8 @@ def contacts(limit=8):
         for (g,r),v in split.items():
             assert v <= 12*(p(g)+r-1)*comb(2*n,r-1)
         print(n,len(levels[n]),sum(split.values()),max(r for g,r in split))
+    if limit == 8:
+        order_nine(grow(levels[-1]))
 
 def constants():
     x=F(2,65536)
