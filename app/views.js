@@ -232,12 +232,16 @@ function Home() {
 
           <div className="review-note">
             <b>Last update · {LITERATURE_UPDATE.label}.</b> Selected changes from the past week. Every cited paper was read in full, except releases of major AI laboratories, whose statements and stated limits were read.
+            <h4>New entries</h4>
             <ul>
-              <li>1 January, from issues #254–#258 · “Claimed solved” for <a href="/p/A45">the fixed-angle QAOA conjecture</a> (a counterexample). Gaps in <a href="/p/M15">bound electron numbers</a>. A new constant for <a href="/p/F19">the Wigner–Husimi inequality</a>.</li>
-              <li>1 January · New spin-model entries. “Claimed solved”: <a href="/p/LS1">Polyakov's mass gap for O(N) spins</a>, <a href="/p/LS5">random-cluster interfaces and SLE</a>, <a href="/p/LS6">the natural boundary of the Ising susceptibility</a>. Open: <a href="/p/LS2">roughening</a>, <a href="/p/LS3">Potts transitions</a>, <a href="/p/LS4">Lee–Yang zeros</a>, <a href="/p/LS7">Griffiths' inequality</a>.</li>
-              <li>1 January · New gravity questions: <a href="/p/G13">strong subadditivity of generalized entropy</a>, <a href="/p/G14">back-reaction in critical collapse</a>, <a href="/p/G15">Hadamard states for gravitons</a>, <a href="/p/G16">geometric modular flow</a>, smeared null energy (<a href="/p/G17">G17</a>, <a href="/p/G18">G18</a>).</li>
-              <li>1 January · New proposals: <a href="/np/PG3">do trapped surfaces force incompleteness in semiclassical gravity</a>? Can <a href="/np/PG4">light escape a near-extremal black hole</a>? <a href="/np/PLS1">Power-law order in the quantum XXZ model</a>; <a href="/np/PLS2">the transverse mass of O(N) spins</a>.</li>
-              <li>1 January · Updates on <a href="/p/G3">Kerr–de Sitter horizons</a>, <a href="/p/G9">energy inequalities</a>, <a href="/p/G10">the quantum Penrose inequality</a> and <a href="/p/H2">AdS instability</a>.</li>
+              <li><a href="/p/E40">E40</a>, secret key from bound entanglement with untrusted devices; <a href="/p/LS1">LS1</a>–<a href="/p/LS7">LS7</a>, lattice spin models; <a href="/p/G13">G13</a>, <a href="/p/G14">G14</a> and <a href="/p/G15">G15</a>–<a href="/p/G18">G18</a>, semiclassical gravity.</li>
+              <li>New proposals: <a href="/np/PG3">PG3</a> and <a href="/np/PG4">PG4</a> on black holes, <a href="/np/PLS1">PLS1</a> and <a href="/np/PLS2">PLS2</a> on spin models.</li>
+            </ul>
+            <h4>New results</h4>
+            <ul>
+              <li>“Claimed solved”: <a href="/p/E4">deciding which operations are LOCC</a> and <a href="/p/A45">the QAOA fixed-angle conjecture</a> (false at depth four, with a second counterexample to its weaker form). “Lean verified”: <a href="/p/A32">A32</a> and <a href="/p/M15">M15</a>.</li>
+              <li>Progress on <a href="/p/A28">learning Hamiltonians from thermal states</a>, <a href="/p/B6">charge transport in spin chains</a>, <a href="/p/F3">reconstructing quantum theory</a>, <a href="/p/F19">the Wigner–Husimi inequality</a> and <a href="/p/M19">the Lieb–Oxford constant</a>.</li>
+              <li>Earlier sources now credited on <a href="/p/E20">locking entanglement</a> and <a href="/p/E13">the quantum entropy cone</a>; a correction on <a href="/p/M12">two-dimensional Anderson localization</a>.</li>
             </ul>
             <a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the {LITERATURE_UPDATE.label} report</a>.
           </div>
@@ -445,6 +449,9 @@ function ProblemView({ id }) {
             <LeanBadge status={p.status} lean={p.lean} />
           </div>
           <h2>{p.title}</h2>
+          <h4>Statement</h4>
+          <div className="statement"><MathText text={p.statement} /></div>
+
           {p.statusNote && (
             <aside className="status-note" aria-label="Why this status">
               <b>Why this status.</b> <MathText text={p.statusNote} />
@@ -491,8 +498,6 @@ function ProblemView({ id }) {
               )}
             </aside>
           )}
-
-          <div className="statement"><MathText text={p.statement} /></div>
 
           {p.definition ? (
             <>
@@ -626,6 +631,9 @@ function ProposalView({ pkey }) {
           </div>
           <h2>{it.title}</h2>
           {it.formerly && <p className="review-meta">Formerly {it.formerly}</p>}
+          <h4>{it.withdrawal ? "Original question" : "Statement"}</h4>
+          <div className="statement"><Paras text={it.statement} /></div>
+
           {!it.withdrawal && <ClosureNote status={it.status} lean={it.lean} statusNote={it.statusNote} claim={it.claim} />}
           {it.claimStanding && !it.withdrawal && (
             <aside className="claim-standing" aria-label="Where this claim stands">
@@ -647,8 +655,7 @@ function ProposalView({ pkey }) {
             ) : <p className="review-meta">No specific catalogue entry.</p>}
           </div>
 
-          {it.withdrawal && (<><h4>Reason for withdrawal · 19 November 2026</h4><div className="context"><Paras text={it.withdrawal} /></div><h4>Original question</h4></>)}
-          <div className="statement"><Paras text={it.statement} /></div>
+          {it.withdrawal && (<><h4>Reason for withdrawal · 19 November 2026</h4><div className="context"><Paras text={it.withdrawal} /></div></>)}
 
           {!it.withdrawal && <>
           <h4>Research context</h4>

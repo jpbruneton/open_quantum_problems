@@ -306,6 +306,7 @@ a.back { text-decoration: none; }
 .box-cta { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
 .review-note ul { margin: 8px 0 4px 18px; padding: 0; }
 .review-note li { margin: 4px 0; }
+.review-note h4 { margin: 12px 0 0; font-size: 14px; }
 
 .legend-block { max-width: 920px; margin: 22px 0 34px; padding: 4px 0 4px 16px; border-left: 2px solid var(--rule); color: var(--muted); font-size: 13.5px; line-height: 1.55; }
 .legend-block p { margin: 0 0 8px; }

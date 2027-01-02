@@ -10,7 +10,7 @@ const REPO = "https://github.com/jpbruneton/open_quantum_problems";
 const issue = (n) => `${REPO}/issues/${n}`;
 const report = (date) => `${REPO}/blob/main/docs/reviews/${date}-literature-update.md`;
 
-export const CONTRIBUTIONS_UPDATED = "2027-01-01";
+export const CONTRIBUTIONS_UPDATED = "2027-01-02";
 
 export const CONTRIBUTORS = [
   {
@@ -1985,6 +1985,16 @@ export const CONTRIBUTORS = [
         url: "https://doi.org/10.5281/zenodo.25867937",
         reportDate: "2027-01-01",
       },
+      {
+        entry: "A45", issue: 262, date: "2027-01-01", role: "claimed-solution",
+        title: "A cubic counterexample to the graph-optimized QAOA large-loop conjecture",
+        summary: "On the 88-vertex cubic graph of issue #255, the best depth-4 QAOA ratio over all eight angles is claimed to be 0.816850222499919…, still 2.63424e-5 below the tree value: the weaker large-loop conjecture fails too. The failure is extended to every bipartite cubic graph of girth eight with pairwise disjoint 8-cycles and to connected covers of every degree; girth nine is the sharp threshold at depth four, using the earlier paper.",
+        review: "The paper (14 pages) was read in full, with the archive's README files and main search programs. An independent program reproduces the ratio at the tree angles and at the claimed optimum, and an independent maximization from 1,024 uniformly random starting points over all eight angles finds the same best value and nothing above it. Covers of degree 2 and 3 and the edge decomposition used for the general theorem were checked numerically. The author's portable check passes. The global grid sweeps, which prove that no angles do better, were not rerun, and the floating-point error budgets were read but not re-derived. No earlier disproof of the large-loop conjecture was found.",
+        lean: "No Lean formalization.",
+        ai: "Assisted by ChatGPT 6.3. Under the author’s direction, ChatGPT contributed to the mathematical derivations, wrote and ran verification code, cross-checked calculations and prepared the manuscript. These computational checks do not constitute independent human peer review.",
+        url: "https://doi.org/10.5281/zenodo.25882504",
+        reportDate: "2027-01-02",
+      },
     ],
   },
   {
@@ -2074,6 +2084,43 @@ export const CONTRIBUTORS = [
         ai: "The manuscript was drafted with substantial AI assistance orchestrated in T3 Code, an agentic development environment. GPT-6.3 Astra and Claude Fable 5.2 assisted with candidate search, proof development and drafting, Lean formalization, and verification code. Gemini 4 Neon coordinated the workflow and assessed the results. A second model family audited the analytic argument line by line and independently reconstructed all finite interval checks. No independent human peer review has taken place yet. The Hexagon record declares the text primarily AI-generated and that none of the contribution has been checked and understood by any human.",
         url: "https://hexagonmath.org/abs/2701.00688v1",
         reportDate: "2027-01-01",
+      },
+    ],
+  },
+  {
+    name: "Max Trivedi",
+    login: "dirac-run",
+    about: "Independent researcher; principal creator and maintainer of Dirac (https://dirac.run/).",
+    items: [
+      {
+        entry: "A28", issue: 259, date: "2027-01-01", role: "claimed-solution",
+        title: "Optimal number of Gibbs copies for learning unknown bounded-degree Hamiltonians",
+        summary: "For fixed locality, degree and known rational inverse temperature, Θ(ε⁻² log(2n/δ)) Gibbs copies are claimed necessary and sufficient to learn every coefficient of an unknown bounded-degree Hamiltonian to maximum error ε, with no spurious term and in polynomial time. This is a second claimed proof of the copy count: Denis Titov had posted it on 19 December 2026 (Physics Commons #3420) by a different argument, and the entry lists that work first.",
+        review: "Manuscript read in full at the pinned commit and its proof followed step by step without finding a gap; the main identities were tested numerically on two to four qubits. The explicit constants and the bit-complexity budget were not expanded. This is an AI-assisted check, not an expert certification.",
+        lean: "No Lean formalization.",
+        ai: "Max Trivedi states having set the project's broad research goals; AI agents using Dirac and OpenAI Codex helped formulate questions, develop and check mathematical arguments, conduct computational investigations, review the literature and write the paper; some research proceeded autonomously. Not peer reviewed.",
+        url: "https://github.com/dirac-run/physics/blob/89bc3d467974c3a07694f5c4344b61d123c47970/learning-quantum-interactions/paper.pdf",
+        reportDate: "2027-01-02",
+      },
+      {
+        entry: "B6", issue: 260, date: "2027-01-01", role: "progress",
+        title: "Euler limit and measured charge transfer in thermal spin chains",
+        summary: "For translation-invariant finite-range spin chains in Gibbs states at 0 ≤ β < ∞, equilibrium correlations have a ballistic-scale limit governed by a bounded velocity operator; successive projective charge readings have jointly Gaussian differences when each interaction term conserves the charge. Diffusion, the main target of B6, remains open.",
+        review: "Manuscript read in full and proof followed line by line without finding a gap; imported clustering and locality theorems not reopened. Free-fermion tests with three projective readings approach the predicted law. Yu and Qian (19 December) and Ma (29 December) had special cases for the tilted-field Ising chain, which the entry credits.",
+        lean: "No Lean formalization.",
+        ai: "Max Trivedi states having set the project's broad research goals; AI agents using Dirac and OpenAI Codex helped formulate questions, develop and check mathematical arguments, conduct computational investigations, review the literature and write the paper; some research proceeded autonomously. Not peer reviewed.",
+        url: "https://github.com/dirac-run/physics/blob/ffb034b3c01fcab667dfa3eab0b6af9b84b928b6/measured-charge-transfer/paper.pdf",
+        reportDate: "2027-01-02",
+      },
+      {
+        entry: "F3", issue: 261, date: "2027-01-01", role: "progress",
+        title: "Complex state spaces from collisions that fix identical preparations",
+        summary: "An infinite group of reversible collisions that fix x⊗x for every pure or mixed state forces the complex density matrices on one and two copies, assuming finite dimension, an indecomposable local cone, pair tomography and reversibility beside a third copy. Measurements, general dynamics and infinite dimension are not treated.",
+        review: "Manuscript read in full and proof followed line by line without finding a gap. Small numerical tests agree: the real quantum cones of orders 2 and 3 admit no such infinitesimal collision, and the sampled generators for balls of dimension 4 to 6 violate the condition derived from the third copy.",
+        lean: "No Lean formalization.",
+        ai: "Max Trivedi states having set the project's broad research goals; AI agents using Dirac and OpenAI Codex helped formulate questions, develop and check mathematical arguments, conduct computational investigations, review the literature and write the paper; some research proceeded autonomously. Not peer reviewed.",
+        url: "https://github.com/dirac-run/physics/blob/ffb034b3c01fcab667dfa3eab0b6af9b84b928b6/reversible-collisions/paper.pdf",
+        reportDate: "2027-01-02",
       },
     ],
   },
