@@ -239,8 +239,8 @@ function Home() {
             </ul>
             <h4>New results</h4>
             <ul>
-              <li>“Claimed solved”: <a href="/p/E4">deciding which operations are LOCC</a> and <a href="/p/A45">the QAOA fixed-angle conjecture</a> (false at depth four, with a second counterexample to its weaker form). “Lean verified”: <a href="/p/A32">A32</a> and <a href="/p/M15">M15</a>.</li>
-              <li>Progress on <a href="/p/A28">learning Hamiltonians from thermal states</a>, <a href="/p/B6">charge transport in spin chains</a>, <a href="/p/F3">reconstructing quantum theory</a>, <a href="/p/F19">the Wigner–Husimi inequality</a> and <a href="/p/M19">the Lieb–Oxford constant</a>.</li>
+              <li>“Claimed solved”: <a href="/p/E4">deciding which operations are LOCC</a> and <a href="/p/A45">the QAOA fixed-angle conjecture</a> (false at depth four, with a second counterexample to its weaker form), and the proposal <a href="/np/PM1">PM1</a> on delocalization in the 3D Anderson model. “Lean verified”: <a href="/p/A32">A32</a> and <a href="/p/M15">M15</a>.</li>
+              <li>Progress on <a href="/p/A28">learning Hamiltonians from thermal states</a>, <a href="/p/B6">charge transport in spin chains</a>, <a href="/p/F3">reconstructing quantum theory</a>, <a href="/p/F19">the Wigner–Husimi inequality</a>, <a href="/p/M19">the Lieb–Oxford constant</a>, <a href="/p/M7">gaps of AKLT models</a> and <a href="/p/E1">undistillable Werner states</a>.</li>
               <li>Earlier sources now credited on <a href="/p/E20">locking entanglement</a> and <a href="/p/E13">the quantum entropy cone</a>; a correction on <a href="/p/M12">two-dimensional Anderson localization</a>.</li>
             </ul>
             <a href="/about">About and method</a> · <a href="/contributors">Contributors</a> · <a href={LITERATURE_UPDATE.reportUrl}>Read the {LITERATURE_UPDATE.label} report</a>.

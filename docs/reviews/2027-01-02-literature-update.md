@@ -2,11 +2,12 @@
 
 This update covers the arXiv listing of 1 January (new submissions, cross-listings and replaced versions), the sweep of public repositories and preprint servers made the same day, issues #259 to #262, and discussion #226. There is no arXiv listing on 2 January, a Saturday.
 
-One entry is new and two change status. The catalogue has 286 active entries, 103 of them Claimed solved.
+One entry is new, two entries and one proposal change status. The catalogue has 286 active entries, 103 of them Claimed solved.
 
 - **E40 is new and Claimed solved, with a negative answer.** The revised Peres conjecture says that bound entangled states give no device-independent key. Vértesi, then Lin and coauthors, claim counterexamples.
 - **E4 (membership in the closure of LOCC) becomes Claimed solved.** DFR, Cifuentes and ChatGPT, and Peng and Wu claim certified tests and undecidability results.
 - **B6 (diffusion in spin chains) becomes Improved**, through the ballistic Euler subtarget only. Its main target, a finite positive diffusion constant in a nonintegrable model, stays open.
+- **Proposal PM1 (delocalization throughout the band of the 3D Anderson model) becomes Claimed solved**, without a Lean badge.
 - **A32 and M15 receive the Lean verified badge.** For M15 the formalization covers the atomic counterexample, which settles the question; the molecular constructions are not formalized. The builds were not rerun.
 
 This is an AI-assisted technical review, not an independent human expert assessment. Every cited paper was read in full, except where the tables say otherwise. No Lean build was rerun.
@@ -64,7 +65,35 @@ A second sweep and five dedicated readings led to these changes. No status chang
 - **B16 (three-dimensional quantum memory).** Douglas and Mghirbi's obstruction for periodic commuting Pauli checks, Wen's later version, and Zhou's two-dimensional constructions for special baths. None contradicts the claimed solution.
 - **PE3 (proposal).** Positive key for two families of $2\otimes4$ states, from the same repository. Whether every entangled $2\otimes4$ state has positive key stays open.
 
-Not integrated: A42 (Hexagon 2612.12553, 147 pages, read in part) and M2 (Wen's main papers, not obtained). Zenodo refused the session's network during these readings, so several records, among them one that may bear on proposal PM1, are listed in `manual_todo.md`.
+Not integrated: A42 (Hexagon 2612.12553, 147 pages, read in part) and M2 (Wen's main papers, not obtained). Zenodo refused the session's network during these readings, so several records are listed in `manual_todo.md`.
+
+## End of the second sweep
+
+These results were integrated later the same day, with the maintainer's agreement. No status changes among the entries of this table. None of the works is peer reviewed.
+
+| Entry | Source | Change | Not checked |
+| --- | --- | --- | --- |
+| E2, E1 | Tomar, Hexagon 2611.00464v2 | Three-copy threshold $-1/2$ for Werner states in every dimension; the first version dates from 15 November and had been missed | Certificates not rerun |
+| E2, E1 | Kielhorn, Zenodo 25589111 | Larger all-copy undistillable range for $d\ge28$, conditional on Faisal's certificate theorem. The $d=28$ certificate was rebuilt and passes the author's two checkers | Other certificates |
+| F22 | ZchengH20 (GitHub, 13 December) | At least 27 complex rays in dimension three. The 25,114 final certificates were checked with separate code | Completeness of the search |
+| F22 | Kirchweger, Peitl and Szeider, Zenodo 25840342, version 2 | At least 29 real rays. No badge: real rays only, and the large runs are outside the Lean kernel | Lean build and runs; README and main statement read, not the proofs |
+| A41 | Xiaotian Li, Physics Commons #18021 | Leading constant of the upper bound lowered from 1 to 0.98 for distance $2t+1$. Proof followed, exact programs rerun | |
+| C6 | Ganz, Hexagon 2612.13569v1; Yifeng Li, Hexagon 2701.00964v1 | Greatest element of the entanglement-assisted spectrum, and new points in it; no capacity is determined | Li's Lean files |
+| N15 | Bastek, Hexagon 2701.00965v1 | Context: quantum realizability has no finite setting cutoff | Checking program run in part |
+| E19 | Su, Physics Commons #18048; Su, Peng and Chen, Zenodo 25825657 | Equality for further families of spectra; dimension reductions | Long operator estimates read, not rederived |
+| M7 | Demin, Zenodo 25552444 (23 December) | Uniform gap for AKLT models on every finite simple graph of maximum degree three, hexagonal tori included, with an explicit but extremely small constant. Main proofs rederived, exact scripts rerun | Infinite-volume, deformation and stability theorems; Lean file |
+| M7 | Anonymous kagome deposit, Zenodo 23070704 (30 September) | Gap above 0.0051 on kagome tori; analytic reduction followed, block and angle tests replayed | Separate C++ stage |
+| M7 | Noonan, Zenodo 25890632 and 25890770; Shmalo, Zenodo 25884899 (2 January) | Clique-decorated graphs up to degree seven, a second method for degree-three lattices, and decorated graphs. Demin is credited first wherever these overlap | Chart reductions of 25890770 |
+
+## Delocalization in the 3D Anderson model (PM1)
+
+Goel ([v1](https://github.com/david44hello/paper_anderson-gaussian-random-waves-fractal-disorder/tree/b34ced0d27a1c7569786e6e72186f3407bb01ab7), 20 December 2026, Zenodo 25442596) claims purely absolutely continuous spectrum on every compact interval inside the free band at weak fixed disorder, for site laws that include the uniform law of PM1. With the uniform law, dimension three and the interval $[-6+\delta,6-\delta]$, Theorem 1.1(i) is the statement of PM1.
+
+- **Checked.** The paper was read in full. Two lemmas (1.2 and 2.3), the contraction that reaches the band centre and the last step to absolute continuity were rederived by hand.
+- **Not checked.** The other steps were read, with no gap found, but not reconstructed. They import estimates from OpenAI's near-edge paper and from an unrefereed draft of Yang and Yin of 16 December, whose authors say that their verification is not finished. That version was read in part; the draft of 25 December, now at the same address, was read in full and still contains the imported statements.
+- **Lean.** Goel's partial formalization does not cover the theorem; it was not rebuilt. No badge.
+- **Priority.** For Gaussian potentials, Barez and Long (https://hexagonmath.org/abs/2612.00538v1) claimed the corresponding result on 6 December. For the uniform law in the interior of the band, Goel's is the first claim found.
+- **Left out.** Two later works, Wen (Hexagon 2701.01377) and Hokanson (Hexagon 2612.05938, random signs), are not cited in PM1 because they have not been read in full.
 
 ## Device-independent key from bound entanglement (E40)
 

@@ -1132,7 +1132,8 @@ None of these references is cited or linked in the entries; those named there ar
 
 | Reference | Access | Entry | What it would support or what to check | Deposited |
 |---|---|---|---|---|
-| D. Goel, “Gaussian random waves and random-matrix energy levels survive fractal disorder in 3D+ Anderson models”, Zenodo 25442596 | blocked | PM1 | **First.** According to a quotation by Wen, theorem 1.1(i) would give purely absolutely continuous spectrum on every compact interval inside the band; this would answer PM1. | |
+| J. Wen, Supplement to Hexagon 2701.01377v1 (Zenodo, v3.7.0) | blocked | PM1 | Later claim for the uniform law on a larger interval; the proof is in the Supplement. | |
+| S. Hokanson, Hexagon 2612.05938v1 (66 pages) | accessible, read in part | PM1, M2 | Random-sign disorder on every compact interval inside the band, with a Lean proof reported complete; to read in full before citing. | |
 | Henriksson, Zenodo 25516937 (22 December 2026) | blocked | PM1 | Outer mobility edges, cited by Wen. | |
 | J. Wen, “Unfiltered Transport in the Anderson Model”, Zenodo 25867132; “Diffusion, DC Conductivity, and Mobility Edges”, Zenodo 25865918 | blocked | M2, PM1 | Linear-in-time upper bound on the mean square displacement, listed as open in M2; diffusion coefficient and mobility edges. | |
 | Douglas and Mghirbi, Zenodo 25206173, then 25181585, 25182642, 25365332 | blocked | B16 | 3D quantum memory stable to small perturbations; no-go results in two dimensions. | |
