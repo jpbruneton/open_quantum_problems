@@ -792,6 +792,10 @@ test("home, all categories, filtered lists and missing-page views render", () =>
     }
   }
   assert.equal(PROPOSAL_COUNT, 56);
+  // The social-share image is an edge function (2 MB limit on Vercel): it prints these counts and must not import the catalogue.
+  const { SITE_COUNTS } = loadApp("app/data/site-counts.js");
+  assert.deepEqual({ ...SITE_COUNTS }, { entries: PROBLEMS.length, claimedSolved: PROBLEMS.filter((p) => p.status === "claimed-solved").length, proposals: PROPOSAL_COUNT }, "update app/data/site-counts.js");
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "..", "app/opengraph-image.js"), "utf8"), /data\/(?:problems|proposals|cat-)/, "the image must not bundle the catalogue");
   // 14 December 2026: PM2 claimed solved (issue #123, numerical inputs are Lean hypotheses, no badge); PO4 improved (issue #124).
   const pm2 = PRIORITY_RECORDS.find((it) => it.key === "PM2");
   assert.equal(pm2.status, "claimed-solved", "PM2: Yuan's 1/120000 claim");

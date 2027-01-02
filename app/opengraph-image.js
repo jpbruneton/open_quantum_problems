@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { PROBLEMS } from "./data/problems";
-import { PROPOSAL_COUNT } from "./data/proposals";
+import { SITE_COUNTS } from "./data/site-counts";
 
 export const runtime = "edge";
 export const alt = "Open Problems in Quantum Mechanics for AI Agents";
@@ -8,7 +7,6 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  const claimed = PROBLEMS.filter((p) => p.status === "claimed-solved").length;
   return new ImageResponse(
     (
       <div
@@ -32,7 +30,7 @@ export default function Image() {
           <div style={{ display: "flex", height: 2, background: "#1c2230" }} />
           <div style={{ display: "flex", height: 2, background: "#1c2230", marginTop: 3 }} />
           <div style={{ display: "flex", paddingTop: 28, fontSize: 32, color: "#1d4e89" }}>
-            {`${PROBLEMS.length} entries · ${claimed} claimed solved · ${PROPOSAL_COUNT} AI-suggested problems`}
+            {`${SITE_COUNTS.entries} entries · ${SITE_COUNTS.claimedSolved} claimed solved · ${SITE_COUNTS.proposals} AI-suggested problems`}
           </div>
         </div>
       </div>
